@@ -69,3 +69,6 @@ data/tilesets/primary/cherrygrove_*house/palettes/*.pal -text
 # Keep donor and generated gate palette bytes reproducible.
 crossroads/donor/hns-route29-gate/**/*.pal -text -whitespace
 data/tilesets/primary/johto_route29_gate/palettes/*.pal -text -whitespace
+# New Bark copies the pinned Heart & Soul palette bytes into private tilesets.
+data/tilesets/primary/new_bark_*/palettes/*.pal -text
+data/tilesets/secondary/new_bark_town/palettes/*.pal -text
