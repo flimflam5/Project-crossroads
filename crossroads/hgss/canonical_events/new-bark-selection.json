@@ -1,0 +1,37 @@
+[
+  {
+    "header": "MAP_NEW_BARK_ELMS_LAB_1F",
+    "matrix": "map_matrix_0100_T20R0101",
+    "event": "058_T20R0101"
+  },
+  {
+    "header": "MAP_NEW_BARK_ELMS_LAB_2F",
+    "matrix": "map_matrix_0101_T20R0102",
+    "event": "059_T20R0102"
+  },
+  {
+    "header": "MAP_NEW_BARK_PLAYER_HOUSE_1F",
+    "matrix": "map_matrix_0071_T20R0201",
+    "event": "060_T20R0201"
+  },
+  {
+    "header": "MAP_NEW_BARK_PLAYER_HOUSE_2F",
+    "matrix": "map_matrix_0072_T20R0202",
+    "event": "061_T20R0202"
+  },
+  {
+    "header": "MAP_NEW_BARK_SOUTHWEST_HOUSE",
+    "matrix": "map_matrix_0066_T20R0301",
+    "event": "062_T20R0301"
+  },
+  {
+    "header": "MAP_NEW_BARK_RIVAL_HOUSE_1F",
+    "matrix": "map_matrix_0071_T20R0201",
+    "event": "063_T20R0401"
+  },
+  {
+    "header": "MAP_NEW_BARK_RIVAL_HOUSE_2F",
+    "matrix": "map_matrix_0072_T20R0202",
+    "event": "341_T20R0402"
+  }
+]
