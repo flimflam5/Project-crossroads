@@ -106,12 +106,9 @@ def validate():
   elif olivine and old['id']=='HEAL_LOCATION_OLIVINE_CITY':assert dict(old,x=16,y=34,respawn_x=8,respawn_y=13)==new
   else:assert old==new
  for n,digest in baseline['map_metadata_hashes'].items():
-  if n=='JohtoRoute30':
-   actual=load(f'data/maps/{n}/map.json')
-   north=next(c for c in actual['connections'] if c['direction']=='up')
-   assert north==dict(map='MAP_JOHTO_ROUTE31',offset=-32,direction='up')
-   north['offset']=-6
-   assert hashlib.sha256((json.dumps(actual,indent=2)+'\n').encode()).hexdigest()==digest,('Unrelated Route30 metadata changed',n)
+  if n in ('JohtoRoute30','CherrygroveCity'):
+   from validate_eastern_metadata import validate as validate_eastern_metadata
+   validate_eastern_metadata(n,digest)
    continue
   if n=='RuinsOfAlph':
    # Project back only the independently checked exact new public doorway
