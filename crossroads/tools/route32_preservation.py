@@ -1,6 +1,10 @@
 """Later Route 32 additions allowed by the historic map/save regression tests."""
 
-from validate_hgss_route32 import ROOMS
+from validate_hgss_route32 import ROOMS as ROUTE32_ROOMS
+
+# The map group is append-only. Keep the historic order explicit even when
+# named location classes are implemented in separate generators.
+ROOMS = ROUTE32_ROOMS + ["JohtoRoute30_ApricornHouse", "JohtoRoute30_MrPokemonHouse"]
 
 # Independent of the map generators and mutable live data.
 HEAL = {
