@@ -60,7 +60,7 @@ def projected_art(apricorn, donor, width, height):
     return tiles
 
 
-def register_tilesets(write, symbols):
+def register_tilesets(write, symbols, marker='ROUTE 30 HOUSES'):
     blocks = {key: [] for key in ('graphics', 'metatiles', 'headers', 'externs')}
     for sym, folder in symbols:
         blocks['graphics'].append(f'const u32 gTilesetTiles_{sym}[] = INCGFX_U32("{folder}/tiles.png", ".4bpp.fastSmol");\n'
@@ -74,7 +74,7 @@ def register_tilesets(write, symbols):
         blocks['externs'].append(f'extern const struct Tileset gTileset_{sym};\n')
     for kind, body in blocks.items():
         file = 'include/tilesets.h' if kind == 'externs' else f'src/data/tilesets/{kind}.h'
-        begin, end = '// BEGIN ROUTE 30 HOUSES', '// END ROUTE 30 HOUSES'
+        begin, end = '// BEGIN ' + marker, '// END ' + marker
         value = begin + '\n#if !IS_FRLG\n' + ''.join(body) + '#endif\n' + end
         write(file, upsert((ROOT / file).read_text(), begin, end, value, externs=kind == 'externs'))
 
