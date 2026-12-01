@@ -45,7 +45,7 @@ def validate():
     maps = center_maps([19])
     first, script = maps[FIRST]
     basement, _ = maps[BASEMENT]
-    gate, _ = gate_map([11,12], [6,7])
+    gate, _ = gate_map([11,12], [6,7,8])
     # Occupied cells are removed from the walk graph. Both nurse and PC
     # approaches must be reachable without first stepping through another warp.
     data = check_room(first, layouts[first["layout"]], (8,18),
@@ -65,7 +65,7 @@ def validate():
     assert basement["warp_events"][0]["dest_map"] == FIRST_ID and basement["warp_events"][0]["dest_warp_id"] == "2"
     cells = {(e["x"],e["y"]):e for e in gate["warp_events"]}
     # All six visibly open hall cells have exits, including the alias bottom row.
-    for x, dest, anchors in [(10,"MAP_JOHTO_ROUTE32",["11","12","12"]),(1,"MAP_RUINS_OF_ALPH",["6","7","7"])]:
+    for x, dest, anchors in [(10,"MAP_JOHTO_ROUTE32",["11","12","12"]),(1,"MAP_RUINS_OF_ALPH",["6","7","8"])]:
         for y, idx in zip((6,7,8), anchors):
             assert gate_tiles[y*12+x] == 0x33aa
             assert (cells[(x,y)]["dest_map"], cells[(x,y)]["dest_warp_id"]) == (dest, idx)

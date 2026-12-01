@@ -7,9 +7,9 @@ GATE_LAYOUT = "LAYOUT_HGSS_ECRUTEAKCITY_EASTGATE"
 
 
 def gate_map(route_arrivals, ruins_arrivals):
-    """Return a header and scripts. Each exterior has a top and bottom landing."""
+    """Return a header and scripts. Route 32 has two lanes. The Ruins forecourt has three."""
     route_top, route_bottom = route_arrivals
-    ruins_top, ruins_bottom = ruins_arrivals
+    ruins_top, ruins_middle, ruins_bottom = ruins_arrivals
     header = dict(
         id=GATE_ID, name=GATE, layout=GATE_LAYOUT, music="MUS_LILYCOVE",
         region="REGION_HOENN", region_map_section="MAPSEC_JOHTO_ROUTE_32",
@@ -26,7 +26,7 @@ def gate_map(route_arrivals, ruins_arrivals):
         ],
         warp_events=[
             warp(10, 7, "MAP_JOHTO_ROUTE32", route_bottom),
-            warp(1, 7, "MAP_RUINS_OF_ALPH", ruins_bottom),
+            warp(1, 7, "MAP_RUINS_OF_ALPH", ruins_middle),
             warp(10, 6, "MAP_JOHTO_ROUTE32", route_top),
             warp(1, 6, "MAP_RUINS_OF_ALPH", ruins_top),
             warp(10, 8, "MAP_JOHTO_ROUTE32", route_bottom),
