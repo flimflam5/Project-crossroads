@@ -53,7 +53,13 @@ def validate():
  byid={l['id']:l for l in ls};oldbyid={l['id']:l for l in oldls};count=0;gatecells=0
  spec=js('crossroads/hgss/art/native-manifest.json')['specs']['gate']
  for n in ['EcruteakCity','JohtoRoute37','JohtoRoute38','JohtoRoute42']:
-  m=js(f'data/maps/{n}/map.json');old=js(f'data/maps/{n}/map.json',True);l=byid[m['layout']];ol=oldbyid[old['layout']];w,h=l['width'],l['height'];assert (w,h)==(ol['width'],ol['height'])
+  m=js(f'data/maps/{n}/map.json');old=js(f'data/maps/{n}/map.json',True);ol=oldbyid[old['layout']]
+  if n=='JohtoRoute37':
+   from validate_hgss_route37 import validate as validate_route37
+   validate_route37()
+   l=byid['LAYOUT_JOHTO_ROUTE37']
+  else:l=byid[m['layout']]
+  w,h=l['width'],l['height'];assert (w,h)==(ol['width'],ol['height'])
   before=words(data(ol['blockdata_filepath'],True));after=words(data(l['blockdata_filepath']))
   op,os=('bl_gym_ecruteak','bl_gym_ecruteak') if n=='EcruteakCity' else ('hgss_ecruteak_buffer','western_city')
   for i,(a,b) in enumerate(zip(before,after)):

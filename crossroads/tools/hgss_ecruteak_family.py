@@ -10,7 +10,7 @@ def protection():return json.loads((R/'crossroads/hgss/contracts/ecruteak-route-
 def route_primary_ids():return set(protection()['primary_ids'])|set(range(GATE_PRIMARY,GATE_PRIMARY+49))
 def route_primary_graphics():return set(protection()['primary_graphics'])
 def relocate_layout(n,l):
- if n in NEIGHBORS:l.update(primary_tileset='gTileset_HgssEcruteakGateBuffer',secondary_tileset='gTileset_WesternCity')
+ if n in NEIGHBORS and l['id'] != 'LAYOUT_HGSS_JOHTO_ROUTE37':l.update(primary_tileset='gTileset_HgssEcruteakGateBuffer',secondary_tileset='gTileset_WesternCity')
  return l
 def gate_cell(spec,x,y):return spec['start']+y*spec['width']+x+(0x3000 if 1<=y<=3 else 0x400)
 def stamp_gate(tiles,w,h,origin,spec,source_x=0):

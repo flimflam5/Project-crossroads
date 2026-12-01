@@ -425,6 +425,8 @@ def main():
  install_cherrygrove(maps,sizes,tiles,layouts['layouts'],bylayout,services,write,say)
  if 'CherrygroveCity' in maps:cherrygrove_services(maps,sizes,tiles,write,say)
  install_new_bark(new_bark,maps,sizes,tiles,layouts['layouts'],bylayout,write)
+ from build_hgss_route37 import install as install_route37
+ install_route37(maps,sizes,tiles,layouts['layouts'],bylayout,write,say)
  from build_eight_gym_integration import patch_events,overlay,interior_overlay,relocate_layout
  for n,m in maps.items():
   if n in new_bark:continue
@@ -434,7 +436,7 @@ def main():
   olivine_events(n,m)
   patch_events(n,m)
   relocate_layout(n,bylayout[m['layout']])
-  if n in ('JohtoRoute30','JohtoRoute29','JohtoRoute46','CherrygroveCity'):
+  if n in ('JohtoRoute30','JohtoRoute29','JohtoRoute46','JohtoRoute37','CherrygroveCity'):
    js(f'data/maps/{n}/map.json',m)
    write(f'data/maps/{n}/scripts.inc', f'{n}_MapScripts::\n    .byte 0\n')
    continue

@@ -35,6 +35,8 @@ required_layouts = ['LAYOUT_CHERRYGROVE_CITY','LAYOUT_HGSS_CHERRYGROVE','LAYOUT_
                     'LAYOUT_HGSS_UNION_CAVE_1_F','LAYOUT_HGSS_UNION_CAVE_2_F','LAYOUT_HGSS_UNION_CAVE_3_F',
                     'LAYOUT_RUINS_OF_ALPH','LAYOUT_HGSS_RUINS_OF_ALPH',
                     'LAYOUT_RUINS_OF_ALPH_UNDERGROUND_HALL','LAYOUT_HGSS_RUINS_HALL_EXPANDED','LAYOUT_RUINS_OF_ALPH_HALL_ENTRANCE']
+required_maps += ['MAP_JOHTO_ROUTE37']
+required_layouts += ['LAYOUT_JOHTO_ROUTE37','LAYOUT_HGSS_JOHTO_ROUTE37']
 defines = ''.join(f'#define {n} {map_ids[n]}\n' for n in required_maps)
 defines += ''.join(f'#define {n} {layout_ids[n]}\n' for n in required_layouts)
 prelude = r'''
@@ -110,7 +112,7 @@ harness = r'''
 static u16 cells[32 * 96];
 static struct MapLayout layout;
 static struct Events events;
-static struct ObjectEventTemplate eventObjects[4];
+static struct ObjectEventTemplate eventObjects[16];
 static struct Event eventWarps[8];
 static void init(int map, int oldLayout, int newLayout, int height) {
     char path[128]; FILE *f;
@@ -468,6 +470,40 @@ static int runCherrygrove(int map,int previous,int current,const char *oldName,i
     printf("%s: %d real prior dry cells, %d relocated safely\n",newName,count,moved);
     return count;
 }
+
+static void runRoute37(void) {
+    u16 old[28*40];
+    FILE *f=fopen("data/layouts/JohtoRoute37/map.bin","rb");
+    assert(f && fread(old,2,28*40,f)==28*40); fclose(f);
+    init(MAP_UNION_CAVE_1_F,LAYOUT_JOHTO_ROUTE37,LAYOUT_HGSS_JOHTO_ROUTE37,96);
+    f=fopen("data/layouts/HgssJohtoRoute37/map.bin","rb");
+    assert(f && fread(cells,2,39*39,f)==39*39); fclose(f);
+    layout.width=39; layout.height=39;
+    s1.location.mapNum=MAP_NUM(MAP_JOHTO_ROUTE37);
+    s1.location.mapGroup=MAP_GROUP(MAP_JOHTO_ROUTE37);
+    ROUTE37_OCCUPANTS
+    int kept=0, moved=0;
+    for (int i=0;i<28*40;i++) {
+        if (old[i] & MAPGRID_COLLISION_MASK) continue;
+        int x=i%28, y=i/28, occupied=0;
+        for (u32 j=0;j<events.objectEventCount;j++)
+            occupied |= eventObjects[j].x==x && eventObjects[j].y==y;
+        int valid=y<39 && !occupied && !(cells[y*39+x]&MAPGRID_COLLISION_MASK);
+        s1.mapLayoutId=LAYOUT_JOHTO_ROUTE37;
+        atXY(x,y);
+        assert(Crossroads_PrepareContinue() && s1.mapLayoutId==LAYOUT_HGSS_JOHTO_ROUTE37);
+        int nx=s1.pos.x, ny=s1.pos.y;
+        assert(nx>=0 && nx<39 && ny>=0 && ny<39 && !(cells[ny*39+nx]&MAPGRID_COLLISION_MASK));
+        for (u32 j=0;j<events.objectEventCount;j++) assert(nx!=eventObjects[j].x || ny!=eventObjects[j].y);
+        assert((nx==x && ny==y)==valid);
+        assert(gObjectEvents[0].currentCoords.x==nx+MAP_OFFSET && s1.objectEvents[0].currentCoords.y==ny+MAP_OFFSET);
+        assert(Crossroads_PrepareContinue() && s1.pos.x==nx && s1.pos.y==ny);
+        unchangedData();
+        if (valid) kept++; else moved++;
+    }
+    assert(kept+moved==831 && moved>0 && kept>0);
+    printf("Route37: %d legacy coordinates retained, %d relocated, second Continue and save preservation PASS\n",kept,moved);
+}
 int main(void) {
     assert(runCherrygrove(MAP_CHERRYGROVE_CITY,LAYOUT_CHERRYGROVE_CITY,LAYOUT_HGSS_CHERRYGROVE,
         "CherrygroveCity",48,44,"HgssCherrygrove",64,32)>0);
@@ -475,6 +511,7 @@ int main(void) {
         "OlivinePokemonCenter_1F",14,9,"EcruteakCity_PokemonCenter_1F",17,21)>0);
     assert(runCherrygrove(MAP_CHERRYGROVE_CITY_MART,LAYOUT_MART,LAYOUT_HGSS_ECRUTEAKCITY_MART,
         "Mart",11,8,"EcruteakCity_Mart",14,13)>0);
+    runRoute37();
     runRoute30();
     runRoute();
     initRoute();
@@ -543,6 +580,12 @@ with tempfile.TemporaryDirectory(prefix='union-continue-test-') as tmp:
     old_foyer_file.write_bytes(subprocess.check_output(
         ['git','show','0f21925149:data/layouts/RuinsOfAlph_HallEntrance/map.bin'], cwd=R))
     fixture = fixture.replace('FOYER_OLD_BIN', str(old_foyer_file))
+    route37 = json.loads((R/'data/maps/JohtoRoute37/map.json').read_text())['object_events']
+    assert len(route37) <= 16
+    route37_events = [f'events.objectEventCount={len(route37)};']
+    route37_events.extend(f'eventObjects[{i}]=(struct ObjectEventTemplate){{.x={e["x"]},.y={e["y"]}}};'
+                          for i,e in enumerate(route37))
+    fixture = fixture.replace('ROUTE37_OCCUPANTS','\n'.join(route37_events))
     cfile.write_text(defines + prelude + source + fixture)
     subprocess.run(['cc','-std=c11','-Wall','-Werror','-O2',str(cfile),'-o',str(exe)], check=True)
     subprocess.run([str(exe)], cwd=R, check=True)

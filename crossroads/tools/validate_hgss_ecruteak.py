@@ -140,7 +140,9 @@ def validate():
    continue
   if n not in ['EcruteakCity','JohtoRoute37','JohtoRoute38','JohtoRoute42','EcruteakCity_BellTower']:assert hashlib.sha256((json.dumps(load(f'data/maps/{n}/map.json'),indent=2)+'\n').encode()).hexdigest()==digest,('Unexpected events change',n)
 
- for name,direction,offset in [('JohtoRoute37','up',-25),('JohtoRoute38','right',-25),('JohtoRoute42','left',-33)]:
+ from validate_hgss_route37 import validate as validate_route37
+ validate_route37()
+ for name,direction,offset in [('JohtoRoute38','right',-25),('JohtoRoute42','left',-33)]:
   expected_meta=load(f'crossroads/hgss/contracts/{name}-metadata-0.9.1.json')
   next(c for c in expected_meta['connections'] if c['direction']==direction)['offset']=offset
   actual=load(f'data/maps/{name}/map.json');actual['warp_events']=[e for e in actual['warp_events'] if e['dest_map'] not in ['MAP_ECRUTEAK_CITY_WEST_GATE','MAP_ECRUTEAK_CITY_EAST_GATE']];actual['coord_events']=[e for e in actual['coord_events'] if not e['script'].startswith('Hgss_')]
@@ -184,7 +186,9 @@ def validate():
      if (n=='JohtoRoute39' and y>=h-7 or n=='JohtoRoute40' and x>=w-7) and tiles[i]&1023==0x202:tiles[i]=(tiles[i]&~1023)|0x1ff
    assert (R/l['blockdata_filepath']).read_bytes()==struct.pack('<'+str(w*h)+'H',*tiles),('Unrelated route terrain/collision edit',n)
  for n in ['JohtoRoute38','JohtoRoute37','JohtoRoute42']:
-  old=(R/f'crossroads/hgss/contracts/{n}-0.9.1.bin').read_bytes();m=load(f'data/maps/{n}/map.json');l=ls[m['layout']]
+  old=(R/f'crossroads/hgss/contracts/{n}-0.9.1.bin').read_bytes();m=load(f'data/maps/{n}/map.json')
+  # Keep checking the former Route 37 layout retained for existing batteries.
+  l=ls['LAYOUT_JOHTO_ROUTE37'] if n=='JohtoRoute37' else ls[m['layout']]
   from hgss_ecruteak_family import route_data
   assert (R/l['blockdata_filepath']).read_bytes()==route_data(n,repair(n,old,l['width'],l['height']),l['width'],l['height']),('Only explicit shared-resource remapping/east gate footprint allowed',n)
  m=load('data/maps/EcruteakCity/map.json');assert len(m['warp_events'])==15
