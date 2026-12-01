@@ -604,9 +604,7 @@ with tempfile.TemporaryDirectory(prefix='union-continue-test-') as tmp:
     from build_hgss_route36 import install_ruins as stage_north_gate
     stage_north_gate(staged_map, plane, dict(width=40, height=36))
     assert len(footprint) == 12
-    from build_hgss_route36 import install_ruins as stage_north_gate
     from validate_alph_public import validate
-    stage_north_gate(staged_map,plane,dict(width=40,height=36))
     assert (R / 'data/layouts/HgssRuinsOfAlph/map.bin').read_bytes() == struct.pack(f'<{len(plane)}H', *plane)
     current = json.loads((R / 'data/maps/RuinsOfAlph/map.json').read_text())
     validate(current)
