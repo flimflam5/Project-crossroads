@@ -29,9 +29,9 @@ for group_id, group_name in enumerate(groups['group_order']):
         data = json.loads((R / 'data/maps' / name / 'map.json').read_text())
         map_ids[data['id']] = (group_id << 8) | map_id
 required_maps = ['MAP_UNION_CAVE_1_F','MAP_UNION_CAVE_2_F','MAP_UNION_CAVE_3_F',
-                 'MAP_AZALEA_TOWN','MAP_ECRUTEAK_CITY','MAP_VIOLET_CITY','MAP_OLIVINE_CITY','MAP_RUINS_OF_ALPH','MAP_JOHTO_ROUTE31','MAP_JOHTO_ROUTE33',
+                 'MAP_AZALEA_TOWN','MAP_ECRUTEAK_CITY','MAP_VIOLET_CITY','MAP_OLIVINE_CITY','MAP_RUINS_OF_ALPH','MAP_JOHTO_ROUTE30','MAP_JOHTO_ROUTE31','MAP_JOHTO_ROUTE33',
                  'MAP_RUINS_OF_ALPH_UNDERGROUND_HALL','MAP_RUINS_OF_ALPH_HALL_ENTRANCE']
-required_layouts = ['LAYOUT_UNION_CAVE_1_F','LAYOUT_UNION_CAVE_2_F','LAYOUT_UNION_CAVE_3_F',
+required_layouts = ['LAYOUT_JOHTO_ROUTE30','LAYOUT_HGSS_ROUTE30','LAYOUT_UNION_CAVE_1_F','LAYOUT_UNION_CAVE_2_F','LAYOUT_UNION_CAVE_3_F',
                     'LAYOUT_HGSS_UNION_CAVE_1_F','LAYOUT_HGSS_UNION_CAVE_2_F','LAYOUT_HGSS_UNION_CAVE_3_F',
                     'LAYOUT_RUINS_OF_ALPH','LAYOUT_HGSS_RUINS_OF_ALPH',
                     'LAYOUT_RUINS_OF_ALPH_UNDERGROUND_HALL','LAYOUT_HGSS_RUINS_HALL_EXPANDED','LAYOUT_RUINS_OF_ALPH_HALL_ENTRANCE']
@@ -366,7 +366,7 @@ static void initOldRouteResident(void) {
     live->initialCoords=live->currentCoords=live->previousCoords=old;
 }
 static void runRoute(void) {
-    initRoute(); initOldRouteResident(); MigrateRoute33Resident();
+    initRoute(); initOldRouteResident(); MigrateStationaryRouteResident();
     assert(s1.objectEvents[1].currentCoords.x==21+MAP_OFFSET && s1.objectEvents[1].currentCoords.y==25+MAP_OFFSET);
     assert(gObjectEvents[1].previousCoords.x==21+MAP_OFFSET && gObjectEvents[1].previousCoords.y==25+MAP_OFFSET);
     assert(s1.objectEvents[1].graphicsId==(OBJ_EVENT_GFX_WOMAN_3<<8)); unchangedData();
@@ -375,11 +375,11 @@ static void runRoute(void) {
     assert(safe>=0); atXY(safe%32,safe/32); assert(Crossroads_PrepareContinue());
     assert(s1.pos.x==safe%32 && s1.pos.y==safe/32);
     assert(s1.objectEvents[1].currentCoords.x==21+MAP_OFFSET && gObjectEvents[1].currentCoords.y==25+MAP_OFFSET); unchangedData();
-    initRoute(); initOldRouteResident(); gObjectEvents[1].currentCoords.x++; MigrateRoute33Resident();
+    initRoute(); initOldRouteResident(); gObjectEvents[1].currentCoords.x++; MigrateStationaryRouteResident();
     assert(s1.objectEvents[1].currentCoords.x==19+MAP_OFFSET && gObjectEvents[1].currentCoords.x==20+MAP_OFFSET);
-    initRoute(); initOldRouteResident(); eventObjects[0].x++; MigrateRoute33Resident();
+    initRoute(); initOldRouteResident(); eventObjects[0].x++; MigrateStationaryRouteResident();
     assert(s1.objectEvents[1].currentCoords.x==19+MAP_OFFSET && gObjectEvents[1].currentCoords.x==19+MAP_OFFSET);
-    initRoute(); initOldRouteResident(); s1.location.mapNum=MAP_NUM(MAP_AZALEA_TOWN); MigrateRoute33Resident();
+    initRoute(); initOldRouteResident(); s1.location.mapNum=MAP_NUM(MAP_AZALEA_TOWN); MigrateStationaryRouteResident();
     assert(s1.objectEvents[1].currentCoords.x==19+MAP_OFFSET && gObjectEvents[1].currentCoords.x==19+MAP_OFFSET);
     initRoute(); cells[10*32+10]=0x3001; assert(!IsRoute33UnsafeContinueTile(10,10));
     cells[10*32+10]=0x4001; assert(IsRoute33UnsafeContinueTile(10,10));
@@ -391,7 +391,46 @@ static void runRoute(void) {
     initRoute(); layout.height=24; cells[10*32+10]=0x4001; assert(!IsRoute33UnsafeContinueTile(10,10));
     puts("Route33: resident migration and terrain/warp/Surf discriminator fixtures PASS");
 }
+static void runRoute30(void) {
+    u16 oldCells[28 * 44];
+    FILE *f = fopen("data/layouts/JohtoRoute30/map.bin", "rb");
+    assert(f && fread(oldCells,2,28*44,f)==28*44); fclose(f);
+    init(MAP_UNION_CAVE_1_F,LAYOUT_HGSS_UNION_CAVE_1_F,LAYOUT_HGSS_UNION_CAVE_1_F,96);
+    f=fopen("data/layouts/HgssRoute30/map.bin","rb");
+    assert(f && fread(cells,2,32*96,f)==32*96); fclose(f);
+    s1.location.mapNum=MAP_NUM(MAP_JOHTO_ROUTE30);
+    gMapHeader.mapLayoutId=LAYOUT_HGSS_ROUTE30;
+    events.warpCount=2; eventWarps[0]=(struct Event){11,67}; eventWarps[1]=(struct Event){24,6};
+    events.objectEventCount=1;
+    eventObjects[0]=(struct ObjectEventTemplate){.x=4,.y=18,.localId=1,.graphicsId=OBJ_EVENT_GFX_WOMAN_3,.movementType=MOVEMENT_TYPE_FACE_DOWN};
+    int retained=0, moved=0;
+    for (int i=0;i<28*44;i++) {
+        if (oldCells[i] & MAPGRID_COLLISION_MASK) continue;
+        atXY(i%28,i/28); s1.mapLayoutId=LAYOUT_JOHTO_ROUTE30;
+        int saved=posIndex();
+        assert(Crossroads_PrepareContinue());
+        assert(s1.mapLayoutId==LAYOUT_HGSS_ROUTE30 && (sRoute30Continue[posIndex()] & 4));
+        if (sRoute30Continue[saved] & 4) { assert(posIndex()==saved); retained++; }
+        else { assert(posIndex()!=saved); moved++; }
+        unchangedData();
+    }
+    assert(moved && retained);
+    initOldRouteResident();
+    struct ObjectEvent *save=&s1.objectEvents[1], *live=&gObjectEvents[1];
+    save->mapNum=live->mapNum=MAP_NUM(MAP_JOHTO_ROUTE30);
+    struct Coords before={17+MAP_OFFSET,25+MAP_OFFSET};
+    save->initialCoords=save->currentCoords=save->previousCoords=before;
+    live->initialCoords=live->currentCoords=live->previousCoords=before;
+    s1.mapLayoutId=LAYOUT_JOHTO_ROUTE30;
+    assert(Crossroads_PrepareContinue());
+    assert(save->currentCoords.x==4+MAP_OFFSET && live->currentCoords.y==18+MAP_OFFSET);
+    atXY(20,70); setSurf(); int water=posIndex(); assert(sRoute30Continue[water]&2);
+    assert(Crossroads_PrepareContinue() && posIndex()==water);
+    unchangedData();
+    printf("Route30: %d legacy dry saves retained, %d relocated, old resident and modern Surf save PASS\n",retained,moved);
+}
 int main(void) {
+    runRoute30();
     runRoute();
     initRoute();
     s1.location.mapGroup=MAP_GROUP(MAP_JOHTO_ROUTE31); s1.location.mapNum=MAP_NUM(MAP_JOHTO_ROUTE31);

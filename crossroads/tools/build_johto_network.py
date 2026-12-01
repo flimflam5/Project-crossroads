@@ -62,7 +62,7 @@ def main():
   write(path,value)
   if path in ('src/data/tilesets/graphics.h','src/data/tilesets/metatiles.h','src/data/tilesets/headers.h','include/tilesets.h'):
    ruins_cache[path]=value.decode() if isinstance(value,bytes) else value
- def ruins_read(path):return ruins_cache[path] if path in ruins_cache else (R/path).read_text()
+ def ruins_read(path):return ruins_cache[path] if args.check and path in ruins_cache else (R/path).read_text()
  if ruins_selected:
   ruins_maps,ruins_tiles,ruins_layouts,ruins_borders,ruins_scripts=stage_ruins(ruins_write,ruins_read)
   from stage_hgss_ruins_hidden_graph import stage as stage_hidden_graph, NAMES as HIDDEN_NAMES, FIRST as HIDDEN_FIRST
@@ -397,16 +397,20 @@ def main():
  else:
   preview_union_resources(maps,bylayout,write)
  install_route(maps,tiles,sizes,layouts['layouts'],bylayout,services,write)
+ from build_hgss_route30 import install as install_route30
+ install_route30(maps, sizes, tiles, layouts['layouts'], bylayout, write, say)
  from build_eight_gym_integration import patch_events,overlay,interior_overlay,relocate_layout
  for n,m in maps.items():
   patch_neighbor(n,m)
   if n=="JohtoRoute31":route31_layout(bylayout[m["layout"]])
-  if n=="JohtoRoute30":
-   next(c for c in m["connections"] if c["map"]=="MAP_JOHTO_ROUTE31")["offset"]=-ROUTE30_OFFSET
   from hgss_olivine_connections import patch as olivine_events,tiles as olivine_tiles
   olivine_events(n,m)
   patch_events(n,m)
   relocate_layout(n,bylayout[m['layout']])
+  if n=='JohtoRoute30':
+   js(f'data/maps/{n}/map.json',m)
+   write(f'data/maps/{n}/scripts.inc', f'{n}_MapScripts::\n    .byte 0\n')
+   continue
   if (ruins_selected and n=='RuinsOfAlph') or n in ['EcruteakCity','OlivineCity'] or (n in meta and meta[n]['kind']=='hgss'):continue # Dedicated HGSS authoring
   if n=='JohtoRoute32':
    js('data/maps/JohtoRoute32/map.json',m);continue

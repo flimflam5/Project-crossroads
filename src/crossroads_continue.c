@@ -62,6 +62,17 @@ static const u8 *GetRuinsExpandedHallContinueMask(void)
     return NULL;
 }
 
+static const u8 sRoute30Continue[] = INCBIN_U8("data/layouts/HgssRoute30/safe_continue.bin");
+_Static_assert(sizeof(sRoute30Continue) == 32 * 96, "Route 30 continue mask size");
+
+static bool32 IsHgssRoute30(void)
+{
+    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_ROUTE30)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE30)
+        && gMapHeader.mapLayoutId == LAYOUT_HGSS_ROUTE30
+        && gMapHeader.mapLayout->width == 32 && gMapHeader.mapLayout->height == 96;
+}
+
 // The newly built kiln replaced formerly walkable grass. Its roof can draw
 // over a player even on an otherwise passable cell, so old saves in its small
 // footprint must land on visible open ground when continuing.
@@ -94,6 +105,8 @@ static bool32 IsClearContinueTile(s16 x, s16 y)
         return FALSE;
     block = layout->map[y * layout->width + x];
     if ((block & MAPGRID_COLLISION_MASK) || (block >> 12) != 3)
+        return FALSE;
+    if (IsHgssRoute30() && !(sRoute30Continue[y * layout->width + x] & UNION_CONTINUE_FALLBACK))
         return FALSE;
     if ((unionMask != NULL && !(unionMask[y * layout->width + x] & UNION_CONTINUE_FALLBACK))
      || (hallMask != NULL && !(hallMask[y * layout->width + x] & UNION_CONTINUE_FALLBACK)))
@@ -168,22 +181,35 @@ static bool32 NeedsLegacyRuinsExpandedHallRelocation(bool32 legacy, s16 x, s16 y
 // only the exact former resident, and update both the live and saved copies.
 // The current template is checked as well, so another map edit cannot silently
 // turn this into a relocation of a different NPC.
-static void MigrateRoute33Resident(void)
+static void MigrateStationaryRouteResident(void)
 {
     const struct MapLayout *layout = gMapHeader.mapLayout;
     const struct ObjectEventTemplate *resident;
     u32 i;
+    s16 oldX, oldY, newX, newY;
+    u8 map;
 
-    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_JOHTO_ROUTE33)
-     || gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_JOHTO_ROUTE33)
-     || layout->width != 32 || layout->height != 32
-     || gMapHeader.events->objectEventCount == 0)
+    if (IsHgssRoute30() && gSaveBlock1Ptr->mapLayoutId == LAYOUT_JOHTO_ROUTE30)
+    {
+        map = MAP_NUM(MAP_JOHTO_ROUTE30);
+        oldX = 17; oldY = 25; newX = 4; newY = 18;
+    }
+    else if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_ROUTE33)
+          && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE33)
+          && layout->width == 32 && layout->height == 32)
+    {
+        map = MAP_NUM(MAP_JOHTO_ROUTE33);
+        oldX = 19; oldY = 15; newX = 21; newY = 25;
+    }
+    else
+        return;
+    if (gMapHeader.events->objectEventCount == 0)
         return;
 
     resident = &gMapHeader.events->objectEvents[0];
     if (resident->localId != 1 || resident->graphicsId != OBJ_EVENT_GFX_WOMAN_3
      || resident->movementType != MOVEMENT_TYPE_FACE_DOWN
-     || resident->x != 21 || resident->y != 25)
+     || resident->x != newX || resident->y != newY)
         return;
 
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
@@ -194,19 +220,19 @@ static void MigrateRoute33Resident(void)
         if (saved->spriteId != 127)
             savedGraphics &= 0xFF;
         if (!saved->active || saved->isPlayer || saved->localId != 1
-         || saved->mapGroup != MAP_GROUP(MAP_JOHTO_ROUTE33)
-         || saved->mapNum != MAP_NUM(MAP_JOHTO_ROUTE33)
+         || saved->mapGroup != gSaveBlock1Ptr->location.mapGroup
+         || saved->mapNum != map
          || savedGraphics != OBJ_EVENT_GFX_WOMAN_3
          || saved->movementType != MOVEMENT_TYPE_FACE_DOWN
-         || saved->initialCoords.x != 19 + MAP_OFFSET || saved->initialCoords.y != 15 + MAP_OFFSET
-         || saved->currentCoords.x != 19 + MAP_OFFSET || saved->currentCoords.y != 15 + MAP_OFFSET
+         || saved->initialCoords.x != oldX + MAP_OFFSET || saved->initialCoords.y != oldY + MAP_OFFSET
+         || saved->currentCoords.x != oldX + MAP_OFFSET || saved->currentCoords.y != oldY + MAP_OFFSET
          || !live->active || live->isPlayer || live->localId != 1
-         || live->mapGroup != MAP_GROUP(MAP_JOHTO_ROUTE33)
-         || live->mapNum != MAP_NUM(MAP_JOHTO_ROUTE33)
+         || live->mapGroup != gSaveBlock1Ptr->location.mapGroup
+         || live->mapNum != map
          || live->graphicsId != OBJ_EVENT_GFX_WOMAN_3
          || live->movementType != MOVEMENT_TYPE_FACE_DOWN
-         || live->initialCoords.x != 19 + MAP_OFFSET || live->initialCoords.y != 15 + MAP_OFFSET
-         || live->currentCoords.x != 19 + MAP_OFFSET || live->currentCoords.y != 15 + MAP_OFFSET)
+         || live->initialCoords.x != oldX + MAP_OFFSET || live->initialCoords.y != oldY + MAP_OFFSET
+         || live->currentCoords.x != oldX + MAP_OFFSET || live->currentCoords.y != oldY + MAP_OFFSET)
             continue;
 
         saved->initialCoords.x = saved->currentCoords.x = saved->previousCoords.x = resident->x + MAP_OFFSET;
@@ -324,11 +350,12 @@ bool32 Crossroads_PrepareContinue(void)
     const struct MapLayout *layout;
     s16 x, y, nx, ny, radius;
     u32 i;
-    bool32 legacyUnionCave, legacyRuins, legacyRuinsExpandedHall;
+    bool32 legacyRoute30, legacyUnionCave, legacyRuins, legacyRuinsExpandedHall;
     if (!Johto_IsExplorationGroup(gSaveBlock1Ptr->location.mapGroup))
         return FALSE;
     Crossroads_EnsureAreaRespawn();
-    MigrateRoute33Resident();
+    MigrateStationaryRouteResident();
+    legacyRoute30 = IsHgssRoute30() && gSaveBlock1Ptr->mapLayoutId == LAYOUT_JOHTO_ROUTE30;
     legacyUnionCave = IsLegacyUnionCaveLayout(gSaveBlock1Ptr->mapLayoutId);
     legacyRuins = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_RUINS_OF_ALPH)
                && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_RUINS_OF_ALPH)
@@ -366,6 +393,7 @@ bool32 Crossroads_PrepareContinue(void)
      && !(layout->map[y * layout->width + x] & MAPGRID_COLLISION_MASK)
      && !IsAzaleaKilnFootprint(x, y)
      && !(legacyRuins && IsRuinsHallFootprint(x, y))
+     && (!legacyRoute30 || (sRoute30Continue[y * layout->width + x] & UNION_CONTINUE_FALLBACK))
      && !IsRoute33UnsafeContinueTile(x, y)
      && !NeedsDryLanding(x, y)
      && !NeedsLegacyRuinsExpandedHallRelocation(legacyRuinsExpandedHall, x, y)
