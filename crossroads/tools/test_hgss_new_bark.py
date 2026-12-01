@@ -24,9 +24,10 @@ def main():
         def near(x,y):return [(x-1,y),(x+1,y),(x,y-1),(x,y+1)]
         while q:
             for pos in near(*q.popleft()):
-                if pos in walk-seen:
+                if pos in walk and pos not in seen:
                     seen.add(pos);q.append(pos)
         blocked_doors={(x,y) for x,y in anchors if (x,y+1) in seen and cells[y*w+x]&0xc00 and (x,y) in {(8,32),(22,38),(35,32)} and name==TOWN}
+        assert walk<=seen,(name,'isolated dry cells',walk-seen)
         assert anchors<=seen|blocked_doors,(name,'unreachable doors',anchors-seen-blocked_doors)
         for s in m['bg_events']+m['object_events']:
             assert any(p in seen for p in near(s['x'],s['y'])),(name,s['script'],'unreachable')
@@ -47,8 +48,8 @@ def main():
     assert back['offset']==-t['connections'][0]['offset']
     town=words(ROOT/layouts[t['layout']]['blockdata_filepath'])
     for x in range(7):
-        for y in range(12,19):
-            if x<2 or x<6 and y<17:assert (town[y*48+x]&1023)<512
+        for y in range(5,26):
+            assert (town[y*48+x]&1023)<512,(x,y,'private metatile visible across Route 29 seam')
     heal=next(h for h in json.loads((ROOT/'src/data/heal_locations.json').read_text())['heal_locations'] if h['id']=='HEAL_LOCATION_NEW_BARK_TOWN')
     assert (heal['x'],heal['y'])==(8,33) and heal['respawn_map']=='MAP_NEW_BARK_TOWN_POKEMON_CENTER_1_F'
 
