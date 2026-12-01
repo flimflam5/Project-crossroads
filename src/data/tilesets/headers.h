@@ -1866,3 +1866,9 @@ const struct Tileset gTileset_JohtoRoute30ApricornHouse = { .isCompressed = TRUE
 const struct Tileset gTileset_JohtoRoute30MrPokemonHouse = { .isCompressed = TRUE, .isSecondary = FALSE, .tiles = gTilesetTiles_JohtoRoute30MrPokemonHouse, .palettes = gTilesetPalettes_JohtoRoute30MrPokemonHouse, .metatiles = gMetatiles_JohtoRoute30MrPokemonHouse, .metatileAttributes = gMetatileAttributes_JohtoRoute30MrPokemonHouse, .callback = NULL };
 #endif
 // END ROUTE 30 HOUSES
+
+// BEGIN ALPH RESEARCH CENTER
+#if !IS_FRLG
+const struct Tileset gTileset_AlphResearchLab = { .isCompressed = TRUE, .isSecondary = FALSE, .tiles = gTilesetTiles_AlphResearchLab, .palettes = gTilesetPalettes_AlphResearchLab, .metatiles = gMetatiles_AlphResearchLab, .metatileAttributes = gMetatileAttributes_AlphResearchLab, .callback = NULL };
+#endif
+// END ALPH RESEARCH CENTER

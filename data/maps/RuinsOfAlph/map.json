@@ -77,6 +77,13 @@
       "elevation": 0,
       "dest_map": "MAP_JOHTO_ROUTE32_ALPH_GATE",
       "dest_warp_id": "5"
+    },
+    {
+      "x": 25,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_RUINS_OF_ALPH_RESEARCH_CENTER",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
@@ -104,6 +111,22 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Johto_AlphChambers_Mouth1"
+    },
+    {
+      "type": "sign",
+      "x": 26,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "RuinsOfAlph_ResearchCenter_ExteriorSign"
+    },
+    {
+      "type": "sign",
+      "x": 27,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "RuinsOfAlph_ResearchCenter_ExteriorSign"
     }
   ]
 }
