@@ -30,6 +30,9 @@ def main():
  append_rooms(plans)
  from build_route30_rooms import append_rooms as append_route30_rooms, stage as stage_route30_rooms, NAMES as ROUTE30_ROOMS
  append_route30_rooms(plans)
+ from build_alph_research import NAME as LAB, stage as stage_lab
+ if all(plan['name'] != LAB for plan in plans):
+  plans.append(dict(name=LAB,parent='RuinsOfAlph',kind='hgss',cluster='west',status='runtime-review-pending'))
  selected=[p for p in plans if CLUSTERS.index(p['cluster'])<=CLUSTERS.index(args.through)]
  # --check runs the deterministic writer against an in-memory file comparison.
  global write
@@ -129,15 +132,16 @@ def main():
   tiles[n]=data;sizes[n]=(w,h);write(l['border_filepath'],struct.pack('<4H',*([border]*4)));return lid
  for n,m in existing.items():
   l=bylayout[m['layout']];sizes[n]=(l['width'],l['height']);tiles[n]=list(struct.unpack('<'+str(l['width']*l['height'])+'H',oldbytes[n]));sections[n]=m['region_map_section']
- route30_rooms=stage_route30_rooms(write) if all(n in names for n in ROUTE30_ROOMS) else {}
+ reference_rooms=stage_route30_rooms(write) if all(n in names for n in ROUTE30_ROOMS) else {}
+ if LAB in names:reference_rooms[LAB]=stage_lab(write)
  for p in selected:
   n=p['name'];parent=p.get('parent');kind=p['kind'];c=p['cluster'];section=parent or n
-  if n in route30_rooms:
-   m,l,data=route30_rooms[n]
+  if n in reference_rooms:
+   m,l,data=reference_rooms[n]
    if l['id'] not in bylayout:
     layouts['layouts'].append(l);bylayout[l['id']]=l
    else:
-    assert bylayout[l['id']]==l,(n,'Route 30 house layout changed')
+    assert bylayout[l['id']]==l,(n,'Reference interior layout changed')
    maps[n]=m;tiles[n]=data;sizes[n]=l['width'],l['height']
    meta[n]=dict(kind='hgss',outdoor=False,parent=parent,theme='hgss',floor=0x3000)
    sections[n]=m['region_map_section']
@@ -374,7 +378,7 @@ def main():
   from stage_hgss_ruins_facade import stage as stage_facade, derive_layout as ruins_public_layout
   m=maps['RuinsOfAlph'];legacy_layout=bylayout[m['layout']]
   border=struct.unpack('<4H',(R/legacy_layout['border_filepath']).read_bytes())
-  m,newtiles,footprint=stage_facade(ruins_write,m,tiles['RuinsOfAlph'],border,ruins_read)
+  m,newtiles,footprint=stage_facade(ruins_write,m,tiles['RuinsOfAlph'],border,ruins_read,research=LAB in names)
   l=ruins_public_layout(legacy_layout)
   if l['id'] not in bylayout:layouts['layouts'].append(l);bylayout[l['id']]=l
   else:assert bylayout[l['id']]==l,'Ruins public layout identity changed'

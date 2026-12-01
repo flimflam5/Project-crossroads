@@ -41,7 +41,7 @@ def derive_layout(original):
     return new
 
 
-def stage(write, original_map, original_tiles, border, read=None):
+def stage(write, original_map, original_tiles, border, read=None, *, research=False):
     if read is None:
         read = lambda path: (ROOT/path).read_text()
     manifest=json.loads((DONOR/'source-sha256.json').read_text())
@@ -63,9 +63,12 @@ def stage(write, original_map, original_tiles, border, read=None):
     def donor_meta(i):
         k=int(i>=640); j=i-640*k
         return sm[k][8*j:8*j+8],sa[k][j]
+    research_cells = ([source_map[y*46+x] for y in range(13,17) for x in range(33,40)] if research else [])
     refs=[a for cell in crop for a in donor_meta(cell&1023)[0]]
     donor_tiles=sorted({a&1023 for a in refs});donor_banks=sorted({a>>12 for a in refs})
     assert len(donor_tiles)==59 and donor_banks==[0,1,5]
+    extra_refs=[a for cell in research_cells for a in donor_meta(cell&1023)[0]]
+    donor_tiles.extend(sorted({a&1023 for a in extra_refs} - set(donor_tiles)))
     mm=readwords(WEST/'metatiles.bin');ma=readwords(WEST/'metatile_attributes.bin')
     assert len(mm)==len(ma)*8 and len(ma)==490
     used_meta={v&1023 for v in list(original_tiles)+list(border) if v&1023>=512}
@@ -82,6 +85,9 @@ def stage(write, original_map, original_tiles, border, read=None):
     free_tiles=[i for i in range(512,1024) if i not in used_tiles]
     assert len(free_tiles)>=len(donor_tiles)
     tilemap=dict(zip(donor_tiles,free_tiles));bankmap={0:7,1:8,5:9}
+    if research:
+        assert not used_banks.intersection({10,11,12})
+        bankmap.update({2:10,3:11,8:12})
     sheets=[Image.open(pri/'tiles.png'),Image.open(sec/'tiles.png')]
     sheet=Image.open(WEST/'tiles.png').copy();assert sheet.mode=='P' and sheet.size==(128,256)
     for old,new in tilemap.items():
@@ -91,7 +97,10 @@ def stage(write, original_map, original_tiles, border, read=None):
         j=new-512;sheet.paste(image,((j%16)*8,(j//16)*8))
     out=io.BytesIO();sheet.save(out,format='PNG',optimize=False);write(OUT+'/tiles.png',out.getvalue())
     for i in range(16):
-        srcpath=(pri/'palettes'/f'{next(k for k,v in bankmap.items() if v==i):02}.pal') if i in bankmap.values() else (WEST/'palettes'/f'{i:02}.pal')
+        srcpath=WEST/'palettes'/f'{i:02}.pal'
+        if i in bankmap.values():
+            donor_bank=next(k for k,v in bankmap.items() if v==i)
+            srcpath=(pri if donor_bank<7 else sec)/'palettes'/f'{donor_bank:02}.pal'
         write(OUT+f'/palettes/{i:02}.pal',srcpath.read_bytes())
     converted=[]
     for n,cell in enumerate(crop):
@@ -104,6 +113,18 @@ def stage(write, original_map, original_tiles, border, read=None):
     gate_mid=512+len(ma)
     assert original_tiles[18*40+39]==0x3202 and gate_mid<1024
     mm.extend(mm[2*8:3*8]);ma.append((ma[2]&0xff00)|0x62)
+    lab_indices = {}
+    if research:
+        # Preserve all existing outdoor IDs, Slateport's animated graphics and
+        # every in-use primary/secondary palette. Reuse only dormant metatiles.
+        available=iter(i for i in range(490) if i+512 not in used_meta)
+        for cell in research_cells:
+            old=cell&1023
+            if old in lab_indices:continue
+            index=next(available);lab_indices[old]=index+512
+            components,_=donor_meta(old)
+            mm[index*8:index*8+8]=[tilemap[a&1023]|(a&0xc00)|(bankmap[a>>12]<<12) for a in components]
+            ma[index] = 0x1069 if old==0x62 else 0x1000
     write(OUT+'/metatiles.bin',pack(mm));write(OUT+'/metatile_attributes.bin',pack(ma))
     sections={
         'graphics':f'const u32 gTilesetTiles_{NAME}[] = INCGFX_U32("{OUT}/tiles.png", ".4bpp.fastSmol");\n'
@@ -126,4 +147,14 @@ def stage(write, original_map, original_tiles, border, read=None):
     for y,destination in ((17,3),(18,1),(19,5)):
         newtiles[y*40+39]=0x3000|gate_mid
         updated['warp_events'].append(dict(x=39,y=y,elevation=0,dest_map='MAP_JOHTO_ROUTE32_ALPH_GATE',dest_warp_id=str(destination)))
+    if research:
+        # The HGSS laboratory entrance lies 11 east and one south of the hall.
+        dx,dy=DOOR[0]+11,DOOR[1]+1
+        assert len(updated['warp_events'])==6 and not occupied.intersection({(dx+i-3,dy+j-3) for j in range(4) for i in range(7)})
+        for i,cell in enumerate(research_cells):
+            x=dx-3+i%7;y=dy-3+i//7
+            newtiles[y*40+x]=(0x3000 if (x,y)==(dx,dy) else 0x0400)|lab_indices[cell&1023]
+        updated['warp_events'].append(dict(x=dx,y=dy,elevation=0,dest_map='MAP_RUINS_OF_ALPH_RESEARCH_CENTER',dest_warp_id='0'))
+        for x in (dx+1,dx+2):
+            updated['bg_events'].append(dict(type='sign',x=x,y=dy,elevation=0,player_facing_dir='BG_EVENT_PLAYER_FACING_ANY',script='RuinsOfAlph_ResearchCenter_ExteriorSign'))
     return updated,newtiles,footprint
