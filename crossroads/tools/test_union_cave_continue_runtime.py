@@ -30,11 +30,11 @@ for group_id, group_name in enumerate(groups['group_order']):
         map_ids[data['id']] = (group_id << 8) | map_id
 required_maps = ['MAP_UNION_CAVE_1_F','MAP_UNION_CAVE_2_F','MAP_UNION_CAVE_3_F',
                  'MAP_AZALEA_TOWN','MAP_ECRUTEAK_CITY','MAP_VIOLET_CITY','MAP_OLIVINE_CITY','MAP_RUINS_OF_ALPH','MAP_JOHTO_ROUTE33',
-                 'MAP_RUINS_OF_ALPH_UNDERGROUND_HALL']
+                 'MAP_RUINS_OF_ALPH_UNDERGROUND_HALL','MAP_RUINS_OF_ALPH_HALL_ENTRANCE']
 required_layouts = ['LAYOUT_UNION_CAVE_1_F','LAYOUT_UNION_CAVE_2_F','LAYOUT_UNION_CAVE_3_F',
                     'LAYOUT_HGSS_UNION_CAVE_1_F','LAYOUT_HGSS_UNION_CAVE_2_F','LAYOUT_HGSS_UNION_CAVE_3_F',
                     'LAYOUT_RUINS_OF_ALPH','LAYOUT_HGSS_RUINS_OF_ALPH',
-                    'LAYOUT_RUINS_OF_ALPH_UNDERGROUND_HALL','LAYOUT_HGSS_RUINS_HALL_EXPANDED']
+                    'LAYOUT_RUINS_OF_ALPH_UNDERGROUND_HALL','LAYOUT_HGSS_RUINS_HALL_EXPANDED','LAYOUT_RUINS_OF_ALPH_HALL_ENTRANCE']
 defines = ''.join(f'#define {n} {map_ids[n]}\n' for n in required_maps)
 defines += ''.join(f'#define {n} {layout_ids[n]}\n' for n in required_layouts)
 prelude = r'''
@@ -304,6 +304,45 @@ static void runHall(void) {
     assert(GetRuinsExpandedHallContinueMask()==NULL);
     printf("Ruins Hall: %d legacy open cells (%d unchanged, %d relocated) + modern/Surf/ID/dimensions controls PASS\n",oldOpen,oldSafe,oldRelocated);
 }
+// Drive the game's actual relocation on every ordinary floor/threshold of the
+// prior 13x15 foyer using the same map ID and layout ID as an existing save.
+static void runFoyer(void) {
+    enum { W = 13, H = 15 };
+    u16 old[W*H];
+    FILE *f = fopen("FOYER_OLD_BIN", "rb");
+    assert(f && fread(old, sizeof(u16), W*H, f) == W*H);
+    fclose(f);
+    int kept = 0, moved = 0;
+    for (int i = 0; i < W*H; i++) {
+        if (old[i] & MAPGRID_COLLISION_MASK) continue;
+        init(MAP_UNION_CAVE_1_F,LAYOUT_HGSS_UNION_CAVE_1_F,LAYOUT_HGSS_UNION_CAVE_1_F,96);
+        f = fopen("data/layouts/RuinsOfAlph_HallEntrance/map.bin", "rb");
+        assert(f && fread(cells, sizeof(u16), W*H, f) == W*H);
+        fclose(f);
+        s1.location.mapGroup = MAP_GROUP(MAP_RUINS_OF_ALPH_HALL_ENTRANCE);
+        s1.location.mapNum = MAP_NUM(MAP_RUINS_OF_ALPH_HALL_ENTRANCE);
+        s1.mapLayoutId = gMapHeader.mapLayoutId = LAYOUT_RUINS_OF_ALPH_HALL_ENTRANCE;
+        layout.width = W; layout.height = H;
+        events.warpCount = 3; events.objectEventCount = 0;
+        eventWarps[0] = (struct Event){6,13};
+        eventWarps[1] = (struct Event){6,7};
+        eventWarps[2] = (struct Event){7,7};
+        atXY(i%W, i/W);
+        assert(Crossroads_PrepareContinue());
+        assert(s1.pos.x >= 0 && s1.pos.x < W && s1.pos.y >= 0 && s1.pos.y < H);
+        if (cells[i] & MAPGRID_COLLISION_MASK) {
+            assert(IsClearContinueTile(s1.pos.x,s1.pos.y));
+            moved++;
+        } else {
+            assert(s1.pos.x == i%W && s1.pos.y == i/W);
+            kept++;
+        }
+        assert(!setLayoutCalls);
+        unchangedData();
+    }
+    assert(kept && moved);
+    printf("Ruins foyer: %d old clear positions kept, %d safely relocated PASS\n",kept,moved);
+}
 static void initRoute(void) {
     FILE *f;
     init(MAP_UNION_CAVE_1_F,LAYOUT_HGSS_UNION_CAVE_1_F,LAYOUT_HGSS_UNION_CAVE_1_F,96);
@@ -356,6 +395,7 @@ int main(void) {
     runRoute();
     runRuins();
     runHall();
+    runFoyer();
     run(MAP_UNION_CAVE_1_F,LAYOUT_UNION_CAVE_1_F,LAYOUT_HGSS_UNION_CAVE_1_F,96,sUnionCave1FContinueMask);
     run(MAP_UNION_CAVE_2_F,LAYOUT_UNION_CAVE_2_F,LAYOUT_HGSS_UNION_CAVE_2_F,64,sUnionCaveB1FContinueMask);
     run(MAP_UNION_CAVE_3_F,LAYOUT_UNION_CAVE_3_F,LAYOUT_HGSS_UNION_CAVE_3_F,96,sUnionCaveB2FContinueMask);
@@ -402,6 +442,10 @@ with tempfile.TemporaryDirectory(prefix='union-continue-test-') as tmp:
             hall_setup += f"{array}[{i}]=(struct {typename}){{.x={event['x']},.y={event['y']}}};"
     fixture = (harness.replace('RUINS_OLD_BIN', str(oldfile)).replace('RUINS_EVENT_SETUP', setup)
                .replace('HALL_OLD_BIN', str(old_hall_file)).replace('HALL_EVENT_SETUP', hall_setup))
+    old_foyer_file = Path(tmp) / 'foyer-old.bin'
+    old_foyer_file.write_bytes(subprocess.check_output(
+        ['git','show','0f21925149:data/layouts/RuinsOfAlph_HallEntrance/map.bin'], cwd=R))
+    fixture = fixture.replace('FOYER_OLD_BIN', str(old_foyer_file))
     cfile.write_text(defines + prelude + source + fixture)
     subprocess.run(['cc','-std=c11','-Wall','-Werror','-O2',str(cfile),'-o',str(exe)], check=True)
     subprocess.run([str(exe)], cwd=R, check=True)
