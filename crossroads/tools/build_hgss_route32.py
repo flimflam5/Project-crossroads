@@ -309,7 +309,7 @@ def room_headers():
     from build_hgss_route32_gate import gate_map, GATE
 
     rooms = center_maps([3])
-    rooms[GATE] = gate_map((1, 2), (3, 4))
+    rooms[GATE] = gate_map((1, 2), (3, 4, 5))
     return rooms
 
 
