@@ -13,11 +13,10 @@ FIRST_ID = "MAP_JOHTO_ROUTE32_POKEMON_CENTER_1_F"
 BASEMENT_ID = "MAP_JOHTO_ROUTE32_POKEMON_CENTER_B1F"
 HEAL_ID = "HEAL_LOCATION_JOHTO_ROUTE32"
 NURSE_ID = "LOCALID_JOHTO_ROUTE32_NURSE"
-EXTERIOR_DOOR = (20, 130)
 CENTER_NAMES = (FIRST, BASEMENT)
 
 
-def center_heal(door_x=20, door_y=130):
+def center_heal(door_x, door_y):
     """The outdoor landing is below the threshold. Blackout faces the nurse."""
     return dict(id=HEAL_ID, map="MAP_JOHTO_ROUTE32", x=door_x, y=door_y + 1,
                 respawn_map=FIRST_ID, respawn_npc=NURSE_ID,
