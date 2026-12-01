@@ -20,6 +20,14 @@ ROOMS = (
 NAMES = [room[0] for room in ROOMS]
 
 
+def append_rooms(plans):
+    existing = {plan["name"] for plan in plans}
+    for name in NAMES:
+        if name not in existing:
+            plans.append(dict(name=name, parent="JohtoRoute30", kind="hgss",
+                              cluster="west", status="runtime-review-pending"))
+
+
 def projected_art(apricorn, donor, width, height):
     """Position whole pieces of GBA furniture at their HGSS floor coordinates."""
     donor_width = 11 if apricorn else 13
