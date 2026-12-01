@@ -32,6 +32,9 @@ for name,body in re.findall(r'const struct Tileset (gTileset_\w+)\s*=\s*\{([^}]+
  if match and match[1] in paths:
   data=(R/paths[match[1]]).read_bytes();lookup[name]=struct.unpack('<'+str(len(data)//2)+'H',data)
 inc=(R/'data/event_scripts.s').read_text();scripts='\n'.join(p.read_text() for p in (R/'crossroads/scripts').glob('*.inc'))+'\n'+'\n'.join((R/f'data/maps/{n}/scripts.inc').read_text() for n in names)
+field_moves='data/scripts/field_move_scripts.inc'
+assert f'.include "{field_moves}"' in (R/'data/event_scripts.s').read_text()
+scripts+='\n'+(R/field_moves).read_text()
 for n,m in maps.items():
  assert m['id'] in ids and m['region']=='REGION_HOENN'
  assert f'data/maps/{n}/scripts.inc' in inc

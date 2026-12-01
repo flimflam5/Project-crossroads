@@ -28,12 +28,6 @@ APRICORN_TREES = ((9, 67), (18, 5))
 OFFSETS = {"MAP_CHERRYGROVE_CITY": -20, "MAP_JOHTO_ROUTE31": -32}
 # Each row is a complete four- or five-tile section of the original building.
 # The crop includes the bases. Its door cell anchors the whole facade.
-APRICORN = (
-    (0x2DD, 0x2DE, 0x2DF, 0x2E5),
-    (0x2D9, 0x2DA, 0x2DB, 0x2DC),
-    (0x2E1, 0x2E2, 0x2E3, 0x2E4),
-    (0x2E9, 0x2EA, 0x2EB, 0x2EC),
-)
 MR_POKEMON = (
     (0x2F5, 0x2F6, 0x2F7, 0x2FD, 0x2FE),
     (0x2F8, 0x2F9, 0x2FA, 0x2FB, 0x2FC),
@@ -180,14 +174,18 @@ def render(project):
                     value = 0x3202 if 3 <= x <= 5 else 0x04C6
             cells.append(value)
 
-    for door, rows in zip(DOORS, (APRICORN, MR_POKEMON)):
-        x, y, _ = door
-        for dy, row in enumerate(rows):
-            for dx, tile in enumerate(row):
-                cells[(y - 3 + dy) * WIDTH + x - 2 + dx] = 0x0400 | project(tile)
-        # Emerald's static door checks the warp when the player steps onto it.
-        # All surrounding façade cells remain solid, including the jambs.
-        cells[y * WIDTH + x] = 0x3000 | project(rows[-1][2])
+    from build_hgss_route31_assets import MIRRORED_START
+    x, y, _ = DOORS[0]
+    for dy in range(4):
+        for dx in range(4):
+            cells[(y-3+dy)*WIDTH+x-1+dx] = 0x0400 | (MIRRORED_START+dy*4+dx)
+    # Static doors warp when stepped on. The side jambs stay solid.
+    cells[y*WIDTH+x] = 0x3000 | (MIRRORED_START+13)
+    x, y, _ = DOORS[1]
+    for dy,row in enumerate(MR_POKEMON):
+        for dx,tile in enumerate(row):
+            cells[(y-3+dy)*WIDTH+x-2+dx] = 0x0400 | project(tile)
+    cells[y*WIDTH+x] = 0x3000 | project(MR_POKEMON[-1][2])
     # HGSS's blocked frontage also covers the split-rail fence beside each
     # house. The 2D facade is narrower than that collision footprint.
     for x, y in (

@@ -35,6 +35,17 @@ def metatile_slots():
     return {source: next(slots) for source in sorted(used)}
 
 
+# This four-wide facade has its door in column three. Its HGSS footprint
+# requires the door in column two to leave the Apricorn tree on open grass.
+MIRRORED_HOUSE = (
+    (0x2dd, 0x2de, 0x2df, 0x2e5),
+    (0x2d9, 0x2da, 0x2db, 0x2dc),
+    (0x2e1, 0x2e2, 0x2e3, 0x2e4),
+    (0x2e9, 0x2ea, 0x2eb, 0x2ec),
+)
+MIRRORED_START = 0x3e0
+
+
 def project_cell(donor_id):
     return metatile_slots()[donor_id]
 
@@ -97,6 +108,14 @@ def generate(write):
         # field action; retain the artwork and the authored tree collision.
         behavior = {0xf0: 0, 0x69: 0x60}.get(attr&255, attr&255)
         new_attrs[offset] = (attr & ~255) | behavior
+    assert not set(range(MIRRORED_START,MIRRORED_START+16)).intersection([*metatile_slots().values(),*SEAM_IDS])
+    for y, row in enumerate(MIRRORED_HOUSE):
+        for x, source_id in enumerate(reversed(row)):
+            original = project_cell(source_id) - 512
+            dest = MIRRORED_START - 512 + y*4+x
+            refs = new_meta[original*8:(original+1)*8]
+            new_meta[dest*8:(dest+1)*8] = [refs[i^1]^0x400 for i in range(8)]
+            new_attrs[dest] = new_attrs[original]
     write(f"{OUT}/metatiles.bin",pack(new_meta));write(f"{OUT}/metatile_attributes.bin",pack(new_attrs))
     buf=io.BytesIO();target.save(buf,format="PNG");write(f"{OUT}/tiles.png",buf.getvalue())
     for i in range(16):

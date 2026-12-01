@@ -43,6 +43,8 @@ def main():
     def at(x, y):
         return cells[y * WIDTH + x]
 
+    # A live tree cannot occupy the left jamb or cover a house window.
+    assert at(9,67) == 0x3000 | project_cell(1)
     for x, y, _ in DOORS:
         tile = at(x, y) & 1023
         assert struct.unpack_from("<H", attrs, (tile - 512) * 2)[0] & 255 == 0x60
