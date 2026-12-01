@@ -119,7 +119,7 @@ static u16 cells[32 * 96];
 static struct MapLayout layout;
 static struct Events events;
 static struct ObjectEventTemplate eventObjects[16];
-static struct Event eventWarps[8];
+static struct Event eventWarps[16];
 static void init(int map, int oldLayout, int newLayout, int height) {
     char path[128]; FILE *f;
     memset(&s1,0,sizeof(s1)); memset(&s2,0,sizeof(s2)); memset(gObjectEvents,0,sizeof(gObjectEvents));
@@ -559,12 +559,16 @@ with tempfile.TemporaryDirectory(prefix='union-continue-test-') as tmp:
     unpack = lambda b: list(struct.unpack(f'<{len(b)//2}H', b))
     staged_writes = {}
     staged_map, plane, footprint = stage(lambda p, b: staged_writes.__setitem__(p, b), old_map, unpack(old), unpack(old_border), research=True)
+    # The installed Route 36 gate updates the already-authored forecourt
+    # geometry and adds both of its physical leaves before the final map write.
+    from build_hgss_route36 import install_ruins as stage_north_gate
+    stage_north_gate(staged_map, plane, dict(width=40, height=36))
     assert len(footprint) == 12
     assert (R / 'data/layouts/HgssRuinsOfAlph/map.bin').read_bytes() == struct.pack(f'<{len(plane)}H', *plane)
     ruins = json.loads((R / 'data/maps/RuinsOfAlph/map.json').read_text())
     assert ruins['layout'] == 'LAYOUT_HGSS_RUINS_OF_ALPH'
     assert ruins['warp_events'][:len(staged_map['warp_events'])] == staged_map['warp_events']
-    assert len(ruins['warp_events']) <= 8 and len(ruins['object_events']) <= 4
+    assert len(ruins['warp_events']) <= 16 and len(ruins['object_events']) <= 4
     setup = f"events.warpCount={len(ruins['warp_events'])}; events.objectEventCount={len(ruins['object_events'])};"
     for array, group, typename in [('eventWarps', 'warp_events', 'Event'), ('eventObjects', 'object_events', 'ObjectEventTemplate')]:
         for i, event in enumerate(ruins[group]):
