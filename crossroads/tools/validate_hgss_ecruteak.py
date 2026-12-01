@@ -102,11 +102,13 @@ def validate():
  for old,new in zip(baseline['heals']['heal_locations'],heals['heal_locations']):
   assert old['id']==new['id']
   if old['id']=='HEAL_LOCATION_ECRUTEAK_CITY':assert dict(old,x=45,y=56,respawn_x=8,respawn_y=13)==new
+  elif old['id']=='HEAL_LOCATION_CHERRYGROVE_CITY':assert dict(old,x=52,y=8,respawn_x=8,respawn_y=13)==new
   elif old['id']=='HEAL_LOCATION_VIOLET_CITY':assert dict(old,x=49,y=56,respawn_x=8,respawn_y=13)==new
   elif olivine and old['id']=='HEAL_LOCATION_OLIVINE_CITY':assert dict(old,x=16,y=34,respawn_x=8,respawn_y=13)==new
   else:assert old==new
  for n,digest in baseline['map_metadata_hashes'].items():
-  if n in ('JohtoRoute30','CherrygroveCity'):
+  from validate_eastern_metadata import MAPS as EASTERN_MAPS
+  if n in EASTERN_MAPS:
    from validate_eastern_metadata import validate as validate_eastern_metadata
    validate_eastern_metadata(n,digest)
    continue

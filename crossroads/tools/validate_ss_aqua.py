@@ -189,6 +189,8 @@ def preservation():
   if path=='src/data/heal_locations.json':
    from route32_preservation import HEAL
    table=json.loads(expected)
+   from validate_eastern_metadata import cherrygrove_heal
+   cherrygrove_heal(table)
    table['heal_locations'].append(HEAL)
    expected=(json.dumps(table, indent=2)+'\n').encode()
   if path=='include/constants/event_objects.h':

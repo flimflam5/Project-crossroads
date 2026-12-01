@@ -47,6 +47,7 @@ def validate():
  for before,after in zip(previous,current):
   if before['id']=='HEAL_LOCATION_OLIVINE_CITY' and after!=before:
    wanted=dict(before,x=16,y=34,respawn_x=8,respawn_y=13);assert after==wanted,('Unexpected Olivine heal migration',after)
+  elif before['id']=='HEAL_LOCATION_CHERRYGROVE_CITY':assert after==dict(before,x=52,y=8,respawn_x=8,respawn_y=13)
   else:assert after==before,('Unrelated heal metadata changed',before['id'])
  oldls=js('data/layouts/layouts.json',True)['layouts'];ls=js('data/layouts/layouts.json')['layouts'];assert [l['id'] for l in ls[:len(oldls)]]==[l['id'] for l in oldls]
  byid={l['id']:l for l in ls};oldbyid={l['id']:l for l in oldls};count=0;gatecells=0

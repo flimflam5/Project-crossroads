@@ -91,6 +91,8 @@ def validate():
     assert len({l['id'] for l in ls})==len(ls),'Duplicate layout ID'
     expected_heals=json.loads(json.dumps(BASE['heals']))
     next(h for h in expected_heals['heal_locations'] if h['id']=='HEAL_LOCATION_OLIVINE_CITY').update(x=16,y=34,respawn_x=8,respawn_y=13)
+    from validate_eastern_metadata import cherrygrove_heal
+    cherrygrove_heal(expected_heals)
     expected_heals['heal_locations'].append(HEAL)
     assert load('src/data/heal_locations.json')==expected_heals,'Unexpected heal/save change outside the Olivine arrival and Route 32 append'
     layouts={l['id']:l for l in ls}

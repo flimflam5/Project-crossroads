@@ -32,7 +32,8 @@ layouts={l['id']:l for l in json.loads((R/'data/layouts/layouts.json').read_text
 for row in report['maps']:
  n=row['name']
  if n not in reconstructed:
-  if hgss and n in ('JohtoRoute30','CherrygroveCity'):
+  from validate_eastern_metadata import MAPS as EASTERN_MAPS
+  if hgss and n in EASTERN_MAPS:
    from validate_eastern_metadata import validate as validate_eastern_metadata
    validate_eastern_metadata(n,row['map_metadata_sha256'])
   else:
