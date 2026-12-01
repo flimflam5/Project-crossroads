@@ -80,7 +80,8 @@ def town_scene():
     for j,sx in enumerate((8,9,10,None,None,11,12,13)):
         for i in range(5):
             part=sx if sx is not None else (11,11,10,9,11)[i]
-            source(part,5+i,12+j,5+i)
+            sy=5 if sx is None and i==1 else 5+i
+            source(part,sy,12+j,5+i)
     # Drop the outside door one row at the HGSS landing while keeping its
     # roofline level. A matching stair tread continues to the garden below.
     for x in (18,19):
