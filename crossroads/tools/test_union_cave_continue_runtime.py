@@ -29,9 +29,9 @@ for group_id, group_name in enumerate(groups['group_order']):
         data = json.loads((R / 'data/maps' / name / 'map.json').read_text())
         map_ids[data['id']] = (group_id << 8) | map_id
 required_maps = ['MAP_UNION_CAVE_1_F','MAP_UNION_CAVE_2_F','MAP_UNION_CAVE_3_F',
-                 'MAP_AZALEA_TOWN','MAP_ECRUTEAK_CITY','MAP_VIOLET_CITY','MAP_OLIVINE_CITY','MAP_RUINS_OF_ALPH','MAP_JOHTO_ROUTE30','MAP_JOHTO_ROUTE31','MAP_JOHTO_ROUTE29','MAP_JOHTO_ROUTE46','MAP_JOHTO_ROUTE33',
+                 'MAP_CHERRYGROVE_CITY','MAP_CHERRYGROVE_CITY_POKEMON_CENTER_1_F','MAP_CHERRYGROVE_CITY_MART','MAP_AZALEA_TOWN','MAP_ECRUTEAK_CITY','MAP_VIOLET_CITY','MAP_OLIVINE_CITY','MAP_RUINS_OF_ALPH','MAP_JOHTO_ROUTE30','MAP_JOHTO_ROUTE31','MAP_JOHTO_ROUTE29','MAP_JOHTO_ROUTE46','MAP_JOHTO_ROUTE33',
                  'MAP_RUINS_OF_ALPH_UNDERGROUND_HALL','MAP_RUINS_OF_ALPH_HALL_ENTRANCE']
-required_layouts = ['LAYOUT_JOHTO_ROUTE29','LAYOUT_HGSS_JOHTO_ROUTE29','LAYOUT_HGSS_ROUTE46_GATE_APPROACH','LAYOUT_JOHTO_ROUTE30','LAYOUT_HGSS_ROUTE30','LAYOUT_UNION_CAVE_1_F','LAYOUT_UNION_CAVE_2_F','LAYOUT_UNION_CAVE_3_F',
+required_layouts = ['LAYOUT_CHERRYGROVE_CITY','LAYOUT_HGSS_CHERRYGROVE','LAYOUT_HGSS_ECRUTEAKCITY_POKEMONCENTER_1F','LAYOUT_HGSS_ECRUTEAKCITY_MART','LAYOUT_OLIVINE_POKEMON_CENTER_1F','LAYOUT_MART','LAYOUT_JOHTO_ROUTE29','LAYOUT_HGSS_JOHTO_ROUTE29','LAYOUT_HGSS_ROUTE46_GATE_APPROACH','LAYOUT_JOHTO_ROUTE30','LAYOUT_HGSS_ROUTE30','LAYOUT_UNION_CAVE_1_F','LAYOUT_UNION_CAVE_2_F','LAYOUT_UNION_CAVE_3_F',
                     'LAYOUT_HGSS_UNION_CAVE_1_F','LAYOUT_HGSS_UNION_CAVE_2_F','LAYOUT_HGSS_UNION_CAVE_3_F',
                     'LAYOUT_RUINS_OF_ALPH','LAYOUT_HGSS_RUINS_OF_ALPH',
                     'LAYOUT_RUINS_OF_ALPH_UNDERGROUND_HALL','LAYOUT_HGSS_RUINS_HALL_EXPANDED','LAYOUT_RUINS_OF_ALPH_HALL_ENTRANCE']
@@ -54,6 +54,14 @@ typedef int16_t s16; typedef int32_t bool32;
 #define METATILE_ATTRIBUTE_BEHAVIOR 0
 #define MOVEMENT_TYPE_FACE_DOWN 8
 #define OBJ_EVENT_GFX_WOMAN_3 33
+#define OBJ_EVENT_GFX_MAN_1 34
+#define OBJ_EVENT_GFX_WOMAN_5 35
+#define OBJ_EVENT_GFX_EXPERT_M 36
+#define OBJ_EVENT_GFX_NURSE 37
+#define OBJ_EVENT_GFX_SAILOR 38
+#define OBJ_EVENT_GFX_MART_EMPLOYEE 39
+#define OBJ_EVENT_GFX_MAN_3 40
+#define MOVEMENT_TYPE_FACE_RIGHT 9
 #define MAP_OFFSET 7
 #define WARP_ID_NONE -1
 #define OBJECT_EVENTS_COUNT 16
@@ -429,7 +437,44 @@ static void runRoute30(void) {
     unchangedData();
     printf("Route30: %d legacy dry saves retained, %d relocated, old resident and modern Surf save PASS\n",retained,moved);
 }
+static int runCherrygrove(int map,int previous,int current,const char *oldName,int oldW,int oldH,
+                         const char *newName,int w,int h) {
+    char file[128]; u16 oldCells[48*44];
+    init(MAP_UNION_CAVE_1_F,LAYOUT_HGSS_UNION_CAVE_1_F,LAYOUT_HGSS_UNION_CAVE_1_F,96);
+    s1.location.mapGroup=MAP_GROUP(map);s1.location.mapNum=MAP_NUM(map);
+    s1.mapLayoutId=previous;gMapHeader.mapLayoutId=current;layout.width=w;layout.height=h;
+    snprintf(file,sizeof(file),"data/layouts/%s/map.bin",oldName);
+    FILE *f=fopen(file,"rb");assert(f && fread(oldCells,2,oldW*oldH,f)==(size_t)(oldW*oldH));fclose(f);
+    snprintf(file,sizeof(file),"data/layouts/%s/map.bin",newName);
+    f=fopen(file,"rb");assert(f && fread(cells,2,w*h,f)==(size_t)(w*h));fclose(f);
+    const u8 *mask=GetCherrygroveContinueMask();assert(mask);
+    assert(IsLegacyCherrygrove(mask));
+    int count=0, moved=0;
+    for(int i=0;i<oldW*oldH;i++) {
+        if ((oldCells[i]&MAPGRID_COLLISION_MASK) || oldCells[i]>>12!=3)continue;
+        int x=i%oldW,y=i/oldW;
+        atXY(x,y);s1.mapLayoutId=previous;
+        assert(Crossroads_PrepareContinue());
+        assert(s1.pos.x>=0 && s1.pos.y>=0 && s1.pos.x<w && s1.pos.y<h);
+        assert(mask[s1.pos.y*w+s1.pos.x]&4);
+        if(s1.pos.x==x && s1.pos.y==y)assert(mask[y*w+x]&4);else moved++;
+        unchangedData();count++;
+    }
+    if (map==MAP_CHERRYGROVE_CITY) {
+        atXY(20,20);setSurf();s1.mapLayoutId=current;
+        assert(mask[20*w+20]&2);assert(Crossroads_PrepareContinue());
+        assert(s1.pos.x==20 && s1.pos.y==20);unchangedData();
+    }
+    printf("%s: %d real prior dry cells, %d relocated safely\n",newName,count,moved);
+    return count;
+}
 int main(void) {
+    assert(runCherrygrove(MAP_CHERRYGROVE_CITY,LAYOUT_CHERRYGROVE_CITY,LAYOUT_HGSS_CHERRYGROVE,
+        "CherrygroveCity",48,44,"HgssCherrygrove",64,32)>0);
+    assert(runCherrygrove(MAP_CHERRYGROVE_CITY_POKEMON_CENTER_1_F,LAYOUT_OLIVINE_POKEMON_CENTER_1F,LAYOUT_HGSS_ECRUTEAKCITY_POKEMONCENTER_1F,
+        "OlivinePokemonCenter_1F",14,9,"EcruteakCity_PokemonCenter_1F",17,21)>0);
+    assert(runCherrygrove(MAP_CHERRYGROVE_CITY_MART,LAYOUT_MART,LAYOUT_HGSS_ECRUTEAKCITY_MART,
+        "Mart",11,8,"EcruteakCity_Mart",14,13)>0);
     runRoute30();
     runRoute();
     initRoute();
