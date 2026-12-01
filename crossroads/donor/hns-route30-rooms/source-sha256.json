@@ -1,0 +1,27 @@
+{
+  "revision": "167aa6d537b109bb229c231ddce4616974c4da71",
+  "files": {
+    "layouts/Route30_House_hns/border.bin": "e0d28e51c7e052913771ad123ea4ae85d601f22af3040d698e9b1f6a6ecb5196",
+    "layouts/Route30_House_hns/map.bin": "5234e83b6374c7b49b5f5727550d6362309583dbeb22984d655cb20cc2559766",
+    "layouts/Route30_MrPokemonsHouse_hns/border.bin": "e0d28e51c7e052913771ad123ea4ae85d601f22af3040d698e9b1f6a6ecb5196",
+    "layouts/Route30_MrPokemonsHouse_hns/map.bin": "a39b121109873ed87cad02f7080cf9eae04edc8401961bff8165912fe34a4a02",
+    "maps/Route30_House_hns/map.json": "c9f244655ed3cd133cd6508c5b4a9a1a0657cfb8c285e66bf01953aa8e717d4a",
+    "maps/Route30_MrPokemonsHouse_hns/map.json": "db912433712fa775cdc2cef790a5c67bd398435a11e9255d850f818dd7be2f1a",
+    "tilesets/secondary/house_lab_hns/metatile_attributes.bin": "c53fa1f0a175ec10704c395195bbe25b6b72ce128ac5f730d7dd959874364be4",
+    "tilesets/secondary/house_lab_hns/metatiles.bin": "838bfc4e65b256fe9da51199903101a9b45072b2c3f278d789fb0e21b476a3a4",
+    "tilesets/secondary/house_lab_hns/palettes/00.pal": "f78fb7fde40b475e13007e5a83f532b9c43221429f6ab550eac9c356d317a181",
+    "tilesets/secondary/house_lab_hns/palettes/01.pal": "ea391b70a00c55f0fe13590e345ee9b66fb9013864b737f40258d99f70f6eb04",
+    "tilesets/secondary/house_lab_hns/palettes/02.pal": "ea391b70a00c55f0fe13590e345ee9b66fb9013864b737f40258d99f70f6eb04",
+    "tilesets/secondary/house_lab_hns/palettes/03.pal": "ea391b70a00c55f0fe13590e345ee9b66fb9013864b737f40258d99f70f6eb04",
+    "tilesets/secondary/house_lab_hns/palettes/04.pal": "ea391b70a00c55f0fe13590e345ee9b66fb9013864b737f40258d99f70f6eb04",
+    "tilesets/secondary/house_lab_hns/palettes/05.pal": "ea391b70a00c55f0fe13590e345ee9b66fb9013864b737f40258d99f70f6eb04",
+    "tilesets/secondary/house_lab_hns/palettes/06.pal": "ea391b70a00c55f0fe13590e345ee9b66fb9013864b737f40258d99f70f6eb04",
+    "tilesets/secondary/house_lab_hns/palettes/07.pal": "9adea7e0a5b8040cda43f50e07c4d074d6d8a4f2abecd96a5c010542a443fec6",
+    "tilesets/secondary/house_lab_hns/palettes/08.pal": "8ce4e4ef4ac37fd33c48e21c9d4c877fb5ba798795c66e0b45f168e57aa78d6d",
+    "tilesets/secondary/house_lab_hns/palettes/09.pal": "76225713ff54925e3072aed01df17867bf7a5b9b6de82590e0d52713f1ed45eb",
+    "tilesets/secondary/house_lab_hns/palettes/10.pal": "76225713ff54925e3072aed01df17867bf7a5b9b6de82590e0d52713f1ed45eb",
+    "tilesets/secondary/house_lab_hns/palettes/11.pal": "76225713ff54925e3072aed01df17867bf7a5b9b6de82590e0d52713f1ed45eb",
+    "tilesets/secondary/house_lab_hns/palettes/12.pal": "389c63ea9c25f87363e381dc1bc9ff334cab222e7f425a9e0657f7265b41738b",
+    "tilesets/secondary/house_lab_hns/tiles.png": "453c462e3f1ddb9c3e8dc99a76561452888bacd8a1c6c292eaa856b807faffdd"
+  }
+}
