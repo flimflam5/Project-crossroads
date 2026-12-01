@@ -124,6 +124,17 @@ def generate(write):
         # field action; retain the artwork and the authored tree collision.
         behavior = {0xf0: 0, 0x69: 0x60}.get(attr&255, attr&255)
         new_attrs[offset] = (attr & ~255) | behavior
+    # A true mirror keeps the complete red-roof facade, its window and the
+    # door art while freeing the HGSS Apricorn tree tile beside the house.
+    from build_hgss_route30 import APRICORN
+    for y,row in enumerate(APRICORN):
+        for x,id_ in enumerate(row):
+            source_index = project_cell(id_) - 512
+            target_index = 0x3e0 + y*4 + x - 512
+            assert 0x3e0 + y*4 + x not in metatile_slots().values()
+            refs = new_meta[source_index*8:(source_index+1)*8]
+            new_meta[target_index*8:(target_index+1)*8] = [refs[i] ^ 0x400 for i in (1,0,3,2,5,4,7,6)]
+            new_attrs[target_index] = new_attrs[source_index]
     write(f"{OUT}/metatiles.bin",pack(new_meta));write(f"{OUT}/metatile_attributes.bin",pack(new_attrs))
     buf=io.BytesIO();target.save(buf,format="PNG");write(f"{OUT}/tiles.png",buf.getvalue())
     for i in range(16):

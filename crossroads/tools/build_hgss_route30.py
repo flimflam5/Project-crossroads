@@ -180,11 +180,21 @@ def render(project):
                     value = 0x3202 if 3 <= x <= 5 else 0x04C6
             cells.append(value)
 
-    for door, rows in zip(DOORS, (APRICORN, MR_POKEMON)):
+    for index, (door, rows) in enumerate(zip(DOORS, (APRICORN, MR_POKEMON))):
         x, y, _ = door
         for dy, row in enumerate(rows):
             for dx, tile in enumerate(row):
-                cells[(y - 3 + dy) * WIDTH + x - 2 + dx] = 0x0400 | project(tile)
+                if index == 0:
+                    # The original donor door lies two tiles from the left edge.
+                    # Mirroring the whole four-wide house gives us a door one
+                    # tile from the left and leaves the tree at (9,67) on grass.
+                    tx = x + 2 - dx
+                    metatile = 0x3E0 + dy * 4 + dx
+                else:
+                    tx = x - 2 + dx
+                    metatile = project(tile)
+                flags = 0x3000 if tx == x and dy == 3 else 0x0400
+                cells[(y - 3 + dy) * WIDTH + tx] = flags | metatile
     # HGSS's blocked frontage also covers the split-rail fence beside each
     # house. The 2D facade is narrower than that collision footprint.
     for x, y in (

@@ -43,14 +43,17 @@ def main():
     def at(x, y):
         return cells[y * WIDTH + x]
 
+    # A live tree cannot occupy the left jamb or cover a house window.
+    assert at(9,67) == 0x3000 | project_cell(1)
+    assert at(9,67) == 0x3000 | project_cell(1), "Apricorn tree base must sit on its own grass"
     for x, y, _ in DOORS:
         tile = at(x, y) & 1023
         assert struct.unpack_from("<H", attrs, (tile - 512) * 2)[0] & 255 == 0x60
-        assert at(x, y) & 0xC00 and mask[(y + 1) * WIDTH + x] == 5
+        assert at(x, y) & 0xFC00 == 0x3000 and mask[(y + 1) * WIDTH + x] == 5
         assert at(x - 1, y) & 0xC00 and at(x + 1, y) & 0xC00
     assert all(mask[x] == 5 for x in (6, 7, 8))
     assert [i for i in range(WIDTH) if mask[(HEIGHT - 1) * WIDTH + i] == 5] == [3, 4, 5]
-    assert {c["map"]: c["offset"] for c in area["connections"]} == OFFSETS
+    assert {c["map"]: c["offset"] for c in area["connections"]} == {**OFFSETS, "MAP_CHERRYGROVE_CITY": -32}
     for c in area["connections"]:
         dest = {
             "MAP_CHERRYGROVE_CITY": "CherrygroveCity",
