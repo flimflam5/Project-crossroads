@@ -2139,6 +2139,7 @@ void CB2_ContinueSavedGame(void)
 
     LoadSaveblockMapHeader();
     Crossroads_MigrateRoute32Continue();
+    Crossroads_MigrateNewBarkResidents();
     crossroadsMap = Crossroads_PrepareContinue();
     ClearDiveAndHoleWarps();
     trainerHillMapId = GetCurrentTrainerHillMapId();
@@ -2653,6 +2654,7 @@ static void InitObjectEventsLocal(void)
 static void InitObjectEventsReturnToField(void)
 {
     SpawnObjectEventsOnReturnToField(0, 0);
+    Crossroads_RefreshNewBarkResidents();
     RotatingGate_InitPuzzleAndGraphics();
     RunOnReturnToFieldMapScript();
 }

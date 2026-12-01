@@ -327,7 +327,7 @@ static bool32 IsRoute33UnsafeContinueTile(s16 x, s16 y)
     bool32 gateApproach = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_ROUTE46)
                        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE46)
                        && gMapHeader.mapLayoutId == LAYOUT_HGSS_ROUTE46_GATE_APPROACH;
-    if ((!route33 && !route31 && !route29 && !gateApproach)
+    if ((!route33 && !route31 && !route29 && !gateApproach && !Crossroads_IsNewBarkLayout(gMapHeader.mapLayoutId))
      || x < 0 || y < 0 || x >= layout->width || y >= layout->height)
         return FALSE;
 
@@ -338,7 +338,13 @@ static bool32 IsRoute33UnsafeContinueTile(s16 x, s16 y)
     block = layout->map[y * layout->width + x];
     elevation = block >> 12;
     if (elevation == 3)
+    {
+        // A formerly surfable cell may now be dry land on the service road.
+        // Reuse normal dry fallback to restore Joe's walking graphics.
+        if (Crossroads_IsNewBarkLayout(gMapHeader.mapLayoutId) && SavedPlayerWasSurfing())
+            return TRUE;
         return FALSE;
+    }
     if (elevation == 1 && SavedPlayerWasSurfing())
     {
         u32 behavior = GetAttributeByMetatileIdAndMapLayout(

@@ -71,6 +71,9 @@ def town_scene():
                 west,east,north,south=(x>7 and ispath(ox-1,y),ispath(ox+1,y),ispath(ox,y-1),ispath(ox,y+1))
                 tile=(189 if not west else 191 if not east else 190) if not north else (205 if not west else 207 if not east else 206) if not south else (197 if not west else 199 if not east else 198)
                 cells[y*WIDTH+x]=(tile,0,0x3000)
+    # The DS mesh behind the eastern home has a strip of nominal grass
+    # isolated by its building model. Close that inaccessible back edge.
+    for y in range(8,13):raw(29,y,forest(29,y))
     # Reproduce donor roof and both functional exits of Elm's wider DS lab.
     # Keep both ends of the donor building intact. Two infill columns
     # repeat its plain roof/window/siding between the laboratory and stairs.
