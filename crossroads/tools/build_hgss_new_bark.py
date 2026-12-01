@@ -12,7 +12,7 @@ def append_rooms(plans):
         if name not in seen:plans.append(dict(name=name,parent=TOWN,kind='hgss',cluster='west',status='runtime-review-pending'))
 
 
-def stage(write, seam_offset=0):
+def stage(write):
     verify_inputs()
     scenes={n:scene(n) for n in ROOMS};scenes[TOWN]=town_scene()
     out={};sets=[]
@@ -32,7 +32,7 @@ def stage(write, seam_offset=0):
                    region_map_section='MAPSEC_NEW_BARK_TOWN',requires_flash=False,weather='WEATHER_NONE',
                    map_type='MAP_TYPE_TOWN' if town else 'MAP_TYPE_INDOOR',allow_cycling=town,
                    allow_escaping=False,allow_running=True,show_map_name=town,battle_scene='MAP_BATTLE_SCENE_NORMAL',
-                   connections=[dict(map='MAP_JOHTO_ROUTE29',offset=seam_offset,direction='left')] if town else None,
+                   connections=[dict(map='MAP_JOHTO_ROUTE29',offset=0,direction='left')] if town else None,
                    object_events=s['objects'],warp_events=s['warps'],coord_events=[],bg_events=s['signs'])
             if town:
                 # Keep the established field music, presentation and encounter settings.
@@ -48,17 +48,26 @@ def stage(write, seam_offset=0):
                 msg='SIGN' if label in {e['script'] for e in s['signs']} else 'NPC'
                 scripts+=f'\n{label}::\n    msgbox {label}_Text, MSGBOX_{msg}\n    end\n{label}_Text:\n    .string "{dialogue}$"\n'
             write(l['blockdata_filepath'],pack(data));write(l['border_filepath'],pack(borders))
-            write('data/maps/'+name+'/map.json',json.dumps(m,indent=2)+'\n')
+            if not town:
+                write('data/maps/'+name+'/map.json',json.dumps(m,indent=2)+'\n')
             write('data/maps/'+name+'/scripts.inc',scripts)
             out[name]=m,l,data
     register(write,sets)
     return out
 
 
-def install(staged,maps,sizes,tiles,layouts,bylayout):
+def install(staged,maps,sizes,tiles,layouts,bylayout,write):
     for n,(m,l,values) in staged.items():
         if l['id'] not in bylayout:
             layouts.append(l);bylayout[l['id']]=l
         else:
             bylayout[l['id']].update(l)
         maps[n]=m;tiles[n]=values;sizes[n]=(l['width'],l['height'])
+    if staged:
+        # The previous route used a centered three-cell path. At native HGSS
+        # route width its seven grass lanes match the town at zero offset.
+        offset=0 if sizes['JohtoRoute29']==(96,32) else 1
+        maps[TOWN]['connections'][0]['offset']=offset
+        back=next(e for e in maps['JohtoRoute29']['connections'] if e['map']==mid(TOWN))
+        back['offset']=-offset
+        write('data/maps/'+TOWN+'/map.json',json.dumps(maps[TOWN],indent=2)+'\n')

@@ -39,6 +39,8 @@ def main():
  from build_hgss_cherrygrove import append_rooms as append_cherrygrove_basement, stage_basement, BASEMENT as CHERRYGROVE_B1F
  append_cherrygrove_homes(plans)
  append_cherrygrove_basement(plans)
+ from build_hgss_new_bark import append_rooms as append_new_bark, stage as stage_new_bark, install as install_new_bark, NEW as NEW_BARK_ROOMS
+ append_new_bark(plans)
  selected=[p for p in plans if CLUSTERS.index(p['cluster'])<=CLUSTERS.index(args.through)]
  # --check runs the deterministic writer against an in-memory file comparison.
  global write
@@ -139,12 +141,17 @@ def main():
  for n,m in existing.items():
   l=bylayout[m['layout']];sizes[n]=(l['width'],l['height']);tiles[n]=list(struct.unpack('<'+str(l['width']*l['height'])+'H',oldbytes[n]));sections[n]=m['region_map_section']
  reference_rooms=stage_route30_rooms(write) if all(n in names for n in ROUTE30_ROOMS) else {}
+ new_bark=stage_new_bark(write) if all(n in names for n in NEW_BARK_ROOMS) else {}
  if LAB in names:reference_rooms[LAB]=stage_lab(write)
  if ROUTE29_GATE in names:reference_rooms.update(stage_route29_gate(write))
  if all(n in names for n in CHERRYGROVE_HOMES):reference_rooms.update(stage_cherrygrove_homes(write))
  if CHERRYGROVE_B1F in names:reference_rooms.update(stage_basement(write))
  for p in selected:
   n=p['name'];parent=p.get('parent');kind=p['kind'];c=p['cluster'];section=parent or n
+  if n in NEW_BARK_ROOMS:
+   m,l,data=new_bark[n];maps[n]=m;tiles[n]=data;sizes[n]=l['width'],l['height'];sections[n]=m['region_map_section']
+   meta[n]=dict(kind='hgss',outdoor=False,parent=parent,theme='hgss',floor=0x3000)
+   continue
   if n in reference_rooms:
    m,l,data=reference_rooms[n]
    if l['id'] not in bylayout:
@@ -417,8 +424,10 @@ def main():
  from build_hgss_cherrygrove import install as install_cherrygrove, install_services as cherrygrove_services
  install_cherrygrove(maps,sizes,tiles,layouts['layouts'],bylayout,services,write,say)
  if 'CherrygroveCity' in maps:cherrygrove_services(maps,sizes,tiles,write,say)
+ install_new_bark(new_bark,maps,sizes,tiles,layouts['layouts'],bylayout,write)
  from build_eight_gym_integration import patch_events,overlay,interior_overlay,relocate_layout
  for n,m in maps.items():
+  if n in new_bark:continue
   patch_neighbor(n,m)
   if n=="JohtoRoute31":route31_layout(bylayout[m["layout"]])
   from hgss_olivine_connections import patch as olivine_events,tiles as olivine_tiles
