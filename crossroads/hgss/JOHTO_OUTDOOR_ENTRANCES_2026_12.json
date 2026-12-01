@@ -1,0 +1,2640 @@
+{
+  "black_ledger_revision": "0f2192514999346b45e59e65176ba7e05bb247ce",
+  "hgss_geometry_source": "6bf138d6035aa6b43d6f8f4132a12df70f86dcec",
+  "areas": [
+    {
+      "black_ledger_map": "NewBarkTown",
+      "group": "gMapGroup_CrossroadsOlivine",
+      "number": 76,
+      "layout": "LAYOUT_NEW_BARK_TOWN",
+      "black_ledger_size": [
+        48,
+        44
+      ],
+      "black_ledger_warps": [
+        {
+          "x": 8,
+          "y": 32,
+          "destination": "MAP_NEW_BARK_TOWN_POKEMON_CENTER_1_F",
+          "index": "0"
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "destination": "MAP_NEW_BARK_TOWN_MART",
+          "index": "0"
+        },
+        {
+          "x": 35,
+          "y": 32,
+          "destination": "MAP_NEW_BARK_TOWN_GYM",
+          "index": "0"
+        },
+        {
+          "x": 11,
+          "y": 17,
+          "destination": "MAP_NEW_BARK_TOWN_RESIDENCE",
+          "index": "0"
+        },
+        {
+          "x": 23,
+          "y": 8,
+          "destination": "MAP_NEW_BARK_TOWN_WORKSHOP",
+          "index": "0"
+        },
+        {
+          "x": 34,
+          "y": 10,
+          "destination": "MAP_NEW_BARK_LAB",
+          "index": "0"
+        },
+        {
+          "x": 44,
+          "y": 18,
+          "destination": "MAP_TOHJO_FALLS_1_F",
+          "index": "1"
+        }
+      ],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_JOHTO_ROUTE29",
+          "offset": 8,
+          "direction": "left"
+        }
+      ],
+      "hgss_header": "MAP_NEW_BARK",
+      "hgss_size": [
+        32,
+        32
+      ],
+      "hgss_warps": [
+        {
+          "x": 12,
+          "y": 9,
+          "destination": "MAP_NEW_BARK_ELMS_LAB_1F",
+          "anchor": 0
+        },
+        {
+          "x": 23,
+          "y": 12,
+          "destination": "MAP_NEW_BARK_PLAYER_HOUSE_1F",
+          "anchor": 0
+        },
+        {
+          "x": 7,
+          "y": 21,
+          "destination": "MAP_NEW_BARK_SOUTHWEST_HOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 18,
+          "y": 23,
+          "destination": "MAP_NEW_BARK_RIVAL_HOUSE_1F",
+          "anchor": 0
+        },
+        {
+          "x": 16,
+          "y": 8,
+          "destination": "MAP_NEW_BARK_ELMS_LAB_2F",
+          "anchor": 0
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/057_T20.json"
+    },
+    {
+      "black_ledger_map": "CherrygroveCity",
+      "group": "gMapGroup_CrossroadsOlivine",
+      "number": 70,
+      "layout": "LAYOUT_CHERRYGROVE_CITY",
+      "black_ledger_size": [
+        48,
+        44
+      ],
+      "black_ledger_warps": [
+        {
+          "x": 33,
+          "y": 9,
+          "destination": "MAP_CHERRYGROVE_CITY_POKEMON_CENTER_1_F",
+          "index": "0"
+        },
+        {
+          "x": 11,
+          "y": 15,
+          "destination": "MAP_CHERRYGROVE_CITY_MART",
+          "index": "0"
+        },
+        {
+          "x": 33,
+          "y": 32,
+          "destination": "MAP_CHERRYGROVE_CITY_GYM",
+          "index": "0"
+        },
+        {
+          "x": 16,
+          "y": 33,
+          "destination": "MAP_CHERRYGROVE_CITY_RESIDENCE",
+          "index": "0"
+        },
+        {
+          "x": 23,
+          "y": 8,
+          "destination": "MAP_CHERRYGROVE_CITY_WORKSHOP",
+          "index": "0"
+        }
+      ],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_JOHTO_ROUTE30",
+          "offset": 10,
+          "direction": "up"
+        },
+        {
+          "map": "MAP_JOHTO_ROUTE29",
+          "offset": 8,
+          "direction": "right"
+        }
+      ],
+      "hgss_header": "MAP_CHERRYGROVE",
+      "hgss_size": [
+        64,
+        32
+      ],
+      "hgss_warps": [
+        {
+          "x": 52,
+          "y": 7,
+          "destination": "MAP_CHERRYGROVE_POKECENTER_1F",
+          "anchor": 0
+        },
+        {
+          "x": 43,
+          "y": 7,
+          "destination": "MAP_CHERRYGROVE_POKEMART",
+          "anchor": 0
+        },
+        {
+          "x": 35,
+          "y": 15,
+          "destination": "MAP_CHERRYGROVE_SOUTHWEST_HOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 46,
+          "y": 17,
+          "destination": "MAP_CHERRYGROVE_GUIDE_GENT_HOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 55,
+          "y": 21,
+          "destination": "MAP_CHERRYGROVE_SOUTHEAST_HOUSE",
+          "anchor": 0
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/064_T21.json"
+    },
+    {
+      "black_ledger_map": "VioletCity",
+      "group": "gMapGroup_CrossroadsOlivine",
+      "number": 43,
+      "layout": "LAYOUT_VIOLET_CITY",
+      "black_ledger_size": [
+        64,
+        72
+      ],
+      "black_ledger_warps": [
+        {
+          "x": 49,
+          "y": 55,
+          "destination": "MAP_VIOLET_CITY_POKEMON_CENTER_1_F",
+          "index": "0"
+        },
+        {
+          "x": 21,
+          "y": 41,
+          "destination": "MAP_VIOLET_CITY_MART",
+          "index": "0"
+        },
+        {
+          "x": 31,
+          "y": 41,
+          "destination": "MAP_VIOLET_CITY_GYM",
+          "index": "0"
+        },
+        {
+          "x": 36,
+          "y": 61,
+          "destination": "MAP_VIOLET_CITY_RESIDENCE",
+          "index": "0"
+        },
+        {
+          "x": 11,
+          "y": 38,
+          "destination": "MAP_VIOLET_CITY_WORKSHOP",
+          "index": "0"
+        },
+        {
+          "x": 47,
+          "y": 41,
+          "destination": "MAP_VIOLET_ACADEMY",
+          "index": "0"
+        },
+        {
+          "x": 39,
+          "y": 12,
+          "destination": "MAP_SPROUT_TOWER_1_F",
+          "index": "1"
+        },
+        {
+          "x": 32,
+          "y": 41,
+          "destination": "MAP_VIOLET_CITY_GYM",
+          "index": "1"
+        },
+        {
+          "x": 46,
+          "y": 41,
+          "destination": "MAP_VIOLET_ACADEMY",
+          "index": "1"
+        },
+        {
+          "x": 6,
+          "y": 30,
+          "destination": "MAP_VIOLET_CITY_WEST_GATE",
+          "index": "0"
+        },
+        {
+          "x": 6,
+          "y": 31,
+          "destination": "MAP_VIOLET_CITY_WEST_GATE",
+          "index": "0"
+        },
+        {
+          "x": 63,
+          "y": 53,
+          "destination": "MAP_VIOLET_CITY_EAST_GATE",
+          "index": "0"
+        },
+        {
+          "x": 63,
+          "y": 54,
+          "destination": "MAP_VIOLET_CITY_EAST_GATE",
+          "index": "0"
+        }
+      ],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_JOHTO_ROUTE32",
+          "direction": "down",
+          "offset": 9
+        }
+      ],
+      "hgss_header": "MAP_VIOLET",
+      "hgss_size": [
+        64,
+        64
+      ],
+      "hgss_warps": [
+        {
+          "x": 63,
+          "y": 45,
+          "destination": "MAP_ROUTE_31_VIOLET_GATEHOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 63,
+          "y": 46,
+          "destination": "MAP_ROUTE_31_VIOLET_GATEHOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 31,
+          "y": 33,
+          "destination": "MAP_VIOLET_GYM",
+          "anchor": 0
+        },
+        {
+          "x": 6,
+          "y": 22,
+          "destination": "MAP_VIOLET_ROUTE_36_GATEHOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 6,
+          "y": 23,
+          "destination": "MAP_VIOLET_ROUTE_36_GATEHOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 39,
+          "y": 4,
+          "destination": "MAP_SPROUT_TOWER_1F",
+          "anchor": 0
+        },
+        {
+          "x": 47,
+          "y": 33,
+          "destination": "MAP_VIOLET_POKEMON_SCHOOL",
+          "anchor": 0
+        },
+        {
+          "x": 49,
+          "y": 47,
+          "destination": "MAP_VIOLET_POKECENTER_1F",
+          "anchor": 0
+        },
+        {
+          "x": 11,
+          "y": 30,
+          "destination": "MAP_VIOLET_NORTHWEST_HOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 36,
+          "y": 53,
+          "destination": "MAP_VIOLET_BELLSPROUT_ONYX_TRADE_HOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 21,
+          "y": 33,
+          "destination": "MAP_VIOLET_POKEMART",
+          "anchor": 0
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/070_T22.json"
+    },
+    {
+      "black_ledger_map": "AzaleaTown",
+      "group": "gMapGroup_CrossroadsOlivine",
+      "number": 64,
+      "layout": "LAYOUT_AZALEA_TOWN",
+      "black_ledger_size": [
+        48,
+        44
+      ],
+      "black_ledger_warps": [
+        {
+          "x": 9,
+          "y": 13,
+          "destination": "MAP_AZALEA_TOWN_POKEMON_CENTER_1_F",
+          "index": "0"
+        },
+        {
+          "x": 34,
+          "y": 12,
+          "destination": "MAP_AZALEA_TOWN_MART",
+          "index": "0"
+        },
+        {
+          "x": 10,
+          "y": 34,
+          "destination": "MAP_AZALEA_TOWN_GYM",
+          "index": "0"
+        },
+        {
+          "x": 33,
+          "y": 33,
+          "destination": "MAP_AZALEA_TOWN_RESIDENCE",
+          "index": "0"
+        },
+        {
+          "x": 23,
+          "y": 8,
+          "destination": "MAP_AZALEA_TOWN_WORKSHOP",
+          "index": "0"
+        },
+        {
+          "x": 38,
+          "y": 26,
+          "destination": "MAP_SLOWPOKE_WELL_1_F",
+          "index": "1"
+        },
+        {
+          "x": 11,
+          "y": 34,
+          "destination": "MAP_AZALEA_TOWN_GYM",
+          "index": "1"
+        },
+        {
+          "x": 20,
+          "y": 33,
+          "destination": "MAP_AZALEA_TOWN_CHARCOAL_KILN",
+          "index": "0"
+        }
+      ],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_ILEX_FOREST",
+          "offset": -2,
+          "direction": "left"
+        },
+        {
+          "map": "MAP_JOHTO_ROUTE33",
+          "offset": 6,
+          "direction": "right"
+        }
+      ],
+      "hgss_header": "MAP_AZALEA",
+      "hgss_size": [
+        64,
+        32
+      ],
+      "hgss_warps": [
+        {
+          "x": 8,
+          "y": 14,
+          "destination": "MAP_AZALEA_ILEX_FOREST_GATEHOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 8,
+          "y": 15,
+          "destination": "MAP_AZALEA_ILEX_FOREST_GATEHOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 21,
+          "y": 23,
+          "destination": "MAP_AZALEA_GYM_ENTRANCE",
+          "anchor": 0
+        },
+        {
+          "x": 26,
+          "y": 12,
+          "destination": "MAP_AZALEA_POKECENTER_1F",
+          "anchor": 0
+        },
+        {
+          "x": 35,
+          "y": 20,
+          "destination": "MAP_AZALEA_CHARCOAL_KILN",
+          "anchor": 0
+        },
+        {
+          "x": 35,
+          "y": 9,
+          "destination": "MAP_AZALEA_POKEMART",
+          "anchor": 0
+        },
+        {
+          "x": 15,
+          "y": 6,
+          "destination": "MAP_AZALEA_KURT_HOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 49,
+          "y": 6,
+          "destination": "MAP_SLOWPOKE_WELL_ENTRANCE",
+          "anchor": 0
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/071_T23.json"
+    },
+    {
+      "black_ledger_map": "GoldenrodCity",
+      "group": "gMapGroup_CrossroadsOlivine",
+      "number": 37,
+      "layout": "LAYOUT_GOLDENROD_CITY",
+      "black_ledger_size": [
+        60,
+        56
+      ],
+      "black_ledger_warps": [
+        {
+          "x": 13,
+          "y": 37,
+          "destination": "MAP_GOLDENROD_CITY_POKEMON_CENTER_1_F",
+          "index": "0"
+        },
+        {
+          "x": 8,
+          "y": 25,
+          "destination": "MAP_GOLDENROD_CITY_MART",
+          "index": "0"
+        },
+        {
+          "x": 47,
+          "y": 10,
+          "destination": "MAP_GOLDENROD_CITY_GYM",
+          "index": "0"
+        },
+        {
+          "x": 20,
+          "y": 24,
+          "destination": "MAP_GOLDENROD_CITY_RESIDENCE",
+          "index": "0"
+        },
+        {
+          "x": 43,
+          "y": 43,
+          "destination": "MAP_GOLDENROD_CITY_WORKSHOP",
+          "index": "0"
+        },
+        {
+          "x": 45,
+          "y": 25,
+          "destination": "MAP_GOLDENROD_DEPARTMENT_STORE",
+          "index": "0"
+        },
+        {
+          "x": 8,
+          "y": 45,
+          "destination": "MAP_GOLDENROD_UNDERGROUND",
+          "index": "0"
+        },
+        {
+          "x": 17,
+          "y": 8,
+          "destination": "MAP_GOLDENROD_UNDERGROUND",
+          "index": "1"
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "destination": "MAP_GOLDENROD_RADIO_LOBBY",
+          "index": "0"
+        },
+        {
+          "x": 48,
+          "y": 10,
+          "destination": "MAP_GOLDENROD_CITY_GYM",
+          "index": "1"
+        }
+      ],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_JOHTO_ROUTE35",
+          "offset": 16,
+          "direction": "up"
+        },
+        {
+          "map": "MAP_JOHTO_ROUTE34",
+          "offset": 16,
+          "direction": "down"
+        }
+      ],
+      "hgss_header": "MAP_GOLDENROD",
+      "hgss_size": [
+        96,
+        64
+      ],
+      "hgss_warps": [
+        {
+          "x": 70,
+          "y": 5,
+          "destination": "MAP_ROUTE_35_GOLDENROD_GATEHOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 71,
+          "y": 5,
+          "destination": "MAP_ROUTE_35_GOLDENROD_GATEHOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 78,
+          "y": 14,
+          "destination": "MAP_GOLDENROD_GYM",
+          "anchor": 0
+        },
+        {
+          "x": 82,
+          "y": 54,
+          "destination": "MAP_GOLDENROD_BIKE_SHOP",
+          "anchor": 0
+        },
+        {
+          "x": 83,
+          "y": 12,
+          "destination": "MAP_GOLDENROD_FLOWER_SHOP",
+          "anchor": 0
+        },
+        {
+          "x": 64,
+          "y": 48,
+          "destination": "MAP_GOLDENROD_POKECENTER_1F",
+          "anchor": 0
+        },
+        {
+          "x": 63,
+          "y": 40,
+          "destination": "MAP_GOLDENROD_GAME_CORNER",
+          "anchor": 0
+        },
+        {
+          "x": 54,
+          "y": 29,
+          "destination": "MAP_GOLDENROD_RADIO_TOWER_1F",
+          "anchor": 0
+        },
+        {
+          "x": 77,
+          "y": 48,
+          "destination": "MAP_GOLDENROD_DEPARTMENT_STORE_1F",
+          "anchor": 0
+        },
+        {
+          "x": 60,
+          "y": 29,
+          "destination": "MAP_GOLDENROD_MAGNET_TRAIN_STATION_1F",
+          "anchor": 0
+        },
+        {
+          "x": 59,
+          "y": 14,
+          "destination": "MAP_GOLDENROD_TUNNEL_1F",
+          "anchor": 0
+        },
+        {
+          "x": 59,
+          "y": 54,
+          "destination": "MAP_GOLDENROD_TUNNEL_1F",
+          "anchor": 1
+        },
+        {
+          "x": 53,
+          "y": 46,
+          "destination": "MAP_GOLDENROD_BILLS_HOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 85,
+          "y": 42,
+          "destination": "MAP_GOLDENROD_FRIENDSHIP_CHECKER_HOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 88,
+          "y": 15,
+          "destination": "MAP_GOLDENROD_NORTHEAST_HOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 64,
+          "y": 14,
+          "destination": "MAP_GOLDENROD_NAME_RATER_HOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 28,
+          "y": 28,
+          "destination": "MAP_GOLDENROD_GLOBAL_TERMINAL_1F",
+          "anchor": 0
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/073_T25.json"
+    },
+    {
+      "black_ledger_map": "EcruteakCity",
+      "group": "gMapGroup_CrossroadsOlivine",
+      "number": 10,
+      "layout": "LAYOUT_ECRUTEAK_CITY",
+      "black_ledger_size": [
+        64,
+        64
+      ],
+      "black_ledger_warps": [
+        {
+          "x": 24,
+          "y": 21,
+          "destination": "MAP_ECRUTEAK_CITY_BURNED_TOWER",
+          "index": "0"
+        },
+        {
+          "x": 40,
+          "y": 25,
+          "destination": "MAP_ECRUTEAK_CITY_BARRIER_STATION",
+          "index": "2"
+        },
+        {
+          "x": 23,
+          "y": 45,
+          "destination": "MAP_ECRUTEAK_CITY_RESIDENCE",
+          "index": "0"
+        },
+        {
+          "x": 45,
+          "y": 45,
+          "destination": "MAP_ECRUTEAK_CITY_DANCE_THEATER",
+          "index": "1"
+        },
+        {
+          "x": 24,
+          "y": 55,
+          "destination": "MAP_ECRUTEAK_CITY_GYM",
+          "index": "0"
+        },
+        {
+          "x": 45,
+          "y": 55,
+          "destination": "MAP_ECRUTEAK_CITY_POKEMON_CENTER_1F",
+          "index": "0"
+        },
+        {
+          "x": 53,
+          "y": 45,
+          "destination": "MAP_ECRUTEAK_CITY_MART",
+          "index": "0"
+        },
+        {
+          "x": 39,
+          "y": 25,
+          "destination": "MAP_ECRUTEAK_CITY_BARRIER_STATION",
+          "index": "0"
+        },
+        {
+          "x": 34,
+          "y": 55,
+          "destination": "MAP_ECRUTEAK_CITY_DOWSING_HOUSE",
+          "index": "0"
+        },
+        {
+          "x": 6,
+          "y": 37,
+          "destination": "MAP_ECRUTEAK_CITY_WEST_GATE",
+          "index": "2"
+        },
+        {
+          "x": 6,
+          "y": 38,
+          "destination": "MAP_ECRUTEAK_CITY_WEST_GATE",
+          "index": "0"
+        },
+        {
+          "x": 6,
+          "y": 39,
+          "destination": "MAP_ECRUTEAK_CITY_WEST_GATE",
+          "index": "3"
+        },
+        {
+          "x": 63,
+          "y": 46,
+          "destination": "MAP_ECRUTEAK_CITY_EAST_GATE",
+          "index": "2"
+        },
+        {
+          "x": 63,
+          "y": 47,
+          "destination": "MAP_ECRUTEAK_CITY_EAST_GATE",
+          "index": "0"
+        },
+        {
+          "x": 63,
+          "y": 48,
+          "destination": "MAP_ECRUTEAK_CITY_EAST_GATE",
+          "index": "3"
+        },
+        {
+          "x": 25,
+          "y": 55,
+          "destination": "MAP_ECRUTEAK_CITY_GYM",
+          "index": "1"
+        },
+        {
+          "x": 44,
+          "y": 45,
+          "destination": "MAP_ECRUTEAK_CITY_DANCE_THEATER",
+          "index": "0"
+        },
+        {
+          "x": 7,
+          "y": 37,
+          "destination": "MAP_ECRUTEAK_CITY_WEST_GATE",
+          "index": "2"
+        },
+        {
+          "x": 7,
+          "y": 38,
+          "destination": "MAP_ECRUTEAK_CITY_WEST_GATE",
+          "index": "0"
+        },
+        {
+          "x": 7,
+          "y": 39,
+          "destination": "MAP_ECRUTEAK_CITY_WEST_GATE",
+          "index": "3"
+        },
+        {
+          "x": 59,
+          "y": 46,
+          "destination": "MAP_ECRUTEAK_CITY_EAST_GATE",
+          "index": "2"
+        },
+        {
+          "x": 59,
+          "y": 47,
+          "destination": "MAP_ECRUTEAK_CITY_EAST_GATE",
+          "index": "0"
+        },
+        {
+          "x": 59,
+          "y": 48,
+          "destination": "MAP_ECRUTEAK_CITY_EAST_GATE",
+          "index": "3"
+        }
+      ],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_JOHTO_ROUTE38",
+          "offset": 25,
+          "direction": "left"
+        },
+        {
+          "map": "MAP_JOHTO_ROUTE37",
+          "offset": 25,
+          "direction": "down"
+        },
+        {
+          "map": "MAP_JOHTO_ROUTE42",
+          "offset": 33,
+          "direction": "right"
+        }
+      ],
+      "hgss_header": "MAP_ECRUTEAK",
+      "hgss_size": [
+        64,
+        64
+      ],
+      "hgss_warps": [
+        {
+          "x": 24,
+          "y": 21,
+          "destination": "MAP_BURNED_TOWER_1F",
+          "anchor": 0
+        },
+        {
+          "x": 23,
+          "y": 45,
+          "destination": "MAP_ECRUTEAK_SOUTHWEST_HOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 40,
+          "y": 25,
+          "destination": "MAP_ECRUTEAK_BELL_TOWER_BARRIER_STATION",
+          "anchor": 0
+        },
+        {
+          "x": 34,
+          "y": 55,
+          "destination": "MAP_ECRUTEAK_DOWSING_MACHINE_HOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 45,
+          "y": 45,
+          "destination": "MAP_ECRUTEAK_DANCE_THEATER",
+          "anchor": 0
+        },
+        {
+          "x": 45,
+          "y": 55,
+          "destination": "MAP_ECRUTEAK_POKECENTER_1F",
+          "anchor": 0
+        },
+        {
+          "x": 54,
+          "y": 45,
+          "destination": "MAP_ECRUTEAK_POKEMART",
+          "anchor": 0
+        },
+        {
+          "x": 24,
+          "y": 55,
+          "destination": "MAP_ECRUTEAK_GYM",
+          "anchor": 0
+        },
+        {
+          "x": 6,
+          "y": 38,
+          "destination": "MAP_ROUTE_38_ECRUTEAK_GATEHOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 6,
+          "y": 39,
+          "destination": "MAP_ROUTE_38_ECRUTEAK_GATEHOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 63,
+          "y": 47,
+          "destination": "MAP_ROUTE_42_ECRUTEAK_GATEHOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 63,
+          "y": 48,
+          "destination": "MAP_ROUTE_42_ECRUTEAK_GATEHOUSE",
+          "anchor": 0
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/075_T27.json"
+    },
+    {
+      "black_ledger_map": "OlivineCity",
+      "group": "gMapGroup_CrossroadsOlivine",
+      "number": 0,
+      "layout": "LAYOUT_OLIVINE_CITY",
+      "black_ledger_size": [
+        64,
+        64
+      ],
+      "black_ledger_warps": [
+        {
+          "x": 8,
+          "y": 23,
+          "destination": "MAP_OLIVINE_CITY_RESIDENCE",
+          "index": "0"
+        },
+        {
+          "x": 8,
+          "y": 28,
+          "destination": "MAP_OLIVINE_CITY_NEIGHBOR_HOUSE",
+          "index": "0"
+        },
+        {
+          "x": 13,
+          "y": 14,
+          "destination": "MAP_OLIVINE_CITY_GYM",
+          "index": "0"
+        },
+        {
+          "x": 16,
+          "y": 33,
+          "destination": "MAP_OLIVINE_CITY_POKEMON_CENTER_1F",
+          "index": "0"
+        },
+        {
+          "x": 29,
+          "y": 33,
+          "destination": "MAP_OLIVINE_CITY_MART",
+          "index": "0"
+        },
+        {
+          "x": 31,
+          "y": 40,
+          "destination": "MAP_OLIVINE_CITY_SILPH_OFFICE",
+          "index": "0"
+        },
+        {
+          "x": 8,
+          "y": 40,
+          "destination": "MAP_OLIVINE_CITY_HARBOR_OFFICE",
+          "index": "0"
+        },
+        {
+          "x": 45,
+          "y": 39,
+          "destination": "MAP_OLIVINECITY_LIGHTHOUSE_1F",
+          "index": "0"
+        },
+        {
+          "x": 14,
+          "y": 14,
+          "destination": "MAP_OLIVINE_CITY_GYM",
+          "index": "1"
+        },
+        {
+          "x": 17,
+          "y": 23,
+          "destination": "MAP_HGSS_OLIVINECITY_FISHINGHOUSE",
+          "index": "0"
+        },
+        {
+          "x": 31,
+          "y": 17,
+          "destination": "MAP_HGSS_OLIVINECITY_TRADEHOUSE",
+          "index": "0"
+        },
+        {
+          "x": 36,
+          "y": 17,
+          "destination": "MAP_HGSS_OLIVINECITY_SEALHOUSE",
+          "index": "0"
+        },
+        {
+          "x": 9,
+          "y": 33,
+          "destination": "MAP_HGSS_OLIVINECITY_CAFE",
+          "index": "0"
+        },
+        {
+          "x": 23,
+          "y": 52,
+          "destination": "MAP_OLIVINE_CITY_PORT_TERMINAL",
+          "index": "0"
+        },
+        {
+          "x": 17,
+          "y": 33,
+          "destination": "MAP_OLIVINE_CITY_POKEMON_CENTER_1F",
+          "index": "1"
+        },
+        {
+          "x": 24,
+          "y": 52,
+          "destination": "MAP_OLIVINE_CITY_PORT_TERMINAL",
+          "index": "3"
+        }
+      ],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_JOHTO_ROUTE39",
+          "offset": 12,
+          "direction": "up"
+        },
+        {
+          "map": "MAP_JOHTO_ROUTE40",
+          "offset": 10,
+          "direction": "left"
+        }
+      ],
+      "hgss_header": "MAP_OLIVINE",
+      "hgss_size": [
+        64,
+        64
+      ],
+      "hgss_warps": [
+        {
+          "x": 13,
+          "y": 14,
+          "destination": "MAP_OLIVINE_GYM",
+          "anchor": 0
+        },
+        {
+          "x": 16,
+          "y": 33,
+          "destination": "MAP_OLIVINE_POKECENTER_1F",
+          "anchor": 0
+        },
+        {
+          "x": 29,
+          "y": 33,
+          "destination": "MAP_OLIVINE_POKEMART",
+          "anchor": 0
+        },
+        {
+          "x": 45,
+          "y": 39,
+          "destination": "MAP_OLIVINE_LIGHTHOUSE_1F",
+          "anchor": 0
+        },
+        {
+          "x": 17,
+          "y": 23,
+          "destination": "MAP_OLIVINE_NORTHWEST_HOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 9,
+          "y": 33,
+          "destination": "MAP_OLIVINE_CAFE",
+          "anchor": 0
+        },
+        {
+          "x": 31,
+          "y": 17,
+          "destination": "MAP_OLIVINE_NORTH_HOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 36,
+          "y": 17,
+          "destination": "MAP_OLIVINE_NORTHEAST_HOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 23,
+          "y": 52,
+          "destination": "MAP_SS_AQUA_OLIVINE_PORT_INTERIOR",
+          "anchor": 0
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/074_T26.json"
+    },
+    {
+      "black_ledger_map": "CianwoodCity",
+      "group": "gMapGroup_CrossroadsJohtoExpansion",
+      "number": 1,
+      "layout": "LAYOUT_CIANWOOD_CITY",
+      "black_ledger_size": [
+        48,
+        44
+      ],
+      "black_ledger_warps": [
+        {
+          "x": 9,
+          "y": 31,
+          "destination": "MAP_CIANWOOD_CITY_POKEMON_CENTER_1_F",
+          "index": "0"
+        },
+        {
+          "x": 29,
+          "y": 16,
+          "destination": "MAP_CIANWOOD_CITY_MART",
+          "index": "0"
+        },
+        {
+          "x": 11,
+          "y": 18,
+          "destination": "MAP_CIANWOOD_CITY_GYM",
+          "index": "0"
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "destination": "MAP_CIANWOOD_CITY_RESIDENCE",
+          "index": "0"
+        },
+        {
+          "x": 25,
+          "y": 37,
+          "destination": "MAP_CIANWOOD_CITY_WORKSHOP",
+          "index": "0"
+        },
+        {
+          "x": 18,
+          "y": 33,
+          "destination": "MAP_CIANWOOD_PHARMACY",
+          "index": "0"
+        },
+        {
+          "x": 12,
+          "y": 36,
+          "destination": "MAP_CLIFF_EDGE_GATE_1_F",
+          "index": "0"
+        },
+        {
+          "x": 12,
+          "y": 18,
+          "destination": "MAP_CIANWOOD_CITY_GYM",
+          "index": "1"
+        }
+      ],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_JOHTO_ROUTE41",
+          "offset": -2,
+          "direction": "right"
+        }
+      ],
+      "hgss_header": "MAP_CIANWOOD",
+      "hgss_size": [
+        32,
+        64
+      ],
+      "hgss_warps": [
+        {
+          "x": 12,
+          "y": 37,
+          "destination": "MAP_CIANWOOD_GYM",
+          "anchor": 0
+        },
+        {
+          "x": 27,
+          "y": 49,
+          "destination": "MAP_CIANWOOD_POKECENTER_1F",
+          "anchor": 0
+        },
+        {
+          "x": 19,
+          "y": 50,
+          "destination": "MAP_CIANWOOD_PHARMACY",
+          "anchor": 0
+        },
+        {
+          "x": 10,
+          "y": 47,
+          "destination": "MAP_CIANWOOD_KIRKS_HOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 21,
+          "y": 42,
+          "destination": "MAP_CIANWOOD_CENTRAL_HOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 21,
+          "y": 34,
+          "destination": "MAP_CIANWOOD_CAMERONS_HOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 11,
+          "y": 27,
+          "destination": "MAP_CLIFF_EDGE_GATE",
+          "anchor": 0
+        },
+        {
+          "x": 7,
+          "y": 15,
+          "destination": "MAP_CIANWOOD_NORTH_HOUSE",
+          "anchor": 0
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/072_T24.json"
+    },
+    {
+      "black_ledger_map": "MahoganyTown",
+      "group": "gMapGroup_CrossroadsOlivine",
+      "number": 97,
+      "layout": "LAYOUT_MAHOGANY_TOWN",
+      "black_ledger_size": [
+        48,
+        44
+      ],
+      "black_ledger_warps": [
+        {
+          "x": 34,
+          "y": 32,
+          "destination": "MAP_MAHOGANY_TOWN_POKEMON_CENTER_1_F",
+          "index": "0"
+        },
+        {
+          "x": 21,
+          "y": 10,
+          "destination": "MAP_MAHOGANY_TOWN_MART",
+          "index": "0"
+        },
+        {
+          "x": 10,
+          "y": 34,
+          "destination": "MAP_MAHOGANY_TOWN_GYM",
+          "index": "0"
+        },
+        {
+          "x": 8,
+          "y": 10,
+          "destination": "MAP_MAHOGANY_TOWN_RESIDENCE",
+          "index": "0"
+        },
+        {
+          "x": 35,
+          "y": 10,
+          "destination": "MAP_MAHOGANY_TOWN_WORKSHOP",
+          "index": "0"
+        },
+        {
+          "x": 11,
+          "y": 34,
+          "destination": "MAP_MAHOGANY_TOWN_GYM",
+          "index": "1"
+        }
+      ],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_JOHTO_ROUTE42",
+          "offset": 8,
+          "direction": "left"
+        },
+        {
+          "map": "MAP_JOHTO_ROUTE43",
+          "offset": 10,
+          "direction": "up"
+        },
+        {
+          "map": "MAP_JOHTO_ROUTE44",
+          "offset": 8,
+          "direction": "right"
+        }
+      ],
+      "hgss_header": "MAP_MAHOGANY",
+      "hgss_size": [
+        32,
+        32
+      ],
+      "hgss_warps": [
+        {
+          "x": 12,
+          "y": 5,
+          "destination": "MAP_ROUTE_43_MAHOGANY_GATEHOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 13,
+          "y": 5,
+          "destination": "MAP_ROUTE_43_MAHOGANY_GATEHOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 11,
+          "y": 23,
+          "destination": "MAP_MAHOGANY_GYM_ROOM_1",
+          "anchor": 0
+        },
+        {
+          "x": 22,
+          "y": 23,
+          "destination": "MAP_MAHOGANY_POKECENTER_1F",
+          "anchor": 0
+        },
+        {
+          "x": 25,
+          "y": 14,
+          "destination": "MAP_MAHOGANY_EAST_HOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 16,
+          "y": 14,
+          "destination": "MAP_MAHOGANY_SOUVENIR_SHOP",
+          "anchor": 0
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/084_T28.json"
+    },
+    {
+      "black_ledger_map": "BlackthornCity",
+      "group": "gMapGroup_CrossroadsOlivine",
+      "number": 103,
+      "layout": "LAYOUT_BLACKTHORN_CITY",
+      "black_ledger_size": [
+        48,
+        44
+      ],
+      "black_ledger_warps": [
+        {
+          "x": 9,
+          "y": 32,
+          "destination": "MAP_BLACKTHORN_CITY_POKEMON_CENTER_1_F",
+          "index": "0"
+        },
+        {
+          "x": 35,
+          "y": 32,
+          "destination": "MAP_BLACKTHORN_CITY_MART",
+          "index": "0"
+        },
+        {
+          "x": 24,
+          "y": 17,
+          "destination": "MAP_BLACKTHORN_CITY_GYM",
+          "index": "0"
+        },
+        {
+          "x": 35,
+          "y": 20,
+          "destination": "MAP_BLACKTHORN_CITY_RESIDENCE",
+          "index": "0"
+        },
+        {
+          "x": 9,
+          "y": 21,
+          "destination": "MAP_BLACKTHORN_CITY_WORKSHOP",
+          "index": "0"
+        },
+        {
+          "x": 8,
+          "y": 9,
+          "destination": "MAP_ICE_PATH_4_F",
+          "index": "1"
+        },
+        {
+          "x": 32,
+          "y": 7,
+          "destination": "MAP_DRAGONS_DEN_1_F",
+          "index": "1"
+        },
+        {
+          "x": 25,
+          "y": 17,
+          "destination": "MAP_BLACKTHORN_CITY_GYM",
+          "index": "1"
+        }
+      ],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_JOHTO_ROUTE45",
+          "offset": 10,
+          "direction": "down"
+        }
+      ],
+      "hgss_header": "MAP_BLACKTHORN",
+      "hgss_size": [
+        64,
+        64
+      ],
+      "hgss_warps": [
+        {
+          "x": 57,
+          "y": 16,
+          "destination": "MAP_ICE_PATH_1F",
+          "anchor": 1
+        },
+        {
+          "x": 28,
+          "y": 23,
+          "destination": "MAP_BLACKTHORN_GYM",
+          "anchor": 0
+        },
+        {
+          "x": 32,
+          "y": 4,
+          "destination": "MAP_DRAGONS_DEN_ENTRANCE",
+          "anchor": 0
+        },
+        {
+          "x": 20,
+          "y": 37,
+          "destination": "MAP_BLACKTHORN_WEST_HOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 44,
+          "y": 40,
+          "destination": "MAP_BLACKTHORN_EAST_HOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 27,
+          "y": 48,
+          "destination": "MAP_BLACKTHORN_POKEMART",
+          "anchor": 0
+        },
+        {
+          "x": 34,
+          "y": 48,
+          "destination": "MAP_BLACKTHORN_POKECENTER_1F",
+          "anchor": 0
+        },
+        {
+          "x": 18,
+          "y": 48,
+          "destination": "MAP_BLACKTHORN_MOVE_TUTOR_HOUSE",
+          "anchor": 0
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/086_T30.json"
+    },
+    {
+      "black_ledger_map": "JohtoRoute29",
+      "group": "gMapGroup_CrossroadsOlivine",
+      "number": 87,
+      "layout": "LAYOUT_JOHTO_ROUTE29",
+      "black_ledger_size": [
+        52,
+        28
+      ],
+      "black_ledger_warps": [],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_CHERRYGROVE_CITY",
+          "offset": -8,
+          "direction": "left"
+        },
+        {
+          "map": "MAP_NEW_BARK_TOWN",
+          "offset": -8,
+          "direction": "right"
+        },
+        {
+          "map": "MAP_JOHTO_ROUTE46",
+          "offset": 12,
+          "direction": "up"
+        }
+      ],
+      "hgss_header": "MAP_ROUTE_29",
+      "hgss_size": [
+        96,
+        32
+      ],
+      "hgss_warps": [
+        {
+          "x": 50,
+          "y": 5,
+          "destination": "MAP_ROUTE_29_ROUTE_46_GATEHOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 51,
+          "y": 5,
+          "destination": "MAP_ROUTE_29_ROUTE_46_GATEHOUSE",
+          "anchor": 0
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/030_R29.json"
+    },
+    {
+      "black_ledger_map": "JohtoRoute30",
+      "group": "gMapGroup_CrossroadsOlivine",
+      "number": 86,
+      "layout": "LAYOUT_JOHTO_ROUTE30",
+      "black_ledger_size": [
+        28,
+        44
+      ],
+      "black_ledger_warps": [],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_JOHTO_ROUTE31",
+          "offset": -6,
+          "direction": "up"
+        },
+        {
+          "map": "MAP_CHERRYGROVE_CITY",
+          "offset": -10,
+          "direction": "down"
+        }
+      ],
+      "hgss_header": "MAP_ROUTE_30",
+      "hgss_size": [
+        32,
+        96
+      ],
+      "hgss_warps": [
+        {
+          "x": 24,
+          "y": 6,
+          "destination": "MAP_ROUTE_30_MR_POKEMON_HOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 11,
+          "y": 67,
+          "destination": "MAP_ROUTE_30_APRICORN_HOUSE",
+          "anchor": 0
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/031_R30.json"
+    },
+    {
+      "black_ledger_map": "JohtoRoute31",
+      "group": "gMapGroup_CrossroadsOlivine",
+      "number": 85,
+      "layout": "LAYOUT_JOHTO_ROUTE31",
+      "black_ledger_size": [
+        40,
+        28
+      ],
+      "black_ledger_warps": [
+        {
+          "x": 30,
+          "y": 6,
+          "destination": "MAP_DARK_CAVE_1_F",
+          "index": "1"
+        },
+        {
+          "x": 0,
+          "y": 14,
+          "destination": "MAP_VIOLET_CITY_EAST_GATE",
+          "index": "1"
+        }
+      ],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_JOHTO_ROUTE30",
+          "offset": 6,
+          "direction": "down"
+        }
+      ],
+      "hgss_header": "MAP_ROUTE_31",
+      "hgss_size": [
+        64,
+        32
+      ],
+      "hgss_warps": [
+        {
+          "x": 6,
+          "y": 13,
+          "destination": "MAP_ROUTE_31_VIOLET_GATEHOUSE",
+          "anchor": 1
+        },
+        {
+          "x": 6,
+          "y": 14,
+          "destination": "MAP_ROUTE_31_VIOLET_GATEHOUSE",
+          "anchor": 1
+        },
+        {
+          "x": 53,
+          "y": 13,
+          "destination": "MAP_DARK_CAVE_ROUTE_31_SIDE",
+          "anchor": 0
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/032_R31.json"
+    },
+    {
+      "black_ledger_map": "JohtoRoute32",
+      "group": "gMapGroup_CrossroadsOlivine",
+      "number": 84,
+      "layout": "LAYOUT_JOHTO_ROUTE32",
+      "black_ledger_size": [
+        28,
+        64
+      ],
+      "black_ledger_warps": [
+        {
+          "x": 18,
+          "y": 55,
+          "destination": "MAP_UNION_CAVE_1_F",
+          "index": "1"
+        }
+      ],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_RUINS_OF_ALPH",
+          "offset": 14,
+          "direction": "left"
+        },
+        {
+          "map": "MAP_VIOLET_CITY",
+          "direction": "up",
+          "offset": -9
+        }
+      ],
+      "hgss_header": "MAP_ROUTE_32",
+      "hgss_size": [
+        32,
+        160
+      ],
+      "hgss_warps": [
+        {
+          "x": 6,
+          "y": 5,
+          "destination": "MAP_ROUTE_32_RUINS_OF_ALPH_GATEHOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "destination": "MAP_ROUTE_32_RUINS_OF_ALPH_GATEHOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 14,
+          "y": 142,
+          "destination": "MAP_UNION_CAVE_1F",
+          "anchor": 0
+        },
+        {
+          "x": 20,
+          "y": 130,
+          "destination": "MAP_ROUTE_32_POKECENTER_1F",
+          "anchor": 0
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/033_R32.json"
+    },
+    {
+      "black_ledger_map": "JohtoRoute33",
+      "group": "gMapGroup_CrossroadsOlivine",
+      "number": 83,
+      "layout": "LAYOUT_JOHTO_ROUTE33",
+      "black_ledger_size": [
+        32,
+        32
+      ],
+      "black_ledger_warps": [
+        {
+          "x": 19,
+          "y": 13,
+          "destination": "MAP_UNION_CAVE_1_F",
+          "index": "2"
+        }
+      ],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_AZALEA_TOWN",
+          "offset": -6,
+          "direction": "left"
+        }
+      ],
+      "hgss_header": "MAP_ROUTE_33",
+      "hgss_size": [
+        32,
+        32
+      ],
+      "hgss_warps": [
+        {
+          "x": 19,
+          "y": 13,
+          "destination": "MAP_UNION_CAVE_1F",
+          "anchor": 2
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/034_R33.json"
+    },
+    {
+      "black_ledger_map": "JohtoRoute34",
+      "group": "gMapGroup_CrossroadsOlivine",
+      "number": 82,
+      "layout": "LAYOUT_JOHTO_ROUTE34",
+      "black_ledger_size": [
+        28,
+        44
+      ],
+      "black_ledger_warps": [],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_GOLDENROD_CITY",
+          "offset": -16,
+          "direction": "up"
+        },
+        {
+          "map": "MAP_ILEX_FOREST",
+          "offset": -6,
+          "direction": "down"
+        }
+      ],
+      "hgss_header": "MAP_ROUTE_34",
+      "hgss_size": [
+        32,
+        96
+      ],
+      "hgss_warps": [
+        {
+          "x": 20,
+          "y": 65,
+          "destination": "MAP_ROUTE_34_ILEX_FOREST_GATEHOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 21,
+          "y": 65,
+          "destination": "MAP_ROUTE_34_ILEX_FOREST_GATEHOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 16,
+          "y": 26,
+          "destination": "MAP_ROUTE_34_DAYCARE",
+          "anchor": 0
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/035_R34.json"
+    },
+    {
+      "black_ledger_map": "JohtoRoute35",
+      "group": "gMapGroup_CrossroadsOlivine",
+      "number": 51,
+      "layout": "LAYOUT_JOHTO_ROUTE35",
+      "black_ledger_size": [
+        28,
+        36
+      ],
+      "black_ledger_warps": [],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_NATIONAL_PARK",
+          "offset": -6,
+          "direction": "up"
+        },
+        {
+          "map": "MAP_GOLDENROD_CITY",
+          "offset": -16,
+          "direction": "down"
+        }
+      ],
+      "hgss_header": "MAP_ROUTE_35",
+      "hgss_size": [
+        32,
+        64
+      ],
+      "hgss_warps": [
+        {
+          "x": 6,
+          "y": 60,
+          "destination": "MAP_ROUTE_35_GOLDENROD_GATEHOUSE",
+          "anchor": 1
+        },
+        {
+          "x": 7,
+          "y": 60,
+          "destination": "MAP_ROUTE_35_GOLDENROD_GATEHOUSE",
+          "anchor": 1
+        },
+        {
+          "x": 10,
+          "y": 10,
+          "destination": "MAP_ROUTE_35_NATIONAL_PARK_POKEATHALON_GATEHOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 11,
+          "y": 10,
+          "destination": "MAP_ROUTE_35_NATIONAL_PARK_POKEATHALON_GATEHOUSE",
+          "anchor": 0
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/036_R35.json"
+    },
+    {
+      "black_ledger_map": "JohtoRoute36",
+      "group": "gMapGroup_CrossroadsOlivine",
+      "number": 50,
+      "layout": "LAYOUT_JOHTO_ROUTE36",
+      "black_ledger_size": [
+        56,
+        28
+      ],
+      "black_ledger_warps": [
+        {
+          "x": 55,
+          "y": 14,
+          "destination": "MAP_VIOLET_CITY_WEST_GATE",
+          "index": "1"
+        }
+      ],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_JOHTO_ROUTE37",
+          "offset": 14,
+          "direction": "up"
+        },
+        {
+          "map": "MAP_NATIONAL_PARK",
+          "offset": -6,
+          "direction": "left"
+        },
+        {
+          "map": "MAP_RUINS_OF_ALPH",
+          "offset": 8,
+          "direction": "down"
+        }
+      ],
+      "hgss_header": "MAP_ROUTE_36",
+      "hgss_size": [
+        96,
+        32
+      ],
+      "hgss_warps": [
+        {
+          "x": 22,
+          "y": 14,
+          "destination": "MAP_ROUTE_36_NATIONAL_PARK_GATEHOUSE",
+          "anchor": 1
+        },
+        {
+          "x": 22,
+          "y": 13,
+          "destination": "MAP_ROUTE_36_NATIONAL_PARK_GATEHOUSE",
+          "anchor": 1
+        },
+        {
+          "x": 78,
+          "y": 28,
+          "destination": "MAP_ROUTE_36_RUINS_OF_ALPH_GATEHOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 79,
+          "y": 28,
+          "destination": "MAP_ROUTE_36_RUINS_OF_ALPH_GATEHOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 95,
+          "y": 22,
+          "destination": "MAP_VIOLET_ROUTE_36_GATEHOUSE",
+          "anchor": 1
+        },
+        {
+          "x": 95,
+          "y": 23,
+          "destination": "MAP_VIOLET_ROUTE_36_GATEHOUSE",
+          "anchor": 1
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/037_R36.json"
+    },
+    {
+      "black_ledger_map": "JohtoRoute37",
+      "group": "gMapGroup_CrossroadsOlivine",
+      "number": 49,
+      "layout": "LAYOUT_JOHTO_ROUTE37",
+      "black_ledger_size": [
+        28,
+        40
+      ],
+      "black_ledger_warps": [],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_ECRUTEAK_CITY",
+          "offset": -25,
+          "direction": "up"
+        },
+        {
+          "map": "MAP_JOHTO_ROUTE36",
+          "offset": -14,
+          "direction": "down"
+        }
+      ],
+      "hgss_header": "MAP_ROUTE_37",
+      "hgss_size": [
+        32,
+        32
+      ],
+      "hgss_warps": [],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/038_R37.json"
+    },
+    {
+      "black_ledger_map": "JohtoRoute38",
+      "group": "gMapGroup_CrossroadsOlivine",
+      "number": 9,
+      "layout": "LAYOUT_JOHTO_ROUTE38",
+      "black_ledger_size": [
+        64,
+        28
+      ],
+      "black_ledger_warps": [
+        {
+          "x": 63,
+          "y": 12,
+          "destination": "MAP_ECRUTEAK_CITY_WEST_GATE",
+          "index": "4"
+        },
+        {
+          "x": 63,
+          "y": 13,
+          "destination": "MAP_ECRUTEAK_CITY_WEST_GATE",
+          "index": "1"
+        },
+        {
+          "x": 63,
+          "y": 14,
+          "destination": "MAP_ECRUTEAK_CITY_WEST_GATE",
+          "index": "5"
+        },
+        {
+          "x": 62,
+          "y": 12,
+          "destination": "MAP_ECRUTEAK_CITY_WEST_GATE",
+          "index": "4"
+        },
+        {
+          "x": 62,
+          "y": 13,
+          "destination": "MAP_ECRUTEAK_CITY_WEST_GATE",
+          "index": "1"
+        },
+        {
+          "x": 62,
+          "y": 14,
+          "destination": "MAP_ECRUTEAK_CITY_WEST_GATE",
+          "index": "5"
+        }
+      ],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_JOHTO_ROUTE39",
+          "offset": 0,
+          "direction": "down"
+        },
+        {
+          "map": "MAP_ECRUTEAK_CITY",
+          "offset": -25,
+          "direction": "right"
+        }
+      ],
+      "hgss_header": "MAP_ROUTE_38",
+      "hgss_size": [
+        64,
+        32
+      ],
+      "hgss_warps": [
+        {
+          "x": 63,
+          "y": 6,
+          "destination": "MAP_ROUTE_38_ECRUTEAK_GATEHOUSE",
+          "anchor": 1
+        },
+        {
+          "x": 63,
+          "y": 7,
+          "destination": "MAP_ROUTE_38_ECRUTEAK_GATEHOUSE",
+          "anchor": 1
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/039_R38.json"
+    },
+    {
+      "black_ledger_map": "JohtoRoute39",
+      "group": "gMapGroup_CrossroadsOlivine",
+      "number": 8,
+      "layout": "LAYOUT_JOHTO_ROUTE39",
+      "black_ledger_size": [
+        24,
+        48
+      ],
+      "black_ledger_warps": [
+        {
+          "x": 6,
+          "y": 7,
+          "destination": "MAP_JOHTOROUTE39_FARMHOUSE",
+          "index": "0"
+        },
+        {
+          "x": 5,
+          "y": 17,
+          "destination": "MAP_JOHTOROUTE39_BARN",
+          "index": "0"
+        }
+      ],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_OLIVINE_CITY",
+          "offset": -12,
+          "direction": "down"
+        },
+        {
+          "map": "MAP_JOHTO_ROUTE38",
+          "offset": 0,
+          "direction": "up"
+        }
+      ],
+      "hgss_header": "MAP_ROUTE_39",
+      "hgss_size": [
+        32,
+        64
+      ],
+      "hgss_warps": [
+        {
+          "x": 9,
+          "y": 4,
+          "destination": "MAP_ROUTE_39_MOOMOO_FARM_HOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "destination": "MAP_ROUTE_39_MOOMOO_FARM_STABLE",
+          "anchor": 0
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/040_R39.json"
+    },
+    {
+      "black_ledger_map": "JohtoRoute40",
+      "group": "gMapGroup_CrossroadsJohtoExpansion",
+      "number": 7,
+      "layout": "LAYOUT_JOHTO_ROUTE40",
+      "black_ledger_size": [
+        32,
+        48
+      ],
+      "black_ledger_warps": [],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_JOHTO_ROUTE41",
+          "offset": -8,
+          "direction": "down"
+        },
+        {
+          "map": "MAP_OLIVINE_CITY",
+          "direction": "right",
+          "offset": -10
+        }
+      ],
+      "hgss_header": "MAP_ROUTE_40",
+      "hgss_size": [
+        32,
+        64
+      ],
+      "hgss_warps": [
+        {
+          "x": 13,
+          "y": 10,
+          "destination": "MAP_ROUTE_40_BATTLE_FRONTIER_GATEHOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 14,
+          "y": 10,
+          "destination": "MAP_ROUTE_40_BATTLE_FRONTIER_GATEHOUSE",
+          "anchor": 0
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/091_W40.json"
+    },
+    {
+      "black_ledger_map": "JohtoRoute41",
+      "group": "gMapGroup_CrossroadsJohtoExpansion",
+      "number": 8,
+      "layout": "LAYOUT_JOHTO_ROUTE41",
+      "black_ledger_size": [
+        48,
+        48
+      ],
+      "black_ledger_warps": [
+        {
+          "x": 12,
+          "y": 10,
+          "destination": "MAP_WHIRL_ISLANDS_1_F",
+          "index": "1"
+        },
+        {
+          "x": 33,
+          "y": 10,
+          "destination": "MAP_WHIRL_ISLANDS_2_F",
+          "index": "2"
+        },
+        {
+          "x": 12,
+          "y": 31,
+          "destination": "MAP_WHIRL_ISLANDS_3_F",
+          "index": "2"
+        },
+        {
+          "x": 33,
+          "y": 31,
+          "destination": "MAP_WHIRL_ISLANDS_4_F",
+          "index": "1"
+        }
+      ],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_JOHTO_ROUTE40",
+          "offset": 8,
+          "direction": "up"
+        },
+        {
+          "map": "MAP_CIANWOOD_CITY",
+          "offset": 2,
+          "direction": "left"
+        }
+      ],
+      "hgss_header": "MAP_ROUTE_41",
+      "hgss_size": [
+        64,
+        64
+      ],
+      "hgss_warps": [
+        {
+          "x": 16,
+          "y": 21,
+          "destination": "MAP_WHIRL_ISLANDS_1F",
+          "anchor": 3
+        },
+        {
+          "x": 19,
+          "y": 50,
+          "destination": "MAP_WHIRL_ISLANDS_1F",
+          "anchor": 5
+        },
+        {
+          "x": 45,
+          "y": 20,
+          "destination": "MAP_WHIRL_ISLANDS_1F",
+          "anchor": 0
+        },
+        {
+          "x": 49,
+          "y": 52,
+          "destination": "MAP_WHIRL_ISLANDS_1F",
+          "anchor": 9
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/092_W41.json"
+    },
+    {
+      "black_ledger_map": "JohtoRoute42",
+      "group": "gMapGroup_CrossroadsOlivine",
+      "number": 111,
+      "layout": "LAYOUT_JOHTO_ROUTE42",
+      "black_ledger_size": [
+        64,
+        28
+      ],
+      "black_ledger_warps": [
+        {
+          "x": 10,
+          "y": 6,
+          "destination": "MAP_MT_MORTAR_1_F",
+          "index": "1"
+        },
+        {
+          "x": 31,
+          "y": 6,
+          "destination": "MAP_MT_MORTAR_2_F",
+          "index": "2"
+        },
+        {
+          "x": 51,
+          "y": 6,
+          "destination": "MAP_MT_MORTAR_4_F",
+          "index": "1"
+        },
+        {
+          "x": 0,
+          "y": 13,
+          "destination": "MAP_ECRUTEAK_CITY_EAST_GATE",
+          "index": "4"
+        },
+        {
+          "x": 0,
+          "y": 14,
+          "destination": "MAP_ECRUTEAK_CITY_EAST_GATE",
+          "index": "1"
+        },
+        {
+          "x": 0,
+          "y": 15,
+          "destination": "MAP_ECRUTEAK_CITY_EAST_GATE",
+          "index": "5"
+        },
+        {
+          "x": 3,
+          "y": 13,
+          "destination": "MAP_ECRUTEAK_CITY_EAST_GATE",
+          "index": "4"
+        },
+        {
+          "x": 3,
+          "y": 14,
+          "destination": "MAP_ECRUTEAK_CITY_EAST_GATE",
+          "index": "1"
+        },
+        {
+          "x": 3,
+          "y": 15,
+          "destination": "MAP_ECRUTEAK_CITY_EAST_GATE",
+          "index": "5"
+        }
+      ],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_ECRUTEAK_CITY",
+          "offset": -33,
+          "direction": "left"
+        },
+        {
+          "map": "MAP_MAHOGANY_TOWN",
+          "offset": -8,
+          "direction": "right"
+        }
+      ],
+      "hgss_header": "MAP_ROUTE_42",
+      "hgss_size": [
+        96,
+        32
+      ],
+      "hgss_warps": [
+        {
+          "x": 6,
+          "y": 15,
+          "destination": "MAP_ROUTE_42_ECRUTEAK_GATEHOUSE",
+          "anchor": 1
+        },
+        {
+          "x": 6,
+          "y": 16,
+          "destination": "MAP_ROUTE_42_ECRUTEAK_GATEHOUSE",
+          "anchor": 1
+        },
+        {
+          "x": 20,
+          "y": 11,
+          "destination": "MAP_MOUNT_MORTAR_1F_ENTRANCE",
+          "anchor": 0
+        },
+        {
+          "x": 48,
+          "y": 15,
+          "destination": "MAP_MOUNT_MORTAR_1F_ENTRANCE",
+          "anchor": 1
+        },
+        {
+          "x": 50,
+          "y": 4,
+          "destination": "MAP_MOUNT_MORTAR_1F_ENTRANCE",
+          "anchor": 2
+        },
+        {
+          "x": 77,
+          "y": 11,
+          "destination": "MAP_MOUNT_MORTAR_1F_ENTRANCE",
+          "anchor": 3
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/041_R42.json"
+    },
+    {
+      "black_ledger_map": "JohtoRoute43",
+      "group": "gMapGroup_CrossroadsOlivine",
+      "number": 112,
+      "layout": "LAYOUT_JOHTO_ROUTE43",
+      "black_ledger_size": [
+        28,
+        40
+      ],
+      "black_ledger_warps": [],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_MAHOGANY_TOWN",
+          "offset": -10,
+          "direction": "down"
+        },
+        {
+          "map": "MAP_LAKE_OF_RAGE",
+          "offset": -10,
+          "direction": "up"
+        }
+      ],
+      "hgss_header": "MAP_ROUTE_43",
+      "hgss_size": [
+        32,
+        64
+      ],
+      "hgss_warps": [
+        {
+          "x": 12,
+          "y": 60,
+          "destination": "MAP_ROUTE_43_MAHOGANY_GATEHOUSE",
+          "anchor": 1
+        },
+        {
+          "x": 13,
+          "y": 60,
+          "destination": "MAP_ROUTE_43_MAHOGANY_GATEHOUSE",
+          "anchor": 1
+        },
+        {
+          "x": 25,
+          "y": 47,
+          "destination": "MAP_ROUTE_43_GATEHOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 26,
+          "y": 47,
+          "destination": "MAP_ROUTE_43_GATEHOUSE",
+          "anchor": 0
+        },
+        {
+          "x": 25,
+          "y": 38,
+          "destination": "MAP_ROUTE_43_GATEHOUSE",
+          "anchor": 1
+        },
+        {
+          "x": 26,
+          "y": 38,
+          "destination": "MAP_ROUTE_43_GATEHOUSE",
+          "anchor": 1
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/042_R43.json"
+    },
+    {
+      "black_ledger_map": "JohtoRoute44",
+      "group": "gMapGroup_CrossroadsOlivine",
+      "number": 113,
+      "layout": "LAYOUT_JOHTO_ROUTE44",
+      "black_ledger_size": [
+        48,
+        28
+      ],
+      "black_ledger_warps": [
+        {
+          "x": 38,
+          "y": 6,
+          "destination": "MAP_ICE_PATH_1_F",
+          "index": "1"
+        }
+      ],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_MAHOGANY_TOWN",
+          "offset": -8,
+          "direction": "left"
+        }
+      ],
+      "hgss_header": "MAP_ROUTE_44",
+      "hgss_size": [
+        96,
+        32
+      ],
+      "hgss_warps": [
+        {
+          "x": 89,
+          "y": 9,
+          "destination": "MAP_ICE_PATH_1F",
+          "anchor": 0
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/043_R44.json"
+    },
+    {
+      "black_ledger_map": "JohtoRoute45",
+      "group": "gMapGroup_CrossroadsOlivine",
+      "number": 110,
+      "layout": "LAYOUT_JOHTO_ROUTE45",
+      "black_ledger_size": [
+        28,
+        64
+      ],
+      "black_ledger_warps": [
+        {
+          "x": 19,
+          "y": 12,
+          "destination": "MAP_DARK_CAVE_3_F",
+          "index": "1"
+        }
+      ],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_BLACKTHORN_CITY",
+          "offset": -10,
+          "direction": "up"
+        },
+        {
+          "map": "MAP_JOHTO_ROUTE46",
+          "offset": 0,
+          "direction": "down"
+        }
+      ],
+      "hgss_header": "MAP_ROUTE_45",
+      "hgss_size": [
+        32,
+        160
+      ],
+      "hgss_warps": [
+        {
+          "x": 10,
+          "y": 6,
+          "destination": "MAP_DARK_CAVE_ROUTE_45_SIDE",
+          "anchor": 1
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/044_R45.json"
+    },
+    {
+      "black_ledger_map": "JohtoRoute46",
+      "group": "gMapGroup_CrossroadsOlivine",
+      "number": 109,
+      "layout": "LAYOUT_JOHTO_ROUTE46",
+      "black_ledger_size": [
+        28,
+        40
+      ],
+      "black_ledger_warps": [
+        {
+          "x": 7,
+          "y": 8,
+          "destination": "MAP_DARK_CAVE_2_F",
+          "index": "2"
+        }
+      ],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_JOHTO_ROUTE45",
+          "offset": 0,
+          "direction": "up"
+        },
+        {
+          "map": "MAP_JOHTO_ROUTE29",
+          "offset": -12,
+          "direction": "down"
+        }
+      ],
+      "hgss_header": "MAP_ROUTE_46",
+      "hgss_size": [
+        32,
+        64
+      ],
+      "hgss_warps": [
+        {
+          "x": 18,
+          "y": 60,
+          "destination": "MAP_ROUTE_29_ROUTE_46_GATEHOUSE",
+          "anchor": 1
+        },
+        {
+          "x": 19,
+          "y": 60,
+          "destination": "MAP_ROUTE_29_ROUTE_46_GATEHOUSE",
+          "anchor": 1
+        },
+        {
+          "x": 20,
+          "y": 9,
+          "destination": "MAP_DARK_CAVE_ROUTE_31_SIDE",
+          "anchor": 2
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/045_R46.json"
+    },
+    {
+      "black_ledger_map": "JohtoRoute47",
+      "group": "gMapGroup_CrossroadsJohtoExpansion",
+      "number": 9,
+      "layout": "LAYOUT_JOHTO_ROUTE47",
+      "black_ledger_size": [
+        48,
+        32
+      ],
+      "black_ledger_warps": [
+        {
+          "x": 38,
+          "y": 10,
+          "destination": "MAP_CLIFF_EDGE_GATE_1_F",
+          "index": "1"
+        },
+        {
+          "x": 28,
+          "y": 8,
+          "destination": "MAP_CLIFF_CAVE_1_F",
+          "index": "1"
+        },
+        {
+          "x": 18,
+          "y": 24,
+          "destination": "MAP_CLIFF_CAVE_2_F",
+          "index": "1"
+        }
+      ],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_JOHTO_ROUTE48",
+          "offset": 10,
+          "direction": "up"
+        }
+      ],
+      "hgss_header": "MAP_ROUTE_47",
+      "hgss_size": [
+        96,
+        64
+      ],
+      "hgss_warps": [
+        {
+          "x": 85,
+          "y": 32,
+          "destination": "MAP_CLIFF_EDGE_GATE",
+          "anchor": 1
+        },
+        {
+          "x": 66,
+          "y": 33,
+          "destination": "MAP_CLIFF_CAVE",
+          "anchor": 0
+        },
+        {
+          "x": 67,
+          "y": 39,
+          "destination": "MAP_CLIFF_CAVE",
+          "anchor": 1
+        },
+        {
+          "x": 66,
+          "y": 29,
+          "destination": "MAP_CLIFF_CAVE",
+          "anchor": 2
+        },
+        {
+          "x": 23,
+          "y": 37,
+          "destination": "MAP_EMBEDDED_TOWER_GROUDON_ROOM",
+          "anchor": 0
+        },
+        {
+          "x": 23,
+          "y": 37,
+          "destination": "MAP_EMBEDDED_TOWER_KYOGRE_ROOM",
+          "anchor": 0
+        },
+        {
+          "x": 23,
+          "y": 37,
+          "destination": "MAP_EMBEDDED_TOWER_RAYQUAZA_ROOM",
+          "anchor": 0
+        }
+      ],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/146_R47.json"
+    },
+    {
+      "black_ledger_map": "JohtoRoute48",
+      "group": "gMapGroup_CrossroadsJohtoExpansion",
+      "number": 10,
+      "layout": "LAYOUT_JOHTO_ROUTE48",
+      "black_ledger_size": [
+        28,
+        40
+      ],
+      "black_ledger_warps": [],
+      "black_ledger_borders": [
+        {
+          "map": "MAP_JOHTO_ROUTE47",
+          "offset": -10,
+          "direction": "down"
+        },
+        {
+          "map": "MAP_SAFARI_ZONE_GATE",
+          "offset": -2,
+          "direction": "up"
+        }
+      ],
+      "hgss_header": "MAP_ROUTE_48",
+      "hgss_size": [
+        64,
+        32
+      ],
+      "hgss_warps": [],
+      "hgss_events": "https://github.com/pret/pokeheartgold/blob/master/files/fielddata/eventdata/zone_event/147_R48.json"
+    }
+  ]
+}
