@@ -271,6 +271,11 @@ static void MigrateStationaryRouteResident(void)
 {
     if (IsHgssRoute30() && gSaveBlock1Ptr->mapLayoutId == LAYOUT_JOHTO_ROUTE30)
         MigrateStationaryActor(1, 17, 25, 4, 18, OBJ_EVENT_GFX_WOMAN_3, MOVEMENT_TYPE_FACE_DOWN);
+    else if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_ROUTE36)
+          && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE36)
+          && gSaveBlock1Ptr->mapLayoutId == LAYOUT_JOHTO_ROUTE36
+          && gMapHeader.mapLayoutId == LAYOUT_HGSS_ROUTE36)
+        MigrateStationaryActor(1, 31, 17, 83, 21, OBJ_EVENT_GFX_WOMAN_3, MOVEMENT_TYPE_FACE_DOWN);
     else if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_ROUTE29)
           && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE29)
           && gSaveBlock1Ptr->mapLayoutId == LAYOUT_JOHTO_ROUTE29
@@ -424,7 +429,7 @@ bool32 Crossroads_PrepareContinue(void)
     s16 x, y, nx, ny, radius;
     u32 i;
     const u8 *cherrygroveMask;
-    bool32 legacyCherrygrove, legacyRoute30, legacyUnionCave, legacyRuins, legacyRuinsExpandedHall;
+    bool32 legacyCherrygrove, legacyRoute30, legacyRoute36, legacyUnionCave, legacyRuins, legacyRuinsExpandedHall;
     if (!Johto_IsExplorationGroup(gSaveBlock1Ptr->location.mapGroup))
         return FALSE;
     Crossroads_EnsureAreaRespawn();
@@ -434,6 +439,10 @@ bool32 Crossroads_PrepareContinue(void)
     if (legacyCherrygrove)
         MigrateCherrygroveActors(cherrygroveMask);
     legacyRoute30 = IsHgssRoute30() && gSaveBlock1Ptr->mapLayoutId == LAYOUT_JOHTO_ROUTE30;
+    legacyRoute36 = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_ROUTE36)
+                 && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE36)
+                 && gSaveBlock1Ptr->mapLayoutId == LAYOUT_JOHTO_ROUTE36
+                 && gMapHeader.mapLayoutId == LAYOUT_HGSS_ROUTE36;
     legacyUnionCave = IsLegacyUnionCaveLayout(gSaveBlock1Ptr->mapLayoutId);
     legacyRuins = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_RUINS_OF_ALPH)
                && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_RUINS_OF_ALPH)
@@ -474,6 +483,7 @@ bool32 Crossroads_PrepareContinue(void)
      && (!legacyCherrygrove || (cherrygroveMask[y * layout->width + x]
           & (SavedPlayerWasSurfing() ? UNION_CONTINUE_SURF : UNION_CONTINUE_FALLBACK)))
      && (!legacyRoute30 || (sRoute30Continue[y * layout->width + x] & UNION_CONTINUE_FALLBACK))
+     && (!legacyRoute36 || IsClearContinueTile(x, y))
      && !IsRoute33UnsafeContinueTile(x, y)
      && !NeedsDryLanding(x, y)
      && !NeedsLegacyRuinsExpandedHallRelocation(legacyRuinsExpandedHall, x, y)

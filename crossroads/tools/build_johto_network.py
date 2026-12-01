@@ -41,6 +41,8 @@ def main():
  append_cherrygrove_basement(plans)
  from build_hgss_new_bark import append_rooms as append_new_bark, stage as stage_new_bark, install as install_new_bark, NEW as NEW_BARK_ROOMS
  append_new_bark(plans)
+ from build_hgss_route36 import add_rooms as add_route36,rooms as route36_rooms,room_scripts as route36_scripts
+ add_route36(plans)
  selected=[p for p in plans if CLUSTERS.index(p['cluster'])<=CLUSTERS.index(args.through)]
  # --check runs the deterministic writer against an in-memory file comparison.
  global write
@@ -161,6 +163,12 @@ def main():
    maps[n]=m;tiles[n]=data;sizes[n]=l['width'],l['height']
    meta[n]=dict(kind='hgss',outdoor=False,parent=parent,theme='hgss',floor=0x3000)
    sections[n]=m['region_map_section']
+   continue
+  if kind=='route36_room':
+   m=route36_rooms()[n];maps[n]=m;l=bylayout[m['layout']];sizes[n]=(l['width'],l['height'])
+   tiles[n]=list(struct.unpack('<'+str(l['width']*l['height'])+'H',(R/l['blockdata_filepath']).read_bytes()))
+   meta[n]=dict(kind='hgss',outdoor=False);sections[n]=m['region_map_section']
+   js(f'data/maps/{n}/map.json',m);write(f'data/maps/{n}/scripts.inc',route36_scripts(n))
    continue
   if kind=='route32_room':
    m,script_data=room_headers()[n];maps[n]=m;l=bylayout[m['layout']];sizes[n]=(l['width'],l['height']);tiles[n]=list(struct.unpack('<'+str(l['width']*l['height'])+'H',(R/l['blockdata_filepath']).read_bytes()))
@@ -396,8 +404,12 @@ def main():
   border=struct.unpack('<4H',(R/legacy_layout['border_filepath']).read_bytes())
   m,newtiles,footprint=stage_facade(ruins_write,m,tiles['RuinsOfAlph'],border,ruins_read,research=LAB in names)
   l=ruins_public_layout(legacy_layout)
+  from build_hgss_route36 import install_ruins as route36_ruins
+  route36_ruins(m,newtiles,l)
   if l['id'] not in bylayout:layouts['layouts'].append(l);bylayout[l['id']]=l
-  else:assert bylayout[l['id']]==l,'Ruins public layout identity changed'
+  else:
+   bylayout[l['id']]['primary_tileset']=l['primary_tileset']
+   assert bylayout[l['id']]==l,'Ruins public layout identity changed'
   assert footprint=={(x,y) for y in range(12,16) for x in range(13,16)}
   maps['RuinsOfAlph']=m;tiles['RuinsOfAlph']=newtiles
   write(l['border_filepath'],struct.pack('<4H',*border))
@@ -419,6 +431,8 @@ def main():
  install_route(maps,tiles,sizes,layouts['layouts'],bylayout,services,write)
  from build_hgss_route30 import install as install_route30
  install_route30(maps, sizes, tiles, layouts['layouts'], bylayout, write, say)
+ from build_hgss_route36 import install as install_route36
+ install_route36(maps,sizes,tiles,layouts['layouts'],bylayout,write,say)
  from build_hgss_route29 import install as install_route29
  install_route29(maps,sizes,tiles,layouts['layouts'],bylayout,write,say)
  from build_hgss_cherrygrove import install as install_cherrygrove, install_services as cherrygrove_services
@@ -441,8 +455,8 @@ def main():
    write(f'data/maps/{n}/scripts.inc', f'{n}_MapScripts::\n    .byte 0\n')
    continue
   if (ruins_selected and n=='RuinsOfAlph') or n in ['EcruteakCity','OlivineCity'] or (n in meta and meta[n]['kind']=='hgss'):continue # Dedicated HGSS authoring
-  if n=='JohtoRoute32':
-   js('data/maps/JohtoRoute32/map.json',m);continue
+  if n in ('JohtoRoute32','JohtoRoute36'):
+   js(f'data/maps/{n}/map.json',m);continue
   if n=='CianwoodCity':rect(n,sizes[n][0]-3,sizes[n][1]//2-1,3,3,0x1170)
   if n!='JohtoRoute31' and n not in existing and meta[n]['outdoor']:
    for e in m['bg_events']:rect(n,e['x'],e['y'],1,1,0x403)

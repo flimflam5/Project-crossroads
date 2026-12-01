@@ -60,15 +60,12 @@ def validate():
  assert [(e['x'],e['y']) for e in c['warp_events']]==expected
  assert c['connections']==[dict(map='MAP_JOHTO_ROUTE32',direction='down',offset=9)]
  world=load('crossroads/hgss/canonical_events/johto-outdoor-geometry.json')['areas']['MAP_VIOLET'];assert world['origin']==[448,224]
- for n in ['JohtoRoute31','JohtoRoute36']:
-  m=load(f'data/maps/{n}/map.json');assert m==patch_neighbor(n,copy.deepcopy(contract['maps'][n])),(n,'Unrelated neighbor events changed')
-  if n=='JohtoRoute31':
-   from validate_hgss_route31 import validate
-   validate()
-   continue
-  l=ls[m['layout']];old=bytes.fromhex(contract['route'+n[10:]+'_raw_hex']);assert (R/l['blockdata_filepath']).read_bytes()==neighbor_tiles(n,old,l['width'],l['height']),(n,'Unrelated route terrain changed')
-  expected=copy.deepcopy(contract['layouts'][m['layout']])
-  assert l==expected,(n,'Unrelated route layout changed')
+ m=load('data/maps/JohtoRoute31/map.json')
+ assert m==patch_neighbor('JohtoRoute31',copy.deepcopy(contract['maps']['JohtoRoute31']))
+ from validate_hgss_route31 import validate as validate_route31
+ from validate_hgss_route36 import validate as validate_route36
+ validate_route31()
+ validate_route36()
  # The earlier Route 32 layout and its seven buffered seam rows still serve old batteries.
  old_layout = ls['LAYOUT_JOHTO_ROUTE32']
  expected = dict(contract['layouts'][old_layout['id']], primary_tileset='gTileset_HgssVioletRoutePrimary')

@@ -40,8 +40,8 @@ required_layouts = ['LAYOUT_CHERRYGROVE_CITY','LAYOUT_HGSS_CHERRYGROVE','LAYOUT_
                     'LAYOUT_HGSS_UNION_CAVE_1_F','LAYOUT_HGSS_UNION_CAVE_2_F','LAYOUT_HGSS_UNION_CAVE_3_F',
                     'LAYOUT_RUINS_OF_ALPH','LAYOUT_HGSS_RUINS_OF_ALPH',
                     'LAYOUT_RUINS_OF_ALPH_UNDERGROUND_HALL','LAYOUT_HGSS_RUINS_HALL_EXPANDED','LAYOUT_RUINS_OF_ALPH_HALL_ENTRANCE']
-required_maps += ['MAP_JOHTO_ROUTE37']
-required_layouts += ['LAYOUT_JOHTO_ROUTE37','LAYOUT_HGSS_JOHTO_ROUTE37']
+required_maps += ['MAP_JOHTO_ROUTE36','MAP_JOHTO_ROUTE37']
+required_layouts += ['LAYOUT_JOHTO_ROUTE36','LAYOUT_HGSS_ROUTE36','LAYOUT_JOHTO_ROUTE37','LAYOUT_HGSS_JOHTO_ROUTE37']
 required_layouts.extend(re.findall(r'case (LAYOUT_\w+):', town_predicate))
 defines = ''.join(f'#define {n} {map_ids[n]}\n' for n in required_maps)
 defines += ''.join(f'#define {n} {layout_ids[n]}\n' for n in required_layouts)

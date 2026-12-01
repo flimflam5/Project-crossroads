@@ -16,6 +16,7 @@ NEW=['VioletCity_PokemonCenter_B1F','VioletCity_WestGate','VioletCity_EastGate']
 OWNED=set(ROOM_HEADERS)|set(NEW)|{'VioletCity','VioletCity_PokemonCenter_1F','VioletCity_Mart'}
 def patch_neighbor(name,m):
  """Only replace Violet's old debug seam by its physical HGSS gatehouse."""
+ if name=='JohtoRoute36' and m['layout']=='LAYOUT_HGSS_ROUTE36':return m
  for direction,route,x,y in [('West','JohtoRoute36',55,14),('East','JohtoRoute31',0,14)]:
   if name!=route:continue
   mid='MAP_VIOLET_CITY_'+direction.upper()+'_GATE';label='HgssViolet_'+direction+'RouteEnter'
@@ -206,6 +207,9 @@ def generate(check=False):
   n='VioletCity_'+direction+'Gate';header=ROOM_HEADERS[n];m=copy.deepcopy(load('data/maps/EcruteakCity_WestGate/map.json'));m.update(name=n,id='MAP_VIOLET_CITY_'+direction.upper()+'_GATE',layout='LAYOUT_HGSS_'+n.upper(),region_map_section='MAPSEC_VIOLET_CITY',object_events=[],warp_events=[],bg_events=[],coord_events=[]);room=project(header,'stone',facts=facts);w,h=room['width'],room['height'];data=room['tiles'];route=patch_neighbor(route_name,load(f'data/maps/{route_name}/map.json'));index=next(i for i,e in enumerate(route['warp_events']) if e['dest_map']==m['id']);js(f'data/maps/{route_name}/map.json',route)
   # Canonical source order in both gatehouses: city endpoint0, route endpoint1.
   for i,e in enumerate(facts[header]['warps']):m['warp_events'].append(warp(e['x'],e['z'],c['id'] if i==0 else route['id'],city_index if i==0 else index));data[e['z']*w+e['x']]=0x3000|ART['stone_warp']['start']
+  if direction=='West' and route['layout']=='LAYOUT_HGSS_ROUTE36':
+   from build_hgss_route36 import violet_gate
+   violet_gate(m,data,w,ART['stone_warp']['start'])
   template=load('data/maps/EcruteakCity_WestGate/map.json')['object_events'][0];m['object_events']=[obj(template,5,6,'HgssViolet_'+direction+'GateGuide')];save(m,data,w,h,header,dedicated=True)
  # Southern route keeps its old geography; update only reciprocal seam/buffer.
  r32=load('data/maps/JohtoRoute32/map.json');next(e for e in r32['connections'] if e['map']==c['id'])['offset']=-9;js('data/maps/JohtoRoute32/map.json',r32)

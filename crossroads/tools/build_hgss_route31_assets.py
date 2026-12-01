@@ -42,6 +42,11 @@ def metatile_slots():
     extra |= {rear[y*27+x]&1023 for y in range(39,46) for x in range(8,14)}
     extra |= {0x085, 0x083}  # Left-facing ledge and its left end.
     base.update((source, next(slots)) for source in sorted(extra - used))
+    route36 = ROOT / "crossroads/donor/hns-route36/Route36_hns.bin"
+    route36_extras = {v & 1023 for v in shorts(route36)}
+    assert max(route36_extras) < DONOR_BANK_WIDTH
+    for source in sorted(route36_extras - base.keys()):
+        base[source] = next(slots)
     return base
 
 
