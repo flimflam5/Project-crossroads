@@ -131,7 +131,7 @@ def service_header(expected, center):
                 clerk,
                 dict(
                     events[1],
-                    x=7,
+                    x=6,
                     y=9,
                     graphics_id="OBJ_EVENT_GFX_LITTLE_BOY",
                     script="HgssCherrygrove_Shopper",
