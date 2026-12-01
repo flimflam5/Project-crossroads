@@ -41,7 +41,9 @@ def validate():
  heals=js('src/data/heal_locations.json');oldheals=js('src/data/heal_locations.json',True)
  assert set(heals)==set(oldheals)
  current=heals['heal_locations'];previous=oldheals['heal_locations']
- assert [h['id'] for h in current]==[h['id'] for h in previous]
+ from route32_preservation import HEAL
+ assert current[len(previous):] == [HEAL]
+ assert [h['id'] for h in current[:len(previous)]]==[h['id'] for h in previous]
  for before,after in zip(previous,current):
   if before['id']=='HEAL_LOCATION_OLIVINE_CITY' and after!=before:
    wanted=dict(before,x=16,y=34,respawn_x=8,respawn_y=13);assert after==wanted,('Unexpected Olivine heal migration',after)

@@ -42,10 +42,15 @@ def check_room(header, layout, start, service_approaches):
 
 def validate():
     layouts = {l["id"]:l for l in json.loads((ROOT/"data/layouts/layouts.json").read_text())["layouts"]}
-    maps = center_maps([19])
+    maps = center_maps([3])
+    maps[GATE] = gate_map([1,2], [3,4,5])
+    for name, (header, scripts) in maps.items():
+        directory = ROOT / "data/maps" / name
+        assert json.loads((directory / "map.json").read_text()) == header, (name, "stale room events")
+        assert (directory / "scripts.inc").read_text() == scripts, (name, "stale room scripts")
     first, script = maps[FIRST]
     basement, _ = maps[BASEMENT]
-    gate, _ = gate_map([11,12], [6,7,8])
+    gate, _ = maps[GATE]
     # Occupied cells are removed from the walk graph. Both nurse and PC
     # approaches must be reachable without first stepping through another warp.
     data = check_room(first, layouts[first["layout"]], (8,18),
@@ -61,11 +66,11 @@ def validate():
     assert heal["respawn_npc"] == first["object_events"][0]["local_id"]
     assert "setrespawn " + heal["id"] in script and "call Common_EventScript_PkmnCenterNurse" in script
     assert [(w["dest_map"], w["dest_warp_id"]) for w in first["warp_events"]] == [
-        ("MAP_JOHTO_ROUTE32","19"),("MAP_JOHTO_ROUTE32","19"),(BASEMENT_ID,"0")]
+        ("MAP_JOHTO_ROUTE32","3"),("MAP_JOHTO_ROUTE32","3"),(BASEMENT_ID,"0")]
     assert basement["warp_events"][0]["dest_map"] == FIRST_ID and basement["warp_events"][0]["dest_warp_id"] == "2"
     cells = {(e["x"],e["y"]):e for e in gate["warp_events"]}
     # All six visibly open hall cells have exits, including the alias bottom row.
-    for x, dest, anchors in [(10,"MAP_JOHTO_ROUTE32",["11","12","12"]),(1,"MAP_RUINS_OF_ALPH",["6","7","8"])]:
+    for x, dest, anchors in [(10,"MAP_JOHTO_ROUTE32",["1","2","2"]),(1,"MAP_RUINS_OF_ALPH",["3","4","5"])]:
         for y, idx in zip((6,7,8), anchors):
             assert gate_tiles[y*12+x] == 0x33aa
             assert (cells[(x,y)]["dest_map"], cells[(x,y)]["dest_warp_id"]) == (dest, idx)
