@@ -11303,6 +11303,17 @@
       "border_filepath": "data/layouts/RuinsOfAlph_NorthwestHiddenRoom/border.bin",
       "blockdata_filepath": "data/layouts/RuinsOfAlph_NorthwestHiddenRoom/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HGSS_JOHTO_ROUTE32",
+      "name": "HgssJohtoRoute32_Layout",
+      "width": 32,
+      "height": 167,
+      "primary_tileset": "gTileset_HgssRoute32",
+      "secondary_tileset": "gTileset_HgssRoute32Secondary",
+      "border_filepath": "data/layouts/HgssJohtoRoute32/border.bin",
+      "blockdata_filepath": "data/layouts/HgssJohtoRoute32/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

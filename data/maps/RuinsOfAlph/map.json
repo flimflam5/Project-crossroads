@@ -18,11 +18,6 @@
       "map": "MAP_JOHTO_ROUTE36",
       "offset": -8,
       "direction": "up"
-    },
-    {
-      "map": "MAP_JOHTO_ROUTE32",
-      "offset": -14,
-      "direction": "right"
     }
   ],
   "object_events": [
@@ -61,6 +56,27 @@
       "elevation": 0,
       "dest_map": "MAP_RUINS_OF_ALPH_HALL_ENTRANCE",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 39,
+      "y": 17,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ROUTE32_ALPH_GATE",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 39,
+      "y": 18,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ROUTE32_ALPH_GATE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 39,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ROUTE32_ALPH_GATE",
+      "dest_warp_id": "5"
     }
   ],
   "coord_events": [],

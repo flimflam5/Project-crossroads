@@ -1353,6 +1353,9 @@
     "RuinsOfAlph_SouthwestSecondRoom",
     "RuinsOfAlph_NorthwestSecondRoom",
     "RuinsOfAlph_SouthwestHiddenRoom",
-    "RuinsOfAlph_NorthwestHiddenRoom"
+    "RuinsOfAlph_NorthwestHiddenRoom",
+    "JohtoRoute32_PokemonCenter_1F",
+    "JohtoRoute32_PokemonCenter_B1F",
+    "JohtoRoute32_AlphGate"
   ]
 }

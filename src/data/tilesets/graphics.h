@@ -4077,3 +4077,27 @@ const u16 gTilesetPalettes_HgssRuinsHiddenNorthwest[][16] = {
 };
 #endif
 // END HGSS RUINS HIDDEN PRIVATE
+
+// BEGIN HGSS ROUTE32 LANDSCAPE
+#if !IS_FRLG
+const u32 gTilesetTiles_HgssRoute32[] = INCGFX_U32("data/tilesets/primary/hgss_route32/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_HgssRoute32[][16] = {
+    INCGFX_U16("data/tilesets/primary/hgss_route32/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/hgss_route32/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/hgss_route32/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/hgss_route32/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/hgss_route32/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/hgss_route32/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/hgss_route32/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/hgss_route32/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/hgss_route32/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/hgss_route32/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/hgss_route32/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/hgss_route32/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/hgss_route32/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/hgss_route32/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/hgss_route32/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/hgss_route32/palettes/15.pal", ".gbapal"),
+};
+#endif
+// END HGSS ROUTE32 LANDSCAPE

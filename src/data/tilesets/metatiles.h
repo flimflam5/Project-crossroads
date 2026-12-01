@@ -640,3 +640,10 @@ const u16 gMetatiles_HgssRuinsHiddenNorthwest[] = INCBIN_U16("data/tilesets/prim
 const u16 gMetatileAttributes_HgssRuinsHiddenNorthwest[] = INCBIN_U16("data/tilesets/primary/hgss_ruins_hidden_northwest/metatile_attributes.bin");
 #endif
 // END HGSS RUINS HIDDEN PRIVATE
+
+// BEGIN HGSS ROUTE32 LANDSCAPE
+#if !IS_FRLG
+const u16 gMetatiles_HgssRoute32[] = INCBIN_U16("data/tilesets/primary/hgss_route32/metatiles.bin");
+const u16 gMetatileAttributes_HgssRoute32[] = INCBIN_U16("data/tilesets/primary/hgss_route32/metatile_attributes.bin");
+#endif
+// END HGSS ROUTE32 LANDSCAPE

@@ -2105,3 +2105,9 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/RuinsOfAlph_SouthwestHiddenRoom/scripts.inc"
 
 	.include "data/maps/RuinsOfAlph_NorthwestHiddenRoom/scripts.inc"
+
+	.include "data/maps/JohtoRoute32_PokemonCenter_1F/scripts.inc"
+
+	.include "data/maps/JohtoRoute32_PokemonCenter_B1F/scripts.inc"
+
+	.include "data/maps/JohtoRoute32_AlphGate/scripts.inc"

@@ -1847,3 +1847,10 @@ const struct Tileset gTileset_HgssRuinsHiddenSouthwest = { .isCompressed=TRUE, .
 const struct Tileset gTileset_HgssRuinsHiddenNorthwest = { .isCompressed=TRUE, .isSecondary=FALSE, .tiles=gTilesetTiles_HgssRuinsHiddenNorthwest, .palettes=gTilesetPalettes_HgssRuinsHiddenNorthwest, .metatiles=gMetatiles_HgssRuinsHiddenNorthwest, .metatileAttributes=gMetatileAttributes_HgssRuinsHiddenNorthwest, .callback=NULL };
 #endif
 // END HGSS RUINS HIDDEN PRIVATE
+
+// BEGIN HGSS ROUTE32 LANDSCAPE
+#if !IS_FRLG
+const struct Tileset gTileset_HgssRoute32 = { .isCompressed=TRUE, .isSecondary=FALSE, .tiles=gTilesetTiles_HgssRoute32, .palettes=gTilesetPalettes_HgssRoute32, .metatiles=gMetatiles_HgssRoute32, .metatileAttributes=gMetatileAttributes_HgssRoute32, .callback=NULL };
+const struct Tileset gTileset_HgssRoute32Secondary = { .isCompressed=TRUE, .isSecondary=TRUE, .tiles=gTilesetTiles_HgssRoute32, .palettes=gTilesetPalettes_HgssRoute32, .metatiles=gMetatiles_HgssRoute32, .metatileAttributes=gMetatileAttributes_HgssRoute32, .callback=NULL };
+#endif
+// END HGSS ROUTE32 LANDSCAPE

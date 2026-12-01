@@ -55,3 +55,5 @@ data/tilesets/primary/hgss_ruins_hidden_northwest/palettes/*.pal -text
 # Route 30's converter copies donor palette files byte-for-byte.
 data/tilesets/primary/route30_apricorn_house/palettes/*.pal -text
 data/tilesets/primary/route30_mr_pokemon_house/palettes/*.pal -text
+
+data/tilesets/primary/hgss_route32/palettes/*.pal -text
