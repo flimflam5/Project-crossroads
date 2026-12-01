@@ -2282,7 +2282,7 @@
       },
       "services": "",
       "id": "MAP_JOHTO_ROUTE37",
-      "layout": "LAYOUT_JOHTO_ROUTE37",
+      "layout": "LAYOUT_HGSS_JOHTO_ROUTE37",
       "connections": [
         {
           "map": "MAP_ECRUTEAK_CITY",
@@ -3413,11 +3413,11 @@
       },
       "services": "",
       "id": "MAP_NEW_BARK_TOWN",
-      "layout": "LAYOUT_NEW_BARK_TOWN",
+      "layout": "LAYOUT_HGSS_NEW_BARK_TOWN",
       "connections": [
         {
           "map": "MAP_JOHTO_ROUTE29",
-          "offset": 7,
+          "offset": 0,
           "direction": "left"
         }
       ],
@@ -3430,8 +3430,8 @@
           "dest_warp_id": "0"
         },
         {
-          "x": 8,
-          "y": 8,
+          "x": 22,
+          "y": 38,
           "elevation": 0,
           "dest_map": "MAP_NEW_BARK_TOWN_MART",
           "dest_warp_id": "0"
@@ -3444,22 +3444,22 @@
           "dest_warp_id": "0"
         },
         {
-          "x": 11,
-          "y": 17,
+          "x": 25,
+          "y": 12,
           "elevation": 0,
           "dest_map": "MAP_NEW_BARK_TOWN_RESIDENCE",
           "dest_warp_id": "0"
         },
         {
-          "x": 23,
-          "y": 8,
+          "x": 9,
+          "y": 21,
           "elevation": 0,
           "dest_map": "MAP_NEW_BARK_TOWN_WORKSHOP",
           "dest_warp_id": "0"
         },
         {
-          "x": 34,
-          "y": 10,
+          "x": 14,
+          "y": 9,
           "elevation": 0,
           "dest_map": "MAP_NEW_BARK_LAB",
           "dest_warp_id": "0"
@@ -3470,6 +3470,20 @@
           "elevation": 0,
           "dest_map": "MAP_TOHJO_FALLS_1_F",
           "dest_warp_id": "1"
+        },
+        {
+          "x": 18,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_NEW_BARK_LAB_2_F",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 20,
+          "y": 23,
+          "elevation": 0,
+          "dest_map": "MAP_NEW_BARK_TOWN_NEIGHBOR_HOUSE",
+          "dest_warp_id": "0"
         }
       ],
       "display_name": "NewBarkTown",
@@ -3591,15 +3605,22 @@
       },
       "services": "",
       "id": "MAP_NEW_BARK_TOWN_RESIDENCE",
-      "layout": "LAYOUT_NEW_BARK_TOWN_RESIDENCE",
+      "layout": "LAYOUT_HGSS_NEW_BARK_TOWN_RESIDENCE",
       "connections": null,
       "entrances": [
         {
-          "x": 6,
-          "y": 11,
+          "x": 3,
+          "y": 10,
           "elevation": 0,
           "dest_map": "MAP_NEW_BARK_TOWN",
           "dest_warp_id": "3"
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "elevation": 0,
+          "dest_map": "MAP_NEW_BARK_TOWN_RESIDENCE_2_F",
+          "dest_warp_id": "0"
         }
       ],
       "display_name": "NewBarkTown_Residence",
@@ -3620,12 +3641,12 @@
       },
       "services": "",
       "id": "MAP_NEW_BARK_TOWN_WORKSHOP",
-      "layout": "LAYOUT_NEW_BARK_TOWN_WORKSHOP",
+      "layout": "LAYOUT_HGSS_NEW_BARK_TOWN_WORKSHOP",
       "connections": null,
       "entrances": [
         {
-          "x": 6,
-          "y": 11,
+          "x": 4,
+          "y": 8,
           "elevation": 0,
           "dest_map": "MAP_NEW_BARK_TOWN",
           "dest_warp_id": "4"
@@ -3895,7 +3916,7 @@
         },
         {
           "map": "MAP_NEW_BARK_TOWN",
-          "offset": -7,
+          "offset": 0,
           "direction": "right"
         }
       ],
@@ -4283,12 +4304,12 @@
       },
       "services": "",
       "id": "MAP_NEW_BARK_LAB",
-      "layout": "LAYOUT_NEW_BARK_LAB",
+      "layout": "LAYOUT_HGSS_NEW_BARK_LAB",
       "connections": null,
       "entrances": [
         {
-          "x": 7,
-          "y": 11,
+          "x": 4,
+          "y": 14,
           "elevation": 0,
           "dest_map": "MAP_NEW_BARK_TOWN",
           "dest_warp_id": "5"
@@ -8253,6 +8274,109 @@
           "elevation": 0,
           "dest_map": "MAP_CHERRYGROVE_CITY_POKEMON_CENTER_1_F",
           "dest_warp_id": "2"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "NewBarkLab_2F",
+      "parent": "NewBarkTown",
+      "kind": "hgss",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 72,
+      "display_name": "NewBarkLab_2F",
+      "role": "hgss",
+      "id": "MAP_NEW_BARK_LAB_2_F",
+      "layout": "LAYOUT_HGSS_NEW_BARK_LAB_2_F",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 12,
+          "y": 6,
+          "elevation": 0,
+          "dest_map": "MAP_NEW_BARK_TOWN",
+          "dest_warp_id": "7"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "NewBarkTown_Residence_2F",
+      "parent": "NewBarkTown",
+      "kind": "hgss",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 73,
+      "display_name": "NewBarkTown_Residence_2F",
+      "role": "hgss",
+      "id": "MAP_NEW_BARK_TOWN_RESIDENCE_2_F",
+      "layout": "LAYOUT_HGSS_NEW_BARK_TOWN_RESIDENCE_2_F",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 3,
+          "y": 4,
+          "elevation": 0,
+          "dest_map": "MAP_NEW_BARK_TOWN_RESIDENCE",
+          "dest_warp_id": "1"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "NewBarkTown_NeighborHouse",
+      "parent": "NewBarkTown",
+      "kind": "hgss",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 74,
+      "display_name": "NewBarkTown_NeighborHouse",
+      "role": "hgss",
+      "id": "MAP_NEW_BARK_TOWN_NEIGHBOR_HOUSE",
+      "layout": "LAYOUT_HGSS_NEW_BARK_TOWN_NEIGHBOR_HOUSE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 3,
+          "y": 10,
+          "elevation": 0,
+          "dest_map": "MAP_NEW_BARK_TOWN",
+          "dest_warp_id": "8"
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "elevation": 0,
+          "dest_map": "MAP_NEW_BARK_TOWN_NEIGHBOR_HOUSE_2_F",
+          "dest_warp_id": "0"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "NewBarkTown_NeighborHouse_2F",
+      "parent": "NewBarkTown",
+      "kind": "hgss",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 75,
+      "display_name": "NewBarkTown_NeighborHouse_2F",
+      "role": "hgss",
+      "id": "MAP_NEW_BARK_TOWN_NEIGHBOR_HOUSE_2_F",
+      "layout": "LAYOUT_HGSS_NEW_BARK_TOWN_NEIGHBOR_HOUSE_2_F",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 3,
+          "y": 4,
+          "elevation": 0,
+          "dest_map": "MAP_NEW_BARK_TOWN_NEIGHBOR_HOUSE",
+          "dest_warp_id": "1"
         }
       ],
       "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"

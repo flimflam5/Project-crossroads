@@ -4277,3 +4277,65 @@ const u16 gTilesetPalettes_CherrygroveCitySoutheastHouse[][16] = {
 };
 #endif
 // END CHERRYGROVE HOMES
+
+// BEGIN HGSS NEW BARK
+#if !IS_FRLG
+const u32 gTilesetTiles_HgssNewBarkTown[] = INCGFX_U32("data/tilesets/secondary/new_bark_town/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_HgssNewBarkTown[][16] = {
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/new_bark_town/palettes/15.pal", ".gbapal"),
+};
+const u32 gTilesetTiles_HgssNewBarkLab[] = INCGFX_U32("data/tilesets/primary/new_bark_lab/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_HgssNewBarkLab[][16] = {
+    INCGFX_U16("data/tilesets/primary/new_bark_lab/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_lab/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_lab/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_lab/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_lab/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_lab/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_lab/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_lab/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_lab/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_lab/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_lab/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_lab/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_lab/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_lab/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_lab/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_lab/palettes/15.pal", ".gbapal"),
+};
+const u32 gTilesetTiles_HgssNewBarkHome[] = INCGFX_U32("data/tilesets/primary/new_bark_home/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_HgssNewBarkHome[][16] = {
+    INCGFX_U16("data/tilesets/primary/new_bark_home/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_home/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_home/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_home/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_home/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_home/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_home/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_home/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_home/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_home/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_home/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_home/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_home/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_home/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_home/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/new_bark_home/palettes/15.pal", ".gbapal"),
+};
+#endif
+// END HGSS NEW BARK

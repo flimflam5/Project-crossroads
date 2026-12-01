@@ -21,7 +21,7 @@
     },
     {
       "map": "MAP_NEW_BARK_TOWN",
-      "offset": -7,
+      "offset": 0,
       "direction": "right"
     }
   ],

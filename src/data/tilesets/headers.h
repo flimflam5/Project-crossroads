@@ -1886,3 +1886,11 @@ const struct Tileset gTileset_CherrygroveCityGuideGentHouse = { .isCompressed = 
 const struct Tileset gTileset_CherrygroveCitySoutheastHouse = { .isCompressed = TRUE, .isSecondary = FALSE, .tiles = gTilesetTiles_CherrygroveCitySoutheastHouse, .palettes = gTilesetPalettes_CherrygroveCitySoutheastHouse, .metatiles = gMetatiles_CherrygroveCitySoutheastHouse, .metatileAttributes = gMetatileAttributes_CherrygroveCitySoutheastHouse, .callback = NULL };
 #endif
 // END CHERRYGROVE HOMES
+
+// BEGIN HGSS NEW BARK
+#if !IS_FRLG
+const struct Tileset gTileset_HgssNewBarkTown = { .isCompressed = TRUE, .isSecondary = TRUE, .tiles = gTilesetTiles_HgssNewBarkTown, .palettes = gTilesetPalettes_HgssNewBarkTown, .metatiles = gMetatiles_HgssNewBarkTown, .metatileAttributes = gMetatileAttributes_HgssNewBarkTown, .callback = NULL };
+const struct Tileset gTileset_HgssNewBarkLab = { .isCompressed = TRUE, .isSecondary = FALSE, .tiles = gTilesetTiles_HgssNewBarkLab, .palettes = gTilesetPalettes_HgssNewBarkLab, .metatiles = gMetatiles_HgssNewBarkLab, .metatileAttributes = gMetatileAttributes_HgssNewBarkLab, .callback = NULL };
+const struct Tileset gTileset_HgssNewBarkHome = { .isCompressed = TRUE, .isSecondary = FALSE, .tiles = gTilesetTiles_HgssNewBarkHome, .palettes = gTilesetPalettes_HgssNewBarkHome, .metatiles = gMetatiles_HgssNewBarkHome, .metatileAttributes = gMetatileAttributes_HgssNewBarkHome, .callback = NULL };
+#endif
+// END HGSS NEW BARK

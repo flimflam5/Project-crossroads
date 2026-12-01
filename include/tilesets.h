@@ -234,4 +234,11 @@ extern const struct Tileset gTileset_CherrygroveCityGuideGentHouse;
 extern const struct Tileset gTileset_CherrygroveCitySoutheastHouse;
 #endif
 // END CHERRYGROVE HOMES
+// BEGIN HGSS NEW BARK
+#if !IS_FRLG
+extern const struct Tileset gTileset_HgssNewBarkTown;
+extern const struct Tileset gTileset_HgssNewBarkLab;
+extern const struct Tileset gTileset_HgssNewBarkHome;
+#endif
+// END HGSS NEW BARK
 #endif //GUARD_tilesets_H

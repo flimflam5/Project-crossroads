@@ -687,3 +687,14 @@ const u16 gMetatiles_CherrygroveCitySoutheastHouse[] = INCBIN_U16("data/tilesets
 const u16 gMetatileAttributes_CherrygroveCitySoutheastHouse[] = INCBIN_U16("data/tilesets/primary/cherrygrove_southeast_house/metatile_attributes.bin");
 #endif
 // END CHERRYGROVE HOMES
+
+// BEGIN HGSS NEW BARK
+#if !IS_FRLG
+const u16 gMetatiles_HgssNewBarkTown[] = INCBIN_U16("data/tilesets/secondary/new_bark_town/metatiles.bin");
+const u16 gMetatileAttributes_HgssNewBarkTown[] = INCBIN_U16("data/tilesets/secondary/new_bark_town/metatile_attributes.bin");
+const u16 gMetatiles_HgssNewBarkLab[] = INCBIN_U16("data/tilesets/primary/new_bark_lab/metatiles.bin");
+const u16 gMetatileAttributes_HgssNewBarkLab[] = INCBIN_U16("data/tilesets/primary/new_bark_lab/metatile_attributes.bin");
+const u16 gMetatiles_HgssNewBarkHome[] = INCBIN_U16("data/tilesets/primary/new_bark_home/metatiles.bin");
+const u16 gMetatileAttributes_HgssNewBarkHome[] = INCBIN_U16("data/tilesets/primary/new_bark_home/metatile_attributes.bin");
+#endif
+// END HGSS NEW BARK

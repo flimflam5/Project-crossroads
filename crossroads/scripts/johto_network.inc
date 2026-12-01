@@ -1744,6 +1744,36 @@ HgssCherrygrove_Shopper::
 HgssCherrygrove_Shopper_Text:
     .string "I like to check the shelves\nbefore a trip.$"
 
+Route37_RedApricorn::
+    msgbox Route37_RedApricorn_Text, MSGBOX_NPC
+    end
+Route37_RedApricorn_Text:
+    .string "A Red Apricorn tree grows here.$"
+
+Route37_BlueApricorn::
+    msgbox Route37_BlueApricorn_Text, MSGBOX_NPC
+    end
+Route37_BlueApricorn_Text:
+    .string "A Blue Apricorn tree grows\nhere.$"
+
+Route37_BlackApricorn::
+    msgbox Route37_BlackApricorn_Text, MSGBOX_NPC
+    end
+Route37_BlackApricorn_Text:
+    .string "A Black Apricorn tree grows\nhere.$"
+
+Route37_SignNorth::
+    msgbox Route37_SignNorth_Text, MSGBOX_SIGN
+    end
+Route37_SignNorth_Text:
+    .string "ROUTE 37 - North to ECRUTEAK\nCITY.$"
+
+Route37_SignDig::
+    msgbox Route37_SignDig_Text, MSGBOX_SIGN
+    end
+Route37_SignDig_Text:
+    .string "TRAINER TIPS: Use DIG in a cave\nto return to its entrance.$"
+
 Johto_GoldenrodCity_CenterOnTransition::
     setrespawn HEAL_LOCATION_GOLDENROD_CITY
     end

@@ -11435,6 +11435,105 @@
       "border_filepath": "data/layouts/HgssCherrygrove/border.bin",
       "blockdata_filepath": "data/layouts/HgssCherrygrove/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HGSS_NEW_BARK_TOWN",
+      "name": "HgssNewBarkTown_Layout",
+      "width": 48,
+      "height": 44,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_HgssNewBarkTown",
+      "border_filepath": "data/layouts/HgssNewBarkTown/border.bin",
+      "blockdata_filepath": "data/layouts/HgssNewBarkTown/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HGSS_NEW_BARK_LAB",
+      "name": "HgssNewBarkLab_Layout",
+      "width": 14,
+      "height": 16,
+      "primary_tileset": "gTileset_HgssNewBarkLab",
+      "secondary_tileset": "gTileset_WesternInteriors",
+      "border_filepath": "data/layouts/HgssNewBarkLab/border.bin",
+      "blockdata_filepath": "data/layouts/HgssNewBarkLab/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HGSS_NEW_BARK_LAB_2_F",
+      "name": "HgssNewBarkLab_2F_Layout",
+      "width": 14,
+      "height": 14,
+      "primary_tileset": "gTileset_HgssNewBarkLab",
+      "secondary_tileset": "gTileset_WesternInteriors",
+      "border_filepath": "data/layouts/HgssNewBarkLab_2F/border.bin",
+      "blockdata_filepath": "data/layouts/HgssNewBarkLab_2F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HGSS_NEW_BARK_TOWN_WORKSHOP",
+      "name": "HgssNewBarkTown_Workshop_Layout",
+      "width": 11,
+      "height": 10,
+      "primary_tileset": "gTileset_HgssNewBarkLab",
+      "secondary_tileset": "gTileset_WesternInteriors",
+      "border_filepath": "data/layouts/HgssNewBarkTown_Workshop/border.bin",
+      "blockdata_filepath": "data/layouts/HgssNewBarkTown_Workshop/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HGSS_NEW_BARK_TOWN_RESIDENCE",
+      "name": "HgssNewBarkTown_Residence_Layout",
+      "width": 13,
+      "height": 12,
+      "primary_tileset": "gTileset_HgssNewBarkHome",
+      "secondary_tileset": "gTileset_WesternInteriors",
+      "border_filepath": "data/layouts/HgssNewBarkTown_Residence/border.bin",
+      "blockdata_filepath": "data/layouts/HgssNewBarkTown_Residence/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HGSS_NEW_BARK_TOWN_RESIDENCE_2_F",
+      "name": "HgssNewBarkTown_Residence_2F_Layout",
+      "width": 12,
+      "height": 12,
+      "primary_tileset": "gTileset_HgssNewBarkHome",
+      "secondary_tileset": "gTileset_WesternInteriors",
+      "border_filepath": "data/layouts/HgssNewBarkTown_Residence_2F/border.bin",
+      "blockdata_filepath": "data/layouts/HgssNewBarkTown_Residence_2F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HGSS_NEW_BARK_TOWN_NEIGHBOR_HOUSE",
+      "name": "HgssNewBarkTown_NeighborHouse_Layout",
+      "width": 13,
+      "height": 12,
+      "primary_tileset": "gTileset_HgssNewBarkHome",
+      "secondary_tileset": "gTileset_WesternInteriors",
+      "border_filepath": "data/layouts/HgssNewBarkTown_NeighborHouse/border.bin",
+      "blockdata_filepath": "data/layouts/HgssNewBarkTown_NeighborHouse/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HGSS_NEW_BARK_TOWN_NEIGHBOR_HOUSE_2_F",
+      "name": "HgssNewBarkTown_NeighborHouse_2F_Layout",
+      "width": 12,
+      "height": 12,
+      "primary_tileset": "gTileset_HgssNewBarkHome",
+      "secondary_tileset": "gTileset_WesternInteriors",
+      "border_filepath": "data/layouts/HgssNewBarkTown_NeighborHouse_2F/border.bin",
+      "blockdata_filepath": "data/layouts/HgssNewBarkTown_NeighborHouse_2F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HGSS_JOHTO_ROUTE37",
+      "name": "HgssJohtoRoute37_Layout",
+      "width": 39,
+      "height": 39,
+      "primary_tileset": "gTileset_HgssEcruteakBuffer",
+      "secondary_tileset": "gTileset_HnsRoutes30And31",
+      "border_filepath": "data/layouts/HgssJohtoRoute37/border.bin",
+      "blockdata_filepath": "data/layouts/HgssJohtoRoute37/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

@@ -2127,3 +2127,11 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/CherrygroveCity_SoutheastHouse/scripts.inc"
 
 	.include "data/maps/CherrygroveCity_PokemonCenter_B1F/scripts.inc"
+
+	.include "data/maps/NewBarkLab_2F/scripts.inc"
+
+	.include "data/maps/NewBarkTown_Residence_2F/scripts.inc"
+
+	.include "data/maps/NewBarkTown_NeighborHouse/scripts.inc"
+
+	.include "data/maps/NewBarkTown_NeighborHouse_2F/scripts.inc"
