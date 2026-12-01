@@ -15,6 +15,11 @@ from pathlib import Path
 R = Path(__file__).resolve().parents[2]
 source = (R / 'src/crossroads_continue.c').read_text()
 source = re.sub(r'^#include .*\n', '', source, flags=re.M)
+# The shared Continue routine checks the eight private New Bark layouts. Use
+# the same engine predicate when running the historical Union/Crossroads matrix.
+town_source = (R / 'src/crossroads_new_bark_continue.c').read_text()
+town_predicate = re.search(r'bool32 Crossroads_IsNewBarkLayout\(u16 layout\)\n\{.*?^\}', town_source, re.M | re.S).group()
+source = town_predicate + '\n' + source
 
 def embedded(match):
     data = (R / match.group(1)).read_bytes()
@@ -37,6 +42,7 @@ required_layouts = ['LAYOUT_CHERRYGROVE_CITY','LAYOUT_HGSS_CHERRYGROVE','LAYOUT_
                     'LAYOUT_RUINS_OF_ALPH_UNDERGROUND_HALL','LAYOUT_HGSS_RUINS_HALL_EXPANDED','LAYOUT_RUINS_OF_ALPH_HALL_ENTRANCE']
 required_maps += ['MAP_JOHTO_ROUTE37']
 required_layouts += ['LAYOUT_JOHTO_ROUTE37','LAYOUT_HGSS_JOHTO_ROUTE37']
+required_layouts.extend(re.findall(r'case (LAYOUT_\w+):', town_predicate))
 defines = ''.join(f'#define {n} {map_ids[n]}\n' for n in required_maps)
 defines += ''.join(f'#define {n} {layout_ids[n]}\n' for n in required_layouts)
 prelude = r'''
