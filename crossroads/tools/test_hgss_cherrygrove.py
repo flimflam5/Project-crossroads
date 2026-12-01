@@ -97,6 +97,12 @@ def main():
         s = area(CITY + "_" + local)
         assert s["layout"] == area("EcruteakCity_" + local)["layout"]
         assert s["region_map_section"] == "MAPSEC_CHERRYGROVE_CITY"
+        layout=next(l for l in read("data/layouts/layouts.json")["layouts"] if l["id"]==s["layout"])
+        data=(ROOT/layout["blockdata_filepath"]).read_bytes()
+        for obj in s["object_events"]:
+            offset=2*(obj["y"]*layout["width"]+obj["x"])
+            assert not struct.unpack_from("<H",data,offset)[0]&0xc00,(s["name"],obj["x"],obj["y"],"NPC on furniture")
+
     c = area(CITY + "_PokemonCenter_1F")
     b = area(CITY + "_PokemonCenter_B1F")
     assert (

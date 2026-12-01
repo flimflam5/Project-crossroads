@@ -455,7 +455,9 @@ def install_services(maps, sizes, tiles, write, say):
             actors.append(copy.deepcopy(source["object_events"][2]))
             boy = dict(
                 actors[1],
-                x=7,
+                # The projected GBA display extends one cell beyond the DS
+                # model, so place its browsing customer in the neighboring aisle.
+                x=6,
                 y=9,
                 graphics_id="OBJ_EVENT_GFX_LITTLE_BOY",
                 script="HgssCherrygrove_Shopper",
