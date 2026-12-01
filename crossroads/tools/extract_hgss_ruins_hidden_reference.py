@@ -30,12 +30,14 @@ SHAS=dict(zip(FILES,[
  'ce21f30b470c264cdeed9e422b28c1fef71e535e','0dcfbf4bc8f50b5be6c8753d80569204644f3594',
  '5abc9b9653664cd483a76646f44ec24e3c874748']))
 FILES.update({
+ 'matrix_entry':'files/fielddata/mapmatrix/map_matrix/map_matrix_0181_D24R0211.bin',
  'matrix_hall':'files/fielddata/mapmatrix/map_matrix/map_matrix_0037_D24R0205.bin',
  'event_hall':'files/fielddata/eventdata/zone_event/286_D24R0205.json',
  'event_hall_entry':'files/fielddata/eventdata/zone_event/294_D24R0211.json',
  'script_sw_first':'files/fielddata/script/scr_seq/scr_seq_0043_D24R0206.s',
  'script_nw_first':'files/fielddata/script/scr_seq/scr_seq_0045_D24R0208.s'})
-SHAS.update({'matrix_hall':'864f1321126e3de049b769b9239114bc217920d0',
+SHAS.update({'matrix_entry':'3de86be2a7a2c8201dc640fcc230ab82bac7d828',
+ 'matrix_hall':'864f1321126e3de049b769b9239114bc217920d0',
  'event_hall':'0533fde38c55857f57d59556204b1ef02731f2a1',
  'event_hall_entry':'ed0130f303b44882295ac8de1b2e9b310e72eb83',
  'script_sw_first':'c93945c7a60722a967db9608c59ca416414eb119',
@@ -62,7 +64,7 @@ def build(archive,reference_dir=None):
   matrix=sources[name];assert matrix[:4]==bytes([1,1,0,0]);model=struct.unpack_from('<H',matrix,5+matrix[4])[0]
   start,end=struct.unpack_from('<II',data,28+model*8);record=data[base+start:base+end]
   perm_bytes,prop_bytes,_,_=struct.unpack_from('<4I',record);magic,extra=struct.unpack_from('<2H',record,16)
-  assert perm_bytes==2048 and prop_bytes==0 and magic==0x1234
+  assert perm_bytes==2048 and prop_bytes==(96 if name=='matrix_entry' else 0) and magic==0x1234
   return dict(model=model,permissions=list(struct.unpack_from('<1024H',record,20+extra)))
  def hall():
   matrix=sources['matrix_hall'];assert matrix[:4]==bytes([1,2,0,0])
@@ -76,7 +78,12 @@ def build(archive,reference_dir=None):
   e=json.loads(sources['event_hall']);entry=json.loads(sources['event_hall_entry'])
   assert [(w['x'],w['z'],w['anchor']) for w in e['warps']]==[(18,24,1),(18,23,1)]
   assert [(w['x'],w['z'],w['anchor']) for w in entry['warps'][:2]]==[(6,13,8),(6,7,0)]
-  return dict(matrix_dimensions=[1,2],models=list(models),permissions=chunks,
+  assert all(b['type']==0 and b['dir']==4 and b['scriptId']=='_EV_scr_seq_D24R0205_002 + 1' for b in e['bgs'])
+  ordinary_entry_replicas=[b for b in entry['bgs'] if b['x']<13 and b['z']<15]
+  assert len(ordinary_entry_replicas)==8
+  assert all(b['type']==0 and b['dir']==4 and b['scriptId']=='_EV_scr_seq_D24R0211_000 + 1' for b in ordinary_entry_replicas)
+  return dict(entrance_terrain=terrain('matrix_entry'),entrance_replicas=[[b['x'],b['z']] for b in ordinary_entry_replicas],
+      matrix_dimensions=[1,2],models=list(models),permissions=chunks,
       exits=[[w['x'],w['z'],w['anchor']] for w in e['warps']],
       entrance_exits=[[w['x'],w['z'],w['header'],w['anchor']] for w in entry['warps'][:2]],
       background_positions=[[o['x'],o['z']] for o in e['bgs']],
