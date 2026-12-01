@@ -7988,6 +7988,54 @@
         }
       ],
       "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "JohtoRoute30_ApricornHouse",
+      "parent": "JohtoRoute30",
+      "kind": "hgss",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 64,
+      "display_name": "JohtoRoute30_ApricornHouse",
+      "role": "hgss",
+      "id": "MAP_JOHTO_ROUTE30_APRICORN_HOUSE",
+      "layout": "LAYOUT_JOHTO_ROUTE30_APRICORN_HOUSE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 4,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE30",
+          "dest_warp_id": "0"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "JohtoRoute30_MrPokemonHouse",
+      "parent": "JohtoRoute30",
+      "kind": "hgss",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 65,
+      "display_name": "JohtoRoute30_MrPokemonHouse",
+      "role": "hgss",
+      "id": "MAP_JOHTO_ROUTE30_MR_POKEMON_HOUSE",
+      "layout": "LAYOUT_JOHTO_ROUTE30_MR_POKEMON_HOUSE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 4,
+          "y": 9,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE30",
+          "dest_warp_id": "1"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
     }
   ],
   "border_topology": [

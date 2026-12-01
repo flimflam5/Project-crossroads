@@ -11314,6 +11314,28 @@
       "border_filepath": "data/layouts/HgssJohtoRoute32/border.bin",
       "blockdata_filepath": "data/layouts/HgssJohtoRoute32/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_JOHTO_ROUTE30_APRICORN_HOUSE",
+      "name": "JohtoRoute30_ApricornHouse_Layout",
+      "width": 11,
+      "height": 10,
+      "primary_tileset": "gTileset_JohtoRoute30ApricornHouse",
+      "secondary_tileset": "gTileset_WesternInteriors",
+      "border_filepath": "data/layouts/JohtoRoute30_ApricornHouse/border.bin",
+      "blockdata_filepath": "data/layouts/JohtoRoute30_ApricornHouse/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_JOHTO_ROUTE30_MR_POKEMON_HOUSE",
+      "name": "JohtoRoute30_MrPokemonHouse_Layout",
+      "width": 14,
+      "height": 11,
+      "primary_tileset": "gTileset_JohtoRoute30MrPokemonHouse",
+      "secondary_tileset": "gTileset_WesternInteriors",
+      "border_filepath": "data/layouts/JohtoRoute30_MrPokemonHouse/border.bin",
+      "blockdata_filepath": "data/layouts/JohtoRoute30_MrPokemonHouse/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

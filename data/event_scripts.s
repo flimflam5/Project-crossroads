@@ -2111,3 +2111,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/JohtoRoute32_PokemonCenter_B1F/scripts.inc"
 
 	.include "data/maps/JohtoRoute32_AlphGate/scripts.inc"
+
+	.include "data/maps/JohtoRoute30_ApricornHouse/scripts.inc"
+
+	.include "data/maps/JohtoRoute30_MrPokemonHouse/scripts.inc"
