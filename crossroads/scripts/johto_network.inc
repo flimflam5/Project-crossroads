@@ -1678,6 +1678,30 @@ HgssRoute30_HouseSign::
 HgssRoute30_HouseSign_Text:
     .string "Mr. Pokémon's house$"
 
+HgssRoute29_Rail::
+    msgbox HgssRoute29_Rail_Text, MSGBOX_NPC
+    end
+HgssRoute29_Rail_Text:
+    .string "When I head west, I jump down\nthe ledges.$"
+
+HgssRoute29_Gate::
+    msgbox HgssRoute29_Gate_Text, MSGBOX_NPC
+    end
+HgssRoute29_Gate_Text:
+    .string "This gate leads to ROUTE 46.$"
+
+HgssRoute29_Grass::
+    msgbox HgssRoute29_Grass_Text, MSGBOX_NPC
+    end
+HgssRoute29_Grass_Text:
+    .string "The tall grass is thicker on\nthis side of the trail.$"
+
+HgssRoute29_Apricorn::
+    msgbox HgssRoute29_Apricorn_Text, MSGBOX_NPC
+    end
+HgssRoute29_Apricorn_Text:
+    .string "A Green Apricorn tree grows\nhere.$"
+
 HgssRoute29_EastSign::
     msgbox HgssRoute29_EastSign_Text, MSGBOX_SIGN
     end
