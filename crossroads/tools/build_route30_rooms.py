@@ -28,10 +28,10 @@ def append_rooms(plans):
                               cluster="west", status="runtime-review-pending"))
 
 
-def projected_art(apricorn, donor, width, height):
+def projected_art(apricorn, donor, width, height, *, donor_width=None, floor=None, table_left=3):
     """Position whole pieces of GBA furniture at their HGSS floor coordinates."""
-    donor_width = 11 if apricorn else 13
-    floor = 169 if apricorn else 129
+    donor_width = donor_width or (11 if apricorn else 13)
+    floor = floor if floor is not None else (169 if apricorn else 129)
     tiles = [floor] * (width * height)
 
     def copy_box(sx, sy, columns, rows, dx, dy):
@@ -43,7 +43,7 @@ def projected_art(apricorn, donor, width, height):
     if apricorn:
         # Rear wall, kitchen, window and cabinet; chairs flank table at (6..7,5..6).
         copy_box(0, 0, 11, 3, 0, 1)
-        copy_box(3, 3, 6, 4, 4, 4)
+        copy_box(table_left, 3, 6, 4, 4, 4)
         copy_box(3, 8, 3, 2, 3, 8)
     else:
         # Extend the laboratory's rear wall and shelves to its HGSS width.
@@ -79,6 +79,37 @@ def register_tilesets(write, symbols, marker='ROUTE 30 HOUSES'):
         write(file, upsert((ROOT / file).read_text(), begin, end, value, externs=kind == 'externs'))
 
 
+def pack_room_tiles(write, name, donor, source, dw, dh, dwdata, folder, exit_id):
+    old_ids = sorted({word & 1023 for word in dwdata})
+    with TemporaryDirectory(prefix='route30-house-') as td:
+        packed = Path(td)
+        group = dict(source=donor, primary='johto_building_hns', secondary='house_lab_hns',
+                     width=dw, height=dh, crops={name:(0, 0, dw, dh)})
+        report = convert(group, packed, source=source, primary_root=PRIMARY,
+                         secondary_root=SOURCE/"data/tilesets/secondary")
+        write(folder + '/tiles.png', (packed/'tiles.png').read_bytes())
+        # Black outside the room belongs on the covered layer, with tile 0
+        # guaranteed transparent in the donor. An explicit blank avoids
+        # treating the first packed metatile (which may be furniture) as void.
+        graphics = bytearray((packed/'metatiles.bin').read_bytes())
+        sheet = Image.open(packed/'tiles.png')
+        blank = next(i for i in range(sheet.width * sheet.height // 64)
+                     if sheet.crop((i%16*8,i//16*8,i%16*8+8,i//16*8+8)).getextrema()==(0,0))
+        graphics.extend(pack([blank]*8))
+        # Preserve geometry in map words. Furniture flavor behaviors from
+        # the donor engine include movement overrides that do not apply.
+        attrs = [0x1000 | (0x65 if old==exit_id else 0) for old in old_ids]
+        void = len(attrs)
+        attrs.append(0x1000)
+        write(folder+'/metatiles.bin', bytes(graphics))
+        write(folder+'/metatile_attributes.bin',pack(attrs))
+        for i in range(16):
+            bank = i if i<len(report['palette_banks']) else 0
+            write(folder+f'/palettes/{i:02}.pal',(packed/f'palettes/{bank:02}.pal').read_bytes())
+
+    return old_ids, attrs, void
+
+
 def stage(write):
     refs = json.loads((ROOT / 'crossroads/hgss/canonical_events/route30-rooms-geometry.json').read_text())
     sources = json.loads((SOURCE / 'source-sha256.json').read_text())
@@ -92,36 +123,11 @@ def stage(write):
         mid = 'MAP_JOHTO_ROUTE30_' + suffix
         lid = 'LAYOUT_JOHTO_ROUTE30_' + suffix
         dwdata = words(SOURCE / 'data/layouts' / donor / 'map.bin')
-        old_ids = sorted({word & 1023 for word in dwdata})
-        with TemporaryDirectory(prefix='route30-house-') as td:
-            packed = Path(td)
-            group = dict(source=donor, primary='johto_building_hns', secondary='house_lab_hns',
-                         width=dw, height=dh, crops={name:(0, 0, dw, dh)})
-            report = convert(group, packed, source=SOURCE, primary_root=PRIMARY)
-            folder = 'data/tilesets/primary/route30_' + suffix.lower()
-            sym = name.replace('_','')
-            symbols.append((sym, folder))
-            write(folder + '/tiles.png', (packed/'tiles.png').read_bytes())
-            # Black outside the room belongs on the covered layer, with tile 0
-            # guaranteed transparent in the donor. An explicit blank avoids
-            # treating the first packed metatile (which may be furniture) as void.
-            graphics = bytearray((packed/'metatiles.bin').read_bytes())
-            sheet = Image.open(packed/'tiles.png')
-            blank = next(i for i in range(sheet.width * sheet.height // 64)
-                         if sheet.crop((i%16*8,i//16*8,i%16*8+8,i//16*8+8)).getextrema()==(0,0))
-            graphics.extend(pack([blank]*8))
-            exit_id = 231 if first else 137
-            # Preserve geometry in map words. Furniture flavor behaviors from
-            # the donor engine include movement overrides that do not apply.
-            attrs = [0x1000 | (0x65 if old==exit_id else 0) for old in old_ids]
-            void = len(attrs)
-            attrs.append(0x1000)
-            write(folder+'/metatiles.bin', bytes(graphics))
-            write(folder+'/metatile_attributes.bin',pack(attrs))
-            for i in range(16):
-                bank = i if i<len(report['palette_banks']) else 0
-                write(folder+f'/palettes/{i:02}.pal',(packed/f'palettes/{bank:02}.pal').read_bytes())
-
+        folder = 'data/tilesets/primary/route30_' + suffix.lower()
+        sym = name.replace('_','')
+        symbols.append((sym, folder))
+        old_ids, attrs, void = pack_room_tiles(write, name, donor, SOURCE, dw, dh, dwdata,
+                                               folder, 231 if first else 137)
         proj = project(header, facts=refs)
         width, height = (11,10) if first else (14,11)
         floors = proj['walkable']

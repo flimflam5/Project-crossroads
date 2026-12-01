@@ -63,3 +63,5 @@ data/tilesets/secondary/hns_routes30_31/palettes/*.pal -text -whitespace
 data/tilesets/primary/alph_research_lab/palettes/*.pal -text
 
 data/tilesets/primary/alph_research_lab/palettes/*.pal -text
+
+data/tilesets/primary/cherrygrove_*house/palettes/*.pal -text
