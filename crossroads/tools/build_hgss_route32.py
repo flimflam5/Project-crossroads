@@ -94,16 +94,47 @@ def terrain(p, directory):
     def fishing_pier(x, y):
         return x >= 13 and 72 <= y <= 104 and at(x, y) in (1536, 3328)
 
+    # Donor pool boulders straddle four donor cells. The rocky HGSS shore
+    # often has single isolated permission cells. Bring the four inner 8px
+    # boulder quadrants together over one water metatile so each solid rock
+    # is recognizable even at a single-cell bend.
+    rock = next(spare)
+    meta[rock * 8 : rock * 8 + 4] = meta[mapping[299] * 8 : mapping[299] * 8 + 4]
+    meta[rock * 8 + 4 : rock * 8 + 8] = [
+        meta[mapping[mid] * 8 + 4 + q]
+        for mid, q in ((272, 3), (273, 2), (280, 1), (281, 0))
+    ]
+    attr[rock] = 0x1000
+
     def project(x, y):
         v = at(x, y)
         if v == TALL_TREE:
-            # Forest crowns and trunks form recognizable 2-column stands.
-            end = at(x, y + 1) != TALL_TREE
-            if end:
-                return BLOCKED | mapping[34 + (x % 2)]
-            if at(x, y - 1) != TALL_TREE:
-                return BLOCKED | mapping[14 + (x % 2)]
-            return BLOCKED | mapping[(20 if y % 2 == 0 else 28) + x % 2]
+            # DS forest permissions have odd contour widths. Form two-column
+            # trunks wherever both cells exist. Use a whole shrub at the edges
+            # instead of leaving a severed half of a pine against open grass.
+            left = x - x % 2
+
+            def pair(row):
+                return at(left, row) == TALL_TREE and at(left + 1, row) == TALL_TREE
+
+            if not pair(y):
+                return BLOCKED | mapping[5]
+            top = bottom = y
+            while pair(top - 1):
+                top -= 1
+            while pair(bottom + 1):
+                bottom += 1
+            if bottom - top < 2:
+                return BLOCKED | mapping[5]
+            if y == top:
+                mid = 14
+            elif y == bottom:
+                mid = 34
+            elif (y - top) % 2:
+                mid = 26
+            else:
+                mid = 20
+            return BLOCKED | mapping[mid + x % 2]
         if v == CLIFF or ((x, y) not in public and v != SEA):
             # The rocks punctuating the fishing pool emerge through the water.
             # Distinguish them from the long, dry western cliff bank.
@@ -114,12 +145,7 @@ def terrain(p, directory):
                     if at(ax, ay) == SEA
                 ]
                 if sea_neighbors:
-                    right_half = at(x - 1, y) == CLIFF
-                    lower_half = at(x, y - 1) == CLIFF
-                    return (
-                        BLOCKED
-                        | mapping[(272, 273, 280, 281)[right_half + 2 * lower_half]]
-                    )
+                    return BLOCKED | rock
             face = lambda ax, ay: at(ax, ay) not in (CLIFF, TALL_TREE)
             if face(x, y + 1):
                 mid = 121
@@ -198,7 +224,11 @@ def terrain(p, directory):
 
     # The original H&S gate stands partly outside our matrix. Its right-hand
     # portal faces west from the road at both HGSS gate coordinates.
-    stamp(0, 3, 7, 0, 7, 4)
+    # The seven-by-six solid rectangle in the DS permissions is the
+    # gatehouse itself. Extend the donor roof and facade across all of it.
+    # Treating its unused rows as generic cliff puts the building on rock.
+    for y, donor_y in enumerate((0, 0, 1, 1, 1, 2, 3), start=2):
+        stamp(0, y, 7, donor_y, 6, 1)
     for x, y in GATE_RETURN:
         put(x, y, DRY | variant(316, 0x63, 1))
     stamp(18, 127, 23, 81, 5, 4)
