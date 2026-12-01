@@ -399,10 +399,12 @@
     {
       "id": "HEAL_LOCATION_CHERRYGROVE_CITY",
       "map": "MAP_CHERRYGROVE_CITY",
-      "x": 33,
-      "y": 10,
+      "x": 52,
+      "y": 8,
       "respawn_map": "MAP_CHERRYGROVE_CITY_POKEMON_CENTER_1_F",
-      "respawn_npc": "LOCALID_JOHTO_NURSE_CHERRYGROVE_CITY"
+      "respawn_npc": "LOCALID_JOHTO_NURSE_CHERRYGROVE_CITY",
+      "respawn_x": 8,
+      "respawn_y": 13
     },
     {
       "id": "HEAL_LOCATION_NEW_BARK_TOWN",

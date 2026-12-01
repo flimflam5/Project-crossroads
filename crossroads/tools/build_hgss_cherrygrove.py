@@ -6,7 +6,8 @@ import struct
 from collections import deque
 from pathlib import Path
 
-from build_hgss_route30 import APRICORN, MR_POKEMON, DIRECTIONS
+from build_hgss_route30 import MR_POKEMON, DIRECTIONS
+from build_hgss_route31_assets import MIRRORED_HOUSE as APRICORN
 from build_hgss_route31_assets import project_cell
 
 ROOT = Path(__file__).resolve().parents[2]

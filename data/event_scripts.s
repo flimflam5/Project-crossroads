@@ -2119,3 +2119,11 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/RuinsOfAlph_ResearchCenter/scripts.inc"
 
 	.include "data/maps/JohtoRoute29_Route46Gate/scripts.inc"
+
+	.include "data/maps/CherrygroveCity_SouthwestHouse/scripts.inc"
+
+	.include "data/maps/CherrygroveCity_GuideGentHouse/scripts.inc"
+
+	.include "data/maps/CherrygroveCity_SoutheastHouse/scripts.inc"
+
+	.include "data/maps/CherrygroveCity_PokemonCenter_B1F/scripts.inc"

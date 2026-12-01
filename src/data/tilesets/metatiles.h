@@ -676,3 +676,14 @@ const u16 gMetatiles_JohtoRoute29Gate[] = INCBIN_U16("data/tilesets/primary/joht
 const u16 gMetatileAttributes_JohtoRoute29Gate[] = INCBIN_U16("data/tilesets/primary/johto_route29_gate/metatile_attributes.bin");
 #endif
 // END JOHTO ROUTE 29 GATE
+
+// BEGIN CHERRYGROVE HOMES
+#if !IS_FRLG
+const u16 gMetatiles_CherrygroveCitySouthwestHouse[] = INCBIN_U16("data/tilesets/primary/cherrygrove_southwest_house/metatiles.bin");
+const u16 gMetatileAttributes_CherrygroveCitySouthwestHouse[] = INCBIN_U16("data/tilesets/primary/cherrygrove_southwest_house/metatile_attributes.bin");
+const u16 gMetatiles_CherrygroveCityGuideGentHouse[] = INCBIN_U16("data/tilesets/primary/cherrygrove_guide_gent_house/metatiles.bin");
+const u16 gMetatileAttributes_CherrygroveCityGuideGentHouse[] = INCBIN_U16("data/tilesets/primary/cherrygrove_guide_gent_house/metatile_attributes.bin");
+const u16 gMetatiles_CherrygroveCitySoutheastHouse[] = INCBIN_U16("data/tilesets/primary/cherrygrove_southeast_house/metatiles.bin");
+const u16 gMetatileAttributes_CherrygroveCitySoutheastHouse[] = INCBIN_U16("data/tilesets/primary/cherrygrove_southeast_house/metatile_attributes.bin");
+#endif
+// END CHERRYGROVE HOMES

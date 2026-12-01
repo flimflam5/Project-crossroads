@@ -4215,3 +4215,65 @@ const u16 gTilesetPalettes_JohtoRoute29Gate[][16] = {
 };
 #endif
 // END JOHTO ROUTE 29 GATE
+
+// BEGIN CHERRYGROVE HOMES
+#if !IS_FRLG
+const u32 gTilesetTiles_CherrygroveCitySouthwestHouse[] = INCGFX_U32("data/tilesets/primary/cherrygrove_southwest_house/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_CherrygroveCitySouthwestHouse[][16] = {
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southwest_house/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southwest_house/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southwest_house/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southwest_house/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southwest_house/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southwest_house/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southwest_house/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southwest_house/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southwest_house/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southwest_house/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southwest_house/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southwest_house/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southwest_house/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southwest_house/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southwest_house/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southwest_house/palettes/15.pal", ".gbapal"),
+};
+const u32 gTilesetTiles_CherrygroveCityGuideGentHouse[] = INCGFX_U32("data/tilesets/primary/cherrygrove_guide_gent_house/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_CherrygroveCityGuideGentHouse[][16] = {
+    INCGFX_U16("data/tilesets/primary/cherrygrove_guide_gent_house/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_guide_gent_house/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_guide_gent_house/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_guide_gent_house/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_guide_gent_house/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_guide_gent_house/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_guide_gent_house/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_guide_gent_house/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_guide_gent_house/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_guide_gent_house/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_guide_gent_house/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_guide_gent_house/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_guide_gent_house/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_guide_gent_house/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_guide_gent_house/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_guide_gent_house/palettes/15.pal", ".gbapal"),
+};
+const u32 gTilesetTiles_CherrygroveCitySoutheastHouse[] = INCGFX_U32("data/tilesets/primary/cherrygrove_southeast_house/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_CherrygroveCitySoutheastHouse[][16] = {
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southeast_house/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southeast_house/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southeast_house/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southeast_house/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southeast_house/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southeast_house/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southeast_house/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southeast_house/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southeast_house/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southeast_house/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southeast_house/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southeast_house/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southeast_house/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southeast_house/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southeast_house/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cherrygrove_southeast_house/palettes/15.pal", ".gbapal"),
+};
+#endif
+// END CHERRYGROVE HOMES

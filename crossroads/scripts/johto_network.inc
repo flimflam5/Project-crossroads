@@ -1684,6 +1684,42 @@ HgssRoute29_EastSign::
 HgssRoute29_EastSign_Text:
     .string "ROUTE 29. NEW BARK TOWN lies to\nthe east.$"
 
+HgssCherrygrove_Islander::
+    msgbox HgssCherrygrove_Islander_Text, MSGBOX_NPC
+    end
+HgssCherrygrove_Islander_Text:
+    .string "The sand is warm. I can see the\nold guide's house from here.$"
+
+HgssCherrygrove_GuideSign::
+    msgbox HgssCherrygrove_GuideSign_Text, MSGBOX_SIGN
+    end
+HgssCherrygrove_GuideSign_Text:
+    .string "Guide Gent's house.$"
+
+HgssCherrygrove_Waiting::
+    msgbox HgssCherrygrove_Waiting_Text, MSGBOX_NPC
+    end
+HgssCherrygrove_Waiting_Text:
+    .string "The sea breeze reaches right\ninto town.$"
+
+HgssCherrygrove_Gent::
+    msgbox HgssCherrygrove_Gent_Text, MSGBOX_NPC
+    end
+HgssCherrygrove_Gent_Text:
+    .string "I walk over here from the old\nguide's house.$"
+
+HgssCherrygrove_Woman::
+    msgbox HgssCherrygrove_Woman_Text, MSGBOX_NPC
+    end
+HgssCherrygrove_Woman_Text:
+    .string "My Pokémon are resting after\nour walk.$"
+
+HgssCherrygrove_Shopper::
+    msgbox HgssCherrygrove_Shopper_Text, MSGBOX_NPC
+    end
+HgssCherrygrove_Shopper_Text:
+    .string "I like to check the shelves\nbefore a trip.$"
+
 Johto_GoldenrodCity_CenterOnTransition::
     setrespawn HEAL_LOCATION_GOLDENROD_CITY
     end

@@ -11391,6 +11391,50 @@
       "border_filepath": "data/layouts/HgssRoute46GateApproach/border.bin",
       "blockdata_filepath": "data/layouts/HgssRoute46GateApproach/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CHERRYGROVE_CITY_SOUTHWEST_HOUSE",
+      "name": "CherrygroveCity_SouthwestHouse_Layout",
+      "width": 11,
+      "height": 10,
+      "primary_tileset": "gTileset_CherrygroveCitySouthwestHouse",
+      "secondary_tileset": "gTileset_WesternInteriors",
+      "border_filepath": "data/layouts/CherrygroveCity_SouthwestHouse/border.bin",
+      "blockdata_filepath": "data/layouts/CherrygroveCity_SouthwestHouse/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CHERRYGROVE_CITY_GUIDE_GENT_HOUSE",
+      "name": "CherrygroveCity_GuideGentHouse_Layout",
+      "width": 11,
+      "height": 10,
+      "primary_tileset": "gTileset_CherrygroveCityGuideGentHouse",
+      "secondary_tileset": "gTileset_WesternInteriors",
+      "border_filepath": "data/layouts/CherrygroveCity_GuideGentHouse/border.bin",
+      "blockdata_filepath": "data/layouts/CherrygroveCity_GuideGentHouse/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CHERRYGROVE_CITY_SOUTHEAST_HOUSE",
+      "name": "CherrygroveCity_SoutheastHouse_Layout",
+      "width": 11,
+      "height": 10,
+      "primary_tileset": "gTileset_CherrygroveCitySoutheastHouse",
+      "secondary_tileset": "gTileset_WesternInteriors",
+      "border_filepath": "data/layouts/CherrygroveCity_SoutheastHouse/border.bin",
+      "blockdata_filepath": "data/layouts/CherrygroveCity_SoutheastHouse/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HGSS_CHERRYGROVE",
+      "name": "HgssCherrygrove_Layout",
+      "width": 64,
+      "height": 32,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_HnsRoutes30And31",
+      "border_filepath": "data/layouts/HgssCherrygrove/border.bin",
+      "blockdata_filepath": "data/layouts/HgssCherrygrove/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

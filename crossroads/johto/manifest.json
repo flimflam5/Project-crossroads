@@ -3155,53 +3155,74 @@
       },
       "services": "",
       "id": "MAP_CHERRYGROVE_CITY",
-      "layout": "LAYOUT_CHERRYGROVE_CITY",
+      "layout": "LAYOUT_HGSS_CHERRYGROVE",
       "connections": [
         {
           "map": "MAP_JOHTO_ROUTE30",
-          "offset": 20,
+          "offset": 32,
           "direction": "up"
         },
         {
           "map": "MAP_JOHTO_ROUTE29",
-          "offset": 7,
+          "offset": 0,
           "direction": "right"
         }
       ],
       "entrances": [
         {
-          "x": 33,
-          "y": 9,
+          "x": 52,
+          "y": 7,
           "elevation": 0,
           "dest_map": "MAP_CHERRYGROVE_CITY_POKEMON_CENTER_1_F",
           "dest_warp_id": "0"
         },
         {
-          "x": 11,
-          "y": 15,
+          "x": 43,
+          "y": 7,
           "elevation": 0,
           "dest_map": "MAP_CHERRYGROVE_CITY_MART",
           "dest_warp_id": "0"
         },
         {
-          "x": 33,
-          "y": 32,
+          "x": 44,
+          "y": 28,
           "elevation": 0,
           "dest_map": "MAP_CHERRYGROVE_CITY_GYM",
           "dest_warp_id": "0"
         },
         {
-          "x": 16,
-          "y": 33,
+          "x": 35,
+          "y": 28,
           "elevation": 0,
           "dest_map": "MAP_CHERRYGROVE_CITY_RESIDENCE",
           "dest_warp_id": "0"
         },
         {
-          "x": 23,
-          "y": 8,
+          "x": 53,
+          "y": 28,
           "elevation": 0,
           "dest_map": "MAP_CHERRYGROVE_CITY_WORKSHOP",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 35,
+          "y": 15,
+          "elevation": 0,
+          "dest_map": "MAP_CHERRYGROVE_CITY_SOUTHWEST_HOUSE",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 46,
+          "y": 17,
+          "elevation": 0,
+          "dest_map": "MAP_CHERRYGROVE_CITY_GUIDE_GENT_HOUSE",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 55,
+          "y": 21,
+          "elevation": 0,
+          "dest_map": "MAP_CHERRYGROVE_CITY_SOUTHEAST_HOUSE",
           "dest_warp_id": "0"
         }
       ],
@@ -3223,21 +3244,28 @@
       },
       "services": "healing",
       "id": "MAP_CHERRYGROVE_CITY_POKEMON_CENTER_1_F",
-      "layout": "LAYOUT_OLIVINE_POKEMON_CENTER_1F",
+      "layout": "LAYOUT_HGSS_ECRUTEAKCITY_POKEMONCENTER_1F",
       "connections": null,
       "entrances": [
         {
-          "x": 7,
-          "y": 8,
+          "x": 8,
+          "y": 19,
           "elevation": 0,
           "dest_map": "MAP_CHERRYGROVE_CITY",
           "dest_warp_id": "0"
         },
         {
-          "x": 6,
-          "y": 8,
+          "x": 9,
+          "y": 19,
           "elevation": 0,
           "dest_map": "MAP_CHERRYGROVE_CITY",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 14,
+          "y": 17,
+          "elevation": 0,
+          "dest_map": "MAP_CHERRYGROVE_CITY_POKEMON_CENTER_B1F",
           "dest_warp_id": "0"
         }
       ],
@@ -3259,19 +3287,19 @@
       },
       "services": "shop",
       "id": "MAP_CHERRYGROVE_CITY_MART",
-      "layout": "LAYOUT_MART",
+      "layout": "LAYOUT_HGSS_ECRUTEAKCITY_MART",
       "connections": null,
       "entrances": [
         {
-          "x": 3,
-          "y": 7,
+          "x": 4,
+          "y": 11,
           "elevation": 0,
           "dest_map": "MAP_CHERRYGROVE_CITY",
           "dest_warp_id": "1"
         },
         {
-          "x": 4,
-          "y": 7,
+          "x": 5,
+          "y": 11,
           "elevation": 0,
           "dest_map": "MAP_CHERRYGROVE_CITY",
           "dest_warp_id": "1"
@@ -3817,7 +3845,7 @@
         },
         {
           "map": "MAP_CHERRYGROVE_CITY",
-          "offset": -20,
+          "offset": -32,
           "direction": "down"
         }
       ],
@@ -3862,7 +3890,7 @@
       "connections": [
         {
           "map": "MAP_CHERRYGROVE_CITY",
-          "offset": -7,
+          "offset": 0,
           "direction": "left"
         },
         {
@@ -8129,6 +8157,102 @@
           "elevation": 0,
           "dest_map": "MAP_JOHTO_ROUTE46",
           "dest_warp_id": "1"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "CherrygroveCity_SouthwestHouse",
+      "parent": "CherrygroveCity",
+      "cluster": "west",
+      "kind": "hgss",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 68,
+      "display_name": "CherrygroveCity_SouthwestHouse",
+      "role": "hgss",
+      "id": "MAP_CHERRYGROVE_CITY_SOUTHWEST_HOUSE",
+      "layout": "LAYOUT_CHERRYGROVE_CITY_SOUTHWEST_HOUSE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 4,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_CHERRYGROVE_CITY",
+          "dest_warp_id": "5"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "CherrygroveCity_GuideGentHouse",
+      "parent": "CherrygroveCity",
+      "cluster": "west",
+      "kind": "hgss",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 69,
+      "display_name": "CherrygroveCity_GuideGentHouse",
+      "role": "hgss",
+      "id": "MAP_CHERRYGROVE_CITY_GUIDE_GENT_HOUSE",
+      "layout": "LAYOUT_CHERRYGROVE_CITY_GUIDE_GENT_HOUSE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 4,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_CHERRYGROVE_CITY",
+          "dest_warp_id": "6"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "CherrygroveCity_SoutheastHouse",
+      "parent": "CherrygroveCity",
+      "cluster": "west",
+      "kind": "hgss",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 70,
+      "display_name": "CherrygroveCity_SoutheastHouse",
+      "role": "hgss",
+      "id": "MAP_CHERRYGROVE_CITY_SOUTHEAST_HOUSE",
+      "layout": "LAYOUT_CHERRYGROVE_CITY_SOUTHEAST_HOUSE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 4,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_CHERRYGROVE_CITY",
+          "dest_warp_id": "7"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "CherrygroveCity_PokemonCenter_B1F",
+      "parent": "CherrygroveCity",
+      "kind": "hgss",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 71,
+      "display_name": "CherrygroveCity_PokemonCenter_B1F",
+      "role": "hgss",
+      "id": "MAP_CHERRYGROVE_CITY_POKEMON_CENTER_B1F",
+      "layout": "LAYOUT_HGSS_ECRUTEAKCITY_POKEMONCENTER_B1F",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 14,
+          "y": 10,
+          "elevation": 0,
+          "dest_map": "MAP_CHERRYGROVE_CITY_POKEMON_CENTER_1_F",
+          "dest_warp_id": "2"
         }
       ],
       "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"

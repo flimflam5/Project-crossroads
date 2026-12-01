@@ -1878,3 +1878,11 @@ const struct Tileset gTileset_AlphResearchLab = { .isCompressed = TRUE, .isSecon
 const struct Tileset gTileset_JohtoRoute29Gate = { .isCompressed=TRUE, .isSecondary=FALSE, .tiles=gTilesetTiles_JohtoRoute29Gate, .palettes=gTilesetPalettes_JohtoRoute29Gate, .metatiles=gMetatiles_JohtoRoute29Gate, .metatileAttributes=gMetatileAttributes_JohtoRoute29Gate, .callback=NULL };
 #endif
 // END JOHTO ROUTE 29 GATE
+
+// BEGIN CHERRYGROVE HOMES
+#if !IS_FRLG
+const struct Tileset gTileset_CherrygroveCitySouthwestHouse = { .isCompressed = TRUE, .isSecondary = FALSE, .tiles = gTilesetTiles_CherrygroveCitySouthwestHouse, .palettes = gTilesetPalettes_CherrygroveCitySouthwestHouse, .metatiles = gMetatiles_CherrygroveCitySouthwestHouse, .metatileAttributes = gMetatileAttributes_CherrygroveCitySouthwestHouse, .callback = NULL };
+const struct Tileset gTileset_CherrygroveCityGuideGentHouse = { .isCompressed = TRUE, .isSecondary = FALSE, .tiles = gTilesetTiles_CherrygroveCityGuideGentHouse, .palettes = gTilesetPalettes_CherrygroveCityGuideGentHouse, .metatiles = gMetatiles_CherrygroveCityGuideGentHouse, .metatileAttributes = gMetatileAttributes_CherrygroveCityGuideGentHouse, .callback = NULL };
+const struct Tileset gTileset_CherrygroveCitySoutheastHouse = { .isCompressed = TRUE, .isSecondary = FALSE, .tiles = gTilesetTiles_CherrygroveCitySoutheastHouse, .palettes = gTilesetPalettes_CherrygroveCitySoutheastHouse, .metatiles = gMetatiles_CherrygroveCitySoutheastHouse, .metatileAttributes = gMetatileAttributes_CherrygroveCitySoutheastHouse, .callback = NULL };
+#endif
+// END CHERRYGROVE HOMES

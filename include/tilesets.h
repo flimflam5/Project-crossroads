@@ -227,4 +227,11 @@ extern const struct Tileset gTileset_AlphResearchLab;
 extern const struct Tileset gTileset_JohtoRoute29Gate;
 #endif
 // END JOHTO ROUTE 29 GATE
+// BEGIN CHERRYGROVE HOMES
+#if !IS_FRLG
+extern const struct Tileset gTileset_CherrygroveCitySouthwestHouse;
+extern const struct Tileset gTileset_CherrygroveCityGuideGentHouse;
+extern const struct Tileset gTileset_CherrygroveCitySoutheastHouse;
+#endif
+// END CHERRYGROVE HOMES
 #endif //GUARD_tilesets_H
