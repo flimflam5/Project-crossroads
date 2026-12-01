@@ -59,3 +59,5 @@ data/tilesets/primary/route30_mr_pokemon_house/palettes/*.pal -text
 data/tilesets/primary/hgss_route32/palettes/*.pal -text
 # Keep authoring bytes stable for deterministic Route 30/31 palettes.
 data/tilesets/secondary/hns_routes30_31/palettes/*.pal -text -whitespace
+# Use the exact donor palette bytes written by the Alph lab generator.
+data/tilesets/primary/alph_research_lab/palettes/*.pal -text
