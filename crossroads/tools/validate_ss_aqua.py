@@ -194,13 +194,16 @@ def preservation():
    table['heal_locations'].append(HEAL)
    expected=(json.dumps(table, indent=2)+'\n').encode()
   if path=='include/constants/event_objects.h':
-   # Exact append only: two private Route 33 graphics identifiers and their
-   # shared palette. Every pre-existing enum, ID and flag remains byte-exact.
+   # The two route-specific pairs append graphics and palettes after all saved IDs.
    expected+=(b'\n// Reference-coloured Route 33 trees; append private IDs without moving the\n'
               b'// engine enum, dynamic graphics slots, or any saved graphics identifier.\n'
               b'#define OBJ_EVENT_GFX_ROUTE33_APRICORN_PINK  0x3F0E\n'
               b'#define OBJ_EVENT_GFX_ROUTE33_APRICORN_BLACK 0x3F0F\n'
               b'#define OBJ_EVENT_PAL_TAG_ROUTE33_APRICORN   0x1172\n')
+   expected+=(b'\n// Private palette variants for the colored trees on HGSS Route 37.\n'
+              b'#define OBJ_EVENT_GFX_ROUTE37_APRICORN_RED   0x3F10\n'
+              b'#define OBJ_EVENT_GFX_ROUTE37_APRICORN_BLUE  0x3F11\n'
+              b'#define OBJ_EVENT_PAL_TAG_ROUTE37_APRICORN   0x1173\n')
   assert (R / path).read_bytes() == expected, ('Save/engine/starter contract changed', path)
  old_layouts = {v['id']: v for v in before}; current_layouts = {v['id']: v for v in now}
  for name in ADDITIONS:
@@ -215,7 +218,7 @@ def preservation():
  return {'baseline': BASE, 'existing_map_ids_preserved': True,
          'existing_layout_ids_preserved': True, 'critical_files_exact': [p for p in PRESERVED_PATHS if p not in ('include/constants/event_objects.h','src/data/heal_locations.json')],
          'heal_locations_exact_append': 'one Route 32 Center entry at the established door and nurse',
-         'event_objects_exact_append': 'Route 33 private pink/black graphics IDs and shared palette only',
+         'event_objects_exact_append': 'Route 33 pink/black and Route 37 red/blue private graphics IDs and palettes',
          'accepted_original_rooms_exact': list(ADDITIONS)}
 
 

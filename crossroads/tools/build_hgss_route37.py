@@ -83,7 +83,8 @@ def install(maps, sizes, tiles, layouts, by_layout, write, say):
     for x,y,colour in APRICORNS:
         script = f"Route37_{colour}Apricorn"
         visitors.append(dict(resident, x=x+WEST,y=y+NORTH,script=script,
-                             graphics_id="OBJ_EVENT_GFX_ROUTE33_APRICORN_BLACK" if colour=="Black" else "OBJ_EVENT_GFX_APRICORN_TREE"))
+                             graphics_id=("OBJ_EVENT_GFX_ROUTE33_APRICORN_BLACK" if colour == "Black"
+                                          else f"OBJ_EVENT_GFX_ROUTE37_APRICORN_{colour.upper()}")))
         say(script, f"A {colour} Apricorn tree grows here.")
     header["object_events"] = visitors
     header["bg_events"] = [

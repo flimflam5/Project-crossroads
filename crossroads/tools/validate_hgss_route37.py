@@ -40,6 +40,23 @@ def validate():
     accepted = document("crossroads/hgss/contracts/JohtoRoute37-metadata-0.9.1.json")
     assert resident == accepted["object_events"][0] and not route["warp_events"]
     assert [(e["x"],e["y"]) for e in (red,blue,black)] == [(24,17),(29,17),(27,19)]
+    assert [e["graphics_id"] for e in (red,blue,black)] == [
+        "OBJ_EVENT_GFX_ROUTE37_APRICORN_RED", "OBJ_EVENT_GFX_ROUTE37_APRICORN_BLUE",
+        "OBJ_EVENT_GFX_ROUTE33_APRICORN_BLACK",
+    ]
+    from PIL import Image
+    graphic = "graphics/object_events/pics/misc/"
+    plain = Image.open(ROOT / (graphic + "apricorn_tree.png"))
+    palette = [tuple(map(int, row.split())) for row in
+               (ROOT / "graphics/object_events/palettes/route37_apricorns.pal").read_text().splitlines()[3:]]
+    assert len(palette) == 16
+    for i in set(plain.tobytes()):
+        assert palette[i] == tuple(plain.getpalette()[i*3:i*3+3]), ("tree foliage", i)
+    for fruit,kind in (("pink","red"),("black","blue")):
+        mask = Image.open(ROOT / (graphic + "route33_apricorn_" + fruit + ".png"))
+        colors = {palette[index] for index, base in zip(mask.tobytes(), plain.tobytes()) if index != base}
+        assert len(colors) == 3 and all((r > g and r > b if kind == "red" else b > r and b > g)
+                                        for r,g,b in colors), (kind, colors)
     src = document("crossroads/hgss/canonical_events/johto-outdoor-geometry.json")["areas"]["MAP_ROUTE_37"]
     assert src["origin"] == [384,192] and src["dimensions"] == [32,32]
     attrs = (words("data/tilesets/primary/hgss_ecruteak_buffer/metatile_attributes.bin")

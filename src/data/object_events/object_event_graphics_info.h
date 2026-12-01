@@ -4487,6 +4487,27 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Route33ApricornBla
     .images = sPicTable_Route33ApricornBlack,
 };
 
+// The existing 16x16 tree frames place fruit in separate palette indices.
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Route37ApricornRed = {
+    .tileTag = TAG_NONE, .paletteTag = OBJ_EVENT_PAL_TAG_ROUTE37_APRICORN,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE, .size = 128,
+    .width = 16, .height = 16, .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_S, .inanimate = TRUE, .compressed = FALSE,
+    .tracks = TRACKS_NONE, .oam = &gObjectEventBaseOam_16x16,
+    .subspriteTables = sOamTables_16x16, .anims = sAnimTable_Inanimate,
+    .images = sPicTable_Route33ApricornPink,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Route37ApricornBlue = {
+    .tileTag = TAG_NONE, .paletteTag = OBJ_EVENT_PAL_TAG_ROUTE37_APRICORN,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE, .size = 128,
+    .width = 16, .height = 16, .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_S, .inanimate = TRUE, .compressed = FALSE,
+    .tracks = TRACKS_NONE, .oam = &gObjectEventBaseOam_16x16,
+    .subspriteTables = sOamTables_16x16, .anims = sAnimTable_Inanimate,
+    .images = sPicTable_Route33ApricornBlack,
+};
+
 #if IS_FRLG
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedNormal = {
