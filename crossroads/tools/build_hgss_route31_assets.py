@@ -32,7 +32,17 @@ def metatile_slots():
     used = {cell & 1023 for name in ("Route30", "Route31")
             for cell in shorts(DONOR / f"{name}_hns.bin")}
     slots = (i for i in range(512, 1024) if i not in SEAM_IDS)
-    return {source: next(slots) for source in sorted(used)}
+    base = {source: next(slots) for source in sorted(used)}
+    # Appending keeps every existing Route 30/31 tile and every saved map
+    # reference stable. Both gate façades use the Johto General definitions.
+    gate = ROOT / "crossroads/donor/hns-route29-gate/data/layouts"
+    front = shorts(gate / "Route29_hns/map.bin")
+    rear = shorts(gate / "Route46_hns.bin")
+    extra = {front[y*70+x]&1023 for y in range(7,12) for x in range(32,38)}
+    extra |= {rear[y*27+x]&1023 for y in range(39,46) for x in range(8,14)}
+    extra |= {0x085, 0x083}  # Left-facing ledge and its left end.
+    base.update((source, next(slots)) for source in sorted(extra - used))
+    return base
 
 
 def project_cell(donor_id):

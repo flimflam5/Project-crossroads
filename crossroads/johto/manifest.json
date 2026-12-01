@@ -3157,7 +3157,7 @@
         },
         {
           "map": "MAP_JOHTO_ROUTE29",
-          "offset": 8,
+          "offset": 7,
           "direction": "right"
         }
       ],
@@ -3382,7 +3382,7 @@
       "connections": [
         {
           "map": "MAP_JOHTO_ROUTE29",
-          "offset": 8,
+          "offset": 7,
           "direction": "left"
         }
       ],
@@ -3851,25 +3851,35 @@
       },
       "services": "",
       "id": "MAP_JOHTO_ROUTE29",
-      "layout": "LAYOUT_JOHTO_ROUTE29",
+      "layout": "LAYOUT_HGSS_JOHTO_ROUTE29",
       "connections": [
         {
           "map": "MAP_CHERRYGROVE_CITY",
-          "offset": -8,
+          "offset": -7,
           "direction": "left"
         },
         {
           "map": "MAP_NEW_BARK_TOWN",
-          "offset": -8,
+          "offset": -7,
           "direction": "right"
-        },
-        {
-          "map": "MAP_JOHTO_ROUTE46",
-          "offset": 12,
-          "direction": "up"
         }
       ],
-      "entrances": [],
+      "entrances": [
+        {
+          "x": 50,
+          "y": 5,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE29_ROUTE46_GATE",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 51,
+          "y": 5,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE29_ROUTE46_GATE",
+          "dest_warp_id": "0"
+        }
+      ],
       "display_name": "JohtoRoute29",
       "role": "route"
     },
@@ -4774,17 +4784,12 @@
       "display_name": "JohtoRoute46",
       "role": "route",
       "id": "MAP_JOHTO_ROUTE46",
-      "layout": "LAYOUT_JOHTO_ROUTE46",
+      "layout": "LAYOUT_HGSS_ROUTE46_GATE_APPROACH",
       "connections": [
         {
           "map": "MAP_JOHTO_ROUTE45",
           "offset": 0,
           "direction": "up"
-        },
-        {
-          "map": "MAP_JOHTO_ROUTE29",
-          "offset": -12,
-          "direction": "down"
         }
       ],
       "entrances": [
@@ -4794,6 +4799,20 @@
           "elevation": 0,
           "dest_map": "MAP_DARK_CAVE_2_F",
           "dest_warp_id": "2"
+        },
+        {
+          "x": 13,
+          "y": 34,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE29_ROUTE46_GATE",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 14,
+          "y": 34,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE29_ROUTE46_GATE",
+          "dest_warp_id": "1"
         }
       ]
     },
@@ -8047,6 +8066,37 @@
           "y": 9,
           "elevation": 0,
           "dest_map": "MAP_JOHTO_ROUTE30",
+          "dest_warp_id": "1"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "JohtoRoute29_Route46Gate",
+      "parent": "JohtoRoute29",
+      "kind": "hgss",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 66,
+      "display_name": "JohtoRoute29_Route46Gate",
+      "role": "hgss",
+      "id": "MAP_JOHTO_ROUTE29_ROUTE46_GATE",
+      "layout": "LAYOUT_JOHTO_ROUTE29_ROUTE46_GATE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 5,
+          "y": 12,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE29",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE46",
           "dest_warp_id": "1"
         }
       ],

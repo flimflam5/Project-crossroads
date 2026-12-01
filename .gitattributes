@@ -59,3 +59,7 @@ data/tilesets/primary/route30_mr_pokemon_house/palettes/*.pal -text
 data/tilesets/primary/hgss_route32/palettes/*.pal -text
 # Keep authoring bytes stable for deterministic Route 30/31 palettes.
 data/tilesets/secondary/hns_routes30_31/palettes/*.pal -text -whitespace
+
+# Keep donor and generated gate palette bytes reproducible.
+crossroads/donor/hns-route29-gate/**/*.pal -text -whitespace
+data/tilesets/primary/johto_route29_gate/palettes/*.pal -text -whitespace

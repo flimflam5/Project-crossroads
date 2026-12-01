@@ -4167,3 +4167,27 @@ const u16 gTilesetPalettes_JohtoRoute30MrPokemonHouse[][16] = {
 };
 #endif
 // END ROUTE 30 HOUSES
+
+// BEGIN JOHTO ROUTE 29 GATE
+#if !IS_FRLG
+const u32 gTilesetTiles_JohtoRoute29Gate[] = INCGFX_U32("data/tilesets/primary/johto_route29_gate/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_JohtoRoute29Gate[][16] = {
+    INCGFX_U16("data/tilesets/primary/johto_route29_gate/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_route29_gate/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_route29_gate/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_route29_gate/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_route29_gate/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_route29_gate/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_route29_gate/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_route29_gate/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_route29_gate/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_route29_gate/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_route29_gate/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_route29_gate/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_route29_gate/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_route29_gate/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_route29_gate/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_route29_gate/palettes/15.pal", ".gbapal"),
+};
+#endif
+// END JOHTO ROUTE 29 GATE

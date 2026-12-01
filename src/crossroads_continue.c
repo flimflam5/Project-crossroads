@@ -194,6 +194,14 @@ static void MigrateStationaryRouteResident(void)
         map = MAP_NUM(MAP_JOHTO_ROUTE30);
         oldX = 17; oldY = 25; newX = 4; newY = 18;
     }
+    else if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_ROUTE29)
+          && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE29)
+          && gSaveBlock1Ptr->mapLayoutId == LAYOUT_JOHTO_ROUTE29
+          && gMapHeader.mapLayoutId == LAYOUT_HGSS_JOHTO_ROUTE29)
+    {
+        map = MAP_NUM(MAP_JOHTO_ROUTE29);
+        oldX = 29; oldY = 17; newX = 32; newY = 20;
+    }
     else if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_ROUTE33)
           && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE33)
           && layout->width == 32 && layout->height == 32)
@@ -260,7 +268,13 @@ static bool32 IsRoute33UnsafeContinueTile(s16 x, s16 y)
     bool32 route31 = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_ROUTE31)
                   && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE31)
                   && layout->width == 64 && layout->height == 32;
-    if ((!route33 && !route31)
+    bool32 route29 = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_ROUTE29)
+                  && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE29)
+                  && gMapHeader.mapLayoutId == LAYOUT_HGSS_JOHTO_ROUTE29;
+    bool32 gateApproach = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_ROUTE46)
+                       && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE46)
+                       && gMapHeader.mapLayoutId == LAYOUT_HGSS_ROUTE46_GATE_APPROACH;
+    if ((!route33 && !route31 && !route29 && !gateApproach)
      || x < 0 || y < 0 || x >= layout->width || y >= layout->height)
         return FALSE;
 

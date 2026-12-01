@@ -1866,3 +1866,9 @@ const struct Tileset gTileset_JohtoRoute30ApricornHouse = { .isCompressed = TRUE
 const struct Tileset gTileset_JohtoRoute30MrPokemonHouse = { .isCompressed = TRUE, .isSecondary = FALSE, .tiles = gTilesetTiles_JohtoRoute30MrPokemonHouse, .palettes = gTilesetPalettes_JohtoRoute30MrPokemonHouse, .metatiles = gMetatiles_JohtoRoute30MrPokemonHouse, .metatileAttributes = gMetatileAttributes_JohtoRoute30MrPokemonHouse, .callback = NULL };
 #endif
 // END ROUTE 30 HOUSES
+
+// BEGIN JOHTO ROUTE 29 GATE
+#if !IS_FRLG
+const struct Tileset gTileset_JohtoRoute29Gate = { .isCompressed=TRUE, .isSecondary=FALSE, .tiles=gTilesetTiles_JohtoRoute29Gate, .palettes=gTilesetPalettes_JohtoRoute29Gate, .metatiles=gMetatiles_JohtoRoute29Gate, .metatileAttributes=gMetatileAttributes_JohtoRoute29Gate, .callback=NULL };
+#endif
+// END JOHTO ROUTE 29 GATE

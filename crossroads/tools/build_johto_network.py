@@ -30,6 +30,8 @@ def main():
  append_rooms(plans)
  from build_route30_rooms import append_rooms as append_route30_rooms, stage as stage_route30_rooms, NAMES as ROUTE30_ROOMS
  append_route30_rooms(plans)
+ from build_route29_gate import append as append_route29_gate, stage as stage_route29_gate, NAME as ROUTE29_GATE
+ append_route29_gate(plans)
  selected=[p for p in plans if CLUSTERS.index(p['cluster'])<=CLUSTERS.index(args.through)]
  # --check runs the deterministic writer against an in-memory file comparison.
  global write
@@ -130,6 +132,7 @@ def main():
  for n,m in existing.items():
   l=bylayout[m['layout']];sizes[n]=(l['width'],l['height']);tiles[n]=list(struct.unpack('<'+str(l['width']*l['height'])+'H',oldbytes[n]));sections[n]=m['region_map_section']
  route30_rooms=stage_route30_rooms(write) if all(n in names for n in ROUTE30_ROOMS) else {}
+ if ROUTE29_GATE in names:route30_rooms.update(stage_route29_gate(write))
  for p in selected:
   n=p['name'];parent=p.get('parent');kind=p['kind'];c=p['cluster'];section=parent or n
   if n in route30_rooms:
@@ -399,6 +402,8 @@ def main():
  install_route(maps,tiles,sizes,layouts['layouts'],bylayout,services,write)
  from build_hgss_route30 import install as install_route30
  install_route30(maps, sizes, tiles, layouts['layouts'], bylayout, write, say)
+ from build_hgss_route29 import install as install_route29
+ install_route29(maps,sizes,tiles,layouts['layouts'],bylayout,write,say)
  from build_eight_gym_integration import patch_events,overlay,interior_overlay,relocate_layout
  for n,m in maps.items():
   patch_neighbor(n,m)
@@ -407,7 +412,7 @@ def main():
   olivine_events(n,m)
   patch_events(n,m)
   relocate_layout(n,bylayout[m['layout']])
-  if n=='JohtoRoute30':
+  if n in ('JohtoRoute30','JohtoRoute29','JohtoRoute46'):
    js(f'data/maps/{n}/map.json',m)
    write(f'data/maps/{n}/scripts.inc', f'{n}_MapScripts::\n    .byte 0\n')
    continue
