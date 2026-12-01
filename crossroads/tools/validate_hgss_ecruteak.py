@@ -43,6 +43,8 @@ def load(p):
    assert value['warp_events'][15]==dict(value['warp_events'][4],x=25,dest_warp_id='1')
    value['warp_events'].pop(15)
  return value
+from route32_preservation import ROOMS, HEAL, restore_ruins_east_connection
+
 def validate():
  # Additional Ruins maps are accepted only with independent precise
  # reference-anchor, preserved-ID and reciprocal-threshold validation.
@@ -75,7 +77,7 @@ def validate():
  baseline=load('crossroads/hgss/contracts/save-contracts.json');groups=load('data/maps/map_groups.json');layouts=load('data/layouts/layouts.json');heals=load('src/data/heal_locations.json')
  assert groups['group_order']==baseline['groups']['group_order']
  for key,old in baseline['groups'].items():
-  if key=='gMapGroup_CrossroadsJohtoExpansion':assert groups[key][:len(old)]==old and groups[key][len(old):]==['EcruteakCity_BarrierStation','EcruteakCity_BarrierCorridor','BellchimeTrail','EcruteakCity_BellTower_10F','EcruteakCity_BellTower_Roof','EcruteakCity_DowsingHouse','EcruteakCity_PokemonCenter_B1F','EcruteakCity_WestGate','EcruteakCity_EastGate','VioletCity_PokemonCenter_B1F','VioletCity_WestGate','VioletCity_EastGate']+(['OlivineCity_FishingHouse','OlivineCity_TradeHouse','OlivineCity_SealHouse','OlivineCity_Cafe','OlivineCity_PokemonCenter_B1F','OlivineCity_Lighthouse_Balcony','OlivineCity_Lighthouse_Elevator','OlivineCity_PortTerminal','OlivineCity_PortQuay'] if olivine else [])+['SSAqua_1F','SSAqua_CaptainRoom','SSAqua_SoutheastCabins','SSAqua_SouthwestCabins','SSAqua_NortheastCabins','SSAqua_NorthwestCabins','SSAqua_B1F','AzaleaTown_CharcoalKiln','RuinsOfAlph_SouthwestPocket','RuinsOfAlph_NorthwestPocket','RuinsOfAlph_SouthwestChamber','RuinsOfAlph_NorthwestChamber','RuinsOfAlph_UndergroundHall','RuinsOfAlph_HallEntrance','RuinsOfAlph_SouthwestSecondRoom','RuinsOfAlph_NorthwestSecondRoom','RuinsOfAlph_SouthwestHiddenRoom','RuinsOfAlph_NorthwestHiddenRoom']
+  if key=='gMapGroup_CrossroadsJohtoExpansion':assert groups[key][:len(old)]==old and groups[key][len(old):]==['EcruteakCity_BarrierStation','EcruteakCity_BarrierCorridor','BellchimeTrail','EcruteakCity_BellTower_10F','EcruteakCity_BellTower_Roof','EcruteakCity_DowsingHouse','EcruteakCity_PokemonCenter_B1F','EcruteakCity_WestGate','EcruteakCity_EastGate','VioletCity_PokemonCenter_B1F','VioletCity_WestGate','VioletCity_EastGate']+(['OlivineCity_FishingHouse','OlivineCity_TradeHouse','OlivineCity_SealHouse','OlivineCity_Cafe','OlivineCity_PokemonCenter_B1F','OlivineCity_Lighthouse_Balcony','OlivineCity_Lighthouse_Elevator','OlivineCity_PortTerminal','OlivineCity_PortQuay'] if olivine else [])+['SSAqua_1F','SSAqua_CaptainRoom','SSAqua_SoutheastCabins','SSAqua_SouthwestCabins','SSAqua_NortheastCabins','SSAqua_NorthwestCabins','SSAqua_B1F','AzaleaTown_CharcoalKiln','RuinsOfAlph_SouthwestPocket','RuinsOfAlph_NorthwestPocket','RuinsOfAlph_SouthwestChamber','RuinsOfAlph_NorthwestChamber','RuinsOfAlph_UndergroundHall','RuinsOfAlph_HallEntrance','RuinsOfAlph_SouthwestSecondRoom','RuinsOfAlph_NorthwestSecondRoom','RuinsOfAlph_SouthwestHiddenRoom','RuinsOfAlph_NorthwestHiddenRoom']+ROOMS
   else:assert groups[key]==old,('Map IDs reordered',key)
  assert [l['id'] for l in layouts['layouts'][:len(baseline['layouts']['layouts'])]]==[l['id'] for l in baseline['layouts']['layouts']]
  for old,new in zip(baseline['layouts']['layouts'],layouts['layouts']):
@@ -84,6 +86,8 @@ def validate():
    expected=old.copy();name=next((n for n in CODES if load(f'data/maps/{n}/map.json')['layout']==old['id']),None)
    if name:relocate_layout(name,expected)
    if old['id'] in ['LAYOUT_JOHTO_ROUTE37','LAYOUT_JOHTO_ROUTE38','LAYOUT_JOHTO_ROUTE42']:expected.update(primary_tileset='gTileset_HgssEcruteakGateBuffer',secondary_tileset='gTileset_WesternCity')
+   if old['id']=='LAYOUT_JOHTO_ROUTE32':
+    expected.update(primary_tileset='gTileset_HgssVioletRoutePrimary')
    if old['id']=='LAYOUT_JOHTO_ROUTE33':
     expected.update(width=32,height=32,primary_tileset='gTileset_BlGymAzaleaPrimary',secondary_tileset='gTileset_HnsRoute33')
    if olivine and old['id']=='LAYOUT_OLIVINE_CITY':expected.update(width=64,height=64)
@@ -94,17 +98,25 @@ def validate():
     expected.update(primary_tileset='gTileset_HgssOlivineCoastBuffer' if old['id']=='LAYOUT_JOHTO_ROUTE40' else 'gTileset_HgssEcruteakBuffer')
    assert expected==new,('Unrelated layout change',old['id'])
   else:assert new['width']==64 and new['height']==64 and new['primary_tileset']=='gTileset_BlGymEcruteakPrimary' and new['secondary_tileset']=='gTileset_BlGymEcruteakSecondary'
+ assert heals['heal_locations'][len(baseline['heals']['heal_locations']):] == [HEAL]
  for old,new in zip(baseline['heals']['heal_locations'],heals['heal_locations']):
   assert old['id']==new['id']
   if old['id']=='HEAL_LOCATION_ECRUTEAK_CITY':assert dict(old,x=45,y=56,respawn_x=8,respawn_y=13)==new
+  elif old['id']=='HEAL_LOCATION_CHERRYGROVE_CITY':assert dict(old,x=52,y=8,respawn_x=8,respawn_y=13)==new
   elif old['id']=='HEAL_LOCATION_VIOLET_CITY':assert dict(old,x=49,y=56,respawn_x=8,respawn_y=13)==new
   elif olivine and old['id']=='HEAL_LOCATION_OLIVINE_CITY':assert dict(old,x=16,y=34,respawn_x=8,respawn_y=13)==new
   else:assert old==new
  for n,digest in baseline['map_metadata_hashes'].items():
+  from validate_eastern_metadata import MAPS as EASTERN_MAPS
+  if n in EASTERN_MAPS:
+   from validate_eastern_metadata import validate as validate_eastern_metadata
+   validate_eastern_metadata(n,digest)
+   continue
   if n=='RuinsOfAlph':
    # Project back only the independently checked exact new public doorway
    # and appended layout identity before requiring the original whole hash.
    actual=load(f'data/maps/{n}/map.json')
+   restore_ruins_east_connection(actual)
    assert actual['layout']=='LAYOUT_HGSS_RUINS_OF_ALPH'
    assert actual['warp_events'][-1]==dict(x=14,y=15,elevation=0,dest_map='MAP_RUINS_OF_ALPH_HALL_ENTRANCE',dest_warp_id='0')
    actual['layout']='LAYOUT_RUINS_OF_ALPH';actual['warp_events'].pop()
@@ -128,7 +140,9 @@ def validate():
    continue
   if n not in ['EcruteakCity','JohtoRoute37','JohtoRoute38','JohtoRoute42','EcruteakCity_BellTower']:assert hashlib.sha256((json.dumps(load(f'data/maps/{n}/map.json'),indent=2)+'\n').encode()).hexdigest()==digest,('Unexpected events change',n)
 
- for name,direction,offset in [('JohtoRoute37','up',-25),('JohtoRoute38','right',-25),('JohtoRoute42','left',-33)]:
+ from validate_hgss_route37 import validate as validate_route37
+ validate_route37()
+ for name,direction,offset in [('JohtoRoute38','right',-25),('JohtoRoute42','left',-33)]:
   expected_meta=load(f'crossroads/hgss/contracts/{name}-metadata-0.9.1.json')
   next(c for c in expected_meta['connections'] if c['direction']==direction)['offset']=offset
   actual=load(f'data/maps/{name}/map.json');actual['warp_events']=[e for e in actual['warp_events'] if e['dest_map'] not in ['MAP_ECRUTEAK_CITY_WEST_GATE','MAP_ECRUTEAK_CITY_EAST_GATE']];actual['coord_events']=[e for e in actual['coord_events'] if not e['script'].startswith('Hgss_')]
@@ -172,7 +186,9 @@ def validate():
      if (n=='JohtoRoute39' and y>=h-7 or n=='JohtoRoute40' and x>=w-7) and tiles[i]&1023==0x202:tiles[i]=(tiles[i]&~1023)|0x1ff
    assert (R/l['blockdata_filepath']).read_bytes()==struct.pack('<'+str(w*h)+'H',*tiles),('Unrelated route terrain/collision edit',n)
  for n in ['JohtoRoute38','JohtoRoute37','JohtoRoute42']:
-  old=(R/f'crossroads/hgss/contracts/{n}-0.9.1.bin').read_bytes();m=load(f'data/maps/{n}/map.json');l=ls[m['layout']]
+  old=(R/f'crossroads/hgss/contracts/{n}-0.9.1.bin').read_bytes();m=load(f'data/maps/{n}/map.json')
+  # Keep checking the former Route 37 layout retained for existing batteries.
+  l=ls['LAYOUT_JOHTO_ROUTE37'] if n=='JohtoRoute37' else ls[m['layout']]
   from hgss_ecruteak_family import route_data
   assert (R/l['blockdata_filepath']).read_bytes()==route_data(n,repair(n,old,l['width'],l['height']),l['width'],l['height']),('Only explicit shared-resource remapping/east gate footprint allowed',n)
  m=load('data/maps/EcruteakCity/map.json');assert len(m['warp_events'])==15

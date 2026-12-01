@@ -1847,3 +1847,63 @@ const struct Tileset gTileset_HgssRuinsHiddenSouthwest = { .isCompressed=TRUE, .
 const struct Tileset gTileset_HgssRuinsHiddenNorthwest = { .isCompressed=TRUE, .isSecondary=FALSE, .tiles=gTilesetTiles_HgssRuinsHiddenNorthwest, .palettes=gTilesetPalettes_HgssRuinsHiddenNorthwest, .metatiles=gMetatiles_HgssRuinsHiddenNorthwest, .metatileAttributes=gMetatileAttributes_HgssRuinsHiddenNorthwest, .callback=NULL };
 #endif
 // END HGSS RUINS HIDDEN PRIVATE
+
+// BEGIN HGSS ROUTE32 LANDSCAPE
+#if !IS_FRLG
+const struct Tileset gTileset_HgssRoute32 = { .isCompressed=TRUE, .isSecondary=FALSE, .tiles=gTilesetTiles_HgssRoute32, .palettes=gTilesetPalettes_HgssRoute32, .metatiles=gMetatiles_HgssRoute32, .metatileAttributes=gMetatileAttributes_HgssRoute32, .callback=NULL };
+const struct Tileset gTileset_HgssRoute32Secondary = { .isCompressed=TRUE, .isSecondary=TRUE, .tiles=gTilesetTiles_HgssRoute32, .palettes=gTilesetPalettes_HgssRoute32, .metatiles=gMetatiles_HgssRoute32, .metatileAttributes=gMetatileAttributes_HgssRoute32, .callback=NULL };
+#endif
+// END HGSS ROUTE32 LANDSCAPE
+// BEGIN HNS ROUTES 30 AND 31
+#if !IS_FRLG
+const struct Tileset gTileset_HnsRoutes30And31 = { .isCompressed=TRUE, .isSecondary=TRUE, .tiles=gTilesetTiles_HnsRoutes30And31, .palettes=gTilesetPalettes_HnsRoutes30And31, .metatiles=gMetatiles_HnsRoutes30And31, .metatileAttributes=gMetatileAttributes_HnsRoutes30And31, .callback=NULL };
+#endif
+// END HNS ROUTES 30 AND 31
+
+// BEGIN ROUTE 30 HOUSES
+#if !IS_FRLG
+const struct Tileset gTileset_JohtoRoute30ApricornHouse = { .isCompressed = TRUE, .isSecondary = FALSE, .tiles = gTilesetTiles_JohtoRoute30ApricornHouse, .palettes = gTilesetPalettes_JohtoRoute30ApricornHouse, .metatiles = gMetatiles_JohtoRoute30ApricornHouse, .metatileAttributes = gMetatileAttributes_JohtoRoute30ApricornHouse, .callback = NULL };
+const struct Tileset gTileset_JohtoRoute30MrPokemonHouse = { .isCompressed = TRUE, .isSecondary = FALSE, .tiles = gTilesetTiles_JohtoRoute30MrPokemonHouse, .palettes = gTilesetPalettes_JohtoRoute30MrPokemonHouse, .metatiles = gMetatiles_JohtoRoute30MrPokemonHouse, .metatileAttributes = gMetatileAttributes_JohtoRoute30MrPokemonHouse, .callback = NULL };
+#endif
+// END ROUTE 30 HOUSES
+
+// BEGIN ALPH RESEARCH CENTER
+#if !IS_FRLG
+const struct Tileset gTileset_AlphResearchLab = { .isCompressed = TRUE, .isSecondary = FALSE, .tiles = gTilesetTiles_AlphResearchLab, .palettes = gTilesetPalettes_AlphResearchLab, .metatiles = gMetatiles_AlphResearchLab, .metatileAttributes = gMetatileAttributes_AlphResearchLab, .callback = NULL };
+#endif
+// END ALPH RESEARCH CENTER
+
+// BEGIN JOHTO ROUTE 29 GATE
+#if !IS_FRLG
+const struct Tileset gTileset_JohtoRoute29Gate = { .isCompressed=TRUE, .isSecondary=FALSE, .tiles=gTilesetTiles_JohtoRoute29Gate, .palettes=gTilesetPalettes_JohtoRoute29Gate, .metatiles=gMetatiles_JohtoRoute29Gate, .metatileAttributes=gMetatileAttributes_JohtoRoute29Gate, .callback=NULL };
+#endif
+// END JOHTO ROUTE 29 GATE
+
+// BEGIN CHERRYGROVE HOMES
+#if !IS_FRLG
+const struct Tileset gTileset_CherrygroveCitySouthwestHouse = { .isCompressed = TRUE, .isSecondary = FALSE, .tiles = gTilesetTiles_CherrygroveCitySouthwestHouse, .palettes = gTilesetPalettes_CherrygroveCitySouthwestHouse, .metatiles = gMetatiles_CherrygroveCitySouthwestHouse, .metatileAttributes = gMetatileAttributes_CherrygroveCitySouthwestHouse, .callback = NULL };
+const struct Tileset gTileset_CherrygroveCityGuideGentHouse = { .isCompressed = TRUE, .isSecondary = FALSE, .tiles = gTilesetTiles_CherrygroveCityGuideGentHouse, .palettes = gTilesetPalettes_CherrygroveCityGuideGentHouse, .metatiles = gMetatiles_CherrygroveCityGuideGentHouse, .metatileAttributes = gMetatileAttributes_CherrygroveCityGuideGentHouse, .callback = NULL };
+const struct Tileset gTileset_CherrygroveCitySoutheastHouse = { .isCompressed = TRUE, .isSecondary = FALSE, .tiles = gTilesetTiles_CherrygroveCitySoutheastHouse, .palettes = gTilesetPalettes_CherrygroveCitySoutheastHouse, .metatiles = gMetatiles_CherrygroveCitySoutheastHouse, .metatileAttributes = gMetatileAttributes_CherrygroveCitySoutheastHouse, .callback = NULL };
+#endif
+// END CHERRYGROVE HOMES
+
+// BEGIN HGSS NEW BARK
+#if !IS_FRLG
+const struct Tileset gTileset_HgssNewBarkTown = { .isCompressed = TRUE, .isSecondary = TRUE, .tiles = gTilesetTiles_HgssNewBarkTown, .palettes = gTilesetPalettes_HgssNewBarkTown, .metatiles = gMetatiles_HgssNewBarkTown, .metatileAttributes = gMetatileAttributes_HgssNewBarkTown, .callback = NULL };
+const struct Tileset gTileset_HgssNewBarkLab = { .isCompressed = TRUE, .isSecondary = FALSE, .tiles = gTilesetTiles_HgssNewBarkLab, .palettes = gTilesetPalettes_HgssNewBarkLab, .metatiles = gMetatiles_HgssNewBarkLab, .metatileAttributes = gMetatileAttributes_HgssNewBarkLab, .callback = NULL };
+const struct Tileset gTileset_HgssNewBarkHome = { .isCompressed = TRUE, .isSecondary = FALSE, .tiles = gTilesetTiles_HgssNewBarkHome, .palettes = gTilesetPalettes_HgssNewBarkHome, .metatiles = gMetatiles_HgssNewBarkHome, .metatileAttributes = gMetatileAttributes_HgssNewBarkHome, .callback = NULL };
+#endif
+// END HGSS NEW BARK
+
+// BEGIN ROUTE36 GATE BUFFER
+#if !IS_FRLG
+const struct Tileset gTileset_HgssRoute36GateBuffer = { .isCompressed=TRUE, .isSecondary=FALSE, .tiles=gTilesetTiles_General, .palettes=gTilesetPalettes_General, .metatiles=gMetatiles_HgssRoute36GateBuffer, .metatileAttributes=gMetatileAttributes_HgssRoute36GateBuffer, .callback=InitTilesetAnim_General };
+#endif
+// END ROUTE36 GATE BUFFER
+// BEGIN ALPH WORLD
+#if !IS_FRLG
+const struct Tileset gTileset_AlphWorld = { .isCompressed=TRUE, .isSecondary=FALSE, .tiles=gTilesetTiles_AlphWorld, .palettes=gTilesetPalettes_AlphWorld, .metatiles=gMetatiles_AlphWorld, .metatileAttributes=gMetatileAttributes_AlphWorld, .callback=InitTilesetAnim_AlphWorld };
+const struct Tileset gTileset_AlphWorldSecondary = { .isCompressed=TRUE, .isSecondary=TRUE, .tiles=gTilesetTiles_AlphWorld, .palettes=gTilesetPalettes_AlphWorld, .metatiles=gMetatiles_AlphWorld, .metatileAttributes=gMetatileAttributes_AlphWorld, .callback=NULL };
+#endif
+// END ALPH WORLD
+

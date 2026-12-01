@@ -24,16 +24,22 @@ warp 0. A neutral arrival-only warp 1 at (5,2) provides a safe return if the
 condition changes, and the open-wall entry is warp 2. No persistent flags,
 item rewards, trainers, NPCs, or story events are added. In particular, the
 four stone plinths in each second room correspond to HGSS item positions but
-currently grant nothing. The 30 Hall markers and the hidden-room inscriptions
-are visual only; their interactions and text remain unfinished.
+currently grant nothing. All 30 Underground Hall replicas and the four two-cell replicas in the entrance
+have their reference inspect interaction. Pinned HGSS scripts
+`scr_seq_0042_D24R0205.s` and `scr_seq_0048_D24R0211.s` identify the same
+ancient Pokémon replica in both rooms. The hidden rooms have no HGSS background
+examine events. Their writing is represented by the donor floor art.
 
 GBA art is adapted from Pokémon Heart & Soul donor revision
 `167aa6d537b109bb229c231ddce4616974c4da71`; the input hashes are in
 `source-sha256.json`. The hidden inscriptions are spaced across the reference
 footprints and are not claimed visually identical to HGSS's 3D originals.
 The donor's north-door shortcuts have been replaced with source-backed falls.
-The hall-entry corridor, temporary gate presentation and foreground layering
-remain GBA adaptations requiring owner review.
+The entrance reconstructs the public room in terrain model 477 inside the existing
+13×15 layout. The adjacent return ladder at (7,7) keeps the earlier two-way
+GBA entrance. The separate Sinjoh sequence and DS photo feature remain deferred.
+Foreground layering, inscriptions and the temporary gate presentation need
+in-game visual review.
 
 HNS requests full credits. Its aggregate list attributes map work to Crystal
 Advance / Kertra, Fire Gold / blackfragrant and SkidMarc25; tileset contributors

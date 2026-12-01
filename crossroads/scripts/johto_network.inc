@@ -1654,6 +1654,144 @@ Johto_CianwoodCity_Local2::
 Johto_CianwoodCity_Local2_Text:
     .string "There is no prize for arriving\ntired. Take a break when you\pneed one.$"
 
+HgssRoute30_ApricornTree::
+    msgbox HgssRoute30_ApricornTree_Text, MSGBOX_NPC
+    end
+HgssRoute30_ApricornTree_Text:
+    .string "A Green Apricorn tree grows\nhere.$"
+
+HgssRoute30_Junction::
+    msgbox HgssRoute30_Junction_Text, MSGBOX_SIGN
+    end
+HgssRoute30_Junction_Text:
+    .string "Mr. Pokémon's house lies to the\nnortheast.$"
+
+HgssRoute30_North::
+    msgbox HgssRoute30_North_Text, MSGBOX_SIGN
+    end
+HgssRoute30_North_Text:
+    .string "Route 31 lies just ahead.$"
+
+HgssRoute30_HouseSign::
+    msgbox HgssRoute30_HouseSign_Text, MSGBOX_SIGN
+    end
+HgssRoute30_HouseSign_Text:
+    .string "Mr. Pokémon's house$"
+
+Route36_Apricorn::
+    msgbox Route36_Apricorn_Text, MSGBOX_NPC
+    end
+Route36_Apricorn_Text:
+    .string "A Blue Apricorn tree grows\nhere.$"
+
+Route36_AlphSign::
+    msgbox Route36_AlphSign_Text, MSGBOX_SIGN
+    end
+Route36_AlphSign_Text:
+    .string "RUINS OF ALPH. South through\nthe gatehouse.$"
+
+Route36_VioletSign::
+    msgbox Route36_VioletSign_Text, MSGBOX_SIGN
+    end
+Route36_VioletSign_Text:
+    .string "VIOLET CITY. East through the\ngatehouse.$"
+
+HgssRoute29_Rail::
+    msgbox HgssRoute29_Rail_Text, MSGBOX_NPC
+    end
+HgssRoute29_Rail_Text:
+    .string "When I head west, I jump down\nthe ledges.$"
+
+HgssRoute29_Gate::
+    msgbox HgssRoute29_Gate_Text, MSGBOX_NPC
+    end
+HgssRoute29_Gate_Text:
+    .string "This gate leads to ROUTE 46.$"
+
+HgssRoute29_Grass::
+    msgbox HgssRoute29_Grass_Text, MSGBOX_NPC
+    end
+HgssRoute29_Grass_Text:
+    .string "The tall grass is thicker on\nthis side of the trail.$"
+
+HgssRoute29_Apricorn::
+    msgbox HgssRoute29_Apricorn_Text, MSGBOX_NPC
+    end
+HgssRoute29_Apricorn_Text:
+    .string "A Green Apricorn tree grows\nhere.$"
+
+HgssRoute29_EastSign::
+    msgbox HgssRoute29_EastSign_Text, MSGBOX_SIGN
+    end
+HgssRoute29_EastSign_Text:
+    .string "ROUTE 29. NEW BARK TOWN lies to\nthe east.$"
+
+HgssCherrygrove_Islander::
+    msgbox HgssCherrygrove_Islander_Text, MSGBOX_NPC
+    end
+HgssCherrygrove_Islander_Text:
+    .string "The sand is warm. I can see the\nold guide's house from here.$"
+
+HgssCherrygrove_GuideSign::
+    msgbox HgssCherrygrove_GuideSign_Text, MSGBOX_SIGN
+    end
+HgssCherrygrove_GuideSign_Text:
+    .string "Guide Gent's house.$"
+
+HgssCherrygrove_Waiting::
+    msgbox HgssCherrygrove_Waiting_Text, MSGBOX_NPC
+    end
+HgssCherrygrove_Waiting_Text:
+    .string "The sea breeze reaches right\ninto town.$"
+
+HgssCherrygrove_Gent::
+    msgbox HgssCherrygrove_Gent_Text, MSGBOX_NPC
+    end
+HgssCherrygrove_Gent_Text:
+    .string "I walk over here from the old\nguide's house.$"
+
+HgssCherrygrove_Woman::
+    msgbox HgssCherrygrove_Woman_Text, MSGBOX_NPC
+    end
+HgssCherrygrove_Woman_Text:
+    .string "My Pokémon are resting after\nour walk.$"
+
+HgssCherrygrove_Shopper::
+    msgbox HgssCherrygrove_Shopper_Text, MSGBOX_NPC
+    end
+HgssCherrygrove_Shopper_Text:
+    .string "I like to check the shelves\nbefore a trip.$"
+
+Route37_RedApricorn::
+    msgbox Route37_RedApricorn_Text, MSGBOX_NPC
+    end
+Route37_RedApricorn_Text:
+    .string "A Red Apricorn tree grows here.$"
+
+Route37_BlueApricorn::
+    msgbox Route37_BlueApricorn_Text, MSGBOX_NPC
+    end
+Route37_BlueApricorn_Text:
+    .string "A Blue Apricorn tree grows\nhere.$"
+
+Route37_BlackApricorn::
+    msgbox Route37_BlackApricorn_Text, MSGBOX_NPC
+    end
+Route37_BlackApricorn_Text:
+    .string "A Black Apricorn tree grows\nhere.$"
+
+Route37_SignNorth::
+    msgbox Route37_SignNorth_Text, MSGBOX_SIGN
+    end
+Route37_SignNorth_Text:
+    .string "ROUTE 37 - North to ECRUTEAK\nCITY.$"
+
+Route37_SignDig::
+    msgbox Route37_SignDig_Text, MSGBOX_SIGN
+    end
+Route37_SignDig_Text:
+    .string "TRAINER TIPS: Use DIG in a cave\nto return to its entrance.$"
+
 Johto_GoldenrodCity_CenterOnTransition::
     setrespawn HEAL_LOCATION_GOLDENROD_CITY
     end

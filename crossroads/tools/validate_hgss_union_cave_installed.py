@@ -46,6 +46,10 @@ def validate():
         actual=[(e['dest_map'],int(e['dest_warp_id'])) for e in maps[name]['warp_events'][:len(expected)]]
         assert actual==expected,('Legacy warp destination/index changed',name,actual)
     old_heals=json.loads(subprocess.check_output(['git','show','822e46164f:src/data/heal_locations.json'],cwd=R,text=True))
+    from route32_preservation import HEAL
+    from validate_eastern_metadata import cherrygrove_heal
+    cherrygrove_heal(old_heals)
+    old_heals['heal_locations'].append(HEAL)
     assert load('src/data/heal_locations.json')==old_heals,'Heal IDs or heal definitions changed'
     for name,reference in g.FLOORS.items():
         m=maps[name];layout=layouts[m['layout']]

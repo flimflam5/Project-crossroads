@@ -1,0 +1,9 @@
+# New Bark Town artwork
+
+Pokémon Heart & Soul supplies the laboratory façade, houses, floor material, furniture, stairs and equipment. The source layouts and tilesets are pinned at revision `167aa6d537b109bb229c231ddce4616974c4da71`. Input hashes accompany this directory. The converter shares the Johto General primary with Routes 30/31, the Johto Building primary with Azalea's kiln and the House Lab secondary with Route 30's houses. [Heart & Soul source](https://github.com/PokemonHnS-Development/pokehns-expansion/tree/167aa6d537b109bb229c231ddce4616974c4da71)
+
+The upstream credits list Crystal Advance / Kertra, Fire Gold / blackfragrant and SkidMarc25 for maps. Tileset credits include Crystal Advance / Kertra, Ekat99, TheDeadHeroAlistair, Johto Redrawn Team, zatavares852, lbsbezerra, WesleyFG and Kalarie. The aggregate credits do not establish individual authorship or terms for each piece. [Upstream credits](https://github.com/PokemonHnS-Development/pokehns-expansion/blob/167aa6d537b109bb229c231ddce4616974c4da71/CREDITS.md)
+
+Black Ledger projects all seven reachable HGSS indoor footprints and exits using the extracted DS terrain and event headers. The five outdoor thresholds retain their relative coordinates. The GBA scrolling buffer adds two columns to the west of the DS town. The lab's exterior stair leads to the apartment. The neighboring households retain their upstairs rooms and the southwest house doubles as the local workshop. Joe lives in Olivine. The existing New Bark clinic, market, community hall, field survey, atlas and Tohjo passage use a southern service road around the canonical residential area. [HGSS room selection](../../hgss/canonical_events/new-bark-selection.json)
+
+The 2D furniture and façades adapt the 3D DS camera and models. The game-specific opening sequences, rival theft, starter exchange and reward-dependent trophies are outside the Black Ledger story integration.

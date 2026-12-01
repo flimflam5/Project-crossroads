@@ -25,7 +25,25 @@ def main():
  from build_route33_apricorns import generate as generate_route33_apricorns
  generate_route33_apricorns(args.check)
  ambient=load('crossroads/johto/ambient.json');city_sites=load('crossroads/johto/city_sites.json')
- manifest=load('crossroads/johto/manifest.json');plans=manifest['planned'];selected=[p for p in plans if CLUSTERS.index(p['cluster'])<=CLUSTERS.index(args.through)]
+ manifest=load('crossroads/johto/manifest.json');plans=manifest['planned']
+ from build_hgss_route32 import append_rooms, room_headers, install_route
+ append_rooms(plans)
+ from build_route30_rooms import append_rooms as append_route30_rooms, stage as stage_route30_rooms, NAMES as ROUTE30_ROOMS
+ append_route30_rooms(plans)
+ from build_alph_research import NAME as LAB, stage as stage_lab
+ if all(plan['name'] != LAB for plan in plans):
+  plans.append(dict(name=LAB,parent='RuinsOfAlph',kind='hgss',cluster='west',status='runtime-review-pending'))
+ from build_route29_gate import append as append_route29_gate, stage as stage_route29_gate, NAME as ROUTE29_GATE
+ append_route29_gate(plans)
+ from build_cherrygrove_houses import append_rooms as append_cherrygrove_homes, stage as stage_cherrygrove_homes, NAMES as CHERRYGROVE_HOMES
+ from build_hgss_cherrygrove import append_rooms as append_cherrygrove_basement, stage_basement, BASEMENT as CHERRYGROVE_B1F
+ append_cherrygrove_homes(plans)
+ append_cherrygrove_basement(plans)
+ from build_hgss_new_bark import append_rooms as append_new_bark, stage as stage_new_bark, install as install_new_bark, NEW as NEW_BARK_ROOMS
+ append_new_bark(plans)
+ from build_hgss_route36 import add_rooms as add_route36,rooms as route36_rooms,room_scripts as route36_scripts
+ add_route36(plans)
+ selected=[p for p in plans if CLUSTERS.index(p['cluster'])<=CLUSTERS.index(args.through)]
  # --check runs the deterministic writer against an in-memory file comparison.
  global write
  realwrite=write
@@ -36,6 +54,9 @@ def main():
   write=compare
  from build_hns_route33 import generate as generate_route33
  route33_tiles = generate_route33(write)
+ from build_hgss_route31_assets import generate as generate_routes30_31_assets
+ generate_routes30_31_assets(write)
+ from build_hgss_route31 import terrain as route31_terrain,patch_layout as route31_layout,ROUTE30_OFFSET
  # Keep private cave tiles reproducible even while live Ruins destinations are unfinished.
  from build_hgss_union_cave import generate_assets as generate_union_assets
  generate_union_assets(write)
@@ -54,7 +75,7 @@ def main():
   write(path,value)
   if path in ('src/data/tilesets/graphics.h','src/data/tilesets/metatiles.h','src/data/tilesets/headers.h','include/tilesets.h'):
    ruins_cache[path]=value.decode() if isinstance(value,bytes) else value
- def ruins_read(path):return ruins_cache[path] if path in ruins_cache else (R/path).read_text()
+ def ruins_read(path):return ruins_cache[path] if args.check and path in ruins_cache else (R/path).read_text()
  if ruins_selected:
   ruins_maps,ruins_tiles,ruins_layouts,ruins_borders,ruins_scripts=stage_ruins(ruins_write,ruins_read)
   from stage_hgss_ruins_hidden_graph import stage as stage_hidden_graph, NAMES as HIDDEN_NAMES, FIRST as HIDDEN_FIRST
@@ -121,8 +142,38 @@ def main():
   tiles[n]=data;sizes[n]=(w,h);write(l['border_filepath'],struct.pack('<4H',*([border]*4)));return lid
  for n,m in existing.items():
   l=bylayout[m['layout']];sizes[n]=(l['width'],l['height']);tiles[n]=list(struct.unpack('<'+str(l['width']*l['height'])+'H',oldbytes[n]));sections[n]=m['region_map_section']
+ reference_rooms=stage_route30_rooms(write) if all(n in names for n in ROUTE30_ROOMS) else {}
+ new_bark=stage_new_bark(write) if all(n in names for n in NEW_BARK_ROOMS) else {}
+ if LAB in names:reference_rooms[LAB]=stage_lab(write)
+ if ROUTE29_GATE in names:reference_rooms.update(stage_route29_gate(write))
+ if all(n in names for n in CHERRYGROVE_HOMES):reference_rooms.update(stage_cherrygrove_homes(write))
+ if CHERRYGROVE_B1F in names:reference_rooms.update(stage_basement(write))
  for p in selected:
   n=p['name'];parent=p.get('parent');kind=p['kind'];c=p['cluster'];section=parent or n
+  if n in NEW_BARK_ROOMS:
+   m,l,data=new_bark[n];maps[n]=m;tiles[n]=data;sizes[n]=l['width'],l['height'];sections[n]=m['region_map_section']
+   meta[n]=dict(kind='hgss',outdoor=False,parent=parent,theme='hgss',floor=0x3000)
+   continue
+  if n in reference_rooms:
+   m,l,data=reference_rooms[n]
+   if l['id'] not in bylayout:
+    layouts['layouts'].append(l);bylayout[l['id']]=l
+   else:
+    assert bylayout[l['id']]==l,(n,'Reference interior layout changed')
+   maps[n]=m;tiles[n]=data;sizes[n]=l['width'],l['height']
+   meta[n]=dict(kind='hgss',outdoor=False,parent=parent,theme='hgss',floor=0x3000)
+   sections[n]=m['region_map_section']
+   continue
+  if kind=='route36_room':
+   m=route36_rooms()[n];maps[n]=m;l=bylayout[m['layout']];sizes[n]=(l['width'],l['height'])
+   tiles[n]=list(struct.unpack('<'+str(l['width']*l['height'])+'H',(R/l['blockdata_filepath']).read_bytes()))
+   meta[n]=dict(kind='hgss',outdoor=False);sections[n]=m['region_map_section']
+   js(f'data/maps/{n}/map.json',m);write(f'data/maps/{n}/scripts.inc',route36_scripts(n))
+   continue
+  if kind=='route32_room':
+   m,script_data=room_headers()[n];maps[n]=m;l=bylayout[m['layout']];sizes[n]=(l['width'],l['height']);tiles[n]=list(struct.unpack('<'+str(l['width']*l['height'])+'H',(R/l['blockdata_filepath']).read_bytes()))
+   js(f'data/maps/{n}/map.json',m);write(f'data/maps/{n}/scripts.inc',script_data)
+   meta[n]=dict(kind='hgss',outdoor=False,parent=parent,theme='hgss',floor=0x3001);sections[n]=m['region_map_section'];continue
   if n in ruins_selected or n in hidden_selected:
    m=ruins_maps[n];l=ruins_layouts[m['layout']];maps[n]=m;tiles[n]=ruins_tiles[n];sizes[n]=(l['width'],l['height'])
    if l['id'] not in bylayout:layouts['layouts'].append(l);bylayout[l['id']]=l
@@ -351,14 +402,25 @@ def main():
   from stage_hgss_ruins_facade import stage as stage_facade, derive_layout as ruins_public_layout
   m=maps['RuinsOfAlph'];legacy_layout=bylayout[m['layout']]
   border=struct.unpack('<4H',(R/legacy_layout['border_filepath']).read_bytes())
-  m,newtiles,footprint=stage_facade(ruins_write,m,tiles['RuinsOfAlph'],border,ruins_read)
+  m,newtiles,footprint=stage_facade(ruins_write,m,tiles['RuinsOfAlph'],border,ruins_read,research=LAB in names)
   l=ruins_public_layout(legacy_layout)
+  from build_hgss_route36 import install_ruins as route36_ruins
+  route36_ruins(m,newtiles,l)
   if l['id'] not in bylayout:layouts['layouts'].append(l);bylayout[l['id']]=l
-  else:assert bylayout[l['id']]==l,'Ruins public layout identity changed'
+  else:
+   bylayout[l['id']]['primary_tileset']=l['primary_tileset']
+   assert bylayout[l['id']]==l,'Ruins public layout identity changed'
   assert footprint=={(x,y) for y in range(12,16) for x in range(13,16)}
   maps['RuinsOfAlph']=m;tiles['RuinsOfAlph']=newtiles
   write(l['border_filepath'],struct.pack('<4H',*border))
   write(l['blockdata_filepath'],struct.pack('<'+str(len(newtiles))+'H',*newtiles))
+  from install_alph_public import install as install_alph_world
+  world, newtiles = install_alph_world(m, l, ruins_write, ruins_read)
+  if world['id'] not in bylayout:
+   layouts['layouts'].append(world);bylayout[world['id']]=world
+  else:
+   assert bylayout[world['id']]==world,'Public HGSS Ruins layout changed'
+  tiles['RuinsOfAlph']=newtiles;sizes['RuinsOfAlph']=(world['width'],world['height'])
   js('data/maps/RuinsOfAlph/map.json',m)
  pocket_names=('RuinsOfAlph_SouthwestPocket','RuinsOfAlph_NorthwestPocket')
  pocket_count=sum(n in maps for n in pocket_names)
@@ -373,16 +435,37 @@ def main():
   validate_pocket_warps(maps)
  else:
   preview_union_resources(maps,bylayout,write)
+ install_route(maps,tiles,sizes,layouts['layouts'],bylayout,services,write)
+ from build_hgss_route30 import install as install_route30
+ install_route30(maps, sizes, tiles, layouts['layouts'], bylayout, write, say)
+ from build_hgss_route36 import install as install_route36
+ install_route36(maps,sizes,tiles,layouts['layouts'],bylayout,write,say)
+ from build_hgss_route29 import install as install_route29
+ install_route29(maps,sizes,tiles,layouts['layouts'],bylayout,write,say)
+ from build_hgss_cherrygrove import install as install_cherrygrove, install_services as cherrygrove_services
+ install_cherrygrove(maps,sizes,tiles,layouts['layouts'],bylayout,services,write,say)
+ if 'CherrygroveCity' in maps:cherrygrove_services(maps,sizes,tiles,write,say)
+ install_new_bark(new_bark,maps,sizes,tiles,layouts['layouts'],bylayout,write)
+ from build_hgss_route37 import install as install_route37
+ install_route37(maps,sizes,tiles,layouts['layouts'],bylayout,write,say)
  from build_eight_gym_integration import patch_events,overlay,interior_overlay,relocate_layout
  for n,m in maps.items():
+  if n in new_bark:continue
   patch_neighbor(n,m)
+  if n=="JohtoRoute31":route31_layout(bylayout[m["layout"]])
   from hgss_olivine_connections import patch as olivine_events,tiles as olivine_tiles
   olivine_events(n,m)
   patch_events(n,m)
   relocate_layout(n,bylayout[m['layout']])
+  if n in ('JohtoRoute30','JohtoRoute29','JohtoRoute46','JohtoRoute37','CherrygroveCity'):
+   js(f'data/maps/{n}/map.json',m)
+   write(f'data/maps/{n}/scripts.inc', f'{n}_MapScripts::\n    .byte 0\n')
+   continue
   if (ruins_selected and n=='RuinsOfAlph') or n in ['EcruteakCity','OlivineCity'] or (n in meta and meta[n]['kind']=='hgss'):continue # Dedicated HGSS authoring
+  if n in ('JohtoRoute32','JohtoRoute36'):
+   js(f'data/maps/{n}/map.json',m);continue
   if n=='CianwoodCity':rect(n,sizes[n][0]-3,sizes[n][1]//2-1,3,3,0x1170)
-  if n not in existing and meta[n]['outdoor']:
+  if n!='JohtoRoute31' and n not in existing and meta[n]['outdoor']:
    for e in m['bg_events']:rect(n,e['x'],e['y'],1,1,0x403)
   if n in existing and m==existing[n] and tiles[n]==list(struct.unpack('<'+str(len(oldbytes[n])//2)+'H',oldbytes[n])):continue
   js(f'data/maps/{n}/map.json',m)
@@ -391,6 +474,9 @@ def main():
    if 'PokemonCenter_1F' in n:
     parent=n.rsplit('_PokemonCenter_1F',1)[0];lab=script(parent+'_CenterOnTransition');extra=f'    map_script MAP_SCRIPT_ON_TRANSITION, {lab}\n    map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume\n';scripts.append(f'{lab}::\n    setrespawn HEAL_LOCATION_{sym(parent)}\n    end\n')
    script_data=f'{n}_MapScripts::\n'+extra+'    .byte 0\n'
+   if n=='JohtoRoute31':
+    from build_hgss_route31 import dialogue as route31_dialogue
+    script_data=route31_dialogue()
    if n in ('JohtoRoute38','JohtoRoute42'):
     from build_qa10_arrival_facing import render as arrival_facing_scripts
     script_data=arrival_facing_scripts(n,script_data)
@@ -402,6 +488,8 @@ def main():
   from hgss_ecruteak_family import route_data
   if union_enabled and n in UNION_FLOORS:
    write(path,struct.pack('<'+str(len(tiles[n]))+'H',*tiles[n]))
+  elif n=='JohtoRoute31':
+   data=route31_terrain();write(path,struct.pack('<%dH'%len(data),*data))
   elif n=='JohtoRoute33':
    write(path,struct.pack('<'+str(len(route33_tiles))+'H',*route33_tiles))
   else:
@@ -442,7 +530,7 @@ def main():
  for p in manifest['existing']:
   m=maps[p['name']];p.update(connections=m['connections'],entrances=m['warp_events'])
  manifest['dungeons']=DUNGEONS;manifest['border_topology']=EDGES
- manifest['checkpoint']=args.through;js('crossroads/johto/manifest.json',manifest)
+ manifest['checkpoint']=args.through
  # These existing routes own native map scripts independently of map metadata.
  # Keep the reviewed gate arrival callback stable in normal/check generation.
  from build_qa10_arrival_facing import render as arrival_facing_scripts
@@ -458,6 +546,13 @@ def main():
  from build_eight_gym_integration import generate as generate_gyms
  from build_hgss_violet import generate as generate_violet
  generate_violet(args.check)
+ # The Violet generator owns its gate widths and writes the final headers.
+ # Read those headers after generation, including on the first upgraded run.
+ for location in manifest['planned'] + manifest['existing']:
+  if location['name'] in VIOLET_OWNED and location['name'] in maps:
+   header = load('data/maps/' + location['name'] + '/map.json')
+   location.update(entrances=header['warp_events'],connections=header['connections'],layout=header['layout'])
+ js('crossroads/johto/manifest.json',manifest)
  if (R/'crossroads/hgss/authoring/OlivineCity.json').exists():
   from build_hgss_olivine import generate as generate_olivine
   generate_olivine(args.check)

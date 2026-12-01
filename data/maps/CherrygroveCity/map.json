@@ -1,7 +1,7 @@
 {
   "id": "MAP_CHERRYGROVE_CITY",
   "name": "CherrygroveCity",
-  "layout": "LAYOUT_CHERRYGROVE_CITY",
+  "layout": "LAYOUT_HGSS_CHERRYGROVE",
   "music": "MUS_LILYCOVE",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_CHERRYGROVE_CITY",
@@ -16,20 +16,20 @@
   "connections": [
     {
       "map": "MAP_JOHTO_ROUTE30",
-      "offset": 10,
+      "offset": 32,
       "direction": "up"
     },
     {
       "map": "MAP_JOHTO_ROUTE29",
-      "offset": 8,
+      "offset": 0,
       "direction": "right"
     }
   ],
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_3",
-      "x": 27,
-      "y": 25,
+      "x": 49,
+      "y": 23,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -41,8 +41,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_1",
-      "x": 19,
-      "y": 18,
+      "x": 42,
+      "y": 15,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -54,8 +54,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
-      "x": 29,
-      "y": 17,
+      "x": 50,
+      "y": 18,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -67,8 +67,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
-      "x": 17,
-      "y": 28,
+      "x": 54,
+      "y": 12,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -77,42 +77,76 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Johto_CherrygroveCity_Local2",
       "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
+      "x": 18,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HgssCherrygrove_Islander",
+      "flag": "0"
     }
   ],
   "warp_events": [
     {
-      "x": 33,
-      "y": 9,
+      "x": 52,
+      "y": 7,
       "elevation": 0,
       "dest_map": "MAP_CHERRYGROVE_CITY_POKEMON_CENTER_1_F",
       "dest_warp_id": "0"
     },
     {
-      "x": 11,
-      "y": 15,
+      "x": 43,
+      "y": 7,
       "elevation": 0,
       "dest_map": "MAP_CHERRYGROVE_CITY_MART",
       "dest_warp_id": "0"
     },
     {
-      "x": 33,
-      "y": 32,
+      "x": 44,
+      "y": 28,
       "elevation": 0,
       "dest_map": "MAP_CHERRYGROVE_CITY_GYM",
       "dest_warp_id": "0"
     },
     {
-      "x": 16,
-      "y": 33,
+      "x": 35,
+      "y": 28,
       "elevation": 0,
       "dest_map": "MAP_CHERRYGROVE_CITY_RESIDENCE",
       "dest_warp_id": "0"
     },
     {
-      "x": 23,
-      "y": 8,
+      "x": 53,
+      "y": 28,
       "elevation": 0,
       "dest_map": "MAP_CHERRYGROVE_CITY_WORKSHOP",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 35,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_CHERRYGROVE_CITY_SOUTHWEST_HOUSE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 46,
+      "y": 17,
+      "elevation": 0,
+      "dest_map": "MAP_CHERRYGROVE_CITY_GUIDE_GENT_HOUSE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 55,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_CHERRYGROVE_CITY_SOUTHEAST_HOUSE",
       "dest_warp_id": "0"
     }
   ],
@@ -120,59 +154,67 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 21,
-      "y": 25,
+      "x": 42,
+      "y": 12,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Johto_CherrygroveCity_Sign"
     },
     {
       "type": "sign",
-      "x": 32,
-      "y": 10,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Johto_CherrygroveCity_PokemonCenter_1F_Plaque"
-    },
-    {
-      "type": "sign",
-      "x": 31,
-      "y": 10,
+      "x": 50,
+      "y": 8,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Johto_AtlasBoard"
     },
     {
       "type": "sign",
-      "x": 10,
-      "y": 16,
+      "x": 51,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Johto_CherrygroveCity_PokemonCenter_1F_Plaque"
+    },
+    {
+      "type": "sign",
+      "x": 42,
+      "y": 8,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Johto_CherrygroveCity_Mart_Plaque"
     },
     {
       "type": "sign",
-      "x": 32,
-      "y": 33,
+      "x": 43,
+      "y": 29,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Johto_CherrygroveCity_Gym_Plaque"
     },
     {
       "type": "sign",
-      "x": 15,
-      "y": 34,
+      "x": 34,
+      "y": 29,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Johto_CherrygroveCity_Residence_Plaque"
     },
     {
       "type": "sign",
-      "x": 22,
-      "y": 9,
+      "x": 52,
+      "y": 29,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Johto_CherrygroveCity_Workshop_Plaque"
+    },
+    {
+      "type": "sign",
+      "x": 44,
+      "y": 17,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HgssCherrygrove_GuideSign"
     }
   ]
 }

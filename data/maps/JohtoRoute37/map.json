@@ -1,7 +1,7 @@
 {
   "id": "MAP_JOHTO_ROUTE37",
   "name": "JohtoRoute37",
-  "layout": "LAYOUT_JOHTO_ROUTE37",
+  "layout": "LAYOUT_HGSS_JOHTO_ROUTE37",
   "music": "MUS_ROUTE119",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_JOHTO_ROUTE_37",
@@ -21,7 +21,7 @@
     },
     {
       "map": "MAP_JOHTO_ROUTE36",
-      "offset": -14,
+      "offset": -25,
       "direction": "down"
     }
   ],
@@ -38,6 +38,45 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Johto_JohtoRoute37_Resident",
       "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ROUTE37_APRICORN_RED",
+      "x": 24,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route37_RedApricorn",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ROUTE37_APRICORN_BLUE",
+      "x": 29,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route37_BlueApricorn",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ROUTE33_APRICORN_BLACK",
+      "x": 27,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route37_BlackApricorn",
+      "flag": "0"
     }
   ],
   "warp_events": [],
@@ -46,10 +85,18 @@
     {
       "type": "sign",
       "x": 11,
-      "y": 23,
+      "y": 13,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Johto_JohtoRoute37_Sign"
+      "script": "Route37_SignNorth"
+    },
+    {
+      "type": "sign",
+      "x": 17,
+      "y": 38,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route37_SignDig"
     }
   ]
 }

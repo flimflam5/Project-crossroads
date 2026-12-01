@@ -640,3 +640,75 @@ const u16 gMetatiles_HgssRuinsHiddenNorthwest[] = INCBIN_U16("data/tilesets/prim
 const u16 gMetatileAttributes_HgssRuinsHiddenNorthwest[] = INCBIN_U16("data/tilesets/primary/hgss_ruins_hidden_northwest/metatile_attributes.bin");
 #endif
 // END HGSS RUINS HIDDEN PRIVATE
+
+// BEGIN HGSS ROUTE32 LANDSCAPE
+#if !IS_FRLG
+const u16 gMetatiles_HgssRoute32[] = INCBIN_U16("data/tilesets/primary/hgss_route32/metatiles.bin");
+const u16 gMetatileAttributes_HgssRoute32[] = INCBIN_U16("data/tilesets/primary/hgss_route32/metatile_attributes.bin");
+#endif
+// END HGSS ROUTE32 LANDSCAPE
+// BEGIN HNS ROUTES 30 AND 31
+#if !IS_FRLG
+const u16 gMetatiles_HnsRoutes30And31[] = INCBIN_U16("data/tilesets/secondary/hns_routes30_31/metatiles.bin");
+const u16 gMetatileAttributes_HnsRoutes30And31[] = INCBIN_U16("data/tilesets/secondary/hns_routes30_31/metatile_attributes.bin");
+#endif
+// END HNS ROUTES 30 AND 31
+
+// BEGIN ROUTE 30 HOUSES
+#if !IS_FRLG
+const u16 gMetatiles_JohtoRoute30ApricornHouse[] = INCBIN_U16("data/tilesets/primary/route30_apricorn_house/metatiles.bin");
+const u16 gMetatileAttributes_JohtoRoute30ApricornHouse[] = INCBIN_U16("data/tilesets/primary/route30_apricorn_house/metatile_attributes.bin");
+const u16 gMetatiles_JohtoRoute30MrPokemonHouse[] = INCBIN_U16("data/tilesets/primary/route30_mr_pokemon_house/metatiles.bin");
+const u16 gMetatileAttributes_JohtoRoute30MrPokemonHouse[] = INCBIN_U16("data/tilesets/primary/route30_mr_pokemon_house/metatile_attributes.bin");
+#endif
+// END ROUTE 30 HOUSES
+
+// BEGIN ALPH RESEARCH CENTER
+#if !IS_FRLG
+const u16 gMetatiles_AlphResearchLab[] = INCBIN_U16("data/tilesets/primary/alph_research_lab/metatiles.bin");
+const u16 gMetatileAttributes_AlphResearchLab[] = INCBIN_U16("data/tilesets/primary/alph_research_lab/metatile_attributes.bin");
+#endif
+// END ALPH RESEARCH CENTER
+
+// BEGIN JOHTO ROUTE 29 GATE
+#if !IS_FRLG
+const u16 gMetatiles_JohtoRoute29Gate[] = INCBIN_U16("data/tilesets/primary/johto_route29_gate/metatiles.bin");
+const u16 gMetatileAttributes_JohtoRoute29Gate[] = INCBIN_U16("data/tilesets/primary/johto_route29_gate/metatile_attributes.bin");
+#endif
+// END JOHTO ROUTE 29 GATE
+
+// BEGIN CHERRYGROVE HOMES
+#if !IS_FRLG
+const u16 gMetatiles_CherrygroveCitySouthwestHouse[] = INCBIN_U16("data/tilesets/primary/cherrygrove_southwest_house/metatiles.bin");
+const u16 gMetatileAttributes_CherrygroveCitySouthwestHouse[] = INCBIN_U16("data/tilesets/primary/cherrygrove_southwest_house/metatile_attributes.bin");
+const u16 gMetatiles_CherrygroveCityGuideGentHouse[] = INCBIN_U16("data/tilesets/primary/cherrygrove_guide_gent_house/metatiles.bin");
+const u16 gMetatileAttributes_CherrygroveCityGuideGentHouse[] = INCBIN_U16("data/tilesets/primary/cherrygrove_guide_gent_house/metatile_attributes.bin");
+const u16 gMetatiles_CherrygroveCitySoutheastHouse[] = INCBIN_U16("data/tilesets/primary/cherrygrove_southeast_house/metatiles.bin");
+const u16 gMetatileAttributes_CherrygroveCitySoutheastHouse[] = INCBIN_U16("data/tilesets/primary/cherrygrove_southeast_house/metatile_attributes.bin");
+#endif
+// END CHERRYGROVE HOMES
+
+// BEGIN HGSS NEW BARK
+#if !IS_FRLG
+const u16 gMetatiles_HgssNewBarkTown[] = INCBIN_U16("data/tilesets/secondary/new_bark_town/metatiles.bin");
+const u16 gMetatileAttributes_HgssNewBarkTown[] = INCBIN_U16("data/tilesets/secondary/new_bark_town/metatile_attributes.bin");
+const u16 gMetatiles_HgssNewBarkLab[] = INCBIN_U16("data/tilesets/primary/new_bark_lab/metatiles.bin");
+const u16 gMetatileAttributes_HgssNewBarkLab[] = INCBIN_U16("data/tilesets/primary/new_bark_lab/metatile_attributes.bin");
+const u16 gMetatiles_HgssNewBarkHome[] = INCBIN_U16("data/tilesets/primary/new_bark_home/metatiles.bin");
+const u16 gMetatileAttributes_HgssNewBarkHome[] = INCBIN_U16("data/tilesets/primary/new_bark_home/metatile_attributes.bin");
+#endif
+// END HGSS NEW BARK
+
+// BEGIN ROUTE36 GATE BUFFER
+#if !IS_FRLG
+const u16 gMetatiles_HgssRoute36GateBuffer[] = INCBIN_U16("data/tilesets/primary/route36_gate_buffer/metatiles.bin");
+const u16 gMetatileAttributes_HgssRoute36GateBuffer[] = INCBIN_U16("data/tilesets/primary/route36_gate_buffer/metatile_attributes.bin");
+#endif
+// END ROUTE36 GATE BUFFER
+// BEGIN ALPH WORLD
+#if !IS_FRLG
+const u16 gMetatiles_AlphWorld[] = INCBIN_U16("data/tilesets/primary/alph_public_hgss/metatiles.bin");
+const u16 gMetatileAttributes_AlphWorld[] = INCBIN_U16("data/tilesets/primary/alph_public_hgss/metatile_attributes.bin");
+#endif
+// END ALPH WORLD
+

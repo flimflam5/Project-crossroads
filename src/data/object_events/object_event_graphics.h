@@ -466,6 +466,7 @@ const u32 gObjectEventPic_ApricornTree[] = INCGFX_U32("graphics/object_events/pi
 const u32 gObjectEventPic_Route33ApricornPink[] = INCGFX_U32("graphics/object_events/pics/misc/route33_apricorn_pink.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u32 gObjectEventPic_Route33ApricornBlack[] = INCGFX_U32("graphics/object_events/pics/misc/route33_apricorn_black.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u16 gObjectEventPal_Route33Apricorn[] = INCGFX_U16("graphics/object_events/pics/misc/route33_apricorn_pink.png", ".gbapal");
+const u16 gObjectEventPal_Route37Apricorn[] = INCGFX_U16("graphics/object_events/palettes/route37_apricorns.pal", ".gbapal");
 
 const u32 gFieldEffectObjectPic_ShinySparkle[] = INCGFX_U32("graphics/field_effects/pics/shiny_sparkle.png", ".4bpp", "-mwidth 2 -mheight 4");
 

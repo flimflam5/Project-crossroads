@@ -399,10 +399,12 @@
     {
       "id": "HEAL_LOCATION_CHERRYGROVE_CITY",
       "map": "MAP_CHERRYGROVE_CITY",
-      "x": 33,
-      "y": 10,
+      "x": 52,
+      "y": 8,
       "respawn_map": "MAP_CHERRYGROVE_CITY_POKEMON_CENTER_1_F",
-      "respawn_npc": "LOCALID_JOHTO_NURSE_CHERRYGROVE_CITY"
+      "respawn_npc": "LOCALID_JOHTO_NURSE_CHERRYGROVE_CITY",
+      "respawn_x": 8,
+      "respawn_y": 13
     },
     {
       "id": "HEAL_LOCATION_NEW_BARK_TOWN",
@@ -435,6 +437,16 @@
       "y": 32,
       "respawn_map": "MAP_CIANWOOD_CITY_POKEMON_CENTER_1_F",
       "respawn_npc": "LOCALID_JOHTO_NURSE_CIANWOOD_CITY"
+    },
+    {
+      "id": "HEAL_LOCATION_JOHTO_ROUTE32",
+      "map": "MAP_JOHTO_ROUTE32",
+      "x": 20,
+      "y": 138,
+      "respawn_map": "MAP_JOHTO_ROUTE32_POKEMON_CENTER_1_F",
+      "respawn_npc": "LOCALID_JOHTO_ROUTE32_NURSE",
+      "respawn_x": 8,
+      "respawn_y": 13
     }
   ]
 }

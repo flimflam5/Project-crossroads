@@ -2282,7 +2282,7 @@
       },
       "services": "",
       "id": "MAP_JOHTO_ROUTE37",
-      "layout": "LAYOUT_JOHTO_ROUTE37",
+      "layout": "LAYOUT_HGSS_JOHTO_ROUTE37",
       "connections": [
         {
           "map": "MAP_ECRUTEAK_CITY",
@@ -2291,7 +2291,7 @@
         },
         {
           "map": "MAP_JOHTO_ROUTE36",
-          "offset": -14,
+          "offset": -25,
           "direction": "down"
         }
       ],
@@ -2317,30 +2317,69 @@
       },
       "services": "",
       "id": "MAP_JOHTO_ROUTE36",
-      "layout": "LAYOUT_JOHTO_ROUTE36",
+      "layout": "LAYOUT_HGSS_ROUTE36",
       "connections": [
         {
           "map": "MAP_JOHTO_ROUTE37",
-          "offset": 14,
-          "direction": "up"
-        },
-        {
-          "map": "MAP_NATIONAL_PARK",
-          "offset": -6,
-          "direction": "left"
-        },
-        {
-          "map": "MAP_RUINS_OF_ALPH",
-          "offset": 8,
-          "direction": "down"
+          "direction": "up",
+          "offset": 25
         }
       ],
       "entrances": [
         {
-          "x": 55,
-          "y": 14,
+          "x": 95,
+          "y": 22,
           "elevation": 0,
           "dest_map": "MAP_VIOLET_CITY_WEST_GATE",
+          "dest_warp_id": "3"
+        },
+        {
+          "x": 95,
+          "y": 23,
+          "elevation": 0,
+          "dest_map": "MAP_VIOLET_CITY_WEST_GATE",
+          "dest_warp_id": "5"
+        },
+        {
+          "x": 22,
+          "y": 14,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36_PARK_GATE",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 22,
+          "y": 13,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36_PARK_GATE",
+          "dest_warp_id": "2"
+        },
+        {
+          "x": 78,
+          "y": 28,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36_ALPH_GATE",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 79,
+          "y": 28,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36_ALPH_GATE",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 26,
+          "y": 31,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE35",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 27,
+          "y": 31,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE35",
           "dest_warp_id": "1"
         }
       ],
@@ -2378,7 +2417,22 @@
           "direction": "down"
         }
       ],
-      "entrances": [],
+      "entrances": [
+        {
+          "x": 23,
+          "y": 0,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36",
+          "dest_warp_id": "6"
+        },
+        {
+          "x": 24,
+          "y": 0,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36",
+          "dest_warp_id": "7"
+        }
+      ],
       "display_name": "JohtoRoute35",
       "role": "route"
     },
@@ -2403,17 +2457,34 @@
       "layout": "LAYOUT_NATIONAL_PARK",
       "connections": [
         {
-          "map": "MAP_JOHTO_ROUTE36",
-          "offset": 6,
-          "direction": "right"
-        },
-        {
           "map": "MAP_JOHTO_ROUTE35",
           "offset": 6,
           "direction": "down"
         }
       ],
-      "entrances": [],
+      "entrances": [
+        {
+          "x": 39,
+          "y": 19,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36_PARK_GATE",
+          "dest_warp_id": "3"
+        },
+        {
+          "x": 39,
+          "y": 20,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36_PARK_GATE",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 39,
+          "y": 21,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36_PARK_GATE",
+          "dest_warp_id": "5"
+        }
+      ],
       "display_name": "NationalPark",
       "role": "landmark"
     },
@@ -2435,37 +2506,75 @@
       },
       "services": "",
       "id": "MAP_RUINS_OF_ALPH",
-      "layout": "LAYOUT_HGSS_RUINS_OF_ALPH",
-      "connections": [
-        {
-          "map": "MAP_JOHTO_ROUTE36",
-          "offset": -8,
-          "direction": "up"
-        },
-        {
-          "map": "MAP_JOHTO_ROUTE32",
-          "offset": -14,
-          "direction": "right"
-        }
-      ],
+      "layout": "LAYOUT_HGSS_RUINS_ALPH_WORLD",
+      "connections": null,
       "entrances": [
         {
-          "x": 10,
-          "y": 8,
+          "x": 20,
+          "y": 10,
           "elevation": 0,
           "dest_map": "MAP_ALPH_CHAMBERS_1_F",
           "dest_warp_id": "1"
         },
         {
-          "x": 28,
-          "y": 8,
+          "x": 20,
+          "y": 53,
           "elevation": 0,
           "dest_map": "MAP_ALPH_CHAMBERS_3_F",
           "dest_warp_id": "1"
         },
         {
           "x": 14,
-          "y": 15,
+          "y": 28,
+          "elevation": 0,
+          "dest_map": "MAP_RUINS_OF_ALPH_HALL_ENTRANCE",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 31,
+          "y": 36,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE32_ALPH_GATE",
+          "dest_warp_id": "3"
+        },
+        {
+          "x": 31,
+          "y": 37,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE32_ALPH_GATE",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 31,
+          "y": 38,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE32_ALPH_GATE",
+          "dest_warp_id": "5"
+        },
+        {
+          "x": 25,
+          "y": 29,
+          "elevation": 0,
+          "dest_map": "MAP_RUINS_OF_ALPH_RESEARCH_CENTER",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 14,
+          "y": 5,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36_ALPH_GATE",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 15,
+          "y": 5,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36_ALPH_GATE",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 15,
+          "y": 28,
           "elevation": 0,
           "dest_map": "MAP_RUINS_OF_ALPH_HALL_ENTRANCE",
           "dest_warp_id": "0"
@@ -3132,53 +3241,74 @@
       },
       "services": "",
       "id": "MAP_CHERRYGROVE_CITY",
-      "layout": "LAYOUT_CHERRYGROVE_CITY",
+      "layout": "LAYOUT_HGSS_CHERRYGROVE",
       "connections": [
         {
           "map": "MAP_JOHTO_ROUTE30",
-          "offset": 10,
+          "offset": 32,
           "direction": "up"
         },
         {
           "map": "MAP_JOHTO_ROUTE29",
-          "offset": 8,
+          "offset": 0,
           "direction": "right"
         }
       ],
       "entrances": [
         {
-          "x": 33,
-          "y": 9,
+          "x": 52,
+          "y": 7,
           "elevation": 0,
           "dest_map": "MAP_CHERRYGROVE_CITY_POKEMON_CENTER_1_F",
           "dest_warp_id": "0"
         },
         {
-          "x": 11,
-          "y": 15,
+          "x": 43,
+          "y": 7,
           "elevation": 0,
           "dest_map": "MAP_CHERRYGROVE_CITY_MART",
           "dest_warp_id": "0"
         },
         {
-          "x": 33,
-          "y": 32,
+          "x": 44,
+          "y": 28,
           "elevation": 0,
           "dest_map": "MAP_CHERRYGROVE_CITY_GYM",
           "dest_warp_id": "0"
         },
         {
-          "x": 16,
-          "y": 33,
+          "x": 35,
+          "y": 28,
           "elevation": 0,
           "dest_map": "MAP_CHERRYGROVE_CITY_RESIDENCE",
           "dest_warp_id": "0"
         },
         {
-          "x": 23,
-          "y": 8,
+          "x": 53,
+          "y": 28,
           "elevation": 0,
           "dest_map": "MAP_CHERRYGROVE_CITY_WORKSHOP",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 35,
+          "y": 15,
+          "elevation": 0,
+          "dest_map": "MAP_CHERRYGROVE_CITY_SOUTHWEST_HOUSE",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 46,
+          "y": 17,
+          "elevation": 0,
+          "dest_map": "MAP_CHERRYGROVE_CITY_GUIDE_GENT_HOUSE",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 55,
+          "y": 21,
+          "elevation": 0,
+          "dest_map": "MAP_CHERRYGROVE_CITY_SOUTHEAST_HOUSE",
           "dest_warp_id": "0"
         }
       ],
@@ -3200,21 +3330,28 @@
       },
       "services": "healing",
       "id": "MAP_CHERRYGROVE_CITY_POKEMON_CENTER_1_F",
-      "layout": "LAYOUT_OLIVINE_POKEMON_CENTER_1F",
+      "layout": "LAYOUT_HGSS_ECRUTEAKCITY_POKEMONCENTER_1F",
       "connections": null,
       "entrances": [
         {
-          "x": 7,
-          "y": 8,
+          "x": 8,
+          "y": 19,
           "elevation": 0,
           "dest_map": "MAP_CHERRYGROVE_CITY",
           "dest_warp_id": "0"
         },
         {
-          "x": 6,
-          "y": 8,
+          "x": 9,
+          "y": 19,
           "elevation": 0,
           "dest_map": "MAP_CHERRYGROVE_CITY",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 14,
+          "y": 17,
+          "elevation": 0,
+          "dest_map": "MAP_CHERRYGROVE_CITY_POKEMON_CENTER_B1F",
           "dest_warp_id": "0"
         }
       ],
@@ -3236,19 +3373,19 @@
       },
       "services": "shop",
       "id": "MAP_CHERRYGROVE_CITY_MART",
-      "layout": "LAYOUT_MART",
+      "layout": "LAYOUT_HGSS_ECRUTEAKCITY_MART",
       "connections": null,
       "entrances": [
         {
-          "x": 3,
-          "y": 7,
+          "x": 4,
+          "y": 11,
           "elevation": 0,
           "dest_map": "MAP_CHERRYGROVE_CITY",
           "dest_warp_id": "1"
         },
         {
-          "x": 4,
-          "y": 7,
+          "x": 5,
+          "y": 11,
           "elevation": 0,
           "dest_map": "MAP_CHERRYGROVE_CITY",
           "dest_warp_id": "1"
@@ -3362,11 +3499,11 @@
       },
       "services": "",
       "id": "MAP_NEW_BARK_TOWN",
-      "layout": "LAYOUT_NEW_BARK_TOWN",
+      "layout": "LAYOUT_HGSS_NEW_BARK_TOWN",
       "connections": [
         {
           "map": "MAP_JOHTO_ROUTE29",
-          "offset": 8,
+          "offset": 0,
           "direction": "left"
         }
       ],
@@ -3379,8 +3516,8 @@
           "dest_warp_id": "0"
         },
         {
-          "x": 8,
-          "y": 8,
+          "x": 22,
+          "y": 38,
           "elevation": 0,
           "dest_map": "MAP_NEW_BARK_TOWN_MART",
           "dest_warp_id": "0"
@@ -3393,22 +3530,22 @@
           "dest_warp_id": "0"
         },
         {
-          "x": 11,
-          "y": 17,
+          "x": 25,
+          "y": 12,
           "elevation": 0,
           "dest_map": "MAP_NEW_BARK_TOWN_RESIDENCE",
           "dest_warp_id": "0"
         },
         {
-          "x": 23,
-          "y": 8,
+          "x": 9,
+          "y": 21,
           "elevation": 0,
           "dest_map": "MAP_NEW_BARK_TOWN_WORKSHOP",
           "dest_warp_id": "0"
         },
         {
-          "x": 34,
-          "y": 10,
+          "x": 14,
+          "y": 9,
           "elevation": 0,
           "dest_map": "MAP_NEW_BARK_LAB",
           "dest_warp_id": "0"
@@ -3419,6 +3556,20 @@
           "elevation": 0,
           "dest_map": "MAP_TOHJO_FALLS_1_F",
           "dest_warp_id": "1"
+        },
+        {
+          "x": 18,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_NEW_BARK_LAB_2_F",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 20,
+          "y": 23,
+          "elevation": 0,
+          "dest_map": "MAP_NEW_BARK_TOWN_NEIGHBOR_HOUSE",
+          "dest_warp_id": "0"
         }
       ],
       "display_name": "NewBarkTown",
@@ -3540,15 +3691,22 @@
       },
       "services": "",
       "id": "MAP_NEW_BARK_TOWN_RESIDENCE",
-      "layout": "LAYOUT_NEW_BARK_TOWN_RESIDENCE",
+      "layout": "LAYOUT_HGSS_NEW_BARK_TOWN_RESIDENCE",
       "connections": null,
       "entrances": [
         {
-          "x": 6,
-          "y": 11,
+          "x": 3,
+          "y": 10,
           "elevation": 0,
           "dest_map": "MAP_NEW_BARK_TOWN",
           "dest_warp_id": "3"
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "elevation": 0,
+          "dest_map": "MAP_NEW_BARK_TOWN_RESIDENCE_2_F",
+          "dest_warp_id": "0"
         }
       ],
       "display_name": "NewBarkTown_Residence",
@@ -3569,12 +3727,12 @@
       },
       "services": "",
       "id": "MAP_NEW_BARK_TOWN_WORKSHOP",
-      "layout": "LAYOUT_NEW_BARK_TOWN_WORKSHOP",
+      "layout": "LAYOUT_HGSS_NEW_BARK_TOWN_WORKSHOP",
       "connections": null,
       "entrances": [
         {
-          "x": 6,
-          "y": 11,
+          "x": 4,
+          "y": 8,
           "elevation": 0,
           "dest_map": "MAP_NEW_BARK_TOWN",
           "dest_warp_id": "4"
@@ -3674,13 +3832,8 @@
       },
       "services": "",
       "id": "MAP_JOHTO_ROUTE32",
-      "layout": "LAYOUT_JOHTO_ROUTE32",
+      "layout": "LAYOUT_HGSS_JOHTO_ROUTE32",
       "connections": [
-        {
-          "map": "MAP_RUINS_OF_ALPH",
-          "offset": 14,
-          "direction": "left"
-        },
         {
           "map": "MAP_VIOLET_CITY",
           "direction": "up",
@@ -3689,11 +3842,32 @@
       ],
       "entrances": [
         {
-          "x": 18,
-          "y": 55,
+          "x": 14,
+          "y": 149,
           "elevation": 0,
           "dest_map": "MAP_UNION_CAVE_1_F",
           "dest_warp_id": "1"
+        },
+        {
+          "x": 6,
+          "y": 12,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE32_ALPH_GATE",
+          "dest_warp_id": "2"
+        },
+        {
+          "x": 6,
+          "y": 13,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE32_ALPH_GATE",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 20,
+          "y": 137,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE32_POKEMON_CENTER_1_F",
+          "dest_warp_id": "0"
         }
       ],
       "display_name": "JohtoRoute32",
@@ -3721,21 +3895,28 @@
       "connections": [
         {
           "map": "MAP_JOHTO_ROUTE30",
-          "offset": 6,
-          "direction": "down"
+          "direction": "down",
+          "offset": 32
         }
       ],
       "entrances": [
         {
-          "x": 30,
-          "y": 6,
+          "x": 53,
+          "y": 13,
           "elevation": 0,
           "dest_map": "MAP_DARK_CAVE_1_F",
           "dest_warp_id": "1"
         },
         {
-          "x": 0,
+          "x": 6,
           "y": 14,
+          "elevation": 0,
+          "dest_map": "MAP_VIOLET_CITY_EAST_GATE",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 6,
+          "y": 13,
           "elevation": 0,
           "dest_map": "MAP_VIOLET_CITY_EAST_GATE",
           "dest_warp_id": "1"
@@ -3762,20 +3943,35 @@
       },
       "services": "",
       "id": "MAP_JOHTO_ROUTE30",
-      "layout": "LAYOUT_JOHTO_ROUTE30",
+      "layout": "LAYOUT_HGSS_ROUTE30",
       "connections": [
         {
           "map": "MAP_JOHTO_ROUTE31",
-          "offset": -6,
+          "offset": -32,
           "direction": "up"
         },
         {
           "map": "MAP_CHERRYGROVE_CITY",
-          "offset": -10,
+          "offset": -32,
           "direction": "down"
         }
       ],
-      "entrances": [],
+      "entrances": [
+        {
+          "x": 11,
+          "y": 67,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE30_APRICORN_HOUSE",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 24,
+          "y": 6,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE30_MR_POKEMON_HOUSE",
+          "dest_warp_id": "0"
+        }
+      ],
       "display_name": "JohtoRoute30",
       "role": "route"
     },
@@ -3797,25 +3993,35 @@
       },
       "services": "",
       "id": "MAP_JOHTO_ROUTE29",
-      "layout": "LAYOUT_JOHTO_ROUTE29",
+      "layout": "LAYOUT_HGSS_JOHTO_ROUTE29",
       "connections": [
         {
           "map": "MAP_CHERRYGROVE_CITY",
-          "offset": -8,
+          "offset": 0,
           "direction": "left"
         },
         {
           "map": "MAP_NEW_BARK_TOWN",
-          "offset": -8,
+          "offset": 0,
           "direction": "right"
-        },
-        {
-          "map": "MAP_JOHTO_ROUTE46",
-          "offset": 12,
-          "direction": "up"
         }
       ],
-      "entrances": [],
+      "entrances": [
+        {
+          "x": 50,
+          "y": 5,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE29_ROUTE46_GATE",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 51,
+          "y": 5,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE29_ROUTE46_GATE",
+          "dest_warp_id": "0"
+        }
+      ],
       "display_name": "JohtoRoute29",
       "role": "route"
     },
@@ -4184,12 +4390,12 @@
       },
       "services": "",
       "id": "MAP_NEW_BARK_LAB",
-      "layout": "LAYOUT_NEW_BARK_LAB",
+      "layout": "LAYOUT_HGSS_NEW_BARK_LAB",
       "connections": null,
       "entrances": [
         {
-          "x": 7,
-          "y": 11,
+          "x": 4,
+          "y": 14,
           "elevation": 0,
           "dest_map": "MAP_NEW_BARK_TOWN",
           "dest_warp_id": "5"
@@ -4720,17 +4926,12 @@
       "display_name": "JohtoRoute46",
       "role": "route",
       "id": "MAP_JOHTO_ROUTE46",
-      "layout": "LAYOUT_JOHTO_ROUTE46",
+      "layout": "LAYOUT_HGSS_ROUTE46_GATE_APPROACH",
       "connections": [
         {
           "map": "MAP_JOHTO_ROUTE45",
           "offset": 0,
           "direction": "up"
-        },
-        {
-          "map": "MAP_JOHTO_ROUTE29",
-          "offset": -12,
-          "direction": "down"
         }
       ],
       "entrances": [
@@ -4740,6 +4941,20 @@
           "elevation": 0,
           "dest_map": "MAP_DARK_CAVE_2_F",
           "dest_warp_id": "2"
+        },
+        {
+          "x": 13,
+          "y": 34,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE29_ROUTE46_GATE",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 14,
+          "y": 34,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE29_ROUTE46_GATE",
+          "dest_warp_id": "1"
         }
       ]
     },
@@ -6665,6 +6880,34 @@
           "elevation": 0,
           "dest_map": "MAP_JOHTO_ROUTE36",
           "dest_warp_id": "0"
+        },
+        {
+          "x": 10,
+          "y": 6,
+          "elevation": 0,
+          "dest_map": "MAP_VIOLET_CITY",
+          "dest_warp_id": "9"
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 10,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_VIOLET_CITY",
+          "dest_warp_id": "10"
+        },
+        {
+          "x": 1,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36",
+          "dest_warp_id": "1"
         }
       ],
       "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
@@ -7828,6 +8071,519 @@
       "layout": "LAYOUT_RUINS_OF_ALPH_NORTHWEST_HIDDEN_ROOM",
       "connections": null,
       "entrances": []
+    },
+    {
+      "name": "JohtoRoute32_PokemonCenter_1F",
+      "kind": "route32_room",
+      "parent": "JohtoRoute32",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 61,
+      "display_name": "JohtoRoute32_PokemonCenter_1F",
+      "role": "route32_room",
+      "id": "MAP_JOHTO_ROUTE32_POKEMON_CENTER_1_F",
+      "layout": "LAYOUT_HGSS_ECRUTEAKCITY_POKEMONCENTER_1F",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 8,
+          "y": 19,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE32",
+          "dest_warp_id": "3"
+        },
+        {
+          "x": 9,
+          "y": 19,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE32",
+          "dest_warp_id": "3"
+        },
+        {
+          "x": 14,
+          "y": 17,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE32_POKEMON_CENTER_B1F",
+          "dest_warp_id": "0"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "JohtoRoute32_PokemonCenter_B1F",
+      "kind": "route32_room",
+      "parent": "JohtoRoute32",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 62,
+      "display_name": "JohtoRoute32_PokemonCenter_B1F",
+      "role": "route32_room",
+      "id": "MAP_JOHTO_ROUTE32_POKEMON_CENTER_B1F",
+      "layout": "LAYOUT_HGSS_ECRUTEAKCITY_POKEMONCENTER_B1F",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 14,
+          "y": 10,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE32_POKEMON_CENTER_1_F",
+          "dest_warp_id": "2"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "JohtoRoute32_AlphGate",
+      "kind": "route32_room",
+      "parent": "JohtoRoute32",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 63,
+      "display_name": "JohtoRoute32_AlphGate",
+      "role": "route32_room",
+      "id": "MAP_JOHTO_ROUTE32_ALPH_GATE",
+      "layout": "LAYOUT_HGSS_ECRUTEAKCITY_EASTGATE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 10,
+          "y": 7,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE32",
+          "dest_warp_id": "2"
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "elevation": 0,
+          "dest_map": "MAP_RUINS_OF_ALPH",
+          "dest_warp_id": "4"
+        },
+        {
+          "x": 10,
+          "y": 6,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE32",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "elevation": 0,
+          "dest_map": "MAP_RUINS_OF_ALPH",
+          "dest_warp_id": "3"
+        },
+        {
+          "x": 10,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE32",
+          "dest_warp_id": "2"
+        },
+        {
+          "x": 1,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_RUINS_OF_ALPH",
+          "dest_warp_id": "5"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "JohtoRoute30_ApricornHouse",
+      "parent": "JohtoRoute30",
+      "kind": "hgss",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 64,
+      "display_name": "JohtoRoute30_ApricornHouse",
+      "role": "hgss",
+      "id": "MAP_JOHTO_ROUTE30_APRICORN_HOUSE",
+      "layout": "LAYOUT_JOHTO_ROUTE30_APRICORN_HOUSE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 4,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE30",
+          "dest_warp_id": "0"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "JohtoRoute30_MrPokemonHouse",
+      "parent": "JohtoRoute30",
+      "kind": "hgss",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 65,
+      "display_name": "JohtoRoute30_MrPokemonHouse",
+      "role": "hgss",
+      "id": "MAP_JOHTO_ROUTE30_MR_POKEMON_HOUSE",
+      "layout": "LAYOUT_JOHTO_ROUTE30_MR_POKEMON_HOUSE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 4,
+          "y": 9,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE30",
+          "dest_warp_id": "1"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "RuinsOfAlph_ResearchCenter",
+      "parent": "RuinsOfAlph",
+      "kind": "hgss",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 66,
+      "display_name": "RuinsOfAlph_ResearchCenter",
+      "role": "hgss",
+      "id": "MAP_RUINS_OF_ALPH_RESEARCH_CENTER",
+      "layout": "LAYOUT_RUINS_OF_ALPH_RESEARCH_CENTER",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 4,
+          "y": 12,
+          "elevation": 0,
+          "dest_map": "MAP_RUINS_OF_ALPH",
+          "dest_warp_id": "6"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "JohtoRoute29_Route46Gate",
+      "parent": "JohtoRoute29",
+      "kind": "hgss",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 67,
+      "display_name": "JohtoRoute29_Route46Gate",
+      "role": "hgss",
+      "id": "MAP_JOHTO_ROUTE29_ROUTE46_GATE",
+      "layout": "LAYOUT_JOHTO_ROUTE29_ROUTE46_GATE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 5,
+          "y": 12,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE29",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE46",
+          "dest_warp_id": "1"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "CherrygroveCity_SouthwestHouse",
+      "parent": "CherrygroveCity",
+      "cluster": "west",
+      "kind": "hgss",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 68,
+      "display_name": "CherrygroveCity_SouthwestHouse",
+      "role": "hgss",
+      "id": "MAP_CHERRYGROVE_CITY_SOUTHWEST_HOUSE",
+      "layout": "LAYOUT_CHERRYGROVE_CITY_SOUTHWEST_HOUSE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 4,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_CHERRYGROVE_CITY",
+          "dest_warp_id": "5"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "CherrygroveCity_GuideGentHouse",
+      "parent": "CherrygroveCity",
+      "cluster": "west",
+      "kind": "hgss",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 69,
+      "display_name": "CherrygroveCity_GuideGentHouse",
+      "role": "hgss",
+      "id": "MAP_CHERRYGROVE_CITY_GUIDE_GENT_HOUSE",
+      "layout": "LAYOUT_CHERRYGROVE_CITY_GUIDE_GENT_HOUSE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 4,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_CHERRYGROVE_CITY",
+          "dest_warp_id": "6"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "CherrygroveCity_SoutheastHouse",
+      "parent": "CherrygroveCity",
+      "cluster": "west",
+      "kind": "hgss",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 70,
+      "display_name": "CherrygroveCity_SoutheastHouse",
+      "role": "hgss",
+      "id": "MAP_CHERRYGROVE_CITY_SOUTHEAST_HOUSE",
+      "layout": "LAYOUT_CHERRYGROVE_CITY_SOUTHEAST_HOUSE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 4,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_CHERRYGROVE_CITY",
+          "dest_warp_id": "7"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "CherrygroveCity_PokemonCenter_B1F",
+      "parent": "CherrygroveCity",
+      "kind": "hgss",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 71,
+      "display_name": "CherrygroveCity_PokemonCenter_B1F",
+      "role": "hgss",
+      "id": "MAP_CHERRYGROVE_CITY_POKEMON_CENTER_B1F",
+      "layout": "LAYOUT_HGSS_ECRUTEAKCITY_POKEMONCENTER_B1F",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 14,
+          "y": 10,
+          "elevation": 0,
+          "dest_map": "MAP_CHERRYGROVE_CITY_POKEMON_CENTER_1_F",
+          "dest_warp_id": "2"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "NewBarkLab_2F",
+      "parent": "NewBarkTown",
+      "kind": "hgss",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 72,
+      "display_name": "NewBarkLab_2F",
+      "role": "hgss",
+      "id": "MAP_NEW_BARK_LAB_2_F",
+      "layout": "LAYOUT_HGSS_NEW_BARK_LAB_2_F",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 12,
+          "y": 6,
+          "elevation": 0,
+          "dest_map": "MAP_NEW_BARK_TOWN",
+          "dest_warp_id": "7"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "NewBarkTown_Residence_2F",
+      "parent": "NewBarkTown",
+      "kind": "hgss",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 73,
+      "display_name": "NewBarkTown_Residence_2F",
+      "role": "hgss",
+      "id": "MAP_NEW_BARK_TOWN_RESIDENCE_2_F",
+      "layout": "LAYOUT_HGSS_NEW_BARK_TOWN_RESIDENCE_2_F",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 3,
+          "y": 4,
+          "elevation": 0,
+          "dest_map": "MAP_NEW_BARK_TOWN_RESIDENCE",
+          "dest_warp_id": "1"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "NewBarkTown_NeighborHouse",
+      "parent": "NewBarkTown",
+      "kind": "hgss",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 74,
+      "display_name": "NewBarkTown_NeighborHouse",
+      "role": "hgss",
+      "id": "MAP_NEW_BARK_TOWN_NEIGHBOR_HOUSE",
+      "layout": "LAYOUT_HGSS_NEW_BARK_TOWN_NEIGHBOR_HOUSE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 3,
+          "y": 10,
+          "elevation": 0,
+          "dest_map": "MAP_NEW_BARK_TOWN",
+          "dest_warp_id": "8"
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "elevation": 0,
+          "dest_map": "MAP_NEW_BARK_TOWN_NEIGHBOR_HOUSE_2_F",
+          "dest_warp_id": "0"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "NewBarkTown_NeighborHouse_2F",
+      "parent": "NewBarkTown",
+      "kind": "hgss",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 75,
+      "display_name": "NewBarkTown_NeighborHouse_2F",
+      "role": "hgss",
+      "id": "MAP_NEW_BARK_TOWN_NEIGHBOR_HOUSE_2_F",
+      "layout": "LAYOUT_HGSS_NEW_BARK_TOWN_NEIGHBOR_HOUSE_2_F",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 3,
+          "y": 4,
+          "elevation": 0,
+          "dest_map": "MAP_NEW_BARK_TOWN_NEIGHBOR_HOUSE",
+          "dest_warp_id": "1"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "JohtoRoute36_ParkGate",
+      "parent": "JohtoRoute36",
+      "kind": "route36_room",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 76,
+      "display_name": "JohtoRoute36_ParkGate",
+      "role": "route36_room",
+      "id": "MAP_JOHTO_ROUTE36_PARK_GATE",
+      "layout": "LAYOUT_HGSS_ECRUTEAKCITY_EASTGATE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 10,
+          "y": 7,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36",
+          "dest_warp_id": "2"
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "elevation": 0,
+          "dest_map": "MAP_NATIONAL_PARK",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 10,
+          "y": 6,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36",
+          "dest_warp_id": "3"
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "elevation": 0,
+          "dest_map": "MAP_NATIONAL_PARK",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 10,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36",
+          "dest_warp_id": "2"
+        },
+        {
+          "x": 1,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_NATIONAL_PARK",
+          "dest_warp_id": "2"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "JohtoRoute36_AlphGate",
+      "parent": "JohtoRoute36",
+      "kind": "route36_room",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 77,
+      "display_name": "JohtoRoute36_AlphGate",
+      "role": "route36_room",
+      "id": "MAP_JOHTO_ROUTE36_ALPH_GATE",
+      "layout": "LAYOUT_JOHTO_ROUTE29_ROUTE46_GATE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 5,
+          "y": 2,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36",
+          "dest_warp_id": "4"
+        },
+        {
+          "x": 5,
+          "y": 12,
+          "elevation": 0,
+          "dest_map": "MAP_RUINS_OF_ALPH",
+          "dest_warp_id": "7"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
     }
   ],
   "border_topology": [

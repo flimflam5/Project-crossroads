@@ -15,11 +15,6 @@
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
-      "map": "MAP_JOHTO_ROUTE36",
-      "offset": 6,
-      "direction": "right"
-    },
-    {
       "map": "MAP_JOHTO_ROUTE35",
       "offset": 6,
       "direction": "down"
@@ -40,7 +35,29 @@
       "flag": "0"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 39,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ROUTE36_PARK_GATE",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 39,
+      "y": 20,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ROUTE36_PARK_GATE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 39,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ROUTE36_PARK_GATE",
+      "dest_warp_id": "5"
+    }
+  ],
   "coord_events": [],
   "bg_events": [
     {

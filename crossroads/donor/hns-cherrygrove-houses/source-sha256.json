@@ -1,0 +1,14 @@
+{
+  "revision": "167aa6d537b109bb229c231ddce4616974c4da71",
+  "files": {
+    "maps/CherrygroveCity_House1_hns/map.json": "899cee56cb13e0038c28821ec968cff186fce8bc8d5ad7b0d8e786687f4310b8",
+    "layouts/CherrygroveCity_House1_hns/map.bin": "5135420032c1608867993c52ba9dd92a06f94dab9910c20b374866a2a88f438b",
+    "layouts/CherrygroveCity_House1_hns/border.bin": "e0d28e51c7e052913771ad123ea4ae85d601f22af3040d698e9b1f6a6ecb5196",
+    "maps/CherrygroveCity_House2_hns/map.json": "13efee33099a3bf80698cc62b7b4718398e08f743a2d13712c704375eb822e06",
+    "layouts/CherrygroveCity_House2_hns/map.bin": "517191f70f60587e544d08097dc205e58ce11b5c389bba26e90818dcbeb096b4",
+    "layouts/CherrygroveCity_House2_hns/border.bin": "e0d28e51c7e052913771ad123ea4ae85d601f22af3040d698e9b1f6a6ecb5196",
+    "maps/CherrygroveCity_House3_hns/map.json": "76ef886f9a439dc68bee7cd1a9917f3f58e09d6c9ad7b5e74f7e909cb70ed6d5",
+    "layouts/CherrygroveCity_House3_hns/map.bin": "38c466520804f5923f0a6c45ed0605f540f4959b527ee7f84e70fd8cc87654b7",
+    "layouts/CherrygroveCity_House3_hns/border.bin": "e0d28e51c7e052913771ad123ea4ae85d601f22af3040d698e9b1f6a6ecb5196"
+  }
+}

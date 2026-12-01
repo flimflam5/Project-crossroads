@@ -2105,3 +2105,37 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/RuinsOfAlph_SouthwestHiddenRoom/scripts.inc"
 
 	.include "data/maps/RuinsOfAlph_NorthwestHiddenRoom/scripts.inc"
+
+	.include "data/maps/JohtoRoute32_PokemonCenter_1F/scripts.inc"
+
+	.include "data/maps/JohtoRoute32_PokemonCenter_B1F/scripts.inc"
+
+	.include "data/maps/JohtoRoute32_AlphGate/scripts.inc"
+
+	.include "data/maps/JohtoRoute30_ApricornHouse/scripts.inc"
+
+	.include "data/maps/JohtoRoute30_MrPokemonHouse/scripts.inc"
+
+	.include "data/maps/RuinsOfAlph_ResearchCenter/scripts.inc"
+
+	.include "data/maps/JohtoRoute29_Route46Gate/scripts.inc"
+
+	.include "data/maps/CherrygroveCity_SouthwestHouse/scripts.inc"
+
+	.include "data/maps/CherrygroveCity_GuideGentHouse/scripts.inc"
+
+	.include "data/maps/CherrygroveCity_SoutheastHouse/scripts.inc"
+
+	.include "data/maps/CherrygroveCity_PokemonCenter_B1F/scripts.inc"
+
+	.include "data/maps/NewBarkLab_2F/scripts.inc"
+
+	.include "data/maps/NewBarkTown_Residence_2F/scripts.inc"
+
+	.include "data/maps/NewBarkTown_NeighborHouse/scripts.inc"
+
+	.include "data/maps/NewBarkTown_NeighborHouse_2F/scripts.inc"
+
+	.include "data/maps/JohtoRoute36_ParkGate/scripts.inc"
+
+	.include "data/maps/JohtoRoute36_AlphGate/scripts.inc"

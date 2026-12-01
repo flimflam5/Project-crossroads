@@ -593,6 +593,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_EcruteakMonk, OBJ_EVENT_PAL_TAG_ECRUTEAK_MONK},
     {gObjectEventPal_EcruteakPerformer, OBJ_EVENT_PAL_TAG_ECRUTEAK_PERFORMER},
     {gObjectEventPal_Route33Apricorn, OBJ_EVENT_PAL_TAG_ROUTE33_APRICORN},
+    {gObjectEventPal_Route37Apricorn, OBJ_EVENT_PAL_TAG_ROUTE37_APRICORN},
 #ifdef BUGFIX
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
 #else
@@ -3249,6 +3250,10 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId)
         return &gObjectEventGraphicsInfo_Route33ApricornPink;
     if (graphicsId == OBJ_EVENT_GFX_ROUTE33_APRICORN_BLACK)
         return &gObjectEventGraphicsInfo_Route33ApricornBlack;
+    if (graphicsId == OBJ_EVENT_GFX_ROUTE37_APRICORN_RED)
+        return &gObjectEventGraphicsInfo_Route37ApricornRed;
+    if (graphicsId == OBJ_EVENT_GFX_ROUTE37_APRICORN_BLUE)
+        return &gObjectEventGraphicsInfo_Route37ApricornBlue;
     if (graphicsId >= NUM_OBJ_EVENT_GFX)
         graphicsId = OBJ_EVENT_GFX_NINJA_BOY;
 

@@ -62,6 +62,68 @@ static const u8 *GetRuinsExpandedHallContinueMask(void)
     return NULL;
 }
 
+static const u8 sCherrygroveContinue[] = INCBIN_U8("data/layouts/HgssCherrygrove/safe_continue.bin");
+static const u8 sCherrygroveCenterContinue[] = INCBIN_U8("data/layouts/HgssCherrygrove/center_continue.bin");
+static const u8 sCherrygroveMartContinue[] = INCBIN_U8("data/layouts/HgssCherrygrove/mart_continue.bin");
+
+_Static_assert(sizeof(sCherrygroveContinue) == 64 * 32, "Cherrygrove safe mask");
+_Static_assert(sizeof(sCherrygroveCenterContinue) == 17 * 21, "Cherrygrove Center safe mask");
+_Static_assert(sizeof(sCherrygroveMartContinue) == 14 * 13, "Cherrygrove Mart safe mask");
+
+static const u8 *GetCherrygroveContinueMask(void)
+{
+    const struct MapLayout *layout = gMapHeader.mapLayout;
+    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_CHERRYGROVE_CITY))
+        return NULL;
+    switch (gSaveBlock1Ptr->location.mapNum)
+    {
+    case MAP_NUM(MAP_CHERRYGROVE_CITY):
+        if (gMapHeader.mapLayoutId == LAYOUT_HGSS_CHERRYGROVE && layout->width == 64 && layout->height == 32)
+            return sCherrygroveContinue;
+        break;
+    case MAP_NUM(MAP_CHERRYGROVE_CITY_POKEMON_CENTER_1_F):
+        if (gMapHeader.mapLayoutId == LAYOUT_HGSS_ECRUTEAKCITY_POKEMONCENTER_1F
+         && layout->width == 17 && layout->height == 21)
+            return sCherrygroveCenterContinue;
+        break;
+    case MAP_NUM(MAP_CHERRYGROVE_CITY_MART):
+        if (gMapHeader.mapLayoutId == LAYOUT_HGSS_ECRUTEAKCITY_MART
+         && layout->width == 14 && layout->height == 13)
+            return sCherrygroveMartContinue;
+        break;
+    }
+    return NULL;
+}
+
+static bool32 IsLegacyCherrygrove(const u8 *mask)
+{
+    return (mask == sCherrygroveContinue && gSaveBlock1Ptr->mapLayoutId == LAYOUT_CHERRYGROVE_CITY)
+        || (mask == sCherrygroveCenterContinue && gSaveBlock1Ptr->mapLayoutId == LAYOUT_OLIVINE_POKEMON_CENTER_1F)
+        || (mask == sCherrygroveMartContinue && gSaveBlock1Ptr->mapLayoutId == LAYOUT_MART);
+}
+
+static const u8 sAlphWorldContinue[] = INCBIN_U8("data/layouts/HgssRuinsAlphWorld/continue.bin");
+_Static_assert(sizeof(sAlphWorldContinue) == 40 * 64, "Alph public continue mask size");
+
+static bool32 IsAlphWorld(void)
+{
+    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_RUINS_OF_ALPH)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_RUINS_OF_ALPH)
+        && gMapHeader.mapLayoutId == LAYOUT_HGSS_RUINS_ALPH_WORLD
+        && gMapHeader.mapLayout->width == 40 && gMapHeader.mapLayout->height == 64;
+}
+
+static const u8 sRoute30Continue[] = INCBIN_U8("data/layouts/HgssRoute30/safe_continue.bin");
+_Static_assert(sizeof(sRoute30Continue) == 32 * 96, "Route 30 continue mask size");
+
+static bool32 IsHgssRoute30(void)
+{
+    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_ROUTE30)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE30)
+        && gMapHeader.mapLayoutId == LAYOUT_HGSS_ROUTE30
+        && gMapHeader.mapLayout->width == 32 && gMapHeader.mapLayout->height == 96;
+}
+
 // The newly built kiln replaced formerly walkable grass. Its roof can draw
 // over a player even on an otherwise passable cell, so old saves in its small
 // footprint must land on visible open ground when continuing.
@@ -94,6 +156,13 @@ static bool32 IsClearContinueTile(s16 x, s16 y)
         return FALSE;
     block = layout->map[y * layout->width + x];
     if ((block & MAPGRID_COLLISION_MASK) || (block >> 12) != 3)
+        return FALSE;
+    const u8 *cherrygroveMask = GetCherrygroveContinueMask();
+    if (cherrygroveMask != NULL && !(cherrygroveMask[y * layout->width + x] & UNION_CONTINUE_FALLBACK))
+        return FALSE;
+    if (IsAlphWorld() && !(sAlphWorldContinue[y * layout->width + x] & UNION_CONTINUE_FALLBACK))
+        return FALSE;
+    if (IsHgssRoute30() && !(sRoute30Continue[y * layout->width + x] & UNION_CONTINUE_FALLBACK))
         return FALSE;
     if ((unionMask != NULL && !(unionMask[y * layout->width + x] & UNION_CONTINUE_FALLBACK))
      || (hallMask != NULL && !(hallMask[y * layout->width + x] & UNION_CONTINUE_FALLBACK)))
@@ -151,6 +220,22 @@ static bool32 SavedPlayerWasSurfing(void)
     return FALSE;
 }
 
+// Former public layouts used compact walkable coordinates unrelated to the
+// two HGSS cells. Keep positions only where the corresponding player state
+// can leave safely. New saves may deliberately be on either side of a pool.
+static bool32 IsAlphWorldPositionSafe(s16 x, s16 y, bool32 legacy)
+{
+    u8 flags, needed;
+    if (!IsAlphWorld())
+        return TRUE;
+    flags = sAlphWorldContinue[y * gMapHeader.mapLayout->width + x];
+    if (SavedPlayerWasSurfing())
+        needed = UNION_CONTINUE_SURF;
+    else
+        needed = legacy ? UNION_CONTINUE_FALLBACK : UNION_CONTINUE_DRY;
+    return (flags & needed) != 0;
+}
+
 static bool32 NeedsLegacyRuinsExpandedHallRelocation(bool32 legacy, s16 x, s16 y)
 {
     const struct MapLayout *layout = gMapHeader.mapLayout;
@@ -168,22 +253,17 @@ static bool32 NeedsLegacyRuinsExpandedHallRelocation(bool32 legacy, s16 x, s16 y
 // only the exact former resident, and update both the live and saved copies.
 // The current template is checked as well, so another map edit cannot silently
 // turn this into a relocation of a different NPC.
-static void MigrateRoute33Resident(void)
+static void MigrateStationaryActor(u8 localId, s16 oldX, s16 oldY, s16 newX, s16 newY, u16 graphicsId, u8 movementType)
 {
-    const struct MapLayout *layout = gMapHeader.mapLayout;
     const struct ObjectEventTemplate *resident;
     u32 i;
-
-    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_JOHTO_ROUTE33)
-     || gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_JOHTO_ROUTE33)
-     || layout->width != 32 || layout->height != 32
-     || gMapHeader.events->objectEventCount == 0)
+    if (gMapHeader.events->objectEventCount < localId)
         return;
 
-    resident = &gMapHeader.events->objectEvents[0];
-    if (resident->localId != 1 || resident->graphicsId != OBJ_EVENT_GFX_WOMAN_3
-     || resident->movementType != MOVEMENT_TYPE_FACE_DOWN
-     || resident->x != 21 || resident->y != 25)
+    resident = &gMapHeader.events->objectEvents[localId - 1];
+    if (resident->localId != localId || resident->graphicsId != graphicsId
+     || resident->movementType != movementType
+     || resident->x != newX || resident->y != newY)
         return;
 
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
@@ -193,26 +273,69 @@ static void MigrateRoute33Resident(void)
         u16 savedGraphics = (saved->graphicsId >> 8) | (saved->graphicsId << 8);
         if (saved->spriteId != 127)
             savedGraphics &= 0xFF;
-        if (!saved->active || saved->isPlayer || saved->localId != 1
-         || saved->mapGroup != MAP_GROUP(MAP_JOHTO_ROUTE33)
-         || saved->mapNum != MAP_NUM(MAP_JOHTO_ROUTE33)
-         || savedGraphics != OBJ_EVENT_GFX_WOMAN_3
-         || saved->movementType != MOVEMENT_TYPE_FACE_DOWN
-         || saved->initialCoords.x != 19 + MAP_OFFSET || saved->initialCoords.y != 15 + MAP_OFFSET
-         || saved->currentCoords.x != 19 + MAP_OFFSET || saved->currentCoords.y != 15 + MAP_OFFSET
-         || !live->active || live->isPlayer || live->localId != 1
-         || live->mapGroup != MAP_GROUP(MAP_JOHTO_ROUTE33)
-         || live->mapNum != MAP_NUM(MAP_JOHTO_ROUTE33)
-         || live->graphicsId != OBJ_EVENT_GFX_WOMAN_3
-         || live->movementType != MOVEMENT_TYPE_FACE_DOWN
-         || live->initialCoords.x != 19 + MAP_OFFSET || live->initialCoords.y != 15 + MAP_OFFSET
-         || live->currentCoords.x != 19 + MAP_OFFSET || live->currentCoords.y != 15 + MAP_OFFSET)
+        if (!saved->active || saved->isPlayer || saved->localId != localId
+         || saved->mapGroup != gSaveBlock1Ptr->location.mapGroup
+         || saved->mapNum != gSaveBlock1Ptr->location.mapNum
+         || savedGraphics != graphicsId
+         || saved->movementType != movementType
+         || saved->initialCoords.x != oldX + MAP_OFFSET || saved->initialCoords.y != oldY + MAP_OFFSET
+         || saved->currentCoords.x != oldX + MAP_OFFSET || saved->currentCoords.y != oldY + MAP_OFFSET
+         || !live->active || live->isPlayer || live->localId != localId
+         || live->mapGroup != gSaveBlock1Ptr->location.mapGroup
+         || live->mapNum != gSaveBlock1Ptr->location.mapNum
+         || live->graphicsId != graphicsId
+         || live->movementType != movementType
+         || live->initialCoords.x != oldX + MAP_OFFSET || live->initialCoords.y != oldY + MAP_OFFSET
+         || live->currentCoords.x != oldX + MAP_OFFSET || live->currentCoords.y != oldY + MAP_OFFSET)
             continue;
 
         saved->initialCoords.x = saved->currentCoords.x = saved->previousCoords.x = resident->x + MAP_OFFSET;
         saved->initialCoords.y = saved->currentCoords.y = saved->previousCoords.y = resident->y + MAP_OFFSET;
         live->initialCoords.x = live->currentCoords.x = live->previousCoords.x = resident->x + MAP_OFFSET;
         live->initialCoords.y = live->currentCoords.y = live->previousCoords.y = resident->y + MAP_OFFSET;
+    }
+}
+
+static void MigrateStationaryRouteResident(void)
+{
+    if (IsAlphWorld() && gSaveBlock1Ptr->mapLayoutId != LAYOUT_HGSS_RUINS_ALPH_WORLD)
+        MigrateStationaryActor(1, 23, 21, 19, 28, OBJ_EVENT_GFX_WOMAN_3, MOVEMENT_TYPE_FACE_DOWN);
+    else if (IsHgssRoute30() && gSaveBlock1Ptr->mapLayoutId == LAYOUT_JOHTO_ROUTE30)
+        MigrateStationaryActor(1, 17, 25, 4, 18, OBJ_EVENT_GFX_WOMAN_3, MOVEMENT_TYPE_FACE_DOWN);
+    else if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_ROUTE36)
+          && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE36)
+          && gSaveBlock1Ptr->mapLayoutId == LAYOUT_JOHTO_ROUTE36
+          && gMapHeader.mapLayoutId == LAYOUT_HGSS_ROUTE36)
+        MigrateStationaryActor(1, 31, 17, 83, 21, OBJ_EVENT_GFX_WOMAN_3, MOVEMENT_TYPE_FACE_DOWN);
+    else if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_ROUTE29)
+          && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE29)
+          && gSaveBlock1Ptr->mapLayoutId == LAYOUT_JOHTO_ROUTE29
+          && gMapHeader.mapLayoutId == LAYOUT_HGSS_JOHTO_ROUTE29)
+        MigrateStationaryActor(1, 29, 17, 32, 20, OBJ_EVENT_GFX_WOMAN_3, MOVEMENT_TYPE_FACE_DOWN);
+    else if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_ROUTE33)
+          && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE33)
+          && gMapHeader.mapLayout->width == 32 && gMapHeader.mapLayout->height == 32)
+        MigrateStationaryActor(1, 19, 15, 21, 25, OBJ_EVENT_GFX_WOMAN_3, MOVEMENT_TYPE_FACE_DOWN);
+}
+
+static void MigrateCherrygroveActors(const u8 *mask)
+{
+    if (mask == sCherrygroveContinue)
+    {
+        MigrateStationaryActor(1, 27, 25, 49, 23, OBJ_EVENT_GFX_WOMAN_3, MOVEMENT_TYPE_FACE_DOWN);
+        MigrateStationaryActor(2, 19, 18, 42, 15, OBJ_EVENT_GFX_MAN_1, MOVEMENT_TYPE_FACE_DOWN);
+        MigrateStationaryActor(3, 29, 17, 50, 18, OBJ_EVENT_GFX_WOMAN_5, MOVEMENT_TYPE_FACE_DOWN);
+        MigrateStationaryActor(4, 17, 28, 54, 12, OBJ_EVENT_GFX_EXPERT_M, MOVEMENT_TYPE_FACE_DOWN);
+    }
+    else if (mask == sCherrygroveCenterContinue)
+    {
+        MigrateStationaryActor(1, 7, 2, 8, 11, OBJ_EVENT_GFX_NURSE, MOVEMENT_TYPE_FACE_DOWN);
+        MigrateStationaryActor(2, 2, 3, 4, 18, OBJ_EVENT_GFX_SAILOR, MOVEMENT_TYPE_FACE_DOWN);
+    }
+    else if (mask == sCherrygroveMartContinue)
+    {
+        MigrateStationaryActor(1, 1, 3, 2, 6, OBJ_EVENT_GFX_MART_EMPLOYEE, MOVEMENT_TYPE_FACE_RIGHT);
+        MigrateStationaryActor(2, 5, 5, 7, 4, OBJ_EVENT_GFX_MAN_3, MOVEMENT_TYPE_FACE_DOWN);
     }
 }
 
@@ -228,9 +351,19 @@ static bool32 IsRoute33UnsafeContinueTile(s16 x, s16 y)
     u16 block, elevation;
     u32 i;
 
-    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_JOHTO_ROUTE33)
-     || gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_JOHTO_ROUTE33)
-     || layout->width != 32 || layout->height != 32
+    bool32 route33 = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_ROUTE33)
+                  && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE33)
+                  && layout->width == 32 && layout->height == 32;
+    bool32 route31 = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_ROUTE31)
+                  && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE31)
+                  && layout->width == 64 && layout->height == 32;
+    bool32 route29 = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_ROUTE29)
+                  && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE29)
+                  && gMapHeader.mapLayoutId == LAYOUT_HGSS_JOHTO_ROUTE29;
+    bool32 gateApproach = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_ROUTE46)
+                       && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE46)
+                       && gMapHeader.mapLayoutId == LAYOUT_HGSS_ROUTE46_GATE_APPROACH;
+    if ((!route33 && !route31 && !route29 && !gateApproach && !Crossroads_IsNewBarkLayout(gMapHeader.mapLayoutId))
      || x < 0 || y < 0 || x >= layout->width || y >= layout->height)
         return FALSE;
 
@@ -241,7 +374,13 @@ static bool32 IsRoute33UnsafeContinueTile(s16 x, s16 y)
     block = layout->map[y * layout->width + x];
     elevation = block >> 12;
     if (elevation == 3)
+    {
+        // A formerly surfable cell may now be dry land on the service road.
+        // Reuse normal dry fallback to restore Joe's walking graphics.
+        if (Crossroads_IsNewBarkLayout(gMapHeader.mapLayoutId) && SavedPlayerWasSurfing())
+            return TRUE;
         return FALSE;
+    }
     if (elevation == 1 && SavedPlayerWasSurfing())
     {
         u32 behavior = GetAttributeByMetatileIdAndMapLayout(
@@ -320,11 +459,22 @@ bool32 Crossroads_PrepareContinue(void)
     const struct MapLayout *layout;
     s16 x, y, nx, ny, radius;
     u32 i;
-    bool32 legacyUnionCave, legacyRuins, legacyRuinsExpandedHall;
+    const u8 *cherrygroveMask;
+    bool32 legacyCherrygrove, legacyRoute30, legacyRoute36, legacyUnionCave, legacyRuins, legacyRuinsExpandedHall;
     if (!Johto_IsExplorationGroup(gSaveBlock1Ptr->location.mapGroup))
         return FALSE;
     Crossroads_EnsureAreaRespawn();
-    MigrateRoute33Resident();
+    MigrateStationaryRouteResident();
+    cherrygroveMask = GetCherrygroveContinueMask();
+    legacyCherrygrove = IsLegacyCherrygrove(cherrygroveMask);
+    if (legacyCherrygrove)
+        MigrateCherrygroveActors(cherrygroveMask);
+    bool32 legacyAlphWorld = IsAlphWorld() && gSaveBlock1Ptr->mapLayoutId != LAYOUT_HGSS_RUINS_ALPH_WORLD;
+    legacyRoute30 = IsHgssRoute30() && gSaveBlock1Ptr->mapLayoutId == LAYOUT_JOHTO_ROUTE30;
+    legacyRoute36 = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_ROUTE36)
+                 && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE36)
+                 && gSaveBlock1Ptr->mapLayoutId == LAYOUT_JOHTO_ROUTE36
+                 && gMapHeader.mapLayoutId == LAYOUT_HGSS_ROUTE36;
     legacyUnionCave = IsLegacyUnionCaveLayout(gSaveBlock1Ptr->mapLayoutId);
     legacyRuins = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_RUINS_OF_ALPH)
                && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_RUINS_OF_ALPH)
@@ -362,6 +512,11 @@ bool32 Crossroads_PrepareContinue(void)
      && !(layout->map[y * layout->width + x] & MAPGRID_COLLISION_MASK)
      && !IsAzaleaKilnFootprint(x, y)
      && !(legacyRuins && IsRuinsHallFootprint(x, y))
+     && (!legacyCherrygrove || (cherrygroveMask[y * layout->width + x]
+          & (SavedPlayerWasSurfing() ? UNION_CONTINUE_SURF : UNION_CONTINUE_FALLBACK)))
+     && (!legacyRoute30 || (sRoute30Continue[y * layout->width + x] & UNION_CONTINUE_FALLBACK))
+     && (!legacyRoute36 || IsClearContinueTile(x, y))
+     && IsAlphWorldPositionSafe(x, y, legacyAlphWorld)
      && !IsRoute33UnsafeContinueTile(x, y)
      && !NeedsDryLanding(x, y)
      && !NeedsLegacyRuinsExpandedHallRelocation(legacyRuinsExpandedHall, x, y)

@@ -41,16 +41,25 @@ def validate():
  heals=js('src/data/heal_locations.json');oldheals=js('src/data/heal_locations.json',True)
  assert set(heals)==set(oldheals)
  current=heals['heal_locations'];previous=oldheals['heal_locations']
- assert [h['id'] for h in current]==[h['id'] for h in previous]
+ from route32_preservation import HEAL
+ assert current[len(previous):] == [HEAL]
+ assert [h['id'] for h in current[:len(previous)]]==[h['id'] for h in previous]
  for before,after in zip(previous,current):
   if before['id']=='HEAL_LOCATION_OLIVINE_CITY' and after!=before:
    wanted=dict(before,x=16,y=34,respawn_x=8,respawn_y=13);assert after==wanted,('Unexpected Olivine heal migration',after)
+  elif before['id']=='HEAL_LOCATION_CHERRYGROVE_CITY':assert after==dict(before,x=52,y=8,respawn_x=8,respawn_y=13)
   else:assert after==before,('Unrelated heal metadata changed',before['id'])
  oldls=js('data/layouts/layouts.json',True)['layouts'];ls=js('data/layouts/layouts.json')['layouts'];assert [l['id'] for l in ls[:len(oldls)]]==[l['id'] for l in oldls]
  byid={l['id']:l for l in ls};oldbyid={l['id']:l for l in oldls};count=0;gatecells=0
  spec=js('crossroads/hgss/art/native-manifest.json')['specs']['gate']
  for n in ['EcruteakCity','JohtoRoute37','JohtoRoute38','JohtoRoute42']:
-  m=js(f'data/maps/{n}/map.json');old=js(f'data/maps/{n}/map.json',True);l=byid[m['layout']];ol=oldbyid[old['layout']];w,h=l['width'],l['height'];assert (w,h)==(ol['width'],ol['height'])
+  m=js(f'data/maps/{n}/map.json');old=js(f'data/maps/{n}/map.json',True);ol=oldbyid[old['layout']]
+  if n=='JohtoRoute37':
+   from validate_hgss_route37 import validate as validate_route37
+   validate_route37()
+   l=byid['LAYOUT_JOHTO_ROUTE37']
+  else:l=byid[m['layout']]
+  w,h=l['width'],l['height'];assert (w,h)==(ol['width'],ol['height'])
   before=words(data(ol['blockdata_filepath'],True));after=words(data(l['blockdata_filepath']))
   op,os=('bl_gym_ecruteak','bl_gym_ecruteak') if n=='EcruteakCity' else ('hgss_ecruteak_buffer','western_city')
   for i,(a,b) in enumerate(zip(before,after)):

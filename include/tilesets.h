@@ -200,4 +200,56 @@ extern const struct Tileset gTileset_HgssRuinsHiddenSouthwest;
 extern const struct Tileset gTileset_HgssRuinsHiddenNorthwest;
 #endif
 // END HGSS RUINS HIDDEN PRIVATE
+// BEGIN HGSS ROUTE32 LANDSCAPE
+#if !IS_FRLG
+extern const struct Tileset gTileset_HgssRoute32;
+extern const struct Tileset gTileset_HgssRoute32Secondary;
+#endif
+// END HGSS ROUTE32 LANDSCAPE
+// BEGIN HNS ROUTES 30 AND 31
+#if !IS_FRLG
+extern const struct Tileset gTileset_HnsRoutes30And31;
+#endif
+// END HNS ROUTES 30 AND 31
+// BEGIN ROUTE 30 HOUSES
+#if !IS_FRLG
+extern const struct Tileset gTileset_JohtoRoute30ApricornHouse;
+extern const struct Tileset gTileset_JohtoRoute30MrPokemonHouse;
+#endif
+// END ROUTE 30 HOUSES
+// BEGIN ALPH RESEARCH CENTER
+#if !IS_FRLG
+extern const struct Tileset gTileset_AlphResearchLab;
+#endif
+// END ALPH RESEARCH CENTER
+// BEGIN JOHTO ROUTE 29 GATE
+#if !IS_FRLG
+extern const struct Tileset gTileset_JohtoRoute29Gate;
+#endif
+// END JOHTO ROUTE 29 GATE
+// BEGIN CHERRYGROVE HOMES
+#if !IS_FRLG
+extern const struct Tileset gTileset_CherrygroveCitySouthwestHouse;
+extern const struct Tileset gTileset_CherrygroveCityGuideGentHouse;
+extern const struct Tileset gTileset_CherrygroveCitySoutheastHouse;
+#endif
+// END CHERRYGROVE HOMES
+// BEGIN HGSS NEW BARK
+#if !IS_FRLG
+extern const struct Tileset gTileset_HgssNewBarkTown;
+extern const struct Tileset gTileset_HgssNewBarkLab;
+extern const struct Tileset gTileset_HgssNewBarkHome;
+#endif
+// END HGSS NEW BARK
+// BEGIN ROUTE36 GATE BUFFER
+#if !IS_FRLG
+extern const struct Tileset gTileset_HgssRoute36GateBuffer;
+#endif
+// END ROUTE36 GATE BUFFER
+// BEGIN ALPH WORLD
+#if !IS_FRLG
+extern const struct Tileset gTileset_AlphWorld;
+extern const struct Tileset gTileset_AlphWorldSecondary;
+#endif
+// END ALPH WORLD
 #endif //GUARD_tilesets_H

@@ -34,7 +34,12 @@ def validate():
  if hidden_new:
   from validate_hgss_ruins_hidden_installed import validate as validate_hidden
   validate_hidden()
- assert tail==NEW+olivine_new+aqua_new+['AzaleaTown_CharcoalKiln']+ruins_new+hidden_new,('Violet IDs shifted or uncontracted appended maps',tail)
+ from route32_preservation import ROOMS
+ from validate_hgss_route32 import validate as validate_route32
+ validate_route32()
+ from validate_route32_rooms import validate as validate_rooms
+ validate_rooms()
+ assert tail==NEW+olivine_new+aqua_new+['AzaleaTown_CharcoalKiln']+ruins_new+hidden_new+ROOMS,('Violet IDs shifted or uncontracted appended maps',tail)
  maps={n:load(f'data/maps/{n}/map.json') for n in OWNED};ids={m['id']:n for n,m in maps.items()};raw={};size={};attrs={};actors={}
  paths=dict(re.findall(r'const u16 (gMetatileAttributes_\w+)\[\] = INCBIN_U16\("([^"]+)"\)',(R/'src/data/tilesets/metatiles.h').read_text()))
  for key,body in re.findall(r'const struct Tileset (gTileset_\w+)\s*=\s*\{([^}]+)\}',(R/'src/data/tilesets/headers.h').read_text(),re.S):
@@ -55,13 +60,19 @@ def validate():
  assert [(e['x'],e['y']) for e in c['warp_events']]==expected
  assert c['connections']==[dict(map='MAP_JOHTO_ROUTE32',direction='down',offset=9)]
  world=load('crossroads/hgss/canonical_events/johto-outdoor-geometry.json')['areas']['MAP_VIOLET'];assert world['origin']==[448,224]
- for n in ['JohtoRoute31','JohtoRoute32','JohtoRoute36']:
-  m=load(f'data/maps/{n}/map.json');assert m==patch_neighbor(n,copy.deepcopy(contract['maps'][n])),(n,'Unrelated neighbor events changed')
-  l=ls[m['layout']];old=bytes.fromhex(contract['route'+n[10:]+'_raw_hex']);assert (R/l['blockdata_filepath']).read_bytes()==neighbor_tiles(n,old,l['width'],l['height']),(n,'Unrelated route terrain changed')
-  expected=copy.deepcopy(contract['layouts'][m['layout']])
-  if n=='JohtoRoute32':
-   expected['primary_tileset']='gTileset_HgssVioletRoutePrimary';assert all(v&1023!=0x1ff for v in struct.unpack('<'+str(len(old)//2)+'H',old))
-  assert l==expected,(n,'Unrelated route layout changed')
+ m=load('data/maps/JohtoRoute31/map.json')
+ assert m==patch_neighbor('JohtoRoute31',copy.deepcopy(contract['maps']['JohtoRoute31']))
+ from validate_hgss_route31 import validate as validate_route31
+ from validate_hgss_route36 import validate as validate_route36
+ validate_route31()
+ validate_route36()
+ # The earlier Route 32 layout and its seven buffered seam rows still serve old batteries.
+ old_layout = ls['LAYOUT_JOHTO_ROUTE32']
+ expected = dict(contract['layouts'][old_layout['id']], primary_tileset='gTileset_HgssVioletRoutePrimary')
+ assert old_layout == expected, 'Legacy Route 32 layout identity changed'
+ old = bytes.fromhex(contract['route32_raw_hex'])
+ assert all(v & 1023 != 0x1ff for v in struct.unpack('<1792H', old))
+ assert (R/old_layout['blockdata_filepath']).read_bytes() == neighbor_tiles('JohtoRoute32',old,28,64)
  gm=list(struct.unpack('<4096H',(R/'data/tilesets/primary/general/metatiles.bin').read_bytes()));actual=list(struct.unpack('<4096H',(R/'data/tilesets/primary/hgss_violet/metatiles.bin').read_bytes()));gm[0x1ff*8:0x200*8]=[0x30aa,0x30ab,0x30aa,0x30ab,0,0,0,0];assert actual==gm,'Only the unused shared-buffer paving metatile may differ'
  bridge=load('crossroads/hgss/art/violet/manifest.json')['specs']['bridge']
  for first in [18,29]:

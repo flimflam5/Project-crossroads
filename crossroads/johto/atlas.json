@@ -560,7 +560,24 @@
     34,
     34,
     34,
-    34
+    34,
+    20,
+    20,
+    20,
+    22,
+    22,
+    34,
+    23,
+    10,
+    10,
+    10,
+    10,
+    11,
+    11,
+    11,
+    11,
+    16,
+    16
   ],
   "map_locations": [
     [
@@ -1314,6 +1331,74 @@
     [
       76,
       60
+    ],
+    [
+      76,
+      61
+    ],
+    [
+      76,
+      62
+    ],
+    [
+      76,
+      63
+    ],
+    [
+      76,
+      64
+    ],
+    [
+      76,
+      65
+    ],
+    [
+      76,
+      66
+    ],
+    [
+      76,
+      67
+    ],
+    [
+      76,
+      68
+    ],
+    [
+      76,
+      69
+    ],
+    [
+      76,
+      70
+    ],
+    [
+      76,
+      71
+    ],
+    [
+      76,
+      72
+    ],
+    [
+      76,
+      73
+    ],
+    [
+      76,
+      74
+    ],
+    [
+      76,
+      75
+    ],
+    [
+      76,
+      76
+    ],
+    [
+      76,
+      77
     ]
   ],
   "edges": [
@@ -1576,7 +1661,8 @@
     "NewBarkTown": "HEAL_LOCATION_NEW_BARK_TOWN",
     "MahoganyTown": "HEAL_LOCATION_MAHOGANY_TOWN",
     "BlackthornCity": "HEAL_LOCATION_BLACKTHORN_CITY",
-    "CianwoodCity": "HEAL_LOCATION_CIANWOOD_CITY"
+    "CianwoodCity": "HEAL_LOCATION_CIANWOOD_CITY",
+    "JohtoRoute32": "HEAL_LOCATION_JOHTO_ROUTE32"
   },
   "scope": "Field/wall atlas plus explicit QA Fly to existing ten city healing arrivals; legacy Pokenav remains unchanged."
 }

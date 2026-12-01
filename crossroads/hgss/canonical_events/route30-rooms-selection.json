@@ -1,0 +1,12 @@
+[
+  {
+    "header": "MAP_ROUTE_30_APRICORN_HOUSE",
+    "matrix": "map_matrix_0066_T20R0301",
+    "event": "124_R30R0101"
+  },
+  {
+    "header": "MAP_ROUTE_30_MR_POKEMON_HOUSE",
+    "matrix": "map_matrix_0103_R30R0201",
+    "event": "139_R30R0201"
+  }
+]
