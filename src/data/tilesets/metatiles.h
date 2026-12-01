@@ -662,3 +662,10 @@ const u16 gMetatiles_JohtoRoute30MrPokemonHouse[] = INCBIN_U16("data/tilesets/pr
 const u16 gMetatileAttributes_JohtoRoute30MrPokemonHouse[] = INCBIN_U16("data/tilesets/primary/route30_mr_pokemon_house/metatile_attributes.bin");
 #endif
 // END ROUTE 30 HOUSES
+
+// BEGIN ALPH RESEARCH CENTER
+#if !IS_FRLG
+const u16 gMetatiles_AlphResearchLab[] = INCBIN_U16("data/tilesets/primary/alph_research_lab/metatiles.bin");
+const u16 gMetatileAttributes_AlphResearchLab[] = INCBIN_U16("data/tilesets/primary/alph_research_lab/metatile_attributes.bin");
+#endif
+// END ALPH RESEARCH CENTER

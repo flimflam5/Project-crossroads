@@ -124,7 +124,7 @@ def stage(write, original_map, original_tiles, border, read=None, *, research=Fa
             index=next(available);lab_indices[old]=index+512
             components,_=donor_meta(old)
             mm[index*8:index*8+8]=[tilemap[a&1023]|(a&0xc00)|(bankmap[a>>12]<<12) for a in components]
-            ma[index] = 0x1069 if old==0x62 else 0x1000
+            ma[index] = 0x1060 if old==0x62 else 0x1000
     write(OUT+'/metatiles.bin',pack(mm));write(OUT+'/metatile_attributes.bin',pack(ma))
     sections={
         'graphics':f'const u32 gTilesetTiles_{NAME}[] = INCGFX_U32("{OUT}/tiles.png", ".4bpp.fastSmol");\n'

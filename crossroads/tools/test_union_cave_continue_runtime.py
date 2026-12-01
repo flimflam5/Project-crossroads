@@ -470,7 +470,7 @@ with tempfile.TemporaryDirectory(prefix='union-continue-test-') as tmp:
     old_border = subprocess.check_output(['git', 'show', 'b4d14a260b:data/layouts/RuinsOfAlph/border.bin'], cwd=R)
     unpack = lambda b: list(struct.unpack(f'<{len(b)//2}H', b))
     staged_writes = {}
-    staged_map, plane, footprint = stage(lambda p, b: staged_writes.__setitem__(p, b), old_map, unpack(old), unpack(old_border))
+    staged_map, plane, footprint = stage(lambda p, b: staged_writes.__setitem__(p, b), old_map, unpack(old), unpack(old_border), research=True)
     assert len(footprint) == 12
     assert (R / 'data/layouts/HgssRuinsOfAlph/map.bin').read_bytes() == struct.pack(f'<{len(plane)}H', *plane)
     ruins = json.loads((R / 'data/maps/RuinsOfAlph/map.json').read_text())
