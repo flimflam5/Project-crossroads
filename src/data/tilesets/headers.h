@@ -1854,3 +1854,8 @@ const struct Tileset gTileset_HgssRoute32 = { .isCompressed=TRUE, .isSecondary=F
 const struct Tileset gTileset_HgssRoute32Secondary = { .isCompressed=TRUE, .isSecondary=TRUE, .tiles=gTilesetTiles_HgssRoute32, .palettes=gTilesetPalettes_HgssRoute32, .metatiles=gMetatiles_HgssRoute32, .metatileAttributes=gMetatileAttributes_HgssRoute32, .callback=NULL };
 #endif
 // END HGSS ROUTE32 LANDSCAPE
+// BEGIN HNS ROUTES 30 AND 31
+#if !IS_FRLG
+const struct Tileset gTileset_HnsRoutes30And31 = { .isCompressed=TRUE, .isSecondary=TRUE, .tiles=gTilesetTiles_HnsRoutes30And31, .palettes=gTilesetPalettes_HnsRoutes30And31, .metatiles=gMetatiles_HnsRoutes30And31, .metatileAttributes=gMetatileAttributes_HnsRoutes30And31, .callback=NULL };
+#endif
+// END HNS ROUTES 30 AND 31

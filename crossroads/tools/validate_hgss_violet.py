@@ -57,6 +57,10 @@ def validate():
  world=load('crossroads/hgss/canonical_events/johto-outdoor-geometry.json')['areas']['MAP_VIOLET'];assert world['origin']==[448,224]
  for n in ['JohtoRoute31','JohtoRoute32','JohtoRoute36']:
   m=load(f'data/maps/{n}/map.json');assert m==patch_neighbor(n,copy.deepcopy(contract['maps'][n])),(n,'Unrelated neighbor events changed')
+  if n=='JohtoRoute31':
+   from validate_hgss_route31 import validate
+   validate()
+   continue
   l=ls[m['layout']];old=bytes.fromhex(contract['route'+n[10:]+'_raw_hex']);assert (R/l['blockdata_filepath']).read_bytes()==neighbor_tiles(n,old,l['width'],l['height']),(n,'Unrelated route terrain changed')
   expected=copy.deepcopy(contract['layouts'][m['layout']])
   if n=='JohtoRoute32':

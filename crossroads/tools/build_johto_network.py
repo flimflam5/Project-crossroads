@@ -41,6 +41,9 @@ def main():
   write=compare
  from build_hns_route33 import generate as generate_route33
  route33_tiles = generate_route33(write)
+ from build_hgss_route31_assets import generate as generate_routes30_31_assets
+ generate_routes30_31_assets(write)
+ from build_hgss_route31 import terrain as route31_terrain,patch_layout as route31_layout,ROUTE30_OFFSET
  # Keep private cave tiles reproducible even while live Ruins destinations are unfinished.
  from build_hgss_union_cave import generate_assets as generate_union_assets
  generate_union_assets(write)
@@ -397,6 +400,9 @@ def main():
  from build_eight_gym_integration import patch_events,overlay,interior_overlay,relocate_layout
  for n,m in maps.items():
   patch_neighbor(n,m)
+  if n=="JohtoRoute31":route31_layout(bylayout[m["layout"]])
+  if n=="JohtoRoute30":
+   next(c for c in m["connections"] if c["map"]=="MAP_JOHTO_ROUTE31")["offset"]=-ROUTE30_OFFSET
   from hgss_olivine_connections import patch as olivine_events,tiles as olivine_tiles
   olivine_events(n,m)
   patch_events(n,m)
@@ -405,7 +411,7 @@ def main():
   if n=='JohtoRoute32':
    js('data/maps/JohtoRoute32/map.json',m);continue
   if n=='CianwoodCity':rect(n,sizes[n][0]-3,sizes[n][1]//2-1,3,3,0x1170)
-  if n not in existing and meta[n]['outdoor']:
+  if n!='JohtoRoute31' and n not in existing and meta[n]['outdoor']:
    for e in m['bg_events']:rect(n,e['x'],e['y'],1,1,0x403)
   if n in existing and m==existing[n] and tiles[n]==list(struct.unpack('<'+str(len(oldbytes[n])//2)+'H',oldbytes[n])):continue
   js(f'data/maps/{n}/map.json',m)
@@ -425,6 +431,8 @@ def main():
   from hgss_ecruteak_family import route_data
   if union_enabled and n in UNION_FLOORS:
    write(path,struct.pack('<'+str(len(tiles[n]))+'H',*tiles[n]))
+  elif n=='JohtoRoute31':
+   data=route31_terrain();write(path,struct.pack('<%dH'%len(data),*data))
   elif n=='JohtoRoute33':
    write(path,struct.pack('<'+str(len(route33_tiles))+'H',*route33_tiles))
   else:

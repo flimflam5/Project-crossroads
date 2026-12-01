@@ -22,6 +22,9 @@ def patch_neighbor(name,m):
   m['warp_events']=[e for e in m['warp_events'] if e['dest_map']!=mid]+[dict(x=x,y=y,elevation=0,dest_map=mid,dest_warp_id='1')]
   m['coord_events']=[e for e in m['coord_events'] if e['script']!=label]+[dict(type='trigger',x=x,y=y,elevation=0,var='VAR_TEMP_0',var_value='0',script=label)]
   m['connections']=[e for e in m['connections'] or [] if e['map']!='MAP_VIOLET_CITY']
+ if name=='JohtoRoute31':
+  from build_hgss_route31 import patch_map
+  patch_map(m)
  if name=='JohtoRoute32':
   m['connections']=[e for e in m['connections'] or [] if e['map']!='MAP_VIOLET_CITY']+[dict(map='MAP_VIOLET_CITY',direction='up',offset=-9)]
  return m
@@ -200,7 +203,7 @@ def generate(check=False):
  # Gatehouses use the verified source floor/pillar geometry and safe city/route
  # destinations. Current external routes are preserved pending their own rebuild.
  for direction,route_name,city_index,route_x,route_y in [('West','JohtoRoute36',9,55,14),('East','JohtoRoute31',11,0,14)]:
-  n='VioletCity_'+direction+'Gate';header=ROOM_HEADERS[n];m=copy.deepcopy(load('data/maps/EcruteakCity_WestGate/map.json'));m.update(name=n,id='MAP_VIOLET_CITY_'+direction.upper()+'_GATE',layout='LAYOUT_HGSS_'+n.upper(),region_map_section='MAPSEC_VIOLET_CITY',object_events=[],warp_events=[],bg_events=[],coord_events=[]);room=project(header,'stone',facts=facts);w,h=room['width'],room['height'];data=room['tiles'];route=patch_neighbor(route_name,load(f'data/maps/{route_name}/map.json'));index=len(route['warp_events'])-1;js(f'data/maps/{route_name}/map.json',route)
+  n='VioletCity_'+direction+'Gate';header=ROOM_HEADERS[n];m=copy.deepcopy(load('data/maps/EcruteakCity_WestGate/map.json'));m.update(name=n,id='MAP_VIOLET_CITY_'+direction.upper()+'_GATE',layout='LAYOUT_HGSS_'+n.upper(),region_map_section='MAPSEC_VIOLET_CITY',object_events=[],warp_events=[],bg_events=[],coord_events=[]);room=project(header,'stone',facts=facts);w,h=room['width'],room['height'];data=room['tiles'];route=patch_neighbor(route_name,load(f'data/maps/{route_name}/map.json'));index=next(i for i,e in enumerate(route['warp_events']) if e['dest_map']==m['id']);js(f'data/maps/{route_name}/map.json',route)
   # Canonical source order in both gatehouses: city endpoint0, route endpoint1.
   for i,e in enumerate(facts[header]['warps']):m['warp_events'].append(warp(e['x'],e['z'],c['id'] if i==0 else route['id'],city_index if i==0 else index));data[e['z']*w+e['x']]=0x3000|ART['stone_warp']['start']
   template=load('data/maps/EcruteakCity_WestGate/map.json')['object_events'][0];m['object_events']=[obj(template,5,6,'HgssViolet_'+direction+'GateGuide')];save(m,data,w,h,header,dedicated=True)

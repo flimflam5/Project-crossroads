@@ -647,3 +647,9 @@ const u16 gMetatiles_HgssRoute32[] = INCBIN_U16("data/tilesets/primary/hgss_rout
 const u16 gMetatileAttributes_HgssRoute32[] = INCBIN_U16("data/tilesets/primary/hgss_route32/metatile_attributes.bin");
 #endif
 // END HGSS ROUTE32 LANDSCAPE
+// BEGIN HNS ROUTES 30 AND 31
+#if !IS_FRLG
+const u16 gMetatiles_HnsRoutes30And31[] = INCBIN_U16("data/tilesets/secondary/hns_routes30_31/metatiles.bin");
+const u16 gMetatileAttributes_HnsRoutes30And31[] = INCBIN_U16("data/tilesets/secondary/hns_routes30_31/metatile_attributes.bin");
+#endif
+// END HNS ROUTES 30 AND 31

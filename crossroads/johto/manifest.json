@@ -3753,21 +3753,28 @@
       "connections": [
         {
           "map": "MAP_JOHTO_ROUTE30",
-          "offset": 6,
-          "direction": "down"
+          "direction": "down",
+          "offset": 32
         }
       ],
       "entrances": [
         {
-          "x": 30,
-          "y": 6,
+          "x": 53,
+          "y": 13,
           "elevation": 0,
           "dest_map": "MAP_DARK_CAVE_1_F",
           "dest_warp_id": "1"
         },
         {
-          "x": 0,
+          "x": 6,
           "y": 14,
+          "elevation": 0,
+          "dest_map": "MAP_VIOLET_CITY_EAST_GATE",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 6,
+          "y": 13,
           "elevation": 0,
           "dest_map": "MAP_VIOLET_CITY_EAST_GATE",
           "dest_warp_id": "1"
@@ -3798,7 +3805,7 @@
       "connections": [
         {
           "map": "MAP_JOHTO_ROUTE31",
-          "offset": -6,
+          "offset": -32,
           "direction": "up"
         },
         {

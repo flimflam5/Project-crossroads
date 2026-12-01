@@ -228,9 +228,13 @@ static bool32 IsRoute33UnsafeContinueTile(s16 x, s16 y)
     u16 block, elevation;
     u32 i;
 
-    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_JOHTO_ROUTE33)
-     || gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_JOHTO_ROUTE33)
-     || layout->width != 32 || layout->height != 32
+    bool32 route33 = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_ROUTE33)
+                  && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE33)
+                  && layout->width == 32 && layout->height == 32;
+    bool32 route31 = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_ROUTE31)
+                  && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE31)
+                  && layout->width == 64 && layout->height == 32;
+    if ((!route33 && !route31)
      || x < 0 || y < 0 || x >= layout->width || y >= layout->height)
         return FALSE;
 

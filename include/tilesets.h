@@ -206,4 +206,9 @@ extern const struct Tileset gTileset_HgssRoute32;
 extern const struct Tileset gTileset_HgssRoute32Secondary;
 #endif
 // END HGSS ROUTE32 LANDSCAPE
+// BEGIN HNS ROUTES 30 AND 31
+#if !IS_FRLG
+extern const struct Tileset gTileset_HnsRoutes30And31;
+#endif
+// END HNS ROUTES 30 AND 31
 #endif //GUARD_tilesets_H
