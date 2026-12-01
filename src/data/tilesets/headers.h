@@ -1894,3 +1894,9 @@ const struct Tileset gTileset_HgssNewBarkLab = { .isCompressed = TRUE, .isSecond
 const struct Tileset gTileset_HgssNewBarkHome = { .isCompressed = TRUE, .isSecondary = FALSE, .tiles = gTilesetTiles_HgssNewBarkHome, .palettes = gTilesetPalettes_HgssNewBarkHome, .metatiles = gMetatiles_HgssNewBarkHome, .metatileAttributes = gMetatileAttributes_HgssNewBarkHome, .callback = NULL };
 #endif
 // END HGSS NEW BARK
+
+// BEGIN ROUTE36 GATE BUFFER
+#if !IS_FRLG
+const struct Tileset gTileset_HgssRoute36GateBuffer = { .isCompressed=TRUE, .isSecondary=FALSE, .tiles=gTilesetTiles_General, .palettes=gTilesetPalettes_General, .metatiles=gMetatiles_HgssRoute36GateBuffer, .metatileAttributes=gMetatileAttributes_HgssRoute36GateBuffer, .callback=InitTilesetAnim_General };
+#endif
+// END ROUTE36 GATE BUFFER

@@ -1678,6 +1678,24 @@ HgssRoute30_HouseSign::
 HgssRoute30_HouseSign_Text:
     .string "Mr. Pokémon's house$"
 
+Route36_Apricorn::
+    msgbox Route36_Apricorn_Text, MSGBOX_NPC
+    end
+Route36_Apricorn_Text:
+    .string "A Blue Apricorn tree grows\nhere.$"
+
+Route36_AlphSign::
+    msgbox Route36_AlphSign_Text, MSGBOX_SIGN
+    end
+Route36_AlphSign_Text:
+    .string "RUINS OF ALPH. South through\nthe gatehouse.$"
+
+Route36_VioletSign::
+    msgbox Route36_VioletSign_Text, MSGBOX_SIGN
+    end
+Route36_VioletSign_Text:
+    .string "VIOLET CITY. East through the\ngatehouse.$"
+
 HgssRoute29_Rail::
     msgbox HgssRoute29_Rail_Text, MSGBOX_NPC
     end

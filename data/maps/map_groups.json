@@ -1368,6 +1368,8 @@
     "NewBarkLab_2F",
     "NewBarkTown_Residence_2F",
     "NewBarkTown_NeighborHouse",
-    "NewBarkTown_NeighborHouse_2F"
+    "NewBarkTown_NeighborHouse_2F",
+    "JohtoRoute36_ParkGate",
+    "JohtoRoute36_AlphGate"
   ]
 }

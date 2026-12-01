@@ -523,7 +523,7 @@ def main():
  for p in manifest['existing']:
   m=maps[p['name']];p.update(connections=m['connections'],entrances=m['warp_events'])
  manifest['dungeons']=DUNGEONS;manifest['border_topology']=EDGES
- manifest['checkpoint']=args.through;js('crossroads/johto/manifest.json',manifest)
+ manifest['checkpoint']=args.through
  # These existing routes own native map scripts independently of map metadata.
  # Keep the reviewed gate arrival callback stable in normal/check generation.
  from build_qa10_arrival_facing import render as arrival_facing_scripts
@@ -539,6 +539,13 @@ def main():
  from build_eight_gym_integration import generate as generate_gyms
  from build_hgss_violet import generate as generate_violet
  generate_violet(args.check)
+ # The Violet generator owns its gate widths and writes the final headers.
+ # Read those headers after generation, including on the first upgraded run.
+ for location in manifest['planned'] + manifest['existing']:
+  if location['name'] in VIOLET_OWNED and location['name'] in maps:
+   header = load('data/maps/' + location['name'] + '/map.json')
+   location.update(entrances=header['warp_events'],connections=header['connections'],layout=header['layout'])
+ js('crossroads/johto/manifest.json',manifest)
  if (R/'crossroads/hgss/authoring/OlivineCity.json').exists():
   from build_hgss_olivine import generate as generate_olivine
   generate_olivine(args.check)

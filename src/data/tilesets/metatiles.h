@@ -698,3 +698,10 @@ const u16 gMetatiles_HgssNewBarkHome[] = INCBIN_U16("data/tilesets/primary/new_b
 const u16 gMetatileAttributes_HgssNewBarkHome[] = INCBIN_U16("data/tilesets/primary/new_bark_home/metatile_attributes.bin");
 #endif
 // END HGSS NEW BARK
+
+// BEGIN ROUTE36 GATE BUFFER
+#if !IS_FRLG
+const u16 gMetatiles_HgssRoute36GateBuffer[] = INCBIN_U16("data/tilesets/primary/route36_gate_buffer/metatiles.bin");
+const u16 gMetatileAttributes_HgssRoute36GateBuffer[] = INCBIN_U16("data/tilesets/primary/route36_gate_buffer/metatile_attributes.bin");
+#endif
+// END ROUTE36 GATE BUFFER

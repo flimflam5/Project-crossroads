@@ -2135,3 +2135,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/NewBarkTown_NeighborHouse/scripts.inc"
 
 	.include "data/maps/NewBarkTown_NeighborHouse_2F/scripts.inc"
+
+	.include "data/maps/JohtoRoute36_ParkGate/scripts.inc"
+
+	.include "data/maps/JohtoRoute36_AlphGate/scripts.inc"

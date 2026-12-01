@@ -9780,7 +9780,7 @@
       "name": "JohtoRoute35_Layout",
       "width": 28,
       "height": 36,
-      "primary_tileset": "gTileset_General",
+      "primary_tileset": "gTileset_HgssRoute36GateBuffer",
       "secondary_tileset": "gTileset_WesternCity",
       "border_filepath": "data/layouts/JohtoRoute35/border.bin",
       "blockdata_filepath": "data/layouts/JohtoRoute35/map.bin",
@@ -9791,7 +9791,7 @@
       "name": "NationalPark_Layout",
       "width": 40,
       "height": 40,
-      "primary_tileset": "gTileset_General",
+      "primary_tileset": "gTileset_HgssRoute36GateBuffer",
       "secondary_tileset": "gTileset_WesternCity",
       "border_filepath": "data/layouts/NationalPark/border.bin",
       "blockdata_filepath": "data/layouts/NationalPark/map.bin",
@@ -11243,7 +11243,7 @@
       "name": "HgssRuinsOfAlph_Layout",
       "width": 40,
       "height": 36,
-      "primary_tileset": "gTileset_General",
+      "primary_tileset": "gTileset_HgssRoute36GateBuffer",
       "secondary_tileset": "gTileset_HgssRuinsPublic",
       "border_filepath": "data/layouts/HgssRuinsOfAlph/border.bin",
       "blockdata_filepath": "data/layouts/HgssRuinsOfAlph/map.bin",
@@ -11533,6 +11533,17 @@
       "secondary_tileset": "gTileset_HnsRoutes30And31",
       "border_filepath": "data/layouts/HgssJohtoRoute37/border.bin",
       "blockdata_filepath": "data/layouts/HgssJohtoRoute37/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HGSS_ROUTE36",
+      "name": "HgssRoute36_Layout",
+      "width": 102,
+      "height": 32,
+      "primary_tileset": "gTileset_HgssRoute36GateBuffer",
+      "secondary_tileset": "gTileset_HnsRoutes30And31",
+      "border_filepath": "data/layouts/HgssRoute36/border.bin",
+      "blockdata_filepath": "data/layouts/HgssRoute36/map.bin",
       "layout_version": "emerald"
     }
   ]

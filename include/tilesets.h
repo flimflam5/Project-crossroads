@@ -241,4 +241,9 @@ extern const struct Tileset gTileset_HgssNewBarkLab;
 extern const struct Tileset gTileset_HgssNewBarkHome;
 #endif
 // END HGSS NEW BARK
+// BEGIN ROUTE36 GATE BUFFER
+#if !IS_FRLG
+extern const struct Tileset gTileset_HgssRoute36GateBuffer;
+#endif
+// END ROUTE36 GATE BUFFER
 #endif //GUARD_tilesets_H

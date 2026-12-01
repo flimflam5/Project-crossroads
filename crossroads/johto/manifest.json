@@ -2291,7 +2291,7 @@
         },
         {
           "map": "MAP_JOHTO_ROUTE36",
-          "offset": -14,
+          "offset": -25,
           "direction": "down"
         }
       ],
@@ -2317,30 +2317,69 @@
       },
       "services": "",
       "id": "MAP_JOHTO_ROUTE36",
-      "layout": "LAYOUT_JOHTO_ROUTE36",
+      "layout": "LAYOUT_HGSS_ROUTE36",
       "connections": [
         {
           "map": "MAP_JOHTO_ROUTE37",
-          "offset": 14,
-          "direction": "up"
-        },
-        {
-          "map": "MAP_NATIONAL_PARK",
-          "offset": -6,
-          "direction": "left"
-        },
-        {
-          "map": "MAP_RUINS_OF_ALPH",
-          "offset": 8,
-          "direction": "down"
+          "direction": "up",
+          "offset": 25
         }
       ],
       "entrances": [
         {
-          "x": 55,
-          "y": 14,
+          "x": 95,
+          "y": 22,
           "elevation": 0,
           "dest_map": "MAP_VIOLET_CITY_WEST_GATE",
+          "dest_warp_id": "3"
+        },
+        {
+          "x": 95,
+          "y": 23,
+          "elevation": 0,
+          "dest_map": "MAP_VIOLET_CITY_WEST_GATE",
+          "dest_warp_id": "5"
+        },
+        {
+          "x": 22,
+          "y": 14,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36_PARK_GATE",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 22,
+          "y": 13,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36_PARK_GATE",
+          "dest_warp_id": "2"
+        },
+        {
+          "x": 78,
+          "y": 28,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36_ALPH_GATE",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 79,
+          "y": 28,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36_ALPH_GATE",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 26,
+          "y": 31,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE35",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 27,
+          "y": 31,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE35",
           "dest_warp_id": "1"
         }
       ],
@@ -2378,7 +2417,22 @@
           "direction": "down"
         }
       ],
-      "entrances": [],
+      "entrances": [
+        {
+          "x": 23,
+          "y": 0,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36",
+          "dest_warp_id": "6"
+        },
+        {
+          "x": 24,
+          "y": 0,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36",
+          "dest_warp_id": "7"
+        }
+      ],
       "display_name": "JohtoRoute35",
       "role": "route"
     },
@@ -2403,17 +2457,34 @@
       "layout": "LAYOUT_NATIONAL_PARK",
       "connections": [
         {
-          "map": "MAP_JOHTO_ROUTE36",
-          "offset": 6,
-          "direction": "right"
-        },
-        {
           "map": "MAP_JOHTO_ROUTE35",
           "offset": 6,
           "direction": "down"
         }
       ],
-      "entrances": [],
+      "entrances": [
+        {
+          "x": 39,
+          "y": 19,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36_PARK_GATE",
+          "dest_warp_id": "3"
+        },
+        {
+          "x": 39,
+          "y": 20,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36_PARK_GATE",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 39,
+          "y": 21,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36_PARK_GATE",
+          "dest_warp_id": "5"
+        }
+      ],
       "display_name": "NationalPark",
       "role": "landmark"
     },
@@ -2436,13 +2507,7 @@
       "services": "",
       "id": "MAP_RUINS_OF_ALPH",
       "layout": "LAYOUT_HGSS_RUINS_OF_ALPH",
-      "connections": [
-        {
-          "map": "MAP_JOHTO_ROUTE36",
-          "offset": -8,
-          "direction": "up"
-        }
-      ],
+      "connections": null,
       "entrances": [
         {
           "x": 10,
@@ -2492,6 +2557,20 @@
           "elevation": 0,
           "dest_map": "MAP_RUINS_OF_ALPH_RESEARCH_CENTER",
           "dest_warp_id": "0"
+        },
+        {
+          "x": 14,
+          "y": 5,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36_ALPH_GATE",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 15,
+          "y": 5,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36_ALPH_GATE",
+          "dest_warp_id": "1"
         }
       ],
       "display_name": "RuinsOfAlph",
@@ -6794,6 +6873,34 @@
           "elevation": 0,
           "dest_map": "MAP_JOHTO_ROUTE36",
           "dest_warp_id": "0"
+        },
+        {
+          "x": 10,
+          "y": 6,
+          "elevation": 0,
+          "dest_map": "MAP_VIOLET_CITY",
+          "dest_warp_id": "9"
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 10,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_VIOLET_CITY",
+          "dest_warp_id": "10"
+        },
+        {
+          "x": 1,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36",
+          "dest_warp_id": "1"
         }
       ],
       "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
@@ -8377,6 +8484,96 @@
           "elevation": 0,
           "dest_map": "MAP_NEW_BARK_TOWN_NEIGHBOR_HOUSE",
           "dest_warp_id": "1"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "JohtoRoute36_ParkGate",
+      "parent": "JohtoRoute36",
+      "kind": "route36_room",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 76,
+      "display_name": "JohtoRoute36_ParkGate",
+      "role": "route36_room",
+      "id": "MAP_JOHTO_ROUTE36_PARK_GATE",
+      "layout": "LAYOUT_HGSS_ECRUTEAKCITY_EASTGATE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 10,
+          "y": 7,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36",
+          "dest_warp_id": "2"
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "elevation": 0,
+          "dest_map": "MAP_NATIONAL_PARK",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 10,
+          "y": 6,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36",
+          "dest_warp_id": "3"
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "elevation": 0,
+          "dest_map": "MAP_NATIONAL_PARK",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 10,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36",
+          "dest_warp_id": "2"
+        },
+        {
+          "x": 1,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_NATIONAL_PARK",
+          "dest_warp_id": "2"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "JohtoRoute36_AlphGate",
+      "parent": "JohtoRoute36",
+      "kind": "route36_room",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 76,
+      "map_num": 77,
+      "display_name": "JohtoRoute36_AlphGate",
+      "role": "route36_room",
+      "id": "MAP_JOHTO_ROUTE36_ALPH_GATE",
+      "layout": "LAYOUT_JOHTO_ROUTE29_ROUTE46_GATE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 5,
+          "y": 2,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE36",
+          "dest_warp_id": "4"
+        },
+        {
+          "x": 5,
+          "y": 12,
+          "elevation": 0,
+          "dest_map": "MAP_RUINS_OF_ALPH",
+          "dest_warp_id": "7"
         }
       ],
       "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
