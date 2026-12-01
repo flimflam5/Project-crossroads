@@ -373,6 +373,8 @@ def main():
   validate_pocket_warps(maps)
  else:
   preview_union_resources(maps,bylayout,write)
+ from build_hgss_route30 import install as install_route30
+ install_route30(maps, sizes, tiles, layouts['layouts'], bylayout, write, say)
  from build_eight_gym_integration import patch_events,overlay,interior_overlay,relocate_layout
  for n,m in maps.items():
   patch_neighbor(n,m)
@@ -380,6 +382,10 @@ def main():
   olivine_events(n,m)
   patch_events(n,m)
   relocate_layout(n,bylayout[m['layout']])
+  if n=='JohtoRoute30':
+   js(f'data/maps/{n}/map.json',m)
+   write(f'data/maps/{n}/scripts.inc', f'{n}_MapScripts::\n    .byte 0\n')
+   continue
   if (ruins_selected and n=='RuinsOfAlph') or n in ['EcruteakCity','OlivineCity'] or (n in meta and meta[n]['kind']=='hgss'):continue # Dedicated HGSS authoring
   if n=='CianwoodCity':rect(n,sizes[n][0]-3,sizes[n][1]//2-1,3,3,0x1170)
   if n not in existing and meta[n]['outdoor']:
