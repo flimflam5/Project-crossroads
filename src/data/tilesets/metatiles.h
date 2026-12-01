@@ -669,3 +669,10 @@ const u16 gMetatiles_AlphResearchLab[] = INCBIN_U16("data/tilesets/primary/alph_
 const u16 gMetatileAttributes_AlphResearchLab[] = INCBIN_U16("data/tilesets/primary/alph_research_lab/metatile_attributes.bin");
 #endif
 // END ALPH RESEARCH CENTER
+
+// BEGIN JOHTO ROUTE 29 GATE
+#if !IS_FRLG
+const u16 gMetatiles_JohtoRoute29Gate[] = INCBIN_U16("data/tilesets/primary/johto_route29_gate/metatiles.bin");
+const u16 gMetatileAttributes_JohtoRoute29Gate[] = INCBIN_U16("data/tilesets/primary/johto_route29_gate/metatile_attributes.bin");
+#endif
+// END JOHTO ROUTE 29 GATE

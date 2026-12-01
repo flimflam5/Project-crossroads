@@ -11358,6 +11358,39 @@
       "border_filepath": "data/layouts/RuinsOfAlph_ResearchCenter/border.bin",
       "blockdata_filepath": "data/layouts/RuinsOfAlph_ResearchCenter/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_JOHTO_ROUTE29_ROUTE46_GATE",
+      "name": "JohtoRoute29_Route46Gate_Layout",
+      "width": 11,
+      "height": 14,
+      "primary_tileset": "gTileset_JohtoRoute29Gate",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/JohtoRoute29_Route46Gate/border.bin",
+      "blockdata_filepath": "data/layouts/JohtoRoute29_Route46Gate/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HGSS_JOHTO_ROUTE29",
+      "name": "HgssRoute29_Layout",
+      "width": 96,
+      "height": 32,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_HnsRoutes30And31",
+      "border_filepath": "data/layouts/HgssRoute29/border.bin",
+      "blockdata_filepath": "data/layouts/HgssRoute29/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HGSS_ROUTE46_GATE_APPROACH",
+      "name": "HgssRoute46GateApproach_Layout",
+      "width": 28,
+      "height": 40,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_HnsRoutes30And31",
+      "border_filepath": "data/layouts/HgssRoute46GateApproach/border.bin",
+      "blockdata_filepath": "data/layouts/HgssRoute46GateApproach/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

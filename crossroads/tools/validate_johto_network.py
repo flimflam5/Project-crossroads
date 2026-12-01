@@ -32,9 +32,9 @@ for name,body in re.findall(r'const struct Tileset (gTileset_\w+)\s*=\s*\{([^}]+
  if match and match[1] in paths:
   data=(R/paths[match[1]]).read_bytes();lookup[name]=struct.unpack('<'+str(len(data)//2)+'H',data)
 inc=(R/'data/event_scripts.s').read_text();scripts='\n'.join(p.read_text() for p in (R/'crossroads/scripts').glob('*.inc'))+'\n'+'\n'.join((R/f'data/maps/{n}/scripts.inc').read_text() for n in names)
-field_moves='data/scripts/field_move_scripts.inc'
-assert f'.include "{field_moves}"' in (R/'data/event_scripts.s').read_text()
-scripts+='\n'+(R/field_moves).read_text()
+# Route actors may use the native linked field-move scripts (e.g. Cut trees).
+for filename in re.findall(r'\.include "(data/scripts/[^"]+\.inc)"',inc):
+ scripts+='\n'+(R/filename).read_text()
 for n,m in maps.items():
  assert m['id'] in ids and m['region']=='REGION_HOENN'
  assert f'data/maps/{n}/scripts.inc' in inc
@@ -54,7 +54,15 @@ for n,m in maps.items():
   dw,dh=layouts[maps[dst]['layout']]['width'],layouts[maps[dst]['layout']]['height']
   assert abs(c['offset'])<max(w,h,dw,dh),'No edge overlap'
  # Primary General water IDs are elevation one; other collide-zero terrain is walkable.
- for x,y in actors[n]:assert raw[n][y*w+x]&0xc00==0,(n,'NPC on collision',x,y)
+ for obj in m['object_events']:
+  x,y=obj['x'],obj['y']
+  if not raw[n][y*w+x]&0xc00:continue
+  if n=='JohtoRoute30' and obj['graphics_id']=='OBJ_EVENT_GFX_APRICORN_TREE' and (x,y)==(9,67):
+   assert not raw[n][(y+1)*w+x]&0xc00, 'Apricorn tree has no southern approach'
+  elif n=='JohtoRoute29_Route46Gate' and obj['graphics_id']=='OBJ_EVENT_GFX_POLICEMAN' and (x,y)==(1,8):
+   assert lookup[l['primary_tileset']][raw[n][y*w+x+1]&1023]&255==0x80
+   assert not raw[n][y*w+x+2]&0xc00
+  else:raise AssertionError((n,'NPC on collision',x,y))
  for e in m['warp_events']:
   t=raw[n][e['y']*w+e['x']]&1023
   at=lookup[l['primary_tileset'] if t<512 else l['secondary_tileset']]

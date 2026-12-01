@@ -65,3 +65,7 @@ data/tilesets/primary/alph_research_lab/palettes/*.pal -text
 data/tilesets/primary/alph_research_lab/palettes/*.pal -text
 
 data/tilesets/primary/cherrygrove_*house/palettes/*.pal -text
+
+# Keep donor and generated gate palette bytes reproducible.
+crossroads/donor/hns-route29-gate/**/*.pal -text -whitespace
+data/tilesets/primary/johto_route29_gate/palettes/*.pal -text -whitespace

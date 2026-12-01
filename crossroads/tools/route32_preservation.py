@@ -4,7 +4,8 @@ from validate_hgss_route32 import ROOMS as ROUTE32_ROOMS
 
 # The map group is append-only. Keep the historic order explicit even when
 # named location classes are implemented in separate generators.
-ROOMS = ROUTE32_ROOMS + ["JohtoRoute30_ApricornHouse", "JohtoRoute30_MrPokemonHouse", "RuinsOfAlph_ResearchCenter"]
+ROOMS = ROUTE32_ROOMS + ["JohtoRoute30_ApricornHouse", "JohtoRoute30_MrPokemonHouse",
+                         "RuinsOfAlph_ResearchCenter", "JohtoRoute29_Route46Gate"]
 
 # Independent of the map generators and mutable live data.
 HEAL = {

@@ -1,7 +1,7 @@
 {
   "id": "MAP_JOHTO_ROUTE46",
   "name": "JohtoRoute46",
-  "layout": "LAYOUT_JOHTO_ROUTE46",
+  "layout": "LAYOUT_HGSS_ROUTE46_GATE_APPROACH",
   "music": "MUS_ROUTE119",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_JOHTO_ROUTE_46",
@@ -18,11 +18,6 @@
       "map": "MAP_JOHTO_ROUTE45",
       "offset": 0,
       "direction": "up"
-    },
-    {
-      "map": "MAP_JOHTO_ROUTE29",
-      "offset": -12,
-      "direction": "down"
     }
   ],
   "object_events": [
@@ -47,6 +42,20 @@
       "elevation": 0,
       "dest_map": "MAP_DARK_CAVE_2_F",
       "dest_warp_id": "2"
+    },
+    {
+      "x": 13,
+      "y": 34,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ROUTE29_ROUTE46_GATE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 14,
+      "y": 34,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ROUTE29_ROUTE46_GATE",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

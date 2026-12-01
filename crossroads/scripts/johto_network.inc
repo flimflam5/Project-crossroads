@@ -1678,6 +1678,12 @@ HgssRoute30_HouseSign::
 HgssRoute30_HouseSign_Text:
     .string "Mr. Pokémon's house$"
 
+HgssRoute29_EastSign::
+    msgbox HgssRoute29_EastSign_Text, MSGBOX_SIGN
+    end
+HgssRoute29_EastSign_Text:
+    .string "ROUTE 29. NEW BARK TOWN lies to\nthe east.$"
+
 Johto_GoldenrodCity_CenterOnTransition::
     setrespawn HEAL_LOCATION_GOLDENROD_CITY
     end
