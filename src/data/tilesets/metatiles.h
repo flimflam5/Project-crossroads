@@ -705,3 +705,10 @@ const u16 gMetatiles_HgssRoute36GateBuffer[] = INCBIN_U16("data/tilesets/primary
 const u16 gMetatileAttributes_HgssRoute36GateBuffer[] = INCBIN_U16("data/tilesets/primary/route36_gate_buffer/metatile_attributes.bin");
 #endif
 // END ROUTE36 GATE BUFFER
+// BEGIN ALPH WORLD
+#if !IS_FRLG
+const u16 gMetatiles_AlphWorld[] = INCBIN_U16("data/tilesets/primary/alph_public_hgss/metatiles.bin");
+const u16 gMetatileAttributes_AlphWorld[] = INCBIN_U16("data/tilesets/primary/alph_public_hgss/metatile_attributes.bin");
+#endif
+// END ALPH WORLD
+

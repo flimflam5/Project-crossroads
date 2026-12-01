@@ -246,4 +246,10 @@ extern const struct Tileset gTileset_HgssNewBarkHome;
 extern const struct Tileset gTileset_HgssRoute36GateBuffer;
 #endif
 // END ROUTE36 GATE BUFFER
+// BEGIN ALPH WORLD
+#if !IS_FRLG
+extern const struct Tileset gTileset_AlphWorld;
+extern const struct Tileset gTileset_AlphWorldSecondary;
+#endif
+// END ALPH WORLD
 #endif //GUARD_tilesets_H

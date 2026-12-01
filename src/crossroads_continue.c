@@ -102,6 +102,17 @@ static bool32 IsLegacyCherrygrove(const u8 *mask)
         || (mask == sCherrygroveMartContinue && gSaveBlock1Ptr->mapLayoutId == LAYOUT_MART);
 }
 
+static const u8 sAlphWorldContinue[] = INCBIN_U8("data/layouts/HgssRuinsAlphWorld/continue.bin");
+_Static_assert(sizeof(sAlphWorldContinue) == 40 * 64, "Alph public continue mask size");
+
+static bool32 IsAlphWorld(void)
+{
+    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_RUINS_OF_ALPH)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_RUINS_OF_ALPH)
+        && gMapHeader.mapLayoutId == LAYOUT_HGSS_RUINS_ALPH_WORLD
+        && gMapHeader.mapLayout->width == 40 && gMapHeader.mapLayout->height == 64;
+}
+
 static const u8 sRoute30Continue[] = INCBIN_U8("data/layouts/HgssRoute30/safe_continue.bin");
 _Static_assert(sizeof(sRoute30Continue) == 32 * 96, "Route 30 continue mask size");
 
@@ -148,6 +159,8 @@ static bool32 IsClearContinueTile(s16 x, s16 y)
         return FALSE;
     const u8 *cherrygroveMask = GetCherrygroveContinueMask();
     if (cherrygroveMask != NULL && !(cherrygroveMask[y * layout->width + x] & UNION_CONTINUE_FALLBACK))
+        return FALSE;
+    if (IsAlphWorld() && !(sAlphWorldContinue[y * layout->width + x] & UNION_CONTINUE_FALLBACK))
         return FALSE;
     if (IsHgssRoute30() && !(sRoute30Continue[y * layout->width + x] & UNION_CONTINUE_FALLBACK))
         return FALSE;
@@ -205,6 +218,22 @@ static bool32 SavedPlayerWasSurfing(void)
             return TRUE;
     }
     return FALSE;
+}
+
+// Former public layouts used compact walkable coordinates unrelated to the
+// two HGSS cells. Keep positions only where the corresponding player state
+// can leave safely. New saves may deliberately be on either side of a pool.
+static bool32 IsAlphWorldPositionSafe(s16 x, s16 y, bool32 legacy)
+{
+    u8 flags, needed;
+    if (!IsAlphWorld())
+        return TRUE;
+    flags = sAlphWorldContinue[y * gMapHeader.mapLayout->width + x];
+    if (SavedPlayerWasSurfing())
+        needed = UNION_CONTINUE_SURF;
+    else
+        needed = legacy ? UNION_CONTINUE_FALLBACK : UNION_CONTINUE_DRY;
+    return (flags & needed) != 0;
 }
 
 static bool32 NeedsLegacyRuinsExpandedHallRelocation(bool32 legacy, s16 x, s16 y)
@@ -269,7 +298,9 @@ static void MigrateStationaryActor(u8 localId, s16 oldX, s16 oldY, s16 newX, s16
 
 static void MigrateStationaryRouteResident(void)
 {
-    if (IsHgssRoute30() && gSaveBlock1Ptr->mapLayoutId == LAYOUT_JOHTO_ROUTE30)
+    if (IsAlphWorld() && gSaveBlock1Ptr->mapLayoutId != LAYOUT_HGSS_RUINS_ALPH_WORLD)
+        MigrateStationaryActor(1, 23, 21, 19, 28, OBJ_EVENT_GFX_WOMAN_3, MOVEMENT_TYPE_FACE_DOWN);
+    else if (IsHgssRoute30() && gSaveBlock1Ptr->mapLayoutId == LAYOUT_JOHTO_ROUTE30)
         MigrateStationaryActor(1, 17, 25, 4, 18, OBJ_EVENT_GFX_WOMAN_3, MOVEMENT_TYPE_FACE_DOWN);
     else if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_ROUTE36)
           && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE36)
@@ -438,6 +469,7 @@ bool32 Crossroads_PrepareContinue(void)
     legacyCherrygrove = IsLegacyCherrygrove(cherrygroveMask);
     if (legacyCherrygrove)
         MigrateCherrygroveActors(cherrygroveMask);
+    bool32 legacyAlphWorld = IsAlphWorld() && gSaveBlock1Ptr->mapLayoutId != LAYOUT_HGSS_RUINS_ALPH_WORLD;
     legacyRoute30 = IsHgssRoute30() && gSaveBlock1Ptr->mapLayoutId == LAYOUT_JOHTO_ROUTE30;
     legacyRoute36 = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_ROUTE36)
                  && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE36)
@@ -484,6 +516,7 @@ bool32 Crossroads_PrepareContinue(void)
           & (SavedPlayerWasSurfing() ? UNION_CONTINUE_SURF : UNION_CONTINUE_FALLBACK)))
      && (!legacyRoute30 || (sRoute30Continue[y * layout->width + x] & UNION_CONTINUE_FALLBACK))
      && (!legacyRoute36 || IsClearContinueTile(x, y))
+     && IsAlphWorldPositionSafe(x, y, legacyAlphWorld)
      && !IsRoute33UnsafeContinueTile(x, y)
      && !NeedsDryLanding(x, y)
      && !NeedsLegacyRuinsExpandedHallRelocation(legacyRuinsExpandedHall, x, y)

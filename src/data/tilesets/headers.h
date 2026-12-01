@@ -1900,3 +1900,10 @@ const struct Tileset gTileset_HgssNewBarkHome = { .isCompressed = TRUE, .isSecon
 const struct Tileset gTileset_HgssRoute36GateBuffer = { .isCompressed=TRUE, .isSecondary=FALSE, .tiles=gTilesetTiles_General, .palettes=gTilesetPalettes_General, .metatiles=gMetatiles_HgssRoute36GateBuffer, .metatileAttributes=gMetatileAttributes_HgssRoute36GateBuffer, .callback=InitTilesetAnim_General };
 #endif
 // END ROUTE36 GATE BUFFER
+// BEGIN ALPH WORLD
+#if !IS_FRLG
+const struct Tileset gTileset_AlphWorld = { .isCompressed=TRUE, .isSecondary=FALSE, .tiles=gTilesetTiles_AlphWorld, .palettes=gTilesetPalettes_AlphWorld, .metatiles=gMetatiles_AlphWorld, .metatileAttributes=gMetatileAttributes_AlphWorld, .callback=InitTilesetAnim_AlphWorld };
+const struct Tileset gTileset_AlphWorldSecondary = { .isCompressed=TRUE, .isSecondary=TRUE, .tiles=gTilesetTiles_AlphWorld, .palettes=gTilesetPalettes_AlphWorld, .metatiles=gMetatiles_AlphWorld, .metatileAttributes=gMetatileAttributes_AlphWorld, .callback=NULL };
+#endif
+// END ALPH WORLD
+

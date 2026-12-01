@@ -72,3 +72,6 @@ data/tilesets/primary/johto_route29_gate/palettes/*.pal -text -whitespace
 # New Bark copies the pinned Heart & Soul palette bytes into private tilesets.
 data/tilesets/primary/new_bark_*/palettes/*.pal -text
 data/tilesets/secondary/new_bark_town/palettes/*.pal -text
+
+# Preserve the generated LF-formatted palette bank files on every checkout.
+data/tilesets/primary/alph_public_hgss/palettes/*.pal -text

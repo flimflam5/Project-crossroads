@@ -2506,54 +2506,54 @@
       },
       "services": "",
       "id": "MAP_RUINS_OF_ALPH",
-      "layout": "LAYOUT_HGSS_RUINS_OF_ALPH",
+      "layout": "LAYOUT_HGSS_RUINS_ALPH_WORLD",
       "connections": null,
       "entrances": [
         {
-          "x": 10,
-          "y": 8,
+          "x": 20,
+          "y": 10,
           "elevation": 0,
           "dest_map": "MAP_ALPH_CHAMBERS_1_F",
           "dest_warp_id": "1"
         },
         {
-          "x": 28,
-          "y": 8,
+          "x": 20,
+          "y": 53,
           "elevation": 0,
           "dest_map": "MAP_ALPH_CHAMBERS_3_F",
           "dest_warp_id": "1"
         },
         {
           "x": 14,
-          "y": 15,
+          "y": 28,
           "elevation": 0,
           "dest_map": "MAP_RUINS_OF_ALPH_HALL_ENTRANCE",
           "dest_warp_id": "0"
         },
         {
-          "x": 39,
-          "y": 17,
+          "x": 31,
+          "y": 36,
           "elevation": 0,
           "dest_map": "MAP_JOHTO_ROUTE32_ALPH_GATE",
           "dest_warp_id": "3"
         },
         {
-          "x": 39,
-          "y": 18,
+          "x": 31,
+          "y": 37,
           "elevation": 0,
           "dest_map": "MAP_JOHTO_ROUTE32_ALPH_GATE",
           "dest_warp_id": "1"
         },
         {
-          "x": 39,
-          "y": 19,
+          "x": 31,
+          "y": 38,
           "elevation": 0,
           "dest_map": "MAP_JOHTO_ROUTE32_ALPH_GATE",
           "dest_warp_id": "5"
         },
         {
           "x": 25,
-          "y": 16,
+          "y": 29,
           "elevation": 0,
           "dest_map": "MAP_RUINS_OF_ALPH_RESEARCH_CENTER",
           "dest_warp_id": "0"
@@ -2571,6 +2571,13 @@
           "elevation": 0,
           "dest_map": "MAP_JOHTO_ROUTE36_ALPH_GATE",
           "dest_warp_id": "1"
+        },
+        {
+          "x": 15,
+          "y": 28,
+          "elevation": 0,
+          "dest_map": "MAP_RUINS_OF_ALPH_HALL_ENTRANCE",
+          "dest_warp_id": "0"
         }
       ],
       "display_name": "RuinsOfAlph",
@@ -6873,34 +6880,6 @@
           "elevation": 0,
           "dest_map": "MAP_JOHTO_ROUTE36",
           "dest_warp_id": "0"
-        },
-        {
-          "x": 10,
-          "y": 6,
-          "elevation": 0,
-          "dest_map": "MAP_VIOLET_CITY",
-          "dest_warp_id": "9"
-        },
-        {
-          "x": 1,
-          "y": 6,
-          "elevation": 0,
-          "dest_map": "MAP_JOHTO_ROUTE36",
-          "dest_warp_id": "0"
-        },
-        {
-          "x": 10,
-          "y": 8,
-          "elevation": 0,
-          "dest_map": "MAP_VIOLET_CITY",
-          "dest_warp_id": "10"
-        },
-        {
-          "x": 1,
-          "y": 8,
-          "elevation": 0,
-          "dest_map": "MAP_JOHTO_ROUTE36",
-          "dest_warp_id": "1"
         }
       ],
       "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"

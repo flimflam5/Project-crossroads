@@ -11545,6 +11545,17 @@
       "border_filepath": "data/layouts/HgssRoute36/border.bin",
       "blockdata_filepath": "data/layouts/HgssRoute36/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HGSS_RUINS_ALPH_WORLD",
+      "name": "HgssRuinsAlphWorld_Layout",
+      "width": 40,
+      "height": 64,
+      "primary_tileset": "gTileset_AlphWorld",
+      "secondary_tileset": "gTileset_AlphWorldSecondary",
+      "border_filepath": "data/layouts/HgssRuinsAlphWorld/border.bin",
+      "blockdata_filepath": "data/layouts/HgssRuinsAlphWorld/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

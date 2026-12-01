@@ -414,6 +414,13 @@ def main():
   maps['RuinsOfAlph']=m;tiles['RuinsOfAlph']=newtiles
   write(l['border_filepath'],struct.pack('<4H',*border))
   write(l['blockdata_filepath'],struct.pack('<'+str(len(newtiles))+'H',*newtiles))
+  from install_alph_public import install as install_alph_world
+  world, newtiles = install_alph_world(m, l, ruins_write, ruins_read)
+  if world['id'] not in bylayout:
+   layouts['layouts'].append(world);bylayout[world['id']]=world
+  else:
+   assert bylayout[world['id']]==world,'Public HGSS Ruins layout changed'
+  tiles['RuinsOfAlph']=newtiles;sizes['RuinsOfAlph']=(world['width'],world['height'])
   js('data/maps/RuinsOfAlph/map.json',m)
  pocket_names=('RuinsOfAlph_SouthwestPocket','RuinsOfAlph_NorthwestPocket')
  pocket_count=sum(n in maps for n in pocket_names)
