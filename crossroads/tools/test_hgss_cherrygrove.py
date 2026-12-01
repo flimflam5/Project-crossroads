@@ -77,6 +77,16 @@ def main():
     )
     for x, y in [(13, 6), (13, 7), (18, 22)]:
         assert cells[64 * y + x] >> 12 == 3 and not cells[64 * y + x] & 0xC00
+    from build_hgss_route31_assets import ground_cell
+    route_tiles = {
+        n: struct.unpack('<' + str((ROOT / loc).stat().st_size // 2) + 'H', (ROOT / loc).read_bytes())
+        for n, loc in [('north', 'data/layouts/HgssRoute30/map.bin'), ('east', 'data/layouts/HgssRoute29/map.bin')]
+    }
+    east_layout = next(l for l in read("data/layouts/layouts.json")["layouts"] if l["id"] == area("JohtoRoute29")["layout"])
+    for y in range(14,18):
+        assert cells[y * WIDTH + 63] == route_tiles['east'][y * east_layout["width"]] == 0x3000 | ground_cell(0xDC)
+    for x in range(35,38):
+        assert cells[x] == route_tiles['north'][95 * 32 + x - 32] == 0x3000 | ground_cell(0xDC)
     assert all(mask[y * 64 + 63] == 5 for y in range(14, 18))
     assert all(mask[x] == 5 for x in range(35, 38))
     assert [(c["map"], c["offset"]) for c in city["connections"]] == [

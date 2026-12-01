@@ -49,6 +49,8 @@ def permissions():
 
 
 def render(project):
+    from build_hgss_route31_assets import ground_cell
+
     grid = permissions()
 
     def at(x, y):
@@ -157,21 +159,12 @@ def render(project):
                 id_, flags = 0x23B, 0x0400
             else:
                 raise ValueError((x, y, p))
-            value = flags | project(id_)
-            # The neighboring Cherrygrove map streams this strip while its
-            # original tilesets are loaded. Only shared tiles can appear here.
-            if y >= HEIGHT - 7:
-                if p == WATER:
-                    value = 0x1170
-                elif p in (FOREST, CLIFF):
-                    value = 0x04C6
-                elif p == TALL:
-                    value = 0x300D
-                else:
-                    value = 0x3202 if p == FLOOR else 0x3001
-                # Cherrygrove uses a three-wide road at entrance x23..25.
-                if y == HEIGHT - 1:
-                    value = 0x3202 if 3 <= x <= 5 else 0x04C6
+            value = flags | (ground_cell(id_) if p == FLOOR or (p == GRASS and id_ == 1) else project(id_))
+            if y == HEIGHT - 1:
+                if 3 <= x <= 5:
+                    value = 0x3000 | ground_cell(0xDC)
+                elif not value & 0x0C00:
+                    value = 0x0400 | project(5)
             cells.append(value)
 
     from build_hgss_route31_assets import MIRRORED_START

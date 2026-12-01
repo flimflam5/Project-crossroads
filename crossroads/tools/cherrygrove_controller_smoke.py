@@ -112,13 +112,27 @@ def finish_video():
     video=None
 
 def talk(point,direction,filename):
-    walk(point);frames(1,direction);frames(20);key(1);frames(150)
+    walk(point)
+    # A Surf dismount settles after the grid position has already updated.
+    frames(90);frames(1,direction);frames(20);key(1);frames(150)
     assert read('sLockFieldControls',1),(current(),point,'interaction failed')
     capture(filename);game['close']()
 
 assert current()=='JohtoRoute30'
 cross(city);capture('Cherrygrove-north-entrance')
 cross('JohtoRoute29');cross(city);capture('Cherrygrove-eastern-road')
+# Select each opening explicitly so the shortest-path choice cannot hide
+# a blocked second or third tile at either boundary.
+for outside, exits, outward, inward in (
+    ('JohtoRoute30', [((x,0),(x-32,95)) for x in range(35,38)],64,128),
+    ('JohtoRoute29', [((63,y),(0,y)) for y in range(14,18)],16,32),
+):
+    for here, there in exits:
+        walk(here); frames(16,outward); frames(100)
+        assert (current(), pos()) == (outside,there), (outside,'outward',here,pos())
+        frames(16,inward); frames(100)
+        assert (current(),pos()) == (city,here), (outside,'inward',there,pos())
+        records.append([outside,'individual seam lane both ways',list(here),list(there)])
 for index,w in enumerate(maps[city]['warp_events']):
     target=game['ids'][w['dest_map']];x,y=w['x'],w['y'];back=maps[target]['warp_events']
     returns=[i for i,b in enumerate(back) if b['dest_map']==maps[city]['id']]

@@ -8,7 +8,7 @@ from pathlib import Path
 
 from build_hgss_route30 import MR_POKEMON, DIRECTIONS
 from build_hgss_route31_assets import MIRRORED_HOUSE as APRICORN
-from build_hgss_route31_assets import project_cell
+from build_hgss_route31_assets import ground_cell, project_cell
 
 ROOT = Path(__file__).resolve().parents[2]
 CITY = "CherrygroveCity"
@@ -76,17 +76,10 @@ def render():
         result[y * WIDTH + x] = z
 
     def ground(x, y):
-        # The existing shared General primary is used for the east camera strip.
-        return 0x3001 if x >= 57 else 0x3000 | project_cell(1)
+        return 0x3000 | ground_cell(1)
 
     def tree(x, y):
         # Use a complete pair of canopy halves and roots along the edge.
-        if x >= 57:
-            return (
-                0x0400 | (0x01E if x % 2 else 0x01D)
-                if not y % 2
-                else 0x0400 | (0x026 if not x % 2 else 0x027)
-            )
         shade = (
             (0x12, 0x13)
             if perm(x, y - 1) != 32774
@@ -108,7 +101,7 @@ def render():
             elif k == 1313:
                 v = 0x3124
             elif k == 0:
-                v = 0x3124 if x >= 57 else 0x3000 | project_cell(0xDC)
+                v = 0x3000 | ground_cell(0xDC)
             elif k == 32843:
                 # The pinned engine disables Rock Climb as a field move.
                 # Keep the two source cliff cells and the Surf-only landings
@@ -122,7 +115,7 @@ def render():
                 elif y < 8 and x < 41:
                     v = tree(x, y)
                 else:
-                    v = 0x0400 | project_cell(5) if x < 57 else 0x04C6
+                    v = 0x0400 | project_cell(5)
             elif k == 1024:
                 v = ground(x, y)
             else:
@@ -173,22 +166,29 @@ def render():
             )
             paint(x, y, 0x1000 | water_id)
     paint(18, 22, 0x3124)
-    # Apart from the real Route 29 approach, close the boundary visually as well as physically.
+    # Continue the same beach road through both live map buffers. Low shrubs
+    # finish the walkable shoulders without drawing a canopy over Joe.
     for y in range(HEIGHT):
-        if y not in ROUTE29_BORDER:
-            paint(63, y, tree(63, y))
+        if y in ROUTE29_BORDER:
+            for x in range(60, WIDTH):
+                paint(x, y, 0x3000 | ground_cell(0xDC))
+        else:
+            paint(63, y, 0x0400 | project_cell(5) if y in (13, 18) else tree(63, y))
     for x in range(WIDTH):
-        if x not in ROUTE30_BORDER and perm(x, 0) in (0, 1024):
-            paint(x, 0, tree(x, 0))
+        if x in ROUTE30_BORDER:
+            for y in (0, 1):
+                paint(x, y, 0x3000 | ground_cell(0xDC))
+        elif perm(x, 0) in (0, 1024):
+            paint(x, 0, 0x0400 | project_cell(5))
     # Add the town's existing Residence, Community Hall and Workshop in one southern lane.
     # The western shore/islet, all original HGSS buildings and the eastern route remain intact.
     for y in range(25, 31):
         for x in range(32, 56):
             paint(x, y, ground(x, y))
     for y in range(22, 30):
-        paint(50, y, 0x3000 | project_cell(0xDC))
+        paint(50, y, 0x3000 | ground_cell(0xDC))
     for x in range(34, 55):
-        paint(x, 29, 0x3000 | project_cell(0xDC))
+        paint(x, 29, 0x3000 | ground_cell(0xDC))
     for x, y in (
         (57, 8),
         (58, 8),
@@ -201,10 +201,7 @@ def render():
         (49, 24),
         (51, 24),
     ):
-        if x >= 57:
-            paint(x, y, 0x3004)
-        else:
-            paint(x, y, 0x3000 | project_cell(4))
+        paint(x, y, 0x3000 | project_cell(4))
     # Native service buildings retain their original, single visible entry.
     # Collision covers the roof too; the old top rows had been passable.
     native = struct.unpack(
@@ -231,7 +228,7 @@ def render():
                     paint(x - 2 + dx, y - 3 + dy, 0x0400 | project_cell(v))
         if name not in ("PokemonCenter_1F", "Mart"):
             paint(x, y, 0x3000 | (result[y * WIDTH + x] & 1023))
-        paint(x, y + 1, 0x3000 | project_cell(0xDC))
+        paint(x, y + 1, 0x3000 | ground_cell(0xDC))
     # The HGSS DS model footprints extend beyond the wall bases of a 2D house;
     # mark the extra space with solid greenery, leaving each threshold reachable.
     for x, y, _ in LOCAL_SIGNS:
