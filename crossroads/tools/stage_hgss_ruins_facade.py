@@ -99,6 +99,11 @@ def stage(write, original_map, original_tiles, border, read=None):
         mm += [tilemap[a&1023]|(a&0xc00)|(bankmap[a>>12]<<12) for a in words]
         ma.append(attr)
         converted.append((cell&0xfc00)|(512+490+n))
+    # East gate uses the existing three-cell wide paved outlet. Copy its art
+    # into a private directional warp; preserve underlying road and palettes.
+    gate_mid=512+len(ma)
+    assert original_tiles[18*40+39]==0x3202 and gate_mid<1024
+    mm.extend(mm[2*8:3*8]);ma.append((ma[2]&0xff00)|0x62)
     write(OUT+'/metatiles.bin',pack(mm));write(OUT+'/metatile_attributes.bin',pack(ma))
     sections={
         'graphics':f'const u32 gTilesetTiles_{NAME}[] = INCGFX_U32("{OUT}/tiles.png", ".4bpp.fastSmol");\n'
@@ -117,4 +122,8 @@ def stage(write, original_map, original_tiles, border, read=None):
     updated['warp_events'].append(dict(x=DOOR[0],y=DOOR[1],elevation=0,dest_map='MAP_RUINS_OF_ALPH_HALL_ENTRANCE',dest_warp_id='0'))
     # The exact 12-cell changed footprint is the Continue migration input.
     assert {(i%40,i//40) for i,(a,b) in enumerate(zip(original_tiles,newtiles)) if a!=b}==footprint
+    updated['connections']=[e for e in updated['connections'] if e['map']!='MAP_JOHTO_ROUTE32']
+    for y,destination in ((17,3),(18,1),(19,5)):
+        newtiles[y*40+39]=0x3000|gate_mid
+        updated['warp_events'].append(dict(x=39,y=y,elevation=0,dest_map='MAP_JOHTO_ROUTE32_ALPH_GATE',dest_warp_id=str(destination)))
     return updated,newtiles,footprint

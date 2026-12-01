@@ -25,7 +25,10 @@ def main():
  from build_route33_apricorns import generate as generate_route33_apricorns
  generate_route33_apricorns(args.check)
  ambient=load('crossroads/johto/ambient.json');city_sites=load('crossroads/johto/city_sites.json')
- manifest=load('crossroads/johto/manifest.json');plans=manifest['planned'];selected=[p for p in plans if CLUSTERS.index(p['cluster'])<=CLUSTERS.index(args.through)]
+ manifest=load('crossroads/johto/manifest.json');plans=manifest['planned']
+ from build_hgss_route32 import append_rooms, room_headers, install_route
+ append_rooms(plans)
+ selected=[p for p in plans if CLUSTERS.index(p['cluster'])<=CLUSTERS.index(args.through)]
  # --check runs the deterministic writer against an in-memory file comparison.
  global write
  realwrite=write
@@ -123,6 +126,10 @@ def main():
   l=bylayout[m['layout']];sizes[n]=(l['width'],l['height']);tiles[n]=list(struct.unpack('<'+str(l['width']*l['height'])+'H',oldbytes[n]));sections[n]=m['region_map_section']
  for p in selected:
   n=p['name'];parent=p.get('parent');kind=p['kind'];c=p['cluster'];section=parent or n
+  if kind=='route32_room':
+   m,script_data=room_headers()[n];maps[n]=m;l=bylayout[m['layout']];sizes[n]=(l['width'],l['height']);tiles[n]=list(struct.unpack('<'+str(l['width']*l['height'])+'H',(R/l['blockdata_filepath']).read_bytes()))
+   js(f'data/maps/{n}/map.json',m);write(f'data/maps/{n}/scripts.inc',script_data)
+   meta[n]=dict(kind='hgss',outdoor=False,parent=parent,theme='hgss',floor=0x3001);sections[n]=m['region_map_section'];continue
   if n in ruins_selected or n in hidden_selected:
    m=ruins_maps[n];l=ruins_layouts[m['layout']];maps[n]=m;tiles[n]=ruins_tiles[n];sizes[n]=(l['width'],l['height'])
    if l['id'] not in bylayout:layouts['layouts'].append(l);bylayout[l['id']]=l
@@ -373,6 +380,7 @@ def main():
   validate_pocket_warps(maps)
  else:
   preview_union_resources(maps,bylayout,write)
+ install_route(maps,tiles,sizes,layouts['layouts'],bylayout,services,write)
  from build_eight_gym_integration import patch_events,overlay,interior_overlay,relocate_layout
  for n,m in maps.items():
   patch_neighbor(n,m)
@@ -381,6 +389,8 @@ def main():
   patch_events(n,m)
   relocate_layout(n,bylayout[m['layout']])
   if (ruins_selected and n=='RuinsOfAlph') or n in ['EcruteakCity','OlivineCity'] or (n in meta and meta[n]['kind']=='hgss'):continue # Dedicated HGSS authoring
+  if n=='JohtoRoute32':
+   js('data/maps/JohtoRoute32/map.json',m);continue
   if n=='CianwoodCity':rect(n,sizes[n][0]-3,sizes[n][1]//2-1,3,3,0x1170)
   if n not in existing and meta[n]['outdoor']:
    for e in m['bg_events']:rect(n,e['x'],e['y'],1,1,0x403)

@@ -207,7 +207,7 @@ def generate(check=False):
  # Southern route keeps its old geography; update only reciprocal seam/buffer.
  r32=load('data/maps/JohtoRoute32/map.json');next(e for e in r32['connections'] if e['map']==c['id'])['offset']=-9;js('data/maps/JohtoRoute32/map.json',r32)
  # Match the two native road elevations at the top, retaining all other cells.
- rl=ls[r32['layout']];rl['primary_tileset']='gTileset_HgssVioletRoutePrimary'
+ rl=ls['LAYOUT_JOHTO_ROUTE32'];rl['primary_tileset']='gTileset_HgssVioletRoutePrimary'
  contract=load('crossroads/hgss/contracts/violet-qa06.json');rb=bytes.fromhex(contract['route32_raw_hex']);rw,rh=rl['width'],rl['height'];rt=list(struct.unpack('<'+str(rw*rh)+'H',rb))
  for y in range(7):
   for x in range(rw):
