@@ -1,10 +1,10 @@
 {
-  "source": "5cca8fb68018c3ee709fccd8aff2beb1c4399f3b",
-  "tag": "johto-ruins-hall-20efac10",
-  "title": "Black Ledger \u2014 Ruins of Alph Hall (20efac10)",
-  "rom": "BlackLedger-Johto-Ruins-Hall-20efac10.gba",
-  "tree": "393603244c330a0187569883068e840b7c90e595",
-  "rom_sha256": "20efac108a49fa1c0eefbfe1496e9dd3f3d060733d0b428c05f00ea2de351aff",
-  "sha256_file": "BlackLedger-Johto-Ruins-Hall-20efac10-SHA256.txt",
-  "sums_sha256": "aa95e8b3b7a678bc5845186a2548647a355f4b5b7dd975e81710de76db1b4382"
+  "source": "95e94744cc22ad218264d58446b883c64793d599",
+  "tag": "johto-eastern-f83d1c1e",
+  "title": "Black Ledger \u2014 Eastern Johto (f83d1c1e)",
+  "rom": "BlackLedger-Johto-Eastern-f83d1c1e.gba",
+  "tree": "9fe386c9d94a37ae82a460176e24e54c17e71e0a",
+  "rom_sha256": "f83d1c1e76095daebee12bbe940aed52298d6cddf1378a86c7a42fcc6226e3e1",
+  "sha256_file": "BlackLedger-Johto-Eastern-f83d1c1e-SHA256.txt",
+  "sums_sha256": "308415da8ef64d60310ee5037ecafe6843c5b46fd2e56455c20afe0337dd0af9"
 }
