@@ -61,6 +61,14 @@ MIRRORED_HOUSE = (
 MIRRORED_START = 0x3e0
 
 
+GROUND_IDS = (0,1,8,9,0xd3,0xd4,0xd5,0xdb,0xdc,0xdd,0xe3,0xe4,0xe5)
+
+
+def ground_cell(donor_id):
+    """Metatile with both painted ground layers behind the player's sprite."""
+    return 0x3c0 + GROUND_IDS.index(donor_id)
+
+
 def project_cell(donor_id):
     return metatile_slots()[donor_id]
 
@@ -158,6 +166,12 @@ def generate(write):
             refs = new_meta[original*8:(original+1)*8]
             new_meta[dest*8:(dest+1)*8] = [refs[i^1]^0x400 for i in range(8)]
             new_attrs[dest] = new_attrs[original]
+    for source in GROUND_IDS:
+        alias=ground_cell(source)
+        assert alias not in metatile_slots().values() and alias not in SEAM_IDS
+        dest,origin=alias-512,project_cell(source)-512
+        new_meta[dest*8:dest*8+8]=new_meta[origin*8:origin*8+8]
+        new_attrs[dest]=(new_attrs[origin]&0x0fff)|0x1000
     write(f"{OUT}/metatiles.bin",pack(new_meta));write(f"{OUT}/metatile_attributes.bin",pack(new_attrs))
     buf=io.BytesIO();target.save(buf,format="PNG");write(f"{OUT}/tiles.png",buf.getvalue())
     for i in range(16):

@@ -1,7 +1,7 @@
 """Lay out HGSS Route 29 and connect its gate to the established Route 46."""
 
 import json
-from build_hgss_route31_assets import ROOT, pack, project_cell, shorts
+from build_hgss_route31_assets import ROOT, pack, project_cell, shorts, GROUND_IDS, ground_cell
 from build_route29_gate import SOURCE, MAP_ID, portal
 
 ROUTE = "JohtoRoute29"
@@ -34,7 +34,7 @@ def front_tiles():
     for y in range(HEIGHT):
         for x in range(WIDTH):
             p = grid[x, y]
-            if x < 7 or x >= WIDTH - 7:
+            if x >= WIDTH - 7:
                 # The bordering towns render these columns before switching
                 # maps. Their common General primary owns all border artwork.
                 if p & 0x8000:
@@ -83,7 +83,11 @@ def front_tiles():
                     )
                 else:
                     tile = (0, 1, 8, 9)[2 * (y % 2) + x % 2]
-                cell = bits | project_cell(tile)
+                # Cherrygrove shares this bank. Use the same contiguous four-tile
+                # sand path and keep both of its ground layers behind Joe.
+                if x < 7 and p in (0,1024):
+                    tile = 0xdc if 14 <= y <= 17 else 1
+                cell = bits | (ground_cell(tile) if tile in GROUND_IDS else project_cell(tile))
             if 48 <= x <= 53 and 2 <= y <= 6:
                 donor_cell = donor[(y + 5) * 70 + x - 16]
                 cell = (donor_cell & 0xFC00) | project_cell(donor_cell & 1023)

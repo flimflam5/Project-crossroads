@@ -15,7 +15,7 @@ from build_hgss_route29 import (
     front_tiles,
 )
 from build_route29_gate import NAME as GATE, MAP_ID, portal
-from build_hgss_route31_assets import shorts, OUT
+from build_hgss_route31_assets import shorts, OUT, ground_cell
 from johto_movement import next_position
 
 
@@ -54,6 +54,10 @@ def main():
         (53, 17),
         (43, 21),
     }
+    for y in range(14,18):
+        for x in range(7):
+            assert cells[y*WIDTH+x] == (0x3000|ground_cell(0xdc))
+    assert attrs[1][ground_cell(0xdc)-512]>>12==1
     dry = (
         {(i % WIDTH, i // WIDTH) for i, z in enumerate(cells) if not z & 0xC00}
         - set(GATE_FRONT)
