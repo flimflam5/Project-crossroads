@@ -375,6 +375,9 @@ def main():
   preview_union_resources(maps,bylayout,write)
  from build_hgss_route30 import install as install_route30
  install_route30(maps, sizes, tiles, layouts['layouts'], bylayout, write, say)
+ from build_hgss_cherrygrove import install as install_cherrygrove, install_services as cherrygrove_services
+ install_cherrygrove(maps,sizes,tiles,layouts['layouts'],bylayout,services,write,say)
+ if 'CherrygroveCity' in maps:cherrygrove_services(maps,sizes,tiles,write,say)
  from build_eight_gym_integration import patch_events,overlay,interior_overlay,relocate_layout
  for n,m in maps.items():
   patch_neighbor(n,m)
@@ -382,7 +385,7 @@ def main():
   olivine_events(n,m)
   patch_events(n,m)
   relocate_layout(n,bylayout[m['layout']])
-  if n=='JohtoRoute30':
+  if n in ('JohtoRoute30','CherrygroveCity'):
    js(f'data/maps/{n}/map.json',m)
    write(f'data/maps/{n}/scripts.inc', f'{n}_MapScripts::\n    .byte 0\n')
    continue

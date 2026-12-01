@@ -87,6 +87,33 @@ def generate(write):
         offset = metro-512
         new_meta[offset*8:(offset+1)*8] = original_meta[offset*8:(offset+1)*8]
         new_attrs[offset] = original_attrs[offset]
+    # The original Cherrygrove civic buildings use primary sheet pixels and
+    # banks 1, 2, 5 and the preserved WesternCity bank 6. Give the five
+    # missing facade pieces private metatile numbers without changing any
+    # existing route ID or allocating additional character graphics.
+    for original, alias in {0x2d0:0x3d0, 0x2d4:0x3d4, 0x2d1:0x3d1,
+                            0x2d2:0x3d2, 0x2dc:0x3dc}.items():
+        src = original - 512
+        dst = alias - 512
+        refs = original_meta[src*8:(src+1)*8]
+        assert all((r & 1023) < 512 and (r >> 12) <= 6 for r in refs)
+        assert alias not in metatile_slots().values()
+        new_meta[dst*8:(dst+1)*8] = refs
+        attr = original_attrs[src]
+        new_attrs[dst] = (attr & ~255) | 0x60 if original == 0x2dc else attr
+    # Assemble a single outcrop from the inner four quadrants of the
+    # existing two-by-two ocean rock. The shore has one-cell promontories.
+    general = shorts(ROOT/"data/tilesets/primary/general/metatiles.bin")
+    rock = 0x3d6 - 512
+    corners = ((0x150,3),(0x151,2),(0x158,1),(0x159,0))
+    new_meta[rock*8:rock*8+8] = [general[id_*8+layer+quad]
+        for layer in (0,4) for id_,quad in corners]
+    new_attrs[rock] = 0x1000
+    # Straight north-facing beach, the vertical mirror of native 0x12c.
+    beach = 0x3d7 - 512
+    new_meta[beach*8:beach*8+8] = [general[0x12c*8+layer+quad] ^ 0x0800
+        for layer in (0,4) for quad in (2,3,0,1)]
+    new_attrs[beach] = 0x1015
     for id_, slot in metatile_slots().items():
         group, local = divmod(id_, DONOR_BANK_WIDTH)
         offset = slot-512
