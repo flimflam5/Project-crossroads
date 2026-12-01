@@ -185,6 +185,9 @@ def render(project):
         for dy, row in enumerate(rows):
             for dx, tile in enumerate(row):
                 cells[(y - 3 + dy) * WIDTH + x - 2 + dx] = 0x0400 | project(tile)
+        # Emerald's static door checks the warp when the player steps onto it.
+        # All surrounding façade cells remain solid, including the jambs.
+        cells[y * WIDTH + x] = 0x3000 | project(rows[-1][2])
     # HGSS's blocked frontage also covers the split-rail fence beside each
     # house. The 2D facade is narrower than that collision footprint.
     for x, y in (

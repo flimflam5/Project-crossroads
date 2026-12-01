@@ -46,7 +46,7 @@ def main():
     for x, y, _ in DOORS:
         tile = at(x, y) & 1023
         assert struct.unpack_from("<H", attrs, (tile - 512) * 2)[0] & 255 == 0x60
-        assert at(x, y) & 0xC00 and mask[(y + 1) * WIDTH + x] == 5
+        assert at(x, y) & 0xFC00 == 0x3000 and mask[(y + 1) * WIDTH + x] == 5
         assert at(x - 1, y) & 0xC00 and at(x + 1, y) & 0xC00
     assert all(mask[x] == 5 for x in (6, 7, 8))
     assert [i for i in range(WIDTH) if mask[(HEIGHT - 1) * WIDTH + i] == 5] == [3, 4, 5]

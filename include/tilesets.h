@@ -217,6 +217,11 @@ extern const struct Tileset gTileset_JohtoRoute30ApricornHouse;
 extern const struct Tileset gTileset_JohtoRoute30MrPokemonHouse;
 #endif
 // END ROUTE 30 HOUSES
+// BEGIN ALPH RESEARCH CENTER
+#if !IS_FRLG
+extern const struct Tileset gTileset_AlphResearchLab;
+#endif
+// END ALPH RESEARCH CENTER
 // BEGIN JOHTO ROUTE 29 GATE
 #if !IS_FRLG
 extern const struct Tileset gTileset_JohtoRoute29Gate;

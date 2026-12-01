@@ -114,9 +114,8 @@ def validate():
         "MAP_ROUTE_32"
     ]
     assert ref["dimensions"] == [32, 160]
-    # Two new collision cells are the gate's GBA side wall. The last eight
-    # source-matrix tiles lie across the water outside this route's landmass.
-    extra_solids = {(6, 3), (6, 4)} | {(x, 159) for x in range(23, 31)}
+    # The last eight walkable matrix tiles belong to a separate landmass.
+    extra_solids = {(x, 159) for x in range(23, 31)}
     all_overrides = set()
     for chunk in ref["cells"]:
         for i, permission in enumerate(chunk["permissions"]):

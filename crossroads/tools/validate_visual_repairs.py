@@ -32,7 +32,11 @@ layouts={l['id']:l for l in json.loads((R/'data/layouts/layouts.json').read_text
 for row in report['maps']:
  n=row['name']
  if n not in reconstructed:
-  assert sha(f'data/maps/{n}/map.json')==row['map_metadata_sha256'],('Changed events/IDs',n)
+  if hgss and n in ('JohtoRoute30','CherrygroveCity'):
+   from validate_eastern_metadata import validate as validate_eastern_metadata
+   validate_eastern_metadata(n,row['map_metadata_sha256'])
+  else:
+   assert sha(f'data/maps/{n}/map.json')==row['map_metadata_sha256'],('Changed events/IDs',n)
   assert sha(layouts[row['layout']]['blockdata_filepath'])==row['after_layout_sha256'],('Unrecorded layout edit',n)
  if row['before_layout_sha256']!=row['after_layout_sha256']:changed.append(n)
 assert set(changed)=={'EcruteakCity','MahoganyTown','MahoganyTown_Workshop','JohtoRoute38','JohtoRoute39'}

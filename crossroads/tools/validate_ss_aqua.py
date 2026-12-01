@@ -186,6 +186,11 @@ def preservation():
  assert len({v['id'] for v in now}) == len(now), 'Duplicate layout ID'
  for path in PRESERVED_PATHS:
   expected=old_bytes(path)
+  if path=='src/data/heal_locations.json':
+   from route32_preservation import HEAL
+   table=json.loads(expected)
+   table['heal_locations'].append(HEAL)
+   expected=(json.dumps(table, indent=2)+'\n').encode()
   if path=='include/constants/event_objects.h':
    # Exact append only: two private Route 33 graphics identifiers and their
    # shared palette. Every pre-existing enum, ID and flag remains byte-exact.
@@ -206,7 +211,8 @@ def preservation():
   path = f'data/maps/{name}/scripts.inc'
   assert (R / path).read_bytes() == old_bytes(path), ('Accepted room script changed', name)
  return {'baseline': BASE, 'existing_map_ids_preserved': True,
-         'existing_layout_ids_preserved': True, 'critical_files_exact': [p for p in PRESERVED_PATHS if p!='include/constants/event_objects.h'],
+         'existing_layout_ids_preserved': True, 'critical_files_exact': [p for p in PRESERVED_PATHS if p not in ('include/constants/event_objects.h','src/data/heal_locations.json')],
+         'heal_locations_exact_append': 'one Route 32 Center entry at the established door and nurse',
          'event_objects_exact_append': 'Route 33 private pink/black graphics IDs and shared palette only',
          'accepted_original_rooms_exact': list(ADDITIONS)}
 
