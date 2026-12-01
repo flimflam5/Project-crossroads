@@ -91,6 +91,9 @@ def terrain(p, directory):
 
     public = public_component(p)
 
+    def fishing_pier(x, y):
+        return x >= 13 and 72 <= y <= 104 and at(x, y) in (1536, 3328)
+
     def project(x, y):
         v = at(x, y)
         if v == TALL_TREE:
@@ -102,6 +105,21 @@ def terrain(p, directory):
                 return BLOCKED | mapping[14 + (x % 2)]
             return BLOCKED | mapping[(20 if y % 2 == 0 else 28) + x % 2]
         if v == CLIFF or ((x, y) not in public and v != SEA):
+            # The rocks punctuating the fishing pool emerge through the water.
+            # Distinguish them from the long, dry western cliff bank.
+            if 23 <= x <= 31 and 68 <= y <= 104 and at(x, y) == CLIFF:
+                sea_neighbors = [
+                    (ax, ay)
+                    for ax, ay in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1))
+                    if at(ax, ay) == SEA
+                ]
+                if sea_neighbors:
+                    right_half = at(x - 1, y) == CLIFF
+                    lower_half = at(x, y - 1) == CLIFF
+                    return (
+                        BLOCKED
+                        | mapping[(272, 273, 280, 281)[right_half + 2 * lower_half]]
+                    )
             face = lambda ax, ay: at(ax, ay) not in (CLIFF, TALL_TREE)
             if face(x, y + 1):
                 mid = 121
@@ -119,7 +137,16 @@ def terrain(p, directory):
                 mid = 122
             return BLOCKED | mapping[mid]
         if v == SEA:
-            mid = 291 if at(x, y - 1) != SEA else 298 if at(x - 1, y) != SEA else 299
+            # A pier's underside casts a shadow. The open fishing pool has
+            # continuous water under its rock islands and eastern coastline.
+            if fishing_pier(x, y - 1):
+                mid = 461 if not fishing_pier(x - 1, y - 1) else 462
+            elif x < 23 and at(x, y - 1) != SEA and not fishing_pier(x, y - 1):
+                mid = 291
+            elif x < 23 and at(x - 1, y) == CLIFF:
+                mid = 298
+            else:
+                mid = 299
             return WATER | variant(mid, 0x15, 1)
         if v in (0x8038, 0x803B, 0x803E):
             behavior, mid = {
@@ -130,16 +157,28 @@ def terrain(p, directory):
             return BLOCKED | variant(mid, behavior)
         if v == 2:
             return DRY | variant(13, 2)
-        if v in (1536, 3328) and 69 <= y <= 106:
-            mid = 453 if at(x - 1, y) == SEA else 455 if at(x + 1, y) == SEA else 454
+        if fishing_pier(x, y):
+            left = not fishing_pier(x - 1, y)
+            right = not fishing_pier(x + 1, y)
+            if not fishing_pier(x, y - 1):
+                mid = 445 if left else 447 if right else 446
+            else:
+                mid = 453 if left else 455 if right else 454
             return DRY | variant(mid, 0, 1)
-        if v in (0, 1536, 3328):
+        if v in (1536, 3328):
+            # The two accessible terraces are joined by stone steps. A pier
+            # is only present on the eastern route across the fishing pool.
+            return DRY | variant(137 if at(x, y - 1) not in (1536, 3328) else 145, 0, 1)
+        if v == 0:
             to_grass = lambda ax, ay: at(ax, ay) in (2, 1024)
-            mid = (
-                219
-                if to_grass(x - 1, y)
-                else 221 if to_grass(x + 1, y) else 212 if to_grass(x, y - 1) else 220
-            )
+            north, south = to_grass(x, y - 1), to_grass(x, y + 1)
+            west, east = to_grass(x - 1, y), to_grass(x + 1, y)
+            if north:
+                mid = 211 if west else 213 if east else 212
+            elif south:
+                mid = 258 if west else 260 if east else 259
+            else:
+                mid = 219 if west else 221 if east else 220
             return DRY | variant(mid, 0, 1)
         if v in (1024, 1645, 110, 32873):
             return DRY | variant((0, 1, 8, 9)[(x % 2) + 2 * (y % 2)], 0, 1)
@@ -171,10 +210,12 @@ def terrain(p, directory):
 
     # The rail crossing is overhead throughout its length. Water and walking
     # corridors underneath retain their distinct elevation and behavior.
-    for y in range(84, 89):
+    # The three HGSS angler positions are south of the rail deck. The DS
+    # screenshot puts its five-tile span above the westward fishing platform.
+    for y in range(79, 84):
         for x in range(WIDTH):
             original = data[y * WIDTH + x]
-            donor_mid = donor[(49 + y - 84) * 42 + (x + 6)] & 1023
+            donor_mid = donor[(49 + y - 79) * 42 + (x + 6)] & 1023
             behavior = 0x15 if at(x, y) == SEA else 0
             put(x, y, (original & 0xFC00) | variant(donor_mid, behavior))
     apron = words(directory / "map.bin")[: 36 * NORTH_APRON]
@@ -312,6 +353,15 @@ def install_route(maps, tiles, sizes, layouts, bylayout, services, write):
     header["object_events"][0].update(
         x=20, y=118, movement_type="MOVEMENT_TYPE_FACE_DOWN"
     )
+    # Reuse the existing engine actions and temporary flags assigned to
+    # destructible terrain. The original Black Ledger resident keeps local ID 1.
+    from build_hgss_route32_center import visitor
+
+    tree = visitor(14, 32 + NORTH_APRON, "CUTTABLE_TREE", "Route32_CutTree")
+    rock = visitor(23, 151 + NORTH_APRON, "BREAKABLE_ROCK", "Route32_SmashRock")
+    tree["flag"], rock["flag"] = "FLAG_TEMP_12", "FLAG_TEMP_11"
+    header["object_events"].extend((tree, rock))
+    write("data/maps/JohtoRoute32/scripts.inc", ROUTE_SCRIPTS)
     header["bg_events"][0].update(x=15, y=3 + NORTH_APRON)
     header["bg_events"][1].update(x=19, y=149 + NORTH_APRON)
     header["bg_events"].append(dict(header["bg_events"][0], x=21, y=12 + NORTH_APRON))
@@ -342,6 +392,17 @@ def install_route(maps, tiles, sizes, layouts, bylayout, services, write):
     }
     mask = build_continue_mask(data, attrs, width, height, occupied)
     write(LAYOUT + "/safe_continue.bin", bytes(mask))
+
+
+ROUTE_SCRIPTS = """JohtoRoute32_MapScripts::
+    .byte 0
+
+Route32_CutTree::
+    goto EventScript_CutTree
+
+Route32_SmashRock::
+    goto EventScript_RockSmash
+"""
 
 
 def build_continue_mask(data, attrs, width, height, occupied):
