@@ -1,0 +1,41 @@
+name: Publish tested Black Ledger Johto checkpoint
+
+on:
+  push:
+    branches:
+      - feature/johto-tested-delivery
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: tested-johto-checkpoint
+      cancel-in-progress: false
+    env:
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover the emulator-tested ROM
+        run: |
+          set -euo pipefail
+          spec=crossroads/delivery/johto-checkpoint/checkpoint.json
+          git fetch --no-tags --depth=1 origin "$(jq -r .source "$spec")"
+          mkdir -p build/johto-delivery
+          gh release download route33-union-visual-qa-20261118 --pattern BlackLedger-Route33-Union-Visual-QA-20261118.gba --output build/johto-delivery/pr25.gba
+          python3 crossroads/tools/recover_johto_checkpoint.py --base-rom build/johto-delivery/pr25.gba --output build/johto-delivery/assets
+      - name: Publish the hash-verified files
+        run: |
+          set -euo pipefail
+          spec=crossroads/delivery/johto-checkpoint/checkpoint.json
+          tag=$(jq -r .tag "$spec")
+          source_sha=$(jq -r .source "$spec")
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$source_sha" --title "$(jq -r .title "$spec")" --notes-file crossroads/delivery/johto-checkpoint/notes.md --latest=false --prerelease build/johto-delivery/assets/*
+          fi
+          gh release view "$tag" --json targetCommitish,isPrerelease,isDraft | jq -e --arg sha "$source_sha" '.targetCommitish==$sha and .isPrerelease and (.isDraft|not)'
+          gh release download "$tag" --dir build/johto-delivery/published
+          diff -qr build/johto-delivery/assets build/johto-delivery/published
+          gh release view "$tag" --json url --jq .url

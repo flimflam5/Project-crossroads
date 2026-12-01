@@ -51,3 +51,5 @@ data/tilesets/secondary/hgss_ruins_public/palettes/*.pal -whitespace
 data/tilesets/primary/hgss_ruins_hidden_second/palettes/*.pal -text
 data/tilesets/primary/hgss_ruins_hidden_southwest/palettes/*.pal -text
 data/tilesets/primary/hgss_ruins_hidden_northwest/palettes/*.pal -text
+
+crossroads/delivery/johto-checkpoint/tested.patch -text -diff
