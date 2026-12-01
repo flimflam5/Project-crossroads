@@ -22,6 +22,9 @@ HEAL = {
 
 def restore_ruins_east_connection(header):
     """Check each gate lane before comparing the other events with the old whole-file hash."""
+    from validate_alph_public import WORLD, validate
+    if header["layout"] == WORLD:
+        header.update(validate(header))
     gate = "MAP_JOHTO_ROUTE32_ALPH_GATE"
     assert header["warp_events"][6:] == [dict(x=25, y=16, elevation=0,
                 dest_map="MAP_RUINS_OF_ALPH_RESEARCH_CENTER", dest_warp_id="0")]

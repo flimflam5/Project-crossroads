@@ -27,7 +27,10 @@ def test():
     assert [(i%13,i//13) for i,v in enumerate(data) if attrs[v&1023]&255] == [(4,12)]
     assert attrs[data[12*13+4]&1023]&255==0x65
     p=words(ROOT/'data/layouts/HgssRuinsOfAlph/map.bin');a=words(ROOT/'data/tilesets/secondary/hgss_ruins_public/metatile_attributes.bin')
-    door=entry['x'],entry['y'];x,y=door
+    # The historical 40×36 art remains available to old save migration tests.
+    door=(25,16);x,y=door
+    from validate_alph_public import validate
+    validate(outside)
     assert a[(p[y*40+x]&1023)-512]&255==0x60
     assert {(xx,yy) for yy in range(y-3,y+1) for xx in range(x-3,x+4) if not p[yy*40+xx]&0xc00}=={door}
     assert all(not p[(y+1)*40+i]&0xc00 for i in range(x-3,x+4))

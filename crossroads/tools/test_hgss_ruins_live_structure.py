@@ -55,7 +55,7 @@ def doorway(name,number,attr_path,expected_behavior,approaches):
 outside='data/tilesets/primary/hgssruinspocket/metatile_attributes.bin'
 interior='data/tilesets/primary/hgssruinschamber/metatile_attributes.bin'
 hall='data/tilesets/primary/hgssruinshall/metatile_attributes.bin'
-public='data/tilesets/secondary/hgss_ruins_public/metatile_attributes.bin'
+public='data/tilesets/primary/alph_public_hgss/metatile_attributes.bin'
 for n in NAMES[:2]:
     for i in (0,1):doorway(n,i,outside,0x60,[(0,1)])
 for n in NAMES[2:4]:doorway(n,0,interior,0x65,[(0,-1)])

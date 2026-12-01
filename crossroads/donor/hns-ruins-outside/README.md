@@ -29,3 +29,11 @@ old-save positions, chamber interiors and reciprocal connections.
 actual HGSS cave connector anchors. Run `python3 crossroads/tools/validate_hgss_union_cave_connections.py`
 to validate the pinned reference, old warp-index destinations and proposed
 reciprocal graph. References and notes are in the Union Cave donor README.
+
+## Public Ruins map in Black Ledger
+
+The public exterior uses the two vertically adjacent HGSS world cells at (13,8) and (13,9). Its northeastern and southeastern chambers, double hall entrance, research center, north and east gatehouses, two pools, ledges, trees and fragments of ruined buildings follow model placements and the 2,048 terrain permissions from map header 113. Joe still enters the separate western overlooks from Union Cave. Those overlook maps retain their existing IDs, as do both regional gatehouses and the research center.
+
+The new renderer draws H&S ground, gatehouses, vegetation, carved ruins and signs using the donor and upstream credits above. A recolored Black Ledger house supplies the lab's blue roof. Eight frames from Emerald's original water animation supply the GBA lake. The GBA camera has no 3D props or perspective. Ruined structures have clear ground tiles wherever the player can pass through a broken wall, and eight extra columns of impassable forest let the east-facing gate remain visible while keeping its original HGSS approach at x31.
+
+The world matrix and terrain NARC used for geometry are from pret/pokeheartgold revision `6bf138d6035aa6b43d6f8f4132a12df70f86dcec`. The checked-in extractor verifies both input Git blob IDs. To reproduce the reference JSON, pass the world matrix and land-data NARC to `crossroads/tools/extract_alph_public_geometry.py --matrix MATRIX --terrain NARC --output JSON`. The Johto generator renders, compiles and installs the exterior. HGSS exterior and research center screenshots provided the visual references. [HGSS exterior](https://archives.bulbagarden.net/media/upload/4/49/Ruins_of_Alph_Outside_HGSS.png) · [HGSS research center](https://archives.bulbagarden.net/media/upload/5/58/Ruins_of_Alph_Research_Center_HGSS.png)

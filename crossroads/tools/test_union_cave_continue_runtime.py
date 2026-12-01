@@ -33,10 +33,10 @@ for group_id, group_name in enumerate(groups['group_order']):
     for map_id, name in enumerate(groups[group_name]):
         data = json.loads((R / 'data/maps' / name / 'map.json').read_text())
         map_ids[data['id']] = (group_id << 8) | map_id
-required_maps = ['MAP_UNION_CAVE_1_F','MAP_UNION_CAVE_2_F','MAP_UNION_CAVE_3_F',
+required_maps = ['MAP_JOHTO_ROUTE36','MAP_UNION_CAVE_1_F','MAP_UNION_CAVE_2_F','MAP_UNION_CAVE_3_F',
                  'MAP_CHERRYGROVE_CITY','MAP_CHERRYGROVE_CITY_POKEMON_CENTER_1_F','MAP_CHERRYGROVE_CITY_MART','MAP_AZALEA_TOWN','MAP_ECRUTEAK_CITY','MAP_VIOLET_CITY','MAP_OLIVINE_CITY','MAP_RUINS_OF_ALPH','MAP_JOHTO_ROUTE30','MAP_JOHTO_ROUTE31','MAP_JOHTO_ROUTE29','MAP_JOHTO_ROUTE46','MAP_JOHTO_ROUTE33',
                  'MAP_RUINS_OF_ALPH_UNDERGROUND_HALL','MAP_RUINS_OF_ALPH_HALL_ENTRANCE']
-required_layouts = ['LAYOUT_CHERRYGROVE_CITY','LAYOUT_HGSS_CHERRYGROVE','LAYOUT_HGSS_ECRUTEAKCITY_POKEMONCENTER_1F','LAYOUT_HGSS_ECRUTEAKCITY_MART','LAYOUT_OLIVINE_POKEMON_CENTER_1F','LAYOUT_MART','LAYOUT_JOHTO_ROUTE29','LAYOUT_HGSS_JOHTO_ROUTE29','LAYOUT_HGSS_ROUTE46_GATE_APPROACH','LAYOUT_JOHTO_ROUTE30','LAYOUT_HGSS_ROUTE30','LAYOUT_UNION_CAVE_1_F','LAYOUT_UNION_CAVE_2_F','LAYOUT_UNION_CAVE_3_F',
+required_layouts = ['LAYOUT_HGSS_RUINS_ALPH_WORLD','LAYOUT_HGSS_ROUTE36','LAYOUT_JOHTO_ROUTE36','LAYOUT_CHERRYGROVE_CITY','LAYOUT_HGSS_CHERRYGROVE','LAYOUT_HGSS_ECRUTEAKCITY_POKEMONCENTER_1F','LAYOUT_HGSS_ECRUTEAKCITY_MART','LAYOUT_OLIVINE_POKEMON_CENTER_1F','LAYOUT_MART','LAYOUT_JOHTO_ROUTE29','LAYOUT_HGSS_JOHTO_ROUTE29','LAYOUT_HGSS_ROUTE46_GATE_APPROACH','LAYOUT_JOHTO_ROUTE30','LAYOUT_HGSS_ROUTE30','LAYOUT_UNION_CAVE_1_F','LAYOUT_UNION_CAVE_2_F','LAYOUT_UNION_CAVE_3_F',
                     'LAYOUT_HGSS_UNION_CAVE_1_F','LAYOUT_HGSS_UNION_CAVE_2_F','LAYOUT_HGSS_UNION_CAVE_3_F',
                     'LAYOUT_RUINS_OF_ALPH','LAYOUT_HGSS_RUINS_OF_ALPH',
                     'LAYOUT_RUINS_OF_ALPH_UNDERGROUND_HALL','LAYOUT_HGSS_RUINS_HALL_EXPANDED','LAYOUT_RUINS_OF_ALPH_HALL_ENTRANCE']
@@ -510,7 +510,47 @@ static void runRoute37(void) {
     assert(kept+moved==831 && moved>0 && kept>0);
     printf("Route37: %d legacy coordinates retained, %d relocated, second Continue and save preservation PASS\n",kept,moved);
 }
+static void runAlphWorld(void) {
+    const int oldLayouts[] = {LAYOUT_RUINS_OF_ALPH, LAYOUT_HGSS_RUINS_OF_ALPH};
+    const char *oldFiles[] = {"RUINS_OLD_BIN", "data/layouts/HgssRuinsOfAlph/map.bin"};
+    int moved = 0, kept = 0;
+    for (int bank = 0; bank < 2; ++bank) {
+        u16 oldCells[40 * 36];
+        FILE *f = fopen(oldFiles[bank], "rb");
+        assert(f && fread(oldCells, 2, 40 * 36, f) == 40 * 36); fclose(f);
+        initRuins(oldLayouts[bank]);
+        f = fopen("data/layouts/HgssRuinsAlphWorld/map.bin", "rb");
+        assert(f && fread(cells, 2, 40 * 64, f) == 40 * 64); fclose(f);
+        layout.height = 64; gMapHeader.mapLayoutId = LAYOUT_HGSS_RUINS_ALPH_WORLD; events.warpCount = 0;
+        events.objectEventCount = 1; eventObjects[0] = (struct ObjectEventTemplate){.x = 19, .y = 28};
+        for (int i = 0; i < 40 * 36; ++i) {
+            if (oldCells[i] & MAPGRID_COLLISION_MASK) continue;
+            atXY(i % 40, i / 40); s1.mapLayoutId = oldLayouts[bank];
+            assert(Crossroads_PrepareContinue());
+            int result = 40 * s1.pos.y + s1.pos.x;
+            assert(s1.mapLayoutId == LAYOUT_HGSS_RUINS_ALPH_WORLD);
+            assert(sAlphWorldContinue[result] & UNION_CONTINUE_FALLBACK);
+            if (sAlphWorldContinue[i] & UNION_CONTINUE_FALLBACK) { assert(result == i); ++kept; }
+            else { assert(result != i); ++moved; }
+            unchangedData();
+        }
+    }
+    int water = -1, isolated = -1;
+    for (int i=0; i < 40 * 64; ++i) {
+        if (sAlphWorldContinue[i] == UNION_CONTINUE_SURF) water=i;
+        if (sAlphWorldContinue[i] == UNION_CONTINUE_DRY) isolated=i;
+    }
+    assert(kept > 0 && moved > 0 && isolated >= 0 && water >= 0);
+    atXY(isolated % 40, isolated / 40);
+    assert(Crossroads_PrepareContinue() && s1.pos.x == isolated % 40 && s1.pos.y == isolated / 40);
+    atXY(water % 40, water / 40); setSurf();
+    assert(Crossroads_PrepareContinue() && s1.pos.x == water % 40 && s1.pos.y == water / 40 && SavedPlayerWasSurfing());
+    unchangedData();
+    printf("Public HGSS Ruins: %d old dry saves kept, %d safely moved; current Surf and isolated ground stay valid.\n", kept, moved);
+}
+
 int main(void) {
+    runAlphWorld();
     assert(runCherrygrove(MAP_CHERRYGROVE_CITY,LAYOUT_CHERRYGROVE_CITY,LAYOUT_HGSS_CHERRYGROVE,
         "CherrygroveCity",48,44,"HgssCherrygrove",64,32)>0);
     assert(runCherrygrove(MAP_CHERRYGROVE_CITY_POKEMON_CENTER_1_F,LAYOUT_OLIVINE_POKEMON_CENTER_1F,LAYOUT_HGSS_ECRUTEAKCITY_POKEMONCENTER_1F,
@@ -564,11 +604,15 @@ with tempfile.TemporaryDirectory(prefix='union-continue-test-') as tmp:
     from build_hgss_route36 import install_ruins as stage_north_gate
     stage_north_gate(staged_map, plane, dict(width=40, height=36))
     assert len(footprint) == 12
+    from build_hgss_route36 import install_ruins as stage_north_gate
+    from validate_alph_public import validate
+    stage_north_gate(staged_map,plane,dict(width=40,height=36))
     assert (R / 'data/layouts/HgssRuinsOfAlph/map.bin').read_bytes() == struct.pack(f'<{len(plane)}H', *plane)
-    ruins = json.loads((R / 'data/maps/RuinsOfAlph/map.json').read_text())
-    assert ruins['layout'] == 'LAYOUT_HGSS_RUINS_OF_ALPH'
-    assert ruins['warp_events'][:len(staged_map['warp_events'])] == staged_map['warp_events']
-    assert len(ruins['warp_events']) <= 16 and len(ruins['object_events']) <= 4
+    current = json.loads((R / 'data/maps/RuinsOfAlph/map.json').read_text())
+    validate(current)
+    # Exercise the old 40×36 layout against its own historical warp coordinates.
+    ruins = staged_map
+    assert len(ruins['warp_events']) == 9 and len(ruins['object_events']) <= 4
     setup = f"events.warpCount={len(ruins['warp_events'])}; events.objectEventCount={len(ruins['object_events'])};"
     for array, group, typename in [('eventWarps', 'warp_events', 'Event'), ('eventObjects', 'object_events', 'ObjectEventTemplate')]:
         for i, event in enumerate(ruins[group]):
