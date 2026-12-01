@@ -200,4 +200,9 @@ extern const struct Tileset gTileset_HgssRuinsHiddenSouthwest;
 extern const struct Tileset gTileset_HgssRuinsHiddenNorthwest;
 #endif
 // END HGSS RUINS HIDDEN PRIVATE
+// BEGIN HNS ROUTES 30 AND 31
+#if !IS_FRLG
+extern const struct Tileset gTileset_HnsRoutes30And31;
+#endif
+// END HNS ROUTES 30 AND 31
 #endif //GUARD_tilesets_H

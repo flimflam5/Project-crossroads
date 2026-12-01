@@ -29,7 +29,7 @@ for group_id, group_name in enumerate(groups['group_order']):
         data = json.loads((R / 'data/maps' / name / 'map.json').read_text())
         map_ids[data['id']] = (group_id << 8) | map_id
 required_maps = ['MAP_UNION_CAVE_1_F','MAP_UNION_CAVE_2_F','MAP_UNION_CAVE_3_F',
-                 'MAP_AZALEA_TOWN','MAP_ECRUTEAK_CITY','MAP_VIOLET_CITY','MAP_OLIVINE_CITY','MAP_RUINS_OF_ALPH','MAP_JOHTO_ROUTE33',
+                 'MAP_AZALEA_TOWN','MAP_ECRUTEAK_CITY','MAP_VIOLET_CITY','MAP_OLIVINE_CITY','MAP_RUINS_OF_ALPH','MAP_JOHTO_ROUTE31','MAP_JOHTO_ROUTE33',
                  'MAP_RUINS_OF_ALPH_UNDERGROUND_HALL']
 required_layouts = ['LAYOUT_UNION_CAVE_1_F','LAYOUT_UNION_CAVE_2_F','LAYOUT_UNION_CAVE_3_F',
                     'LAYOUT_HGSS_UNION_CAVE_1_F','LAYOUT_HGSS_UNION_CAVE_2_F','LAYOUT_HGSS_UNION_CAVE_3_F',
@@ -354,6 +354,19 @@ static void runRoute(void) {
 }
 int main(void) {
     runRoute();
+    initRoute();
+    s1.location.mapGroup=MAP_GROUP(MAP_JOHTO_ROUTE31); s1.location.mapNum=MAP_NUM(MAP_JOHTO_ROUTE31);
+    layout.width=64; layout.height=32;
+    FILE *route31=fopen("data/layouts/JohtoRoute31/map.bin","rb");
+    assert(route31 && fread(cells,2,64*32,route31)==64*32); fclose(route31);
+    eventWarps[0]=(struct Event){53,13};
+    atXY(26,10); assert(Crossroads_PrepareContinue()); assert(s1.pos.x!=26 || s1.pos.y!=10);
+    assert(IsClearContinueTile(s1.pos.x,s1.pos.y)); unchangedData();
+    atXY(25,10); assert(Crossroads_PrepareContinue()); assert(s1.pos.x!=25 || s1.pos.y!=10);
+    assert(IsClearContinueTile(s1.pos.x,s1.pos.y)); unchangedData();
+    atXY(12,14); assert(Crossroads_PrepareContinue()); assert(s1.pos.x==12 && s1.pos.y==14); unchangedData();
+    atXY(53,13); assert(Crossroads_PrepareContinue()); assert(s1.pos.x!=53 || s1.pos.y!=13);
+    atXY(26,10); setSurf(); mockBehavior=0x10; assert(Crossroads_PrepareContinue()); assert(s1.pos.x==26 && s1.pos.y==10);
     runRuins();
     runHall();
     run(MAP_UNION_CAVE_1_F,LAYOUT_UNION_CAVE_1_F,LAYOUT_HGSS_UNION_CAVE_1_F,96,sUnionCave1FContinueMask);

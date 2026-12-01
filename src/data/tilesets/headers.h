@@ -1847,3 +1847,9 @@ const struct Tileset gTileset_HgssRuinsHiddenSouthwest = { .isCompressed=TRUE, .
 const struct Tileset gTileset_HgssRuinsHiddenNorthwest = { .isCompressed=TRUE, .isSecondary=FALSE, .tiles=gTilesetTiles_HgssRuinsHiddenNorthwest, .palettes=gTilesetPalettes_HgssRuinsHiddenNorthwest, .metatiles=gMetatiles_HgssRuinsHiddenNorthwest, .metatileAttributes=gMetatileAttributes_HgssRuinsHiddenNorthwest, .callback=NULL };
 #endif
 // END HGSS RUINS HIDDEN PRIVATE
+
+// BEGIN HNS ROUTES 30 AND 31
+#if !IS_FRLG
+const struct Tileset gTileset_HnsRoutes30And31 = { .isCompressed=TRUE, .isSecondary=TRUE, .tiles=gTilesetTiles_HnsRoutes30And31, .palettes=gTilesetPalettes_HnsRoutes30And31, .metatiles=gMetatiles_HnsRoutes30And31, .metatileAttributes=gMetatileAttributes_HnsRoutes30And31, .callback=NULL };
+#endif
+// END HNS ROUTES 30 AND 31

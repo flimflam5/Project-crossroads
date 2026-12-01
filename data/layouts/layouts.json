@@ -10086,10 +10086,10 @@
     {
       "id": "LAYOUT_JOHTO_ROUTE31",
       "name": "JohtoRoute31_Layout",
-      "width": 40,
-      "height": 28,
+      "width": 64,
+      "height": 32,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_WesternCity",
+      "secondary_tileset": "gTileset_HnsRoutes30And31",
       "border_filepath": "data/layouts/JohtoRoute31/border.bin",
       "blockdata_filepath": "data/layouts/JohtoRoute31/map.bin",
       "layout_version": "emerald"
