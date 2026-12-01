@@ -11336,6 +11336,17 @@
       "border_filepath": "data/layouts/JohtoRoute30_MrPokemonHouse/border.bin",
       "blockdata_filepath": "data/layouts/JohtoRoute30_MrPokemonHouse/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HGSS_ROUTE30",
+      "name": "HgssRoute30_Layout",
+      "width": 32,
+      "height": 96,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_HnsRoutes30And31",
+      "border_filepath": "data/layouts/HgssRoute30/border.bin",
+      "blockdata_filepath": "data/layouts/HgssRoute30/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

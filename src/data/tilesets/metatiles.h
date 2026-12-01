@@ -653,3 +653,12 @@ const u16 gMetatiles_HnsRoutes30And31[] = INCBIN_U16("data/tilesets/secondary/hn
 const u16 gMetatileAttributes_HnsRoutes30And31[] = INCBIN_U16("data/tilesets/secondary/hns_routes30_31/metatile_attributes.bin");
 #endif
 // END HNS ROUTES 30 AND 31
+
+// BEGIN ROUTE 30 HOUSES
+#if !IS_FRLG
+const u16 gMetatiles_JohtoRoute30ApricornHouse[] = INCBIN_U16("data/tilesets/primary/route30_apricorn_house/metatiles.bin");
+const u16 gMetatileAttributes_JohtoRoute30ApricornHouse[] = INCBIN_U16("data/tilesets/primary/route30_apricorn_house/metatile_attributes.bin");
+const u16 gMetatiles_JohtoRoute30MrPokemonHouse[] = INCBIN_U16("data/tilesets/primary/route30_mr_pokemon_house/metatiles.bin");
+const u16 gMetatileAttributes_JohtoRoute30MrPokemonHouse[] = INCBIN_U16("data/tilesets/primary/route30_mr_pokemon_house/metatile_attributes.bin");
+#endif
+// END ROUTE 30 HOUSES

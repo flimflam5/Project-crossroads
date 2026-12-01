@@ -211,4 +211,10 @@ extern const struct Tileset gTileset_HgssRoute32Secondary;
 extern const struct Tileset gTileset_HnsRoutes30And31;
 #endif
 // END HNS ROUTES 30 AND 31
+// BEGIN ROUTE 30 HOUSES
+#if !IS_FRLG
+extern const struct Tileset gTileset_JohtoRoute30ApricornHouse;
+extern const struct Tileset gTileset_JohtoRoute30MrPokemonHouse;
+#endif
+// END ROUTE 30 HOUSES
 #endif //GUARD_tilesets_H

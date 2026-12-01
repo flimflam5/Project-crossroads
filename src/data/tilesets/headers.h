@@ -1859,3 +1859,10 @@ const struct Tileset gTileset_HgssRoute32Secondary = { .isCompressed=TRUE, .isSe
 const struct Tileset gTileset_HnsRoutes30And31 = { .isCompressed=TRUE, .isSecondary=TRUE, .tiles=gTilesetTiles_HnsRoutes30And31, .palettes=gTilesetPalettes_HnsRoutes30And31, .metatiles=gMetatiles_HnsRoutes30And31, .metatileAttributes=gMetatileAttributes_HnsRoutes30And31, .callback=NULL };
 #endif
 // END HNS ROUTES 30 AND 31
+
+// BEGIN ROUTE 30 HOUSES
+#if !IS_FRLG
+const struct Tileset gTileset_JohtoRoute30ApricornHouse = { .isCompressed = TRUE, .isSecondary = FALSE, .tiles = gTilesetTiles_JohtoRoute30ApricornHouse, .palettes = gTilesetPalettes_JohtoRoute30ApricornHouse, .metatiles = gMetatiles_JohtoRoute30ApricornHouse, .metatileAttributes = gMetatileAttributes_JohtoRoute30ApricornHouse, .callback = NULL };
+const struct Tileset gTileset_JohtoRoute30MrPokemonHouse = { .isCompressed = TRUE, .isSecondary = FALSE, .tiles = gTilesetTiles_JohtoRoute30MrPokemonHouse, .palettes = gTilesetPalettes_JohtoRoute30MrPokemonHouse, .metatiles = gMetatiles_JohtoRoute30MrPokemonHouse, .metatileAttributes = gMetatileAttributes_JohtoRoute30MrPokemonHouse, .callback = NULL };
+#endif
+// END ROUTE 30 HOUSES

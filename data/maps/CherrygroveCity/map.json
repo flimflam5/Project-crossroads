@@ -16,7 +16,7 @@
   "connections": [
     {
       "map": "MAP_JOHTO_ROUTE30",
-      "offset": 10,
+      "offset": 20,
       "direction": "up"
     },
     {

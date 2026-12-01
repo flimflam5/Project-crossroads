@@ -1654,6 +1654,30 @@ Johto_CianwoodCity_Local2::
 Johto_CianwoodCity_Local2_Text:
     .string "There is no prize for arriving\ntired. Take a break when you\pneed one.$"
 
+HgssRoute30_ApricornTree::
+    msgbox HgssRoute30_ApricornTree_Text, MSGBOX_NPC
+    end
+HgssRoute30_ApricornTree_Text:
+    .string "A Green Apricorn tree grows\nhere.$"
+
+HgssRoute30_Junction::
+    msgbox HgssRoute30_Junction_Text, MSGBOX_SIGN
+    end
+HgssRoute30_Junction_Text:
+    .string "Mr. Pokémon's house lies to the\nnortheast.$"
+
+HgssRoute30_North::
+    msgbox HgssRoute30_North_Text, MSGBOX_SIGN
+    end
+HgssRoute30_North_Text:
+    .string "Route 31 lies just ahead.$"
+
+HgssRoute30_HouseSign::
+    msgbox HgssRoute30_HouseSign_Text, MSGBOX_SIGN
+    end
+HgssRoute30_HouseSign_Text:
+    .string "Mr. Pokémon's house$"
+
 Johto_GoldenrodCity_CenterOnTransition::
     setrespawn HEAL_LOCATION_GOLDENROD_CITY
     end
