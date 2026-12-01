@@ -442,6 +442,9 @@ def main():
    if 'PokemonCenter_1F' in n:
     parent=n.rsplit('_PokemonCenter_1F',1)[0];lab=script(parent+'_CenterOnTransition');extra=f'    map_script MAP_SCRIPT_ON_TRANSITION, {lab}\n    map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume\n';scripts.append(f'{lab}::\n    setrespawn HEAL_LOCATION_{sym(parent)}\n    end\n')
    script_data=f'{n}_MapScripts::\n'+extra+'    .byte 0\n'
+   if n=='JohtoRoute31':
+    from build_hgss_route31 import dialogue as route31_dialogue
+    script_data=route31_dialogue()
    if n in ('JohtoRoute38','JohtoRoute42'):
     from build_qa10_arrival_facing import render as arrival_facing_scripts
     script_data=arrival_facing_scripts(n,script_data)

@@ -141,7 +141,7 @@ for point, direction, landing in [((20,15),RIGHT,(22,15)),((10,17),DOWN,(10,19))
     assert pos()==landing, (point,landing,pos())
     step({RIGHT:LEFT,DOWN:UP}[direction],ROUTE,landing)
     checkpoint(f"One-way ledge jump from {point} to {landing} and blocked reverse")
-for x,y,dy in [(10,12,1),(51,14,1),(23,17,1)]:
+for x,y,dy in [(10,12,1),(51,14,1),(23,17,1),(52,17,1),(28,15,1),(16,12,1),(26,15,1)]:
     around=[((x,y+dy),UP),((x-1,y),RIGHT),((x+1,y),LEFT),((x,y-1),DOWN)]
     q,direction=next((q,k) for q,k in around if q not in d['active_warps'](ROUTE) and d['path'](ROUTE,q) is not None)
     walk(q)

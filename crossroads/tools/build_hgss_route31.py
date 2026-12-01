@@ -93,7 +93,9 @@ def terrain():
             # HGSS spans the north/south cliff on two east/west lanes. The
             # donor's diagonal forced-motion stairs would move Joe off-line.
             if x in (34,35) and y in (16,17):tile=137
-            if (x,y)==(26,15):tile=46;bits=0x400
+            # The black Apricorn and Cut trees are now real objects; keep
+            # ordinary traversable ground under them for their field actions.
+            if (x,y) in ((26,15),(40,21),(21,12)):tile=1;bits=0x3000
             if (x,y)==(30,8):tile=800
             if (x,y)==(30,9):tile=808
             if (x,y) in ((19,11),(12,11),(46,15),(50,16),(55,18)):tile=4
@@ -111,7 +113,32 @@ def patch_map(m):
     m['coord_events']=[dict(type="trigger",x=6,y=y,elevation=0,var="VAR_TEMP_0",var_value="0",script="HgssViolet_EastRouteEnter") for y in (14,13)]
     for sign,point in zip(m["bg_events"],((10,12),(51,14)),strict=True):
         sign.update(x=point[0],y=point[1])
+    resident=m['object_events'][0]
+    m['object_events']=[resident]
+    for x,y,gfx,label in [
+        (52,17,'MAN_1','CaveWalker'),(28,15,'FAT_MAN','PondWalker'),
+        (16,12,'YOUNGSTER','GateWalker'),(26,15,'ROUTE33_APRICORN_BLACK','BlackApricorn'),
+    ]:
+        m['object_events'].append(dict(resident,x=x,y=y,graphics_id='OBJ_EVENT_GFX_'+gfx,
+                                       script='HgssRoute31_'+label))
+    for x,y,flag in ((40,21,'FLAG_TEMP_10'),(21,12,'FLAG_TEMP_11')):
+        m['object_events'].append(dict(resident,x=x,y=y,graphics_id='OBJ_EVENT_GFX_CUTTABLE_TREE',
+                                       script='EventScript_CutTree',flag=flag))
     return m
+
+
+def dialogue():
+    text = 'JohtoRoute31_MapScripts::\n    .byte 0\n'
+    lines = {
+        'CaveWalker':'DARK CAVE lies just up this trail.',
+        'PondWalker':'I stop by this pond on my way\\nto VIOLET CITY.',
+        'GateWalker':'The gate to VIOLET CITY is west\\nof here.',
+        'BlackApricorn':'Black Apricorns grow here.',
+    }
+    for suffix,line in lines.items():
+        label = 'HgssRoute31_'+suffix
+        text += f'\n{label}::\n    msgbox {label}_Text, MSGBOX_NPC\n    end\n{label}_Text:\n    .string "{line}$"\n'
+    return text
 
 
 def patch_layout(layout):

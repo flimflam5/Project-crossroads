@@ -52,6 +52,11 @@ def validate():
         if permissions()[p]&0x8000:
             assert cells[p]&0xc00,(p%WIDTH,p//WIDTH,"source obstacle made traversable")
     assert (23,17) in dry and route["object_events"][0]["x"]==23 and route["object_events"][0]["y"]==17
+    tree_locations={(row["x"],row["y"],row["graphics_id"],row["script"]) for row in route["object_events"][4:]}
+    assert tree_locations=={(26,15,"OBJ_EVENT_GFX_ROUTE33_APRICORN_BLACK","HgssRoute31_BlackApricorn"),
+                            (40,21,"OBJ_EVENT_GFX_CUTTABLE_TREE","EventScript_CutTree"),
+                            (21,12,"OBJ_EVENT_GFX_CUTTABLE_TREE","EventScript_CutTree")}
+    assert {(o["x"],o["y"]) for o in route["object_events"]}<=dry
     attrs=shorts(ROOT/OUT/"metatile_attributes.bin")
     assert attrs[project_cell(169)-512]&255==0x60
     assert attrs[project_cell(316)-512]&255==0x63
