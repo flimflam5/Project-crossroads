@@ -94,6 +94,31 @@ These are scripted controller tests in libmGBA with the actual game, with in-gam
 
 In the extracted archive, open **gallery.html** to browse images and clips. The filenames and folders keep the builds separate. Comparison panels contain earlier frames as labeled. Individual result files in evidence/28c092b5 detail each setup. Local paths in QA logs refer to the build workspace. The package contains no player battery, save state, compiled ELF or full ROM.
 
+
+### Additional controller pass on the same cartridge
+
+The earlier QA08 runner referenced a superseded Olivine address and stopped at its approach. I discarded that attempt and used the current QA10 opening inventory for both cities. This independently names the door tiles, width, directions and intended arrival facing. In the field index, choose **Has doorway video** and select a recorded tile or its named button for a front approach, landing and walk-away. Small mint squares on the Ecruteak and Olivine diagrams identify controller-tested barriers. Select one to see the exact approach tiles.
+
+Normal in-game movement took Joe to each test area. A snapshot made there on this same ROM isolated the approaches. The two original input batteries remained unchanged.
+
+| Current opening inventory | Required fronts passed | Lateral passes | Lateral starts unavailable |
+|---|---|---|---|
+| Ecruteak, towers and gates | 58 | 103 | 13 |
+| Olivine, lighthouse, port and ship | 115 | 206 | 24 |
+| All 45 groups | 173 | 309 | 37 |
+
+All 173 required front trials had a dry approach. Each of the 482 successful inputs used the specified segment, reached the expected destination and coordinates, faced the expected direction and walked clear. The omitted starts are listed individually in **doorway-approaches.csv**. No inaccessible side case is counted as a pass. A separate ten journeys covered the lift controls and leaves, the lighthouse window and return, both balcony rails, both dry approaches to the north portal and the return along the dry boardwalk. Arrival frames and front recordings are in the gallery under Ecruteak Doors and Olivine Doors.
+
+After the first full Olivine door run, the historical QA09 special-journey routine expected sea in the two central cells at y=47. That was the former south-facing terminal layout. The current pier is dry in those columns. I repeated the 345 Olivine approach trials separately and compared them with the first run. All results matched. The supplemental current-port.py run checks every step along both dry columns, exit to the promenade and return, retaining the lighthouse journeys. The separate olivine-edges suite tests genuine water on all four exposed sides. The original QA09 special routine remains historical and should not be used on its own for this newer pier.
+
+The two green gatehouses passed ten directional wall tests without stray arrows. The roofs cover Joe in the east passage by design. The interior layer checks showed zero bright magenta pixels on the sampled floors and all of Joe's opaque pixels visible at the four tested floor edges. The historical incident itself is still unidentified.
+
+The Ecruteak sweep exercised 501 blocked edges, plus four representative trunk directions. The old sweep also targeted twelve wall approaches beyond the west gate. They are separated from the street by the three warp rows at city x=6 and Route 38 x=63. The revised sweep in checks/public-boundaries.py identifies these non-public approaches explicitly. They were outside the walking sample. In Olivine, 207 dry pushes and 24 native Surf pushes covered thirteen buildings, three free trees and all four exposed sides of the terminal. The dry run recorded 0 inaccessible starts. Joe disembarked, switched the survey option off at the desk and walked back to the Center.
+
+The Olivine service circuit passed 51 checks with survey travel switched off. The nurse, PC and six receptionists responded at their counters. One Mart purchase cost 200 and added one Ball. Joe could accept and decline rest without changing his selected Center. I also checked the residents, office interactions, signs, lighthouse staff, balcony, port and quay, and the practice battle return. For healing checks only, the test set low HP and poison in its copy.
+
+In the practice battle, the visible trainer sprite and palette matched the supplied battle art for Joe. The observer sampled object graphics directly in the emulator. The loss fixture lowered HP in the disposable session. On Route 39, Joe covered 2 tiles walking and 3 running over the same 32 frames. Both trials matched the supplied character graphics in video memory.
+
 ### Earlier emulator runs during this cycle
 
 These checks add coverage and are identified separately because their ROM bytes differ from the delivery cartridge. The last change from 7e78ec31 to 28c092b5 restored three existing graphics definitions and their palettes for Emerald, and tightened the compiled actor check. It left the map and script data unchanged.
