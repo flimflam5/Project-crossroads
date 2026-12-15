@@ -675,7 +675,7 @@
         0,
         -1
       ],
-      "design": "North-entry visible portal below high canopy; closed south windows, no second false doorway"
+      "design": "North entry with uninterrupted timber landing and recessed doorway; closed south windows"
     },
     "center": {
       "width": 6,
@@ -1218,8 +1218,8 @@
     822,
     823
   ],
-  "facade_graphics": 677,
-  "remaining_graphics": 124,
+  "facade_graphics": 683,
+  "remaining_graphics": 118,
   "provenance": "Original generated HGSS-directed facades; no HGSS textures imported",
   "source_sha256": {
     "city-materials-source.png": "1bccbd366b17f36133ba7090c8e11757bce16ef914c3d4bef95bf651331fef30",
