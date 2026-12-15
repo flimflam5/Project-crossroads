@@ -114,7 +114,7 @@ def main():
         path = out / (label + '.png')
         assert lib.emu_image(str(path).encode())
         with Image.open(path) as pixels:
-            colors = len(set(pixels.convert('RGB').getdata()))
+            colors = len(pixels.convert('RGB').getcolors(240 * 160))
         visible, expected = visible_pixels(path, syms, read)
         rows.append(dict(case=label, map=current(), position=pos(), png=path.name,
                          facing=facing(), colors=colors, visible_player_pixels=visible, opaque_player_pixels=expected))
@@ -125,8 +125,16 @@ def main():
 
     def crossing(approach, direction):
         walk(approach)
-        frames(22, direction)
+        region = current()
+        x, y = approach
+        threshold = (x, y + (-1 if direction == 64 else 1))
+        # A direction-sensitive arrow first accepts a step onto its tile,
+        # then a second press across the threshold. A door activates on entry.
+        frames(16, direction)
         frames(180)
+        if current() == region and pos() == threshold:
+            frames(16, direction)
+            frames(180)
         assert current() == gate, (approach, current(), pos())
 
     for region, leaves, y, direction, return_warp in sides:
