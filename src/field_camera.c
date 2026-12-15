@@ -11,6 +11,8 @@
 #include "rotating_gate.h"
 #include "sprite.h"
 #include "text.h"
+#include "tilesets.h"
+#include "johto_exploration.h"
 
 //EWRAM_DATA bool8 gUnusedBikeCameraAheadPanback = FALSE;   //  Old EWRAM variable that was never set to anything other than false
 
@@ -226,6 +228,7 @@ void DrawDoorMetatileAt(int x, int y, u16 *tiles)
 static void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x, int y)
 {
     u16 metatileId = MapGridGetMetatileIdAt(x, y);
+    u8 layer = MapGridGetMetatileLayerTypeAt(x, y);
     const u16 *metatiles;
 
     if (metatileId > NUM_METATILES_TOTAL)
@@ -233,13 +236,25 @@ static void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x,
     if (metatileId < GetNumMetatilesInPrimary(mapLayout))
     {
         metatiles = mapLayout->primaryTileset->metatiles;
+        // These two solid hedges are also used in the private Johto
+        // copies of General. Check the actual tile references since other
+        // banks (e.g. Route 32) reuse these IDs for different terrain.
+        if ((metatileId == 0xC6 || metatileId == 0xC7)
+         && layer == METATILE_LAYER_TYPE_NORMAL
+         && gSaveBlock1Ptr != NULL && Johto_IsExplorationGroup(gSaveBlock1Ptr->location.mapGroup)
+         && MapGridGetCollisionAt(x, y)
+         && (mapLayout->primaryTileset == &gTileset_General
+          || memcmp(metatiles + metatileId * NUM_TILES_PER_METATILE,
+                    gTileset_General.metatiles + metatileId * NUM_TILES_PER_METATILE,
+                    NUM_TILES_PER_METATILE * sizeof(*metatiles)) == 0))
+            layer = METATILE_LAYER_TYPE_COVERED;
     }
     else
     {
         metatiles = mapLayout->secondaryTileset->metatiles;
         metatileId -= GetNumMetatilesInPrimary(mapLayout);
     }
-    DrawMetatile(MapGridGetMetatileLayerTypeAt(x, y), metatiles + metatileId * NUM_TILES_PER_METATILE, offset);
+    DrawMetatile(layer, metatiles + metatileId * NUM_TILES_PER_METATILE, offset);
 }
 
 static void DrawMetatile(s32 metatileLayerType, const u16 *tiles, u16 offset)

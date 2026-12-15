@@ -141,6 +141,16 @@ def validate():
    from validate_eastern_metadata import validate as validate_eastern_metadata
    validate_eastern_metadata(n,digest)
    continue
+  extensions={'MahoganyTown_Gym':(9,3,'MAP_MAHOGANY_GYM_BALANCE_ROOM'),
+              'BlackthornCity_Gym':(12,4,'MAP_BLACKTHORN_GYM_LOFT')}
+  if n in extensions:
+   # Remove only the new stair and require both original exits and the
+   # complete remainder of the room to match the original metadata.
+   x,y,dest=extensions[n]
+   actual=load(f'data/maps/{n}/map.json')
+   assert actual['warp_events'].pop()==dict(x=x,y=y,elevation=0,dest_map=dest,dest_warp_id='0')
+   assert hashlib.sha256((json.dumps(actual,indent=2)+'\n').encode()).hexdigest()==digest,(n,'Other Gym events changed')
+   continue
   if n=='RuinsOfAlph':
    # Project back only the independently checked exact new public doorway
    # and appended layout identity before requiring the original whole hash.

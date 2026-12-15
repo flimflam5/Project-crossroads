@@ -43,6 +43,8 @@ class TidelandTour(Tour):
                 self.walk(side)
                 self.tick(key, 28)
                 assert (self.current(), self.pos()) == (name, side), (name, side, x, y)
+                if label == 'Hedges' and key == UP:
+                    self.visible(f'hedge-{x}-{y}')
                 trials.append(side)
             assert trials, (name, x, y, 'No accessible side')
             self.log(label, obstacle=(x,y), stopped_at=trials)
@@ -197,6 +199,39 @@ class TidelandTour(Tour):
             self.log('Native Save and cold Continue', left_for=self.walk_away(name))
         self.go(CITY)
 
+    def pools(self):
+        self.survey_coast()
+        for area, home, water, away, label in (
+            (TOWER[0], (9, 9), (7, 9), (5, 9), 'west-pool'),
+            (TOWER[0], (13, 9), (15, 9), (17, 9), 'east-pool'),
+            (CLIFF, (13, 7), (13, 8), (13, 10), 'gallery-pool'),
+        ):
+            self.go(area)
+            self.walk(home)
+            self.harness['dry_only'] = False
+            self.harness['route_cache'].clear()
+            self.walk(water)
+            assert self.pos() == water and self.read('gPlayerAvatar', 1) & 8
+            self.shot(label)
+            self.walk(away)
+            assert self.pos() == away and not self.read('gPlayerAvatar', 1) & 8
+            self.harness['dry_only'] = True
+            self.harness['route_cache'].clear()
+            self.log('Used survey Surf and dismounted on far shore', start=home, pool=water)
+        self.go(CITY)
+        self.survey_desk_off()
+
+    def survey_desk_off(self):
+        self.go('CianwoodCity_PokemonCenter_1F')
+        self.walk((2, 4))
+        self.frames(1, UP)
+        self.frames(20)
+        self.session['key'](1)
+        self.frames(180)
+        self.session['close']()
+        assert not self.read('sJohtoTestAccess', 1)
+        self.log('Survey desk off')
+
     def legacy(self, old):
         assert self.current() == CITY and self.pos() != old
         assert self.dry(CITY, self.pos()) and self.pos() not in self.game['active_warps'](CITY)
@@ -212,7 +247,7 @@ def main():
     parser.add_argument('--library', type=Path, required=True)
     parser.add_argument('--rom-sha256', required=True)
     parser.add_argument('--revision')
-    parser.add_argument('--case', choices=('houses','courtyard','cliffs','ladders','saves','camera-old','harbor-old','roof-old'), required=True)
+    parser.add_argument('--case', choices=('houses','courtyard','cliffs','ladders','saves','pools','camera-old','harbor-old','roof-old'), required=True)
     options = parser.parse_args()
     options.output.mkdir(parents=True, exist_ok=True)
     copy = options.output.resolve()/'input-copy.sav'
@@ -230,7 +265,7 @@ def main():
                 tests.game['warp'](0)
             assert tests.current() == CITY
             actions = dict(houses=tests.houses, courtyard=tests.courtyard, cliffs=tests.cliff_rooms,
-                           ladders=tests.ladder_approaches, saves=tests.save_cycle)
+                           ladders=tests.ladder_approaches, saves=tests.save_cycle, pools=tests.pools)
             actions[options.case]()
             tests.go(CITY)
         assert hashlib.sha256(options.save.read_bytes()).hexdigest() == before
