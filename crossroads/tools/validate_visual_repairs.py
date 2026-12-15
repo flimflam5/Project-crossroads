@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Repair scope/save contracts, collision assembly and ground-layer invariants."""
-import json,struct,hashlib
+import json,struct,hashlib,subprocess
 from pathlib import Path
 R=Path(__file__).resolve().parents[2];report=json.loads((R/'crossroads/qa/visual-0.9.1/manifest.json').read_text());sha=lambda p:hashlib.sha256((R/p).read_bytes()).hexdigest()
 hgss=(R/'crossroads/hgss/contracts/save-contracts.json').exists()
 if hgss:
- from validate_hgss_ecruteak import validate
+ from validate_hgss_ecruteak import RECOVERED_MAPS, RECOVERED_REVISION, validate
  validate() # Stronger canonical/append-only contracts replace the authorized old geometry only.
 replaced={'data/maps/map_groups.json','data/layouts/layouts.json','src/data/heal_locations.json'} if hgss else set()
 reconstructed={'EcruteakCity','EcruteakCity_BellTower','JohtoRoute37','JohtoRoute38','JohtoRoute42'} if hgss else set()
@@ -29,13 +29,56 @@ if hgss:
 for p,h in report['unchanged_contracts'].items():
  if p not in replaced:assert sha(p)==h,('Changed preserved contract',p)
 layouts={l['id']:l for l in json.loads((R/'data/layouts/layouts.json').read_text())['layouts']};changed=[]
+def check_route36_approach(name, row, layout):
+    # The existing Route 36 gate converts only the eastern park edge and
+    # adds a two-lane spur to Route 35. Preserve both original scope hashes.
+    base = '90c654057a62b818f4742ffef15bb8d6b8775c8f'
+    map_path = f'data/maps/{name}/map.json'
+    map_bytes = subprocess.check_output(['git', 'show', f'{base}:{map_path}'], cwd=R)
+    assert hashlib.sha256(map_bytes).hexdigest() == row['map_metadata_sha256']
+    expected = json.loads(map_bytes)
+    assert expected['warp_events'] == []
+    if name == 'JohtoRoute35':
+        portals = [(23, 0, 6), (24, 0, 7)]
+        destination = 'MAP_JOHTO_ROUTE36'
+        ground = {
+            (x, y): 0x31FB if y == 0 else 0x3121
+            for x in (23, 24) for y in range(5)
+        }
+    else:
+        portals = [(39, 19, 3), (39, 20, 1), (39, 21, 5)]
+        destination = 'MAP_JOHTO_ROUTE36_PARK_GATE'
+        expected['connections'].remove(
+            dict(map='MAP_JOHTO_ROUTE36', offset=6, direction='right')
+        )
+        ground = {(x, y): 0x31F9 for x, y, _ in portals}
+    expected['warp_events'] = [
+        dict(x=x, y=y, elevation=0, dest_map=destination, dest_warp_id=str(index))
+        for x, y, index in portals
+    ]
+    assert json.loads((R/map_path).read_bytes()) == expected, (name, 'approach events')
+    tile_path = layout['blockdata_filepath']
+    tile_bytes = subprocess.check_output(['git', 'show', f'{base}:{tile_path}'], cwd=R)
+    assert hashlib.sha256(tile_bytes).hexdigest() == row['after_layout_sha256']
+    tiles = bytearray(tile_bytes)
+    for (x, y), value in ground.items():
+        struct.pack_into('<H', tiles, 2 * (y * layout['width'] + x), value)
+    assert (R/tile_path).read_bytes() == tiles, (name, 'approach terrain')
+    assert layout['primary_tileset'] == 'gTileset_HgssRoute36GateBuffer'
+
 for row in report['maps']:
  n=row['name']
- if n not in reconstructed:
+ if hgss and n in ('JohtoRoute35', 'NationalPark'):
+  check_route36_approach(n,row,layouts[row['layout']])
+ elif n not in reconstructed:
   from validate_eastern_metadata import MAPS as EASTERN_MAPS
   if hgss and n in EASTERN_MAPS:
    from validate_eastern_metadata import validate as validate_eastern_metadata
    validate_eastern_metadata(n,row['map_metadata_sha256'])
+  elif hgss and n in RECOVERED_MAPS:
+   path=f'data/maps/{n}/map.json'
+   saved=subprocess.check_output(['git','show',f'{RECOVERED_REVISION}:{path}'],cwd=R)
+   assert (R/path).read_bytes()==saved,('Changed recovered events/IDs',n)
   else:
    assert sha(f'data/maps/{n}/map.json')==row['map_metadata_sha256'],('Changed events/IDs',n)
   assert sha(layouts[row['layout']]['blockdata_filepath'])==row['after_layout_sha256'],('Unrecorded layout edit',n)
