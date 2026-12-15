@@ -123,6 +123,12 @@ def validate():
             expected['warp_events'].append(dict(x=10,y=11,elevation=0,dest_map='MAP_ECRUTEAK_CITY',dest_warp_id='1'))
         elif n=='EcruteakCity_DanceTheater':
             expected['warp_events'][0]['dest_warp_id']='16'
+        elif n=='EcruteakCity_BurnedTower_B1F':
+            # The existing memorial is now read from the adjacent stone floor
+            # while facing the visible timbers. Only its event column moved.
+            assert expected['bg_events']==[dict(type='sign',x=14,y=12,elevation=0,
+                player_facing_dir='BG_EVENT_PLAYER_FACING_ANY',script='Area_BurnedMemorial')]
+            expected['bg_events'][0]['x']=13
         elif n=='EcruteakCity_PokemonCenter_B1F':
             expected['bg_events']=basement_contract['new_bg_events']
         elif n in ('EcruteakCity_WestGate','EcruteakCity_EastGate'):
