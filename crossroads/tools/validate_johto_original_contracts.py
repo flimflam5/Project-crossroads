@@ -61,7 +61,7 @@ DISTRICT_ROOMS = (
     "FrontierBattleTower", "FrontierTowerCourt",
     "SafariPlains", "SafariMeadow", "SafariSavannah", "SafariPeak", "SafariRockyBeach",
     "SafariForest", "SafariWetland", "SafariMarshland", "SafariDesert",
-    "SafariWasteland", "SafariMountain", "SafariSwamp",
+    "SafariWasteland", "SafariMountain", "SafariSwamp", "IlexForest_EastGate",
 )
 
 SAFARI_HEAL = dict(id="HEAL_LOCATION_LEDGER_SAFARI", map="MAP_SAFARI_ZONE_GATE",

@@ -152,6 +152,8 @@
         return gMapHeader.mapLayoutId == LAYOUT_ICE_PATH_4_F;
     case MAP_ILEX_FOREST:
         return gMapHeader.mapLayoutId == LAYOUT_ILEX_FOREST;
+    case MAP_ILEX_FOREST_EAST_GATE:
+        return gMapHeader.mapLayoutId == LAYOUT_BLACK_LEDGER_ILEX_FOREST_EAST_GATE;
     case MAP_ILEX_FOREST_NORTH_GATE:
         return gMapHeader.mapLayoutId == LAYOUT_BLACK_LEDGER_ILEX_FOREST_NORTH_GATE;
     case MAP_JOHTO_ATHLETIC_DOME:

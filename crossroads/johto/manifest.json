@@ -3248,6 +3248,13 @@
           "elevation": 0,
           "dest_map": "MAP_AZALEA_TOWN_CHARCOAL_KILN",
           "dest_warp_id": "0"
+        },
+        {
+          "x": 11,
+          "y": 19,
+          "elevation": 0,
+          "dest_map": "MAP_ILEX_FOREST_EAST_GATE",
+          "dest_warp_id": "2"
         }
       ],
       "display_name": "AzaleaTown",
@@ -4263,6 +4270,13 @@
           "y": 5,
           "elevation": 0,
           "dest_map": "MAP_ILEX_FOREST_NORTH_GATE",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 28,
+          "y": 23,
+          "elevation": 0,
+          "dest_map": "MAP_ILEX_FOREST_EAST_GATE",
           "dest_warp_id": "0"
         }
       ],
@@ -11628,6 +11642,51 @@
         }
       ],
       "entrances": [],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "IlexForest_EastGate",
+      "parent": "IlexForest",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 51,
+      "display_name": "IlexForest_EastGate",
+      "role": "original",
+      "id": "MAP_ILEX_FOREST_EAST_GATE",
+      "layout": "LAYOUT_BLACK_LEDGER_ILEX_FOREST_EAST_GATE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 3,
+          "y": 11,
+          "elevation": 0,
+          "dest_map": "MAP_ILEX_FOREST",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 4,
+          "y": 11,
+          "elevation": 0,
+          "dest_map": "MAP_ILEX_FOREST",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 11,
+          "y": 11,
+          "elevation": 0,
+          "dest_map": "MAP_AZALEA_TOWN",
+          "dest_warp_id": "8"
+        },
+        {
+          "x": 12,
+          "y": 11,
+          "elevation": 0,
+          "dest_map": "MAP_AZALEA_TOWN",
+          "dest_warp_id": "8"
+        }
+      ],
       "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
     }
   ],

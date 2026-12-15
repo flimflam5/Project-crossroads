@@ -12825,6 +12825,17 @@
       "border_filepath": "data/layouts/LedgerSafariMeadow/border.bin",
       "blockdata_filepath": "data/layouts/LedgerSafariMeadow/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BLACK_LEDGER_ILEX_FOREST_EAST_GATE",
+      "name": "IlexForest_EastGateBlackLedger_Layout",
+      "width": 16,
+      "height": 12,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_WesternInteriors",
+      "border_filepath": "data/layouts/IlexForest_EastGate/black-ledger-border.bin",
+      "blockdata_filepath": "data/layouts/IlexForest_EastGate/black-ledger.bin",
+      "layout_version": "emerald"
     }
   ]
 }

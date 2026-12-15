@@ -8,6 +8,7 @@ from build_johto_forest import (AZALEA, DAYCARE, FOREST, GATE, OWNED, PARK,
                                PARK_ROAD, PAVILION, RANCH, RESIDENCE,
                                WELL_DEEP, WELL_TOP, WORKSHOP)
 from johto_original_maps import baseline_file, baseline_header
+from build_johto_woodgate import LODGE
 from build_johto_athletics import CITY_GATE, PARK_GATE
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -78,7 +79,20 @@ def verify_accepted_azalea(maps, layouts, legacy_layouts):
             assert map_cells[i]==(original[i]|0x400)
             allowed.add((x,row))
     assert width == old_layout["width"] and current_layout["height"] == old_layout["height"]
-    assert current["warp_events"] == old["warp_events"]
+    assert current["warp_events"][:-1] == old["warp_events"]
+    lodge = maps[LODGE]
+    assert current["warp_events"][-1] == dict(x=11,y=19,elevation=0,dest_map=lodge["id"],dest_warp_id="2")
+    assert [(e["x"],e["y"],e["dest_map"]) for e in lodge["warp_events"]] == [
+        (x,11,maps[n]["id"]) for n,x in [(FOREST,3),(FOREST,4),(AZALEA,11),(AZALEA,12)]]
+    for n,x,y in ((AZALEA,10,17),(FOREST,27,21)):
+        tiles=layouts[maps[n]["layout"]]
+        data=unpack((ROOT/tiles["blockdata_filepath"]).read_bytes())
+        for j in range(4):
+            for i in range(3):
+                expected=0x3202 if j==3 else (0x3000 if j==2 and i==1 else 0x400)|(0x3df+3*j+i)
+                assert data[(y+j)*tiles['width']+x+i]==expected,(n,x+i,y+j)
+                if n==AZALEA:
+                    allowed.add((x+i,y+j))
     assert current["object_events"] == old["object_events"]
     assert current["bg_events"][:-2] == old["bg_events"]
     assert current["connections"] == old["connections"]
@@ -137,7 +151,7 @@ def verify_seam(maps, layouts, name, destination, expected):
 
 
 def validate():
-    maps = {n:read_header(n) for n in OWNED + ADJACENT}
+    maps = {n:read_header(n) for n in OWNED + ADJACENT + (LODGE,)}
     ids = {m["id"]:m for m in maps.values()}
     layouts = {l["id"]:l for l in json.loads((ROOT/"data/layouts/layouts.json").read_text())["layouts"]}
     previous_layouts = {l["id"]:l for l in json.loads(baseline_file("data/layouts/layouts.json"))["layouts"]}
@@ -171,7 +185,7 @@ def validate():
     attrs = {k:unpack((ROOT/"data/tilesets"/bank/local/"metatile_attributes.bin").read_bytes())
              for k,(bank,local) in TILE_BANKS.items()}
     total_dry = 0
-    for n in OWNED:
+    for n in OWNED+(LODGE,):
         m = maps[n]
         layout = layouts[m["layout"]]
         w,h = layout["width"],layout["height"]
@@ -206,7 +220,7 @@ def validate():
                 assert any(p in reach for point in body for p in near(point)),(n,'No Surf landing')
                 pending -= body
         total_dry += len(reach)
-    print(f"Original southeast district: {len(OWNED)} maps, {total_dry} connected public floors, {count} Azalea terrain edits outside the original facades, and reachable doors, signs and services.")
+    print(f"Original southeast district: {len(OWNED)+1} maps, {total_dry} connected public floors, {count} Azalea terrain edits outside the original facades, and reachable doors, signs and services.")
     return set(OWNED)
 
 

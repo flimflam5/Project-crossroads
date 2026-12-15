@@ -298,6 +298,9 @@ def main():
    default_notes='Local maps, repair notes and a well-used workbench.' if 'Workshop' in n else 'Please leave the displays as you found them. Take care on the stairs.'
    notes=TRAINING_NOTICES.get(n,ambient.get(n+'_Notice',default_notes))
    guide,notes=cherrygrove_dialogue.get(n,(text,notes))
+   if n=='AzaleaTown_Workshop':
+    guide='A good APRICORN rings when I tap it. A dull one splits before I can fit the hinge.'
+    notes='A brass caliper rests on an open sketchbook. Each page shows a different shell and clasp.'
    say(label,guide)
    label=script(n+'_Notes');sign(m,w-3,2,label);rect(n,w-3,2,1,1,0x064c if primary=='gTileset_Building' else border)
    say(label,notes,'SIGN')
@@ -335,7 +338,10 @@ def main():
    x,y=city_sites[n][suffix]
    if suffix=='Gym' and n not in GYM_CITIES:sx,sy,ww,hh,doorx=4,16,4,4,1
    dst=n+'_'+suffix;stamp(n,sx,sy,ww,hh,x,y);protected.setdefault(n,set()).update((xx,yy) for xx in range(x,x+ww) for yy in range(y,y+hh));dx,dy=x+doorx,y+hh-1
-   road(n,(dx,dy+1),(cx,dy+1),width=1);say(script(dst+'_Plaque'),CITIES[n][0]+' '+('POKEMON CENTER' if 'PokemonCenter' in suffix else 'COMMUNITY HALL' if suffix=='Gym' and n not in GYM_CITIES else suffix.upper())+'.','SIGN');sign(maps[n],dx-1,dy+1,script(dst+'_Plaque'));rect(n,dx-1,dy+1,1,1,0x403)
+   road(n,(dx,dy+1),(cx,dy+1),width=1)
+   plaque=CITIES[n][0]+' '+('POKEMON CENTER' if 'PokemonCenter' in suffix else 'COMMUNITY HALL' if suffix=='Gym' and n not in GYM_CITIES else suffix.upper())+'.'
+   if dst=='AzaleaTown_Workshop':plaque="KURT'S APRICORN WORKSHOP. Please leave the drying racks in the sun."
+   say(script(dst+'_Plaque'),plaque,'SIGN');sign(maps[n],dx-1,dy+1,script(dst+'_Plaque'));rect(n,dx-1,dy+1,1,1,0x403)
    if suffix=='PokemonCenter_1F':
     sign(maps[n],dx-2,dy+1,'Johto_AtlasBoard');rect(n,dx-2,dy+1,1,1,0x403)
     warp(n,dx,dy,dst,7,8);maps[dst]['warp_events'].append(dict(x=6,y=8,elevation=0,dest_map=maps[n]['id'],dest_warp_id=str(len(maps[n]['warp_events'])-1)))

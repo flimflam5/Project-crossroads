@@ -28,6 +28,7 @@ def main():
     p.add_argument('--services',action='store_true',help='Disposable bag fixture for PC selection and cancel')
     p.add_argument('--edges',action='store_true',help='Sweep all five street-level building perimeters and Gym')
     p.add_argument('--record',action='store_true',help='Record controller movement as silent MP4 using ffmpeg')
+    p.add_argument('--hedges',action='store_true',help='Measure hedge visibility and collision in Blackthorn and at the ridge seam')
     a=p.parse_args()
     r=a.root.resolve()
     out=a.output.resolve()
@@ -170,6 +171,23 @@ def main():
                 assert visible==total,(label,visible,total)
             checkpoint(label+'-roof',visible=visible,total=total)
 
+        def hedge(x,y,label):
+            if not a.hedges:
+                return
+            city=current()
+            width=game['size'][city][0]
+            assert game['raw'][city][(y-1)*width+x]==0x4c6
+            walk((x,y+1))
+            with clip(label):
+                walk((x,y))
+                frames(16,64)
+                frames(70)
+                assert current()==city and pos()==(x,y),(label,current(),pos())
+                visible,total=player(label)
+                assert visible==total,(label,visible,total)
+                checkpoint(label,visible=visible,total=total,blocked=(x,y-1))
+                walk((x,y+1))
+
         def run():
             assert current()=='BlackthornCity'
             checkpoint('old-continue')
@@ -184,6 +202,7 @@ def main():
                 walk((13,28))
                 checkpoint('escaped-old-roof')
                 return
+            hedge(6,30,'city-hedge')
             for x,y,label in ((10,29,'center'),(10,18,'workshop'),(35,17,'residence'),(35,29,'mart')):
                 roof(x,y,label)
                 if a.before and label=='center':
@@ -400,7 +419,9 @@ def main():
             cross(0,'DragonsDen_1F')
             cross(1,'BlackthornCity')
             crossing('JohtoRoute45')
+            hedge(21,37,'route-hedge')
             crossing('LedgerSilverRidge')
+            hedge(6,12,'ridge-hedge')
             cross(0,'LedgerSilverCave_1F')
             cross(1,'LedgerSilverCave_2F')
             interaction((21,6),64,'outlook')

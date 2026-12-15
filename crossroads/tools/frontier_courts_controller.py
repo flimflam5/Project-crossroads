@@ -302,6 +302,15 @@ def main():
             cross(i,1 if i==3 else -1)
         walk((20,12))
         shot(PARK)
+        # Both hedge blocks must stop movement while leaving the top of
+        # Joe's sprite visible from the neighboring square to the south.
+        for x,y,hedge in ((13,14,0x4C6),(14,14,0x4C7),(12,6,0x4C6),(13,6,0x4C7)):
+            assert raw[PARK][(y-1)*size[PARK][0]+x] == hedge
+            walk((x,y))
+            frames(32,UP)
+            frames(25)
+            assert current()==PARK and pos()==(x,y)
+            shot(f'{PARK}-hedge-{x}-{y}')
         check_area()
         for i,(n,(x,y),_,index,_) in enumerate(VENUES[1:],1):
             walk((x,y+2))

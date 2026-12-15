@@ -9,7 +9,7 @@ from subprocess import check_output
 ROOT = Path(__file__).resolve().parents[2]
 BASELINE = '189325b4ed2b00ce86f36b7bf2413ad5faf32459'
 MODULES = ('goldenrod', 'forest', 'coast', 'mahogany', 'safari', 'mountains', 'frontier', 'tohjo',
-           'exchange', 'athletics', 'underworks', 'summit', 'tidelands', 'courts', 'habitats')
+           'exchange', 'athletics', 'underworks', 'summit', 'tidelands', 'courts', 'habitats', 'woodgate')
 
 # The two shipping groups are frozen. Each WarpData index is a signed byte,
 # and 127 denotes a dynamic warp. Keep space for future additions in group 77.

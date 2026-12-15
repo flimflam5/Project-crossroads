@@ -219,13 +219,13 @@ Johto_AzaleaTown_Workshop_Guide::
     msgbox Johto_AzaleaTown_Workshop_Guide_Text, MSGBOX_NPC
     end
 Johto_AzaleaTown_Workshop_Guide_Text:
-    .string "The well is older than the\nhouses around it. We try not to\phurry either one.$"
+    .string "A good APRICORN rings when I\ntap it. A dull one splits\pbefore I can fit the hinge.$"
 
 Johto_AzaleaTown_Workshop_Notes::
     msgbox Johto_AzaleaTown_Workshop_Notes_Text, MSGBOX_SIGN
     end
 Johto_AzaleaTown_Workshop_Notes_Text:
-    .string "Local maps, repair notes and a\nwell-used workbench.$"
+    .string "A brass caliper rests on an\nopen sketchbook. Each page\pshows a different shell and\nclasp.$"
 
 Johto_CherrygroveCity_Sign::
     msgbox Johto_CherrygroveCity_Sign_Text, MSGBOX_SIGN
@@ -1141,7 +1141,7 @@ Johto_AzaleaTown_Workshop_Plaque::
     msgbox Johto_AzaleaTown_Workshop_Plaque_Text, MSGBOX_SIGN
     end
 Johto_AzaleaTown_Workshop_Plaque_Text:
-    .string "AZALEA TOWN WORKSHOP.$"
+    .string "KURT'S APRICORN WORKSHOP.\nPlease leave the drying racks\pin the sun.$"
 
 Johto_CherrygroveCity_PokemonCenter_1F_Plaque::
     msgbox Johto_CherrygroveCity_PokemonCenter_1F_Plaque_Text, MSGBOX_SIGN
@@ -2901,6 +2901,30 @@ Courts_Front::
     end
 Courts_Front_Text:
     .string "PIER GATE. Steps up to the five\nFrontier courts.$"
+
+Woodgate_Warden::
+    msgbox Woodgate_Warden_Text, MSGBOX_NPC
+    end
+Woodgate_Warden_Text:
+    .string "The left mat leads to ILEX\nFOREST. The right mat leads to\pAZALEA GARDEN.$"
+
+Woodgate_Forester::
+    msgbox Woodgate_Forester_Text, MSGBOX_NPC
+    end
+Woodgate_Forester_Text:
+    .string "I leave the wet logs here to\ndry. The kiln crew takes them\pdown the road at dawn.$"
+
+Woodgate_Trail::
+    msgbox Woodgate_Trail_Text, MSGBOX_SIGN
+    end
+Woodgate_Trail_Text:
+    .string "FOREST EXIT. Follow the spring\ntrail north to the ranch road.$"
+
+Woodgate_Town::
+    msgbox Woodgate_Town_Text, MSGBOX_SIGN
+    end
+Woodgate_Town_Text:
+    .string "TOWN EXIT. The clinic is north\nof the garden. The kiln is\psouth of the main road.$"
 
 Johto_GoldenrodCity_CenterOnTransition::
     setrespawn HEAL_LOCATION_GOLDENROD_CITY

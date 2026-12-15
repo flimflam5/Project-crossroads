@@ -2311,3 +2311,5 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/SafariMountain/scripts.inc"
 
 	.include "data/maps/SafariSwamp/scripts.inc"
+
+	.include "data/maps/IlexForest_EastGate/scripts.inc"
