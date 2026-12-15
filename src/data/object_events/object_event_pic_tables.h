@@ -1361,6 +1361,27 @@ static const struct SpriteFrameImage sPicTable_Route33ApricornBlack[] = {
     overworld_frame(gObjectEventPic_Route33ApricornBlack, 2, 2, 0),
 };
 
+// Shared with the Johto gates, Apricorn House and both Well floors.
+static const struct SpriteFrameImage sPicTable_Policeman[] = {
+    overworld_ascending_frames(gObjectEventPic_Policeman, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_BaldingMan[] = {
+    overworld_ascending_frames(gObjectEventPic_BaldingMan, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Slowpoke[] = {
+    overworld_frame(gObjectEventPic_SlowpokeOld, 2, 2, 0),
+    overworld_frame(gObjectEventPic_SlowpokeOld, 2, 2, 1),
+    overworld_frame(gObjectEventPic_SlowpokeOld, 2, 2, 2),
+    overworld_frame(gObjectEventPic_SlowpokeOld, 2, 2, 0),
+    overworld_frame(gObjectEventPic_SlowpokeOld, 2, 2, 0),
+    overworld_frame(gObjectEventPic_SlowpokeOld, 2, 2, 1),
+    overworld_frame(gObjectEventPic_SlowpokeOld, 2, 2, 1),
+    overworld_frame(gObjectEventPic_SlowpokeOld, 2, 2, 2),
+    overworld_frame(gObjectEventPic_SlowpokeOld, 2, 2, 2),
+};
+
 #if IS_FRLG
 
 static const struct SpriteFrameImage sPicTable_RedNormal[] = {
@@ -1471,10 +1492,6 @@ static const struct SpriteFrameImage sPicTable_GreenVSSeekerBike[] = {
     overworld_ascending_frames(gObjectEventPic_GreenVSSeekerBike, 4, 4),
 };
 
-static const struct SpriteFrameImage sPicTable_Policeman[] = {
-    overworld_ascending_frames(gObjectEventPic_Policeman, 2, 4),
-};
-
 static const struct SpriteFrameImage sPicTable_LittleBoyFrlg[] = {
     overworld_ascending_frames(gObjectEventPic_LittleBoyFrlg, 2, 2),
 };
@@ -1521,10 +1538,6 @@ static const struct SpriteFrameImage sPicTable_BugCatcherFrlg[] = {
 
 static const struct SpriteFrameImage sPicTable_FatManFrlg[] = {
     overworld_ascending_frames(gObjectEventPic_FatManFrlg, 2, 4),
-};
-
-static const struct SpriteFrameImage sPicTable_BaldingMan[] = {
-    overworld_ascending_frames(gObjectEventPic_BaldingMan, 2, 4),
 };
 
 static const struct SpriteFrameImage sPicTable_Woman2Frlg[] = {
@@ -2161,18 +2174,6 @@ static const struct SpriteFrameImage sPicTable_Voltorb[] = {
     overworld_frame(gObjectEventPic_VoltorbOld, 2, 2, 1),
     overworld_frame(gObjectEventPic_VoltorbOld, 2, 2, 2),
     overworld_frame(gObjectEventPic_VoltorbOld, 2, 2, 2),
-};
-
-static const struct SpriteFrameImage sPicTable_Slowpoke[] = {
-    overworld_frame(gObjectEventPic_SlowpokeOld, 2, 2, 0),
-    overworld_frame(gObjectEventPic_SlowpokeOld, 2, 2, 1),
-    overworld_frame(gObjectEventPic_SlowpokeOld, 2, 2, 2),
-    overworld_frame(gObjectEventPic_SlowpokeOld, 2, 2, 0),
-    overworld_frame(gObjectEventPic_SlowpokeOld, 2, 2, 0),
-    overworld_frame(gObjectEventPic_SlowpokeOld, 2, 2, 1),
-    overworld_frame(gObjectEventPic_SlowpokeOld, 2, 2, 1),
-    overworld_frame(gObjectEventPic_SlowpokeOld, 2, 2, 2),
-    overworld_frame(gObjectEventPic_SlowpokeOld, 2, 2, 2),
 };
 
 static const struct SpriteFrameImage sPicTable_Slowbro[] = {

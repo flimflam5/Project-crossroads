@@ -3,6 +3,7 @@ import sys
 import hashlib
 import json
 from pathlib import Path
+import re
 import struct
 import subprocess
 
@@ -30,6 +31,11 @@ def bytes_at(address, length):
 groups = json.loads((root/'data/maps/map_groups.json').read_text())
 layouts = {l['id']:(i,l) for i,l in enumerate(json.loads((root/'data/layouts/layouts.json').read_text())['layouts'],1)}
 ids = {'MAP_DYNAMIC':(127,127), 'MAP_UNDEFINED':(255,255)}
+# Object IDs can assemble even when a build guard omitted their art.
+# Check the actual table on this ROM, including the separate story NPCs.
+custom = dict(re.findall(r'if \(graphicsId == (OBJ_EVENT_GFX_\w+)\)\s+return &(gObjectEventGraphicsInfo_\w+);',
+                         (root/'src/event_object_movement.c').read_text()))
+actors = {}
 maps = {}
 result = []
 for group in ('gMapGroup_CrossroadsOlivine', 'gMapGroup_CrossroadsJohtoExpansion', 'gMapGroup_CrossroadsJohtoDistricts'):
@@ -55,6 +61,22 @@ for n,(group,index,m,header) in maps.items():
         assert bytes_at(p,len(expected)) == expected,(n,key)
     oc,wc,cc,bc,objects,warps,coords,background = read(events,'<4B4I')
     assert (oc,wc,cc,bc) == tuple(len(m[k]) for k in ('object_events','warp_events','coord_events','bg_events')),n
+    for i, actor in enumerate(m['object_events']):
+        local, gfx, kind, x, y = read(objects+24*i, '<BHBhh')
+        key = actor['graphics_id']
+        assert (local, x, y) == (i+1,actor['x'],actor['y']), (n, actor)
+        if key.startswith('OBJ_EVENT_GFX_SPECIES('):
+            assert gfx & (1 << 14), (n,key,gfx)
+            continue
+        if key in custom:
+            graphic = symbols[custom[key]]
+        else:
+            assert gfx == symbols[key], (n,key,gfx)
+            graphic, = read(symbols['gObjectEventGraphicsInfoPointers']+gfx*4, '<I')
+        assert 0x08000000 <= graphic < 0x08000000+len(rom), (n, key, 'Missing compiled object graphics')
+        record = actors.setdefault(key,dict(id=gfx,graphic=graphic,locations=[]))
+        assert (gfx,graphic) == (record['id'],record['graphic'])
+        record['locations'].append([n,x,y])
     for i,e in enumerate(m['warp_events']):
         g,j = ids[e['dest_map']]
         target = e['dest_warp_id']
@@ -80,6 +102,6 @@ for n,(group,index,m,header) in maps.items():
 report = dict(rom_sha256=digest,source_revision=(root/'REVISION').read_text().strip(),
               maps=len(result),warp_records=sum(r['warp_count'] for r in result),
               connections=sum(r['connection_count'] for r in result),
-              terrain_cells=sum(r['terrain_cells'] for r in result),maps_in_rom=result)
+              terrain_cells=sum(r['terrain_cells'] for r in result),maps_in_rom=result, object_graphics=actors)
 Path(sys.argv[2]).write_text(json.dumps(report,indent=2)+'\n')
 print(digest,report['maps'],report['warp_records'],report['connections'],report['terrain_cells'])
