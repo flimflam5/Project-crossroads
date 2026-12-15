@@ -89,7 +89,13 @@ The archive provides the exact target ROM checksum, source tree and patch checks
 | Goldenrod civic district | Station, platform, underground and depot returns. All four radio floors in both directions, native station Save/cold Continue and the three department-store stock menus. |
 | Eastern mountain trails | Ice Path slides on all four floors, Blackthorn doors and shopping, Silver Ridge and two cave rooms, and old Route 46 Continue recovery. |
 | Tohjo Falls | Native stairs and entrances between New Bark and the two galleries, lower cliff collision, Joe Surf and dismount, readable east boundary, and return to New Bark. |
-| Fly, field actions, title and battles | Twelve registered Fly destinations with tested arrivals, and a native post-flight Save and cold Continue. Native test-kit claim, Joe bicycle states, Surf and fishing. Exact build title audio and the existing first story loss returning to the Olivine Center passed their respective tests. |
+| Fly, field actions, title and battles | Twelve registered Fly destinations with tested arrivals, and a native post-flight Save and cold Continue. Native test-kit claim, Joe bicycle states, Surf and fishing. Exact build title audio and an existing practice-battle loss returning to the Olivine Center passed their respective tests. |
+
+### Additional exact-ROM checks
+
+- Goldenrod’s native tour exercised 70 doorway and stair movements with walk-away checks. The separate light-board replay confirmed that a wrong answer resets the puzzle and that the correct answers clear it. Joe could walk away after both outcomes.
+- The Safari controller runs covered 11 round-trip door or stair links, 16 physical ladder approaches, nine trail lanes in both directions and 61 collision approaches. A separate native circuit saved and cold-continued in all 13 tested locations and returned to Cianwood. Joe entered Surf from the pond boardwalk and dismounted on the opposite shore.
+- Thirty-two frames of B-running carried Joe three tiles on Route 39. The walking trial carried him two tiles. Both actions retained Joe’s sprite in native video memory.
 
 ### Earlier native evidence
 
