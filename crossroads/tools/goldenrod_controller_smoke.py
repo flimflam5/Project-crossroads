@@ -12,6 +12,36 @@ import tempfile
 from build_johto_goldenrod import CITY, OWNED
 
 
+def exercise_light_puzzle(game, capture):
+    read, frames, key, syms = (game[n] for n in ('read', 'frames', 'key', 'syms'))
+    yes_no_task = syms['Task_HandleYesNoInput'] | 1
+
+    def wait_for_yes_no():
+        for _ in range(24):
+            if any(read(syms['gTasks']+40*i+4, 1) and read(syms['gTasks']+40*i) == yes_no_task
+                   for i in range(16)):
+                frames(15)
+                return
+            frames(30)
+        raise AssertionError('The light board never displayed its Yes/No choices')
+
+    def check_message(label):
+        frames(150)
+        actual = bytes(read(syms['gStringVar4']+i, 1) for i in range(12))
+        expected = bytes(read(syms[label]+i, 1) for i in range(12))
+        assert actual == expected, ('Unexpected light-board result', label)
+        game['close']()
+
+    game['go']('GoldenrodGameCorner')
+    game['walk']((10, 7))
+    frames(1, 64); frames(20)
+    assert game['pos']() == (10, 7)
+    key(1); wait_for_yes_no(); capture('Goldenrod-lights-puzzle')
+    key(2); check_message('GoldenrodLightsReset')
+    key(1); wait_for_yes_no(); key(1); wait_for_yes_no()
+    key(2); check_message('GoldenrodLightsSolved')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--save', type=Path, required=True)
@@ -52,9 +82,6 @@ def main():
 
         def image(name):
             assert lib.emu_image(str(output / (name + '.png')).encode())
-
-        def direction(step):
-            return {(1, 0): 16, (-1, 0): 32, (0, -1): 64, (0, 1): 128}[step]
 
         def away():
             x, y = positions()
@@ -129,14 +156,7 @@ def main():
             for _ in range(6):
                 key(2); frames(95)
             assert current() == name and not read('sLockFieldControls', 1)
-        go('GoldenrodGameCorner')
-        walk((10, 7))
-        frames(1, direction((0, -1))); frames(20)
-        assert positions() == (10, 7)
-        key(1); frames(120)
-        image('Goldenrod-lights-puzzle')
-        key(1); frames(120); key(128); key(1); frames(120); key(1); frames(120)
-        assert not read('sLockFieldControls', 1)
+        exercise_light_puzzle(game, image)
         go('GoldenrodRailStation')
         saved_position = away()
         key(8); frames(90)

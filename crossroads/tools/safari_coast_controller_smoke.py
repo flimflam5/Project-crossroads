@@ -346,7 +346,7 @@ class Tour:
         self.harness['dry_only'] = False
         self.harness['route_cache'].clear()
         land = (18, 18)
-        water = (13, 17)
+        water = (13, 16)
         self.walk(land)
         self.walk(water)
         assert self.read('gPlayerAvatar', 1) & 8 and self.pos() == water
