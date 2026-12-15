@@ -447,6 +447,14 @@
       "respawn_npc": "LOCALID_JOHTO_ROUTE32_NURSE",
       "respawn_x": 8,
       "respawn_y": 13
+    },
+    {
+      "id": "HEAL_LOCATION_LEDGER_SAFARI",
+      "map": "MAP_SAFARI_ZONE_GATE",
+      "x": 6,
+      "y": 12,
+      "respawn_map": "MAP_SAFARI_GATE_CLINIC",
+      "respawn_npc": "LOCALID_LEDGER_SAFARI_NURSE"
     }
   ]
 }

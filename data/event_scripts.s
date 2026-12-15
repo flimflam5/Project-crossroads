@@ -2139,3 +2139,73 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/JohtoRoute36_ParkGate/scripts.inc"
 
 	.include "data/maps/JohtoRoute36_AlphGate/scripts.inc"
+
+	.include "data/maps/GoldenrodCity_PokemonCenter_B1F/scripts.inc"
+
+	.include "data/maps/GoldenrodRailStation/scripts.inc"
+
+	.include "data/maps/GoldenrodBicycleShop/scripts.inc"
+
+	.include "data/maps/GoldenrodFlowerShop/scripts.inc"
+
+	.include "data/maps/GoldenrodNameRater/scripts.inc"
+
+	.include "data/maps/GoldenrodFriendshipHouse/scripts.inc"
+
+	.include "data/maps/GoldenrodBillsHouse/scripts.inc"
+
+	.include "data/maps/GoldenrodGameCorner/scripts.inc"
+
+	.include "data/maps/GoldenrodRecordsOffice/scripts.inc"
+
+	.include "data/maps/GoldenrodDepartmentStore_2F/scripts.inc"
+
+	.include "data/maps/GoldenrodDepartmentStore_3F/scripts.inc"
+
+	.include "data/maps/GoldenrodDepartmentStore_4F/scripts.inc"
+
+	.include "data/maps/GoldenrodDepartmentStore_5F/scripts.inc"
+
+	.include "data/maps/GoldenrodDepartmentStore_6F/scripts.inc"
+
+	.include "data/maps/GoldenrodDepartmentStore_B1F/scripts.inc"
+
+	.include "data/maps/GoldenrodRadioStudio/scripts.inc"
+
+	.include "data/maps/GoldenrodRadioArchives/scripts.inc"
+
+	.include "data/maps/GoldenrodRadioObservation/scripts.inc"
+
+	.include "data/maps/GoldenrodRailPlatform/scripts.inc"
+
+	.include "data/maps/GoldenrodPassageDepot/scripts.inc"
+
+	.include "data/maps/JohtoRoute34_DayCare/scripts.inc"
+
+	.include "data/maps/IlexForest_NorthGate/scripts.inc"
+
+	.include "data/maps/JohtoParkPavilion/scripts.inc"
+
+	.include "data/maps/LakeOfRage_RangerHut/scripts.inc"
+
+	.include "data/maps/MahoganyTown_SupplyOffice/scripts.inc"
+
+	.include "data/maps/SafariFieldStation/scripts.inc"
+
+	.include "data/maps/CliffObservatory_1F/scripts.inc"
+
+	.include "data/maps/CliffObservatory_2F/scripts.inc"
+
+	.include "data/maps/SafariGateClinic/scripts.inc"
+
+	.include "data/maps/SafariGateMart/scripts.inc"
+
+	.include "data/maps/LedgerSilverRidge/scripts.inc"
+
+	.include "data/maps/LedgerSilverCave_1F/scripts.inc"
+
+	.include "data/maps/LedgerSilverCave_2F/scripts.inc"
+
+	.include "data/maps/FrontierPromenade/scripts.inc"
+
+	.include "data/maps/FrontierVisitorGallery/scripts.inc"

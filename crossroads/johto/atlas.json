@@ -370,6 +370,20 @@
       "x": 99,
       "y": 34,
       "abbreviation": ""
+    },
+    {
+      "name": "FrontierPromenade",
+      "label": "FRONTIER PROMENADE",
+      "x": 15,
+      "y": 69,
+      "abbreviation": ""
+    },
+    {
+      "name": "LedgerSilverRidge",
+      "label": "SILVER RIDGE",
+      "x": 218,
+      "y": 69,
+      "abbreviation": ""
     }
   ],
   "map_nodes": [
@@ -577,7 +591,42 @@
     11,
     11,
     16,
-    16
+    16,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    18,
+    35,
+    33,
+    36,
+    12,
+    38,
+    31,
+    31,
+    37,
+    37,
+    54,
+    54,
+    54,
+    53,
+    53
   ],
   "map_locations": [
     [
@@ -1399,6 +1448,146 @@
     [
       76,
       77
+    ],
+    [
+      76,
+      78
+    ],
+    [
+      76,
+      79
+    ],
+    [
+      76,
+      80
+    ],
+    [
+      76,
+      81
+    ],
+    [
+      76,
+      82
+    ],
+    [
+      76,
+      83
+    ],
+    [
+      76,
+      84
+    ],
+    [
+      76,
+      85
+    ],
+    [
+      76,
+      86
+    ],
+    [
+      76,
+      87
+    ],
+    [
+      76,
+      88
+    ],
+    [
+      76,
+      89
+    ],
+    [
+      76,
+      90
+    ],
+    [
+      76,
+      91
+    ],
+    [
+      76,
+      92
+    ],
+    [
+      76,
+      93
+    ],
+    [
+      76,
+      94
+    ],
+    [
+      76,
+      95
+    ],
+    [
+      76,
+      96
+    ],
+    [
+      76,
+      97
+    ],
+    [
+      76,
+      98
+    ],
+    [
+      76,
+      99
+    ],
+    [
+      76,
+      100
+    ],
+    [
+      76,
+      101
+    ],
+    [
+      76,
+      102
+    ],
+    [
+      76,
+      103
+    ],
+    [
+      76,
+      104
+    ],
+    [
+      76,
+      105
+    ],
+    [
+      76,
+      106
+    ],
+    [
+      76,
+      107
+    ],
+    [
+      76,
+      108
+    ],
+    [
+      76,
+      109
+    ],
+    [
+      76,
+      110
+    ],
+    [
+      76,
+      111
+    ],
+    [
+      76,
+      112
     ]
   ],
   "edges": [
@@ -1555,6 +1744,14 @@
       38
     ],
     [
+      29,
+      53
+    ],
+    [
+      25,
+      54
+    ],
+    [
       8,
       39
     ],
@@ -1662,7 +1859,8 @@
     "MahoganyTown": "HEAL_LOCATION_MAHOGANY_TOWN",
     "BlackthornCity": "HEAL_LOCATION_BLACKTHORN_CITY",
     "CianwoodCity": "HEAL_LOCATION_CIANWOOD_CITY",
-    "JohtoRoute32": "HEAL_LOCATION_JOHTO_ROUTE32"
+    "JohtoRoute32": "HEAL_LOCATION_JOHTO_ROUTE32",
+    "SafariZoneGate": "HEAL_LOCATION_LEDGER_SAFARI"
   },
-  "scope": "Field/wall atlas plus explicit QA Fly to existing ten city healing arrivals; legacy Pokenav remains unchanged."
+  "scope": "Field and wall atlas with QA Fly to supported Johto heal arrivals."
 }

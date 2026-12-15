@@ -59,6 +59,13 @@ def validate():
  c=maps['VioletCity'];expected=[(49,55),(21,41),(31,41),(36,61),(11,38),(47,41),(39,12),(32,41),(46,41),(6,30),(6,31),(63,53),(63,54)]
  assert [(e['x'],e['y']) for e in c['warp_events']]==expected
  assert c['connections']==[dict(map='MAP_JOHTO_ROUTE32',direction='down',offset=9)]
+ route=load('data/maps/JohtoRoute32/map.json'); route_layout=ls[route['layout']]
+ north=(R/route_layout['blockdata_filepath']).read_bytes()[:2*route_layout['width']]
+ lanes=[x for x, cell in enumerate(struct.unpack('<32H',north)) if cell == 0x31ff]
+ assert lanes == [13,14,15] and route['connections']==[dict(map=c['id'],direction='up',offset=-9)]
+ assert [x for x in range(64) if not raw['VioletCity'][71*64+x]&0xc00] == [x+9 for x in lanes]
+ for y in range(65,72):
+  assert all(raw['VioletCity'][y*64+x+9] == 0x31ff for x in lanes),(y,'Violet approach does not match Route 32 road')
  world=load('crossroads/hgss/canonical_events/johto-outdoor-geometry.json')['areas']['MAP_VIOLET'];assert world['origin']==[448,224]
  m=load('data/maps/JohtoRoute31/map.json')
  assert m==patch_neighbor('JohtoRoute31',copy.deepcopy(contract['maps']['JohtoRoute31']))
@@ -82,6 +89,10 @@ def validate():
  facts=load('crossroads/hgss/canonical_events/violet-interior-geometry.json');mapping={1:{0:1,1:0,2:2,3:3,4:4,5:5,6:6},2:{0:0,1:2,2:3,3:1},3:{0:0}}
  for level in range(1,4):
   m=maps[f'SproutTower_{level}F'];f=facts[f'MAP_SPROUT_TOWER_{level}F']
+  x,y={1:(18,25),2:(14,29),3:(19,25)}[level]
+  notice,=m['bg_events']
+  assert (notice['x'],notice['y'],notice['script'])==(x,y,f'Johto_SproutTower_{level}F_Notes')
+  assert raw[m['name']][y*32+x]==0x077f,(level,'Sprout notice must be visible and solid')
   assert len(m['warp_events'])==len(f['warps'])
   for i,e in enumerate(f['warps']):
    a=m['warp_events'][mapping[level][i]];assert (a['x'],a['y'])==(e['x'],e['z'])
@@ -108,7 +119,7 @@ def validate():
    if e['dest_map'] in ids:
     dst=ids[e['dest_map']];back=maps[dst]['warp_events'][int(e['dest_warp_id'])];assert back['dest_map']==m['id'];dest.append((dst,back['x'],back['y']))
    else:outside.add(state)
-  if n=='VioletCity' and y==71 and x in [23,24]:outside.add(state)
+  if n=='VioletCity' and y==71 and x-9 in lanes:outside.add(state)
   edges[state]=dest
   for to in dest:reverse.setdefault(to,[]).append(state)
  def flood(graph):

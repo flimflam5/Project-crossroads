@@ -1,7 +1,7 @@
 {
   "id": "MAP_AZALEA_TOWN",
   "name": "AzaleaTown",
-  "layout": "LAYOUT_AZALEA_TOWN",
+  "layout": "LAYOUT_LEDGER_AZALEA_TOWN",
   "music": "MUS_LILYCOVE",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_AZALEA_TOWN",
@@ -202,6 +202,22 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Johto_SlowpokeWell_Mouth0"
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 19,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "BLForest_AzaleaGarden"
+    },
+    {
+      "type": "sign",
+      "x": 38,
+      "y": 31,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "BLForest_AzaleaWellPost"
     }
   ]
 }

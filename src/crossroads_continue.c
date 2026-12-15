@@ -339,13 +339,49 @@ static void MigrateCherrygroveActors(const u8 *mask)
     }
 }
 
-// The former Route 33 was 32x24 and contained walkable ground at coordinates
-// now occupied by cliff/sea layers and the relocated Union Cave threshold.
-// A clear collision bit alone is insufficient: upper cliff cells have
-// elevation 4, so an old walking save there can be stranded or obscured.
-// This guard is limited to the 32x32 reconstruction and does not change the
-// save format or flags. A genuine Surf save on elevation-1 water is retained.
-static bool32 IsRoute33UnsafeContinueTile(s16 x, s16 y)
+static u16 OriginalMapId(void)
+{
+    return (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+}
+
+static bool32 IsOriginalJohtoMap(void)
+{
+    switch (OriginalMapId())
+    {
+#include "data/johto_original_map_cases.inc"
+    default:
+        return FALSE;
+    }
+}
+
+static void MigrateOriginalJohtoActors(void)
+{
+    switch (OriginalMapId())
+    {
+#include "data/johto_original_actor_moves.inc"
+    default:
+        break;
+    }
+}
+
+static const u8 sOriginalLakeContinue[] = INCBIN_U8("data/layouts/BlackLedgerLakeOfRage/continue.bin");
+_Static_assert(sizeof(sOriginalLakeContinue) == 48 * 44, "Lake Continue mask");
+
+static bool32 IsLegacyLakeIslandLanding(s16 x, s16 y)
+{
+    if (gMapHeader.mapLayoutId != LAYOUT_BL_LAKE_OF_RAGE
+     || gSaveBlock1Ptr->mapLayoutId == LAYOUT_BL_LAKE_OF_RAGE)
+        return FALSE;
+    if (x < 0 || x >= 48 || y < 0 || y >= 44)
+        return TRUE;
+    if (SavedPlayerWasSurfing() && (sOriginalLakeContinue[y * 48 + x] & UNION_CONTINUE_SURF))
+        return FALSE;
+    return !(sOriginalLakeContinue[y * 48 + x] & UNION_CONTINUE_FALLBACK);
+}
+
+// A clear collision bit does not guarantee that a saved avatar can move on
+// a rebuilt map. Check its elevation, field mode and any active warp as well.
+static bool32 NeedsRebuiltMapRelocation(s16 x, s16 y)
 {
     const struct MapLayout *layout = gMapHeader.mapLayout;
     u16 block, elevation;
@@ -363,7 +399,8 @@ static bool32 IsRoute33UnsafeContinueTile(s16 x, s16 y)
     bool32 gateApproach = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_ROUTE46)
                        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE46)
                        && gMapHeader.mapLayoutId == LAYOUT_HGSS_ROUTE46_GATE_APPROACH;
-    if ((!route33 && !route31 && !route29 && !gateApproach && !Crossroads_IsNewBarkLayout(gMapHeader.mapLayoutId))
+    bool32 original = IsOriginalJohtoMap();
+    if ((!route33 && !route31 && !route29 && !gateApproach && !original && !Crossroads_IsNewBarkLayout(gMapHeader.mapLayoutId))
      || x < 0 || y < 0 || x >= layout->width || y >= layout->height)
         return FALSE;
 
@@ -377,7 +414,7 @@ static bool32 IsRoute33UnsafeContinueTile(s16 x, s16 y)
     {
         // A formerly surfable cell may now be dry land on the service road.
         // Reuse normal dry fallback to restore Joe's walking graphics.
-        if (Crossroads_IsNewBarkLayout(gMapHeader.mapLayoutId) && SavedPlayerWasSurfing())
+        if ((original || Crossroads_IsNewBarkLayout(gMapHeader.mapLayoutId)) && SavedPlayerWasSurfing())
             return TRUE;
         return FALSE;
     }
@@ -465,6 +502,7 @@ bool32 Crossroads_PrepareContinue(void)
         return FALSE;
     Crossroads_EnsureAreaRespawn();
     MigrateStationaryRouteResident();
+    MigrateOriginalJohtoActors();
     cherrygroveMask = GetCherrygroveContinueMask();
     legacyCherrygrove = IsLegacyCherrygrove(cherrygroveMask);
     if (legacyCherrygrove)
@@ -498,6 +536,7 @@ bool32 Crossroads_PrepareContinue(void)
         gSaveBlock1Ptr->location.y = WARP_ID_NONE;
         gMapHeader = *Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_UNION_CAVE_2_F), MAP_NUM(MAP_UNION_CAVE_2_F));
     }
+    bool32 oldLakeIsland = IsLegacyLakeIslandLanding(gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y);
     // Old saves inside a shared-layout room must use that room's new dedicated
     // layout. Map/layout identities remain appended/stable; save format is intact.
     if (gSaveBlock1Ptr->mapLayoutId != gMapHeader.mapLayoutId)
@@ -517,7 +556,8 @@ bool32 Crossroads_PrepareContinue(void)
      && (!legacyRoute30 || (sRoute30Continue[y * layout->width + x] & UNION_CONTINUE_FALLBACK))
      && (!legacyRoute36 || IsClearContinueTile(x, y))
      && IsAlphWorldPositionSafe(x, y, legacyAlphWorld)
-     && !IsRoute33UnsafeContinueTile(x, y)
+     && !oldLakeIsland
+     && !NeedsRebuiltMapRelocation(x, y)
      && !NeedsDryLanding(x, y)
      && !NeedsLegacyRuinsExpandedHallRelocation(legacyRuinsExpandedHall, x, y)
      && !NeedsLegacyUnionCaveRelocation(legacyUnionCave, x, y)
@@ -538,7 +578,8 @@ bool32 Crossroads_PrepareContinue(void)
             {
                 s16 dx = nx > x ? nx - x : x - nx;
                 s16 dy = ny > y ? ny - y : y - ny;
-                if (dx + dy != radius || !IsClearContinueTile(nx, ny))
+                if (dx + dy != radius || !IsClearContinueTile(nx, ny)
+                 || (oldLakeIsland && !(sOriginalLakeContinue[ny * 48 + nx] & UNION_CONTINUE_FALLBACK)))
                     continue;
                 // A relocated Surf save now lands on verified dry floor.
                 // Continue restores avatar state from the saved/loaded player

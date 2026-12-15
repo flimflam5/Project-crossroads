@@ -12,7 +12,9 @@ WEST = NORTH = 7
 WIDTH = HEIGHT = 39
 FOREST, MEADOW, ENCOUNTER_GRASS, PATH, LEDGE, SIGN = 0x8006, 0x400, 2, 0, 0x803b, 0x8000
 APRICORNS = [(17,10,"Red"), (22,10,"Blue"), (20,12,"Black")]
-SIGNS = [(4,6,"North"), (10,31,"Dig")]
+OLD_DIG_SIGN = (10,31)
+DIG_SIGN = (16,30)
+SIGNS = [(4,6,"North"), (*DIG_SIGN,"Dig")]
 
 
 def render():
@@ -33,6 +35,12 @@ def render():
     for y in range(32):
         for x in range(32):
             kind = at(x,y)
+            # Keep the full Route 36 road usable. Move the sign off the
+            # seamless boundary onto the nearby shoulder.
+            if (x,y) == OLD_DIG_SIGN:
+                kind = PATH
+            elif (x,y) == DIG_SIGN:
+                kind = SIGN
             if y >= 25:
                 # Route 36 draws these rows before switching to Route 37's
                 # tileset. Keep all graphics and attributes in General.

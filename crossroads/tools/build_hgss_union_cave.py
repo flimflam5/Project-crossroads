@@ -26,6 +26,9 @@ VOID_BORDER=0x0459
 # The donor's common, collision-blocked cave rock top. Use it inside solid
 # formations; actual exterior void remains black.
 SOLID_ROCK=0x040f
+# The existing dark cave-mouth drawing has the same behavior and collision as
+# the cliff face. The step on the floor above still runs the directional warp.
+EXIT_MOUTH=0x040b
 # Delta screenshot of the east wall (1F around 28,57): three short edge
 # notches interrupt a continuous solid shelf. Other exterior black remains.
 OWNER_EDGE_NOTCHES={'UnionCave_1F':((31,56),(31,57),(31,59))}
@@ -261,7 +264,13 @@ def apply(maps,tiles,sizes,layouts,write):
             target_id=maps[dst]['id']
             if index<len(old):assert (old[index]['dest_map'],int(old[index]['dest_warp_id']))==(target_id,target)
             # 0x65 is the native south-facing cave exit; 0x61 is a ladder.
-            values[y*w+x]=0x3006 if e['destination'] in ('JohtoRoute32','JohtoRoute33','RuinsOfAlph') else 0x3005
+            if e['destination'] in ('JohtoRoute32','JohtoRoute33','RuinsOfAlph'):
+                values[y*w+x]=0x3006
+                mouth=(y+1)*w+x
+                assert values[mouth]==0x0408 and attrs[8]==attrs[EXIT_MOUTH&1023],(name,index,'Expected solid cliff below the cave exit')
+                values[mouth]=EXIT_MOUTH
+            else:
+                values[y*w+x]=0x3005
             classes[y*w+x]=1
             warps.append(dict(x=x,y=y,elevation=0,dest_map=target_id,dest_warp_id=str(target)))
         m['warp_events']=warps;sizes[name]=(w,h);tiles[name]=values

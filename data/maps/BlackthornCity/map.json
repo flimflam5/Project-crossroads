@@ -1,7 +1,7 @@
 {
   "id": "MAP_BLACKTHORN_CITY",
   "name": "BlackthornCity",
-  "layout": "LAYOUT_BLACKTHORN_CITY",
+  "layout": "LAYOUT_LEDGER_BLACKTHORN_GARDENS",
   "music": "MUS_LILYCOVE",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_BLACKTHORN_CITY",
@@ -140,7 +140,7 @@
       "y": 25,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Johto_BlackthornCity_Sign"
+      "script": "Ledger_BlackthornCity_Directions"
     },
     {
       "type": "sign",

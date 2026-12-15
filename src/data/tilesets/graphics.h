@@ -4363,3 +4363,70 @@ const u16 gTilesetPalettes_AlphWorld[][16] = {
 };
 #endif
 // END ALPH WORLD
+
+// BEGIN LEDGER GOLDENROD
+#if !IS_FRLG
+const u32 gTilesetTiles_LedgerGoldenrodDistrict[] = INCGFX_U32("data/tilesets/secondary/ledger_goldenrod/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_LedgerGoldenrodDistrict[][16] = {
+    INCGFX_U16("data/tilesets/secondary/ledger_goldenrod/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_goldenrod/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_goldenrod/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_goldenrod/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_goldenrod/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_goldenrod/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_goldenrod/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_goldenrod/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_goldenrod/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_goldenrod/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_goldenrod/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_goldenrod/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_goldenrod/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_goldenrod/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_goldenrod/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_goldenrod/palettes/15.pal", ".gbapal"),
+};
+const u32 gTilesetTiles_LedgerGoldenrodInterior[] = INCGFX_U32("data/tilesets/primary/ledger_goldenrod/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_LedgerGoldenrodInterior[][16] = {
+    INCGFX_U16("data/tilesets/primary/ledger_goldenrod/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ledger_goldenrod/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ledger_goldenrod/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ledger_goldenrod/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ledger_goldenrod/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ledger_goldenrod/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ledger_goldenrod/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ledger_goldenrod/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ledger_goldenrod/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ledger_goldenrod/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ledger_goldenrod/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ledger_goldenrod/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ledger_goldenrod/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ledger_goldenrod/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ledger_goldenrod/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ledger_goldenrod/palettes/15.pal", ".gbapal"),
+};
+#endif
+// END LEDGER GOLDENROD
+
+// BEGIN LEDGER MOUNTAIN
+#if !IS_FRLG
+const u32 gTilesetTiles_LedgerMountain[] = INCGFX_U32("data/tilesets/secondary/ledger_mountain/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_LedgerMountain[][16] = {
+    INCGFX_U16("data/tilesets/secondary/ledger_mountain/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_mountain/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_mountain/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_mountain/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_mountain/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_mountain/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_mountain/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_mountain/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_mountain/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_mountain/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_mountain/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_mountain/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_mountain/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_mountain/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_mountain/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ledger_mountain/palettes/15.pal", ".gbapal"),
+};
+#endif
+// END LEDGER MOUNTAIN

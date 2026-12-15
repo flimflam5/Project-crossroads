@@ -187,11 +187,11 @@ def preservation():
  for path in PRESERVED_PATHS:
   expected=old_bytes(path)
   if path=='src/data/heal_locations.json':
-   from route32_preservation import HEAL
+   from route32_preservation import added_heals
    table=json.loads(expected)
    from validate_eastern_metadata import cherrygrove_heal
    cherrygrove_heal(table)
-   table['heal_locations'].append(HEAL)
+   table['heal_locations'].extend(added_heals())
    expected=(json.dumps(table, indent=2)+'\n').encode()
   if path=='include/constants/event_objects.h':
    # The two route-specific pairs append graphics and palettes after all saved IDs.
@@ -217,7 +217,7 @@ def preservation():
   assert (R / path).read_bytes() == old_bytes(path), ('Accepted room script changed', name)
  return {'baseline': BASE, 'existing_map_ids_preserved': True,
          'existing_layout_ids_preserved': True, 'critical_files_exact': [p for p in PRESERVED_PATHS if p not in ('include/constants/event_objects.h','src/data/heal_locations.json')],
-         'heal_locations_exact_append': 'one Route 32 Center entry at the established door and nurse',
+         'heal_locations_exact_append': 'Route 32 Center and, when installed, Safari Gate Clinic entries at their established doors and nurses',
          'event_objects_exact_append': 'Route 33 pink/black and Route 37 red/blue private graphics IDs and palettes',
          'accepted_original_rooms_exact': list(ADDITIONS)}
 

@@ -5,6 +5,53 @@ from pathlib import Path
 from PIL import Image
 from build_eight_gym_integration import BASE,B,A,CODES,SOURCES,normalize_map,overlay,interior_overlay,symbol,source_contract,source_bytes
 R=Path(__file__).resolve().parents[2]
+
+# Each original city is an append-only, independently authored layout. The
+# old layout and private Gym allocation still carry their previous contracts.
+ORIGINAL_CITY_LAYOUTS = {
+    'AzaleaTown': ('LAYOUT_LEDGER_AZALEA_TOWN', 'LedgerAzaleaTown', None),
+    'GoldenrodCity': ('LAYOUT_LEDGER_GOLDENROD_DISTRICT', 'LedgerGoldenrodCity', 'gTileset_LedgerGoldenrodDistrict'),
+    'CianwoodCity': ('LAYOUT_BLACK_LEDGER_COAST_CIANWOOD_CITY', 'BlackLedgerCoastCianwoodCity', None),
+    'MahoganyTown': ('LAYOUT_BL_MAHOGANY_TOWN', 'BlackLedgerMahoganyTown', None),
+    'BlackthornCity': ('LAYOUT_LEDGER_BLACKTHORN_GARDENS', 'LedgerBlackthornGardens', None),
+}
+ORIGINAL_CITY_WARPS = {
+    'GoldenrodCity': (
+        (35,8,'MAP_GOLDENROD_RAIL_STATION','0'),(36,8,'MAP_GOLDENROD_RAIL_STATION','1'),
+        (33,18,'MAP_GOLDENROD_BICYCLE_SHOP','0'),(46,18,'MAP_GOLDENROD_FLOWER_SHOP','0'),
+        (21,16,'MAP_GOLDENROD_NAME_RATER','0'),(9,17,'MAP_GOLDENROD_FRIENDSHIP_HOUSE','0'),
+        (21,35,'MAP_GOLDENROD_BILLS_HOUSE','0'),(50,36,'MAP_GOLDENROD_GAME_CORNER','0'),
+        (51,36,'MAP_GOLDENROD_GAME_CORNER','1'),(38,36,'MAP_GOLDENROD_RECORDS_OFFICE','0'),
+        (46,25,'MAP_GOLDENROD_DEPARTMENT_STORE','1'),
+    ),
+    'MahoganyTown': ((40,28,'MAP_MAHOGANY_TOWN_SUPPLY_OFFICE','0'),),
+}
+ORIGINAL_CITY_SIGNS = {
+    'AzaleaTown': ((6,19,'BLForest_AzaleaGarden'),(38,31,'BLForest_AzaleaWellPost')),
+    'MahoganyTown': ((38,29,'BlSupplyOffice_Sign'),),
+}
+
+def original_city_events(city, normal, canonical):
+    """Project only documented original city additions onto the older header."""
+    added = ORIGINAL_CITY_WARPS.get(city, ())
+    if added:
+        expected = [dict(x=x,y=y,elevation=0,dest_map=dest,dest_warp_id=warp)
+                    for x,y,dest,warp in added]
+        assert normal['warp_events'][-len(expected):] == expected,(city,'Wrong appended travel')
+        del normal['warp_events'][-len(expected):]
+    signs = ORIGINAL_CITY_SIGNS.get(city, ())
+    if signs:
+        expected = [dict(type='sign',x=x,y=y,elevation=0,player_facing_dir='BG_EVENT_PLAYER_FACING_ANY',script=label)
+                    for x,y,label in signs]
+        assert normal['bg_events'][-len(expected):] == expected,(city,'Wrong appended signs')
+        del normal['bg_events'][-len(expected):]
+    if city == 'BlackthornCity':
+        expected = dict(canonical['bg_events'][0],script='Ledger_BlackthornCity_Directions')
+        assert normal['bg_events'][0] == expected
+        normal['bg_events'][0] = canonical['bg_events'][0]
+    normal['layout'] = canonical['layout']
+    return normal
+
 def validate():
  def load(p):return json.loads((R/p).read_text())
  plans=load('crossroads/art/eight_gyms_v1/integration.json')['cities'];ls={l['id']:l for l in load('data/layouts/layouts.json')['layouts']};meta_cache={};count=0
@@ -24,10 +71,44 @@ def validate():
    out.append(tuple(pals[v>>12][i] if i else None for i in im.tobytes()))
   return at[id>=512][id%512],tuple(out)
  for n,p in plans.items():
-  c=source_contract(n);m=load(f'data/maps/{n}/map.json');l=ls[m['layout']];w,h=l['width'],l['height'];assert normalize_map(n,m)==c['map'],(n,'Unrelated city events changed')
-  wanted=dict(c['layout'],primary_tileset=symbol(n,True),secondary_tileset=symbol(n));assert l==wanted
-  old=source_bytes(n,c);b=(R/l['blockdata_filepath']).read_bytes();assert b==overlay(n,old,w,h),(n,'Undocumented layout change')
-  before=struct.unpack('<'+str(w*h)+'H',old);after=struct.unpack('<'+str(w*h)+'H',b);oldres=resources(*[(SOURCES[c['layout'][k]][0],SOURCES[c['layout'][k]][1]) for k in ['primary_tileset','secondary_tileset']]);newres=resources(('primary','bl_gym_'+p['code']),('secondary','bl_gym_'+p['code']))
+  c=source_contract(n);m=load(f'data/maps/{n}/map.json');l=ls[m['layout']];w,h=l['width'],l['height']
+  original = ORIGINAL_CITY_LAYOUTS.get(n)
+  active_original = original is not None and l['id'] == original[0]
+  coast = active_original and n == 'CianwoodCity'
+  normal=normalize_map(n,m)
+  if active_original:normal=original_city_events(n,normal,c['map'])
+  assert normal==c['map'],(n,'Unrelated city events changed')
+  legacy_layout=dict(c['layout'],primary_tileset=symbol(n,True),secondary_tileset=symbol(n))
+  assert ls[legacy_layout['id']]==legacy_layout,(n,'Historic layout metadata changed')
+  wanted=legacy_layout
+  if active_original:
+   _,folder,secondary=original
+   wanted=dict(legacy_layout,id=l['id'],name=folder+'_Layout',
+               blockdata_filepath=f'data/layouts/{folder}/map.bin',
+               border_filepath=f'data/layouts/{folder}/border.bin',
+               secondary_tileset=secondary or symbol(n))
+  assert l==wanted,(n,'Unexpected live layout shape or tileset')
+  old=source_bytes(n,c)
+  archived=(R/legacy_layout['blockdata_filepath']).read_bytes()
+  assert archived==overlay(n,old,w,h),(n,'Historic Gym exterior layout changed')
+  active=(R/l['blockdata_filepath']).read_bytes()
+  before=struct.unpack('<'+str(w*h)+'H',old)
+  after=struct.unpack('<'+str(w*h)+'H',archived)
+  live=struct.unpack('<'+str(w*h)+'H',active)
+  oldres=resources(*[(SOURCES[c['layout'][k]][0],SOURCES[c['layout'][k]][1]) for k in ['primary_tileset','secondary_tileset']])
+  newres=resources(('primary','bl_gym_'+p['code']),('secondary','bl_gym_'+p['code']))
+  live_resources=newres
+  if active_original and n=='GoldenrodCity':
+   live_resources=resources(('primary','bl_gym_goldenrod'),('secondary','ledger_goldenrod'))
+  # Stamp positions marked None are intentional transparent surroundings.
+  # Check every other foreground cell on the active map, including its
+  # pixels, priority, elevation, collision, palette and metatile behavior.
+  x,y=p['origin']
+  for i,expected in enumerate(p['stamp']):
+   if expected is None:continue
+   live_cell=live[(y+i//8)*w+x+i%8]
+   assert live_cell==expected,(n,'Owner facade cell replaced',i)
+   assert signature(live_resources,live_cell&1023)==signature(newres,expected&1023),(n,'Live owner facade graphics changed',i)
   allowed=set()
   for x,y,ww,hh in [p['old_footprint'],[*p['origin'],8,7]]:allowed|={(X,Y) for Y in range(y,y+hh) for X in range(x,x+ww)}
   if n=='AzaleaTown':
@@ -44,7 +125,7 @@ def validate():
    donor_pal={i:[tuple(int(v)//8 for v in line.split()) for line in (paths[int(i>=6)]/f'palettes/{i:02}.pal').read_text().splitlines()[3:]] for i in [0,2,7,10,11]}
    for i,dest in enumerate(kp['metatile_ids']):
     x,y=i%4,i//4;source=dm[(20+y)*62+37+x];ident=source&1023;k=int(ident>=640);j=ident-(640 if k else 0)
-    raw=after[(30+y)*w+19+x];assert raw==kp['stamp'][i] and raw&1023==dest
+    raw=after[(30+y)*w+19+x];assert raw==kp['stamp'][i] and live[(30+y)*w+19+x]==raw and raw&1023==dest
     expected_attr=sa[k][j];expected_collision=source&0xc00
     if i==13:expected_attr=(expected_attr&~255)|0x60;expected_collision=0
     assert newres[2][1][dest-512]==expected_attr and raw&0xc00==expected_collision
@@ -93,14 +174,29 @@ def validate():
   used=set()
   for i,(a,b) in enumerate(zip(before,after)):
    if (i%w,i//w) in allowed:continue
-   assert a==b,(n,'Outside Gym footprint changed',i%w,i//w);used.add(a&1023)
+   assert a==b,(n,'Outside historic Gym footprint changed',i%w,i//w)
+   used.add(a&1023)
   for id in used:assert signature(oldres,id)==signature(newres,id),(n,'Legacy pixels/palette/attributes changed',hex(id))
   assert max((v&1023 for words in newres[1] for v in words),default=0)<1024
   for i,point in zip(p['exterior_warps'],p['doors']):
    e=m['warp_events'][i];assert [e['x'],e['y']]==point;inside=load('data/maps/'+p['interior']+'/map.json');back=inside['warp_events'][int(e['dest_warp_id'])];assert back['dest_map']==m['id'] and int(back['dest_warp_id'])==i
-   raw=after[point[1]*w+point[0]];assert raw&0xc00==0 and newres[2][raw&1023>=512][(raw&1023)%512]&255==0x60
-  assert normalize_map(p['interior'],inside)==c['interior'],(n,'Unrelated Gym events changed')
-  il=ls[inside['layout']];before_inside=(R/f'crossroads/hgss/authoring/{inside["name"]}.bin').read_bytes() if 'raw_path' in c else (B/(inside['name']+'.bin')).read_bytes();assert (R/il['blockdata_filepath']).read_bytes()==interior_overlay(inside['name'],before_inside,il['width'],il['height']),(n,'Unrelated interior terrain changed')
+   raw=live[point[1]*w+point[0]];assert raw&0xc00==0 and live_resources[2][raw&1023>=512][(raw&1023)%512]&255==0x60
+  normalized_inside=normalize_map(p['interior'],inside)
+  if coast:
+   normalized_inside['layout']=c['interior']['layout']
+   assert normalized_inside['bg_events'][0]['script']=='Coast_CianwoodCity_Gym_Notice0'
+   normalized_inside['bg_events'][0]['script']=c['interior']['bg_events'][0]['script']
+   from validate_black_ledger_coast import validate as validate_coast
+   validate_coast()
+  assert normalized_inside==c['interior'],(n,'Unrelated Gym events changed')
+  il=ls[inside['layout']];before_inside=(R/f'crossroads/hgss/authoring/{inside["name"]}.bin').read_bytes() if 'raw_path' in c else (B/(inside['name']+'.bin')).read_bytes()
+  if not coast:
+   actual_inside=(R/il['blockdata_filepath']).read_bytes()
+   assert actual_inside==interior_overlay(inside['name'],before_inside,il['width'],il['height']),(n,'Unrelated interior terrain changed')
+   from johto_gym_training_rooms import ROOMS, verify_training_floor
+   if inside['name'] in ROOMS:
+    verify_training_floor(inside['name'],before_inside,actual_inside,inside)
+
   asset=Image.open(A/'assets'/p['code']/'building.png');_,ms,at,pals=newres
   for cell,id in enumerate(p['metatile_ids']):
    x,y=cell%8,cell//8;words=ms[1][(id-512)*8:(id-511)*8]
@@ -111,6 +207,6 @@ def validate():
     if v&0x800:actual=actual.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
     expected=asset.crop((x*16+j%2*8,y*16+j//2*8,x*16+j%2*8+8,y*16+j//2*8+8)).tobytes();assert actual.tobytes()==expected,(n,'Owner Gym pixels changed',cell,j)
   count+=len(used)
- print('Eight owner Gym assets, unchanged legacy pixels/events and reciprocal doors: PASS',count,'legacy metatiles; Azalea kiln has separately validated donor pixels/collision and old-cell escape')
+ print('Eight owner Gym assets, preserved historic layouts and exact active facade stamps: PASS',count,'historic metatiles. All Gym leaves and the Azalea kiln retain their native door behavior.')
  return set(plans)
 if __name__=='__main__':validate()

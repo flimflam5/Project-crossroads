@@ -155,6 +155,18 @@ def main():
     region, leaves, y, direction, _ = sides[0]
     go(region)
     crossing((leaves[0], y), direction)
+    if not args.expect_blank:
+        for y in (4, 11):
+            for x, button in ((3, 32), (8, 16)):
+                start = (x, y)
+                walk(start)
+                for _ in range(2):
+                    frames(16, button)
+                    frames(30)
+                    assert current() == gate and pos() == start, (
+                        "Joe walked through a gatehouse planter", gate, start, pos()
+                    )
+                check_frame(f"planter-{x}-{y}-collision")
     motion = out / 'motion'
     motion.mkdir(exist_ok=True)
     counter = 0

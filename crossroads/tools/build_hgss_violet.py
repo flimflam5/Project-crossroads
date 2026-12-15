@@ -14,6 +14,8 @@ def load(p):return json.loads((R/p).read_text())
 ROOM_HEADERS={'VioletCity_Residence':'MAP_VIOLET_BELLSPROUT_ONYX_TRADE_HOUSE','VioletCity_Workshop':'MAP_VIOLET_NORTHWEST_HOUSE','VioletAcademy':'MAP_VIOLET_POKEMON_SCHOOL','VioletCity_Gym':'MAP_VIOLET_GYM','SproutTower_1F':'MAP_SPROUT_TOWER_1F','SproutTower_2F':'MAP_SPROUT_TOWER_2F','SproutTower_3F':'MAP_SPROUT_TOWER_3F','VioletCity_WestGate':'MAP_VIOLET_ROUTE_36_GATEHOUSE','VioletCity_EastGate':'MAP_ROUTE_31_VIOLET_GATEHOUSE'}
 NEW=['VioletCity_PokemonCenter_B1F','VioletCity_WestGate','VioletCity_EastGate']
 OWNED=set(ROOM_HEADERS)|set(NEW)|{'VioletCity','VioletCity_PokemonCenter_1F','VioletCity_Mart'}
+ROUTE32_VIOLET_LANES = (22, 23, 24)
+SPROUT_NOTICE_SITES = {1: (18, 25), 2: (14, 29), 3: (19, 25)}
 def patch_neighbor(name,m):
  """Only replace Violet's old debug seam by its physical HGSS gatehouse."""
  if name=='JohtoRoute36' and m['layout']=='LAYOUT_HGSS_ROUTE36':return m
@@ -114,11 +116,11 @@ def generate(check=False):
  # now runs through real gatehouse rooms. The southern Route32 border stays real.
  c['connections']=[dict(map='MAP_JOHTO_ROUTE32',direction='down',offset=9)]
  for x in range(64):
-  if x not in [23,24]:put(x,71,0x4c6)
- # South road is a two-tile canonical aperture; do not paint generic corridors.
+  if x not in ROUTE32_VIOLET_LANES:put(x,71,0x4c6)
+ # The existing Route 32 GBA approach is three tiles wide. Keep its left
+ # lane level and continuous through Violet's originally narrower aperture.
  for y in range(65,72):
-  for x in [23,24]:
-   if (x,y-pad) in public:put(x,y,0x31ff)
+  for x in ROUTE32_VIOLET_LANES:put(x,y,0x31ff)
  # Shared-primary-only data along the surviving southern scrolling seam.
  for y in range(65,72):
   for x in range(64):
@@ -198,8 +200,15 @@ def generate(check=False):
    events[mapping[level][i]]=warp(e['x'],e['z'],dest,anchor);data[e['z']*w+e['x']]=ART['exit']['start'] if e['header']=='MAP_VIOLET' else warp_tile(data[e['z']*w+e['x']])
   m['warp_events']=events;m['coord_events']=[]
   occupied={(e['x'],e['y']) for e in events};safe={(x,y) for x,y in room['walkable'] if not data[y*w+x]&0xc00}
-  for e in m['object_events']+m['bg_events']:
+  for e in m['object_events']:
    options=[p for p in safe-occupied if sum((p[0]+dx,p[1]+dy) in safe-occupied for dx,dy in [(1,0),(-1,0),(0,1),(0,-1)])>=3];x,y=min(options,key=lambda p:(abs(p[0]-18)+abs(p[1]-24),p));e.update(x=x,y=y);occupied.add((x,y))
+  # A wooden notice stand sits in an already solid part of the outer rail.
+  # The old notes were readable from bare planks and invisible when walking.
+  for e in m['bg_events']:
+   x,y=SPROUT_NOTICE_SITES[level];idx=y*w+x
+   assert data[idx]&0xc00 and (x,y) not in occupied
+   data[idx]=(data[idx]&0xfc00)|ART['theater_bench']['start']
+   e.update(x=x,y=y)
   save(m,data,w,h,header)
  # Gatehouses use the verified source floor/pillar geometry and safe city/route
  # destinations. Current external routes are preserved pending their own rebuild.

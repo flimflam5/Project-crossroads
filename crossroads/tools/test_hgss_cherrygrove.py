@@ -14,6 +14,7 @@ from build_hgss_cherrygrove import (
     HEIGHT,
     render,
     dry_mask,
+    service_mask,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -25,6 +26,40 @@ def read(path):
 
 def area(n):
     return read("data/maps/" + n + "/map.json")
+
+
+def check_municipal_rooms():
+    layouts = {l["id"]: l for l in read("data/layouts/layouts.json")["layouts"]}
+    attributes = (ROOT / "data/tilesets/secondary/western_interiors/metatile_attributes.bin").read_bytes()
+    rooms = (
+        ("Gym", 2, [(2, 2, 0x276), (5, 6, 0x36A)], [(4, 5, 0x394)]),
+        ("Residence", 3, [(5, 2, 0x358), (8, 3, 0x360)], [(3, 6, 0x235)]),
+        ("Workshop", 4, [(5, 2, 0x36A), (10, 4, 0x2A4), (12, 9, 0x234)], []),
+    )
+    for suffix, exterior_warp, solids, floor_decor in rooms:
+        room = area(CITY + "_" + suffix)
+        layout = layouts[room["layout"]]
+        assert (layout["width"], layout["height"]) == (14, 12)
+        assert layout["secondary_tileset"] == "gTileset_WesternInteriors"
+        cells = struct.unpack("<168H", (ROOT / layout["blockdata_filepath"]).read_bytes())
+        assert room["warp_events"] == [dict(x=6, y=11, elevation=0, dest_map="MAP_CHERRYGROVE_CITY", dest_warp_id=str(exterior_warp))]
+        assert cells[11 * 14 + 6] == 0x0208
+        assert cells[5 * 14 + 2] == 0x3220, (suffix, "unfurnished floor must use continuous boards")
+        for x, y, expected in solids:
+            assert cells[y * 14 + x] == 0x0400 | expected, (suffix, x, y)
+        for x, y, expected in floor_decor:
+            assert cells[y * 14 + x] == 0x3000 | expected, (suffix, x, y)
+        mask = service_mask(room, layout, cells, (6, 10))
+        occupied = {e['y'] * 14 + e['x'] for e in room['object_events']}
+        for i, word in enumerate(cells):
+            if word >> 12 == 3 and not word & 0xC00:
+                tile = word & 0x3FF
+                behavior = struct.unpack_from("<H", attributes, (tile - 0x200) * 2)[0] & 0xFF
+                assert behavior == 0, (suffix, i, "furnishing has field behavior", behavior)
+                assert mask[i] == 5 or i in occupied, (suffix, i, "isolated walkable tile")
+        for obj in [*room['object_events'], *room['bg_events']]:
+            x, y = obj['x'], obj['y']
+            assert mask[(y + 1) * 14 + x] == 5, (suffix, obj, "unreachable interaction")
 
 
 def main():
@@ -134,6 +169,7 @@ def main():
         8,
         13,
     )
+    check_municipal_rooms()
     print(
         f"Cherrygrove static checks PASS: 8 backed doors, 2 connections, local basement, 3 source models, {mask.count(5)} public dry tiles, {mask.count(2)} Surf cells."
     )

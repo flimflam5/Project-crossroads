@@ -25,6 +25,12 @@ def generate(check=False):
   points['EcruteakCity_BellTower']=('BELL TOWER',(14,4),'')
   points['EcruteakCity_BarrierStation']=('BARRIER STATION',(12,5),'')
   points['BellchimeTrail']=('BELLCHIME TRAIL',(13,4),'')
+ original_landmarks = {
+  'FrontierPromenade': ('FRONTIER PROMENADE',(1,11),'','JohtoRoute40'),
+  'LedgerSilverRidge': ('SILVER RIDGE',(30,11),'','JohtoRoute45'),
+ }
+ for n,(label,pos,abbr,parent) in original_landmarks.items():
+  if n in names:points[n]=(label,pos,abbr)
  keys=list(points);rows=[]
  for n,(label,(x,y),abbr) in points.items():rows.append(dict(name=n,label=label,x=8+x*7,y=14+y*5,abbreviation=abbr))
  def root(n):
@@ -41,6 +47,8 @@ def generate(check=False):
   for a,b in [('EcruteakCity','EcruteakCity_BarrierStation'),('EcruteakCity_BarrierStation','BellchimeTrail'),('BellchimeTrail','EcruteakCity_BellTower')]:edges.append([keys.index(a),keys.index(b)])
  for a,d,b in [('OlivineCity','up','JohtoRoute39'),('JohtoRoute39','up','JohtoRoute38'),('JohtoRoute38','right','EcruteakCity')]+EDGES:
   if a in keys and b in keys:edges.append([keys.index(a),keys.index(b)])
+ for n,(_,_,_,parent) in original_landmarks.items():
+  if n in keys:edges.append([keys.index(parent),keys.index(n)])
  for n,label,c,count,theme,mouths in DUNGEONS:
   if n in keys:
    for parent,x,y,i in mouths:
@@ -52,7 +60,7 @@ def generate(check=False):
  mapids={n:json.loads((R/f'data/maps/{n}/map.json').read_text())['id'] for n in names}
  destinations={n:next((h['id'] for h in heals if h['map']==mapids.get(n)), 'HEAL_LOCATION_NONE') for n in keys}
  s+='static const u8 sAtlasFlyHealLocations[] = {'+','.join(destinations[n] for n in keys)+'};\n'
- for path,data in [('src/data/johto_atlas.h',s),('crossroads/johto/atlas.json',json.dumps(dict(nodes=rows,map_nodes=mapping,map_locations=locations,edges=edges,fly_destinations={n:h for n,h in destinations.items() if h!='HEAL_LOCATION_NONE'},scope='Field/wall atlas plus explicit QA Fly to existing ten city healing arrivals; legacy Pokenav remains unchanged.'),indent=2)+'\n')]:
+ for path,data in [('src/data/johto_atlas.h',s),('crossroads/johto/atlas.json',json.dumps(dict(nodes=rows,map_nodes=mapping,map_locations=locations,edges=edges,fly_destinations={n:h for n,h in destinations.items() if h!='HEAL_LOCATION_NONE'},scope='Field and wall atlas with QA Fly to supported Johto heal arrivals.'),indent=2)+'\n')]:
   p=R/path
   if check:assert p.read_text()==data,('Regenerate atlas',path)
   elif not p.exists() or p.read_text()!=data:p.write_text(data)

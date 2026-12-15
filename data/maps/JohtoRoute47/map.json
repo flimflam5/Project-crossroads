@@ -31,7 +31,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Johto_JohtoRoute47_Resident",
+      "script": "Johto_JohtoRoute47_CoastGuide",
       "flag": "0"
     }
   ],
@@ -56,6 +56,13 @@
       "elevation": 0,
       "dest_map": "MAP_CLIFF_CAVE_2_F",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 9,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_CLIFF_OBSERVATORY_1_F",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
@@ -66,7 +73,7 @@
       "y": 19,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Johto_JohtoRoute47_Sign"
+      "script": "Johto_JohtoRoute47_CoastSign0"
     },
     {
       "type": "sign",
@@ -91,6 +98,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Johto_CliffCave_Mouth1"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 17,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Johto_LedgerCliffObservatorySign"
     }
   ]
 }

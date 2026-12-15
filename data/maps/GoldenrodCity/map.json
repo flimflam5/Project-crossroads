@@ -1,7 +1,7 @@
 {
   "id": "MAP_GOLDENROD_CITY",
   "name": "GoldenrodCity",
-  "layout": "LAYOUT_GOLDENROD_CITY",
+  "layout": "LAYOUT_LEDGER_GOLDENROD_DISTRICT",
   "music": "MUS_LILYCOVE",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_GOLDENROD_CITY",
@@ -148,6 +148,83 @@
       "y": 10,
       "elevation": 0,
       "dest_map": "MAP_GOLDENROD_CITY_GYM",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 35,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_RAIL_STATION",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 36,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_RAIL_STATION",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 33,
+      "y": 18,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_BICYCLE_SHOP",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 46,
+      "y": 18,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_FLOWER_SHOP",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 21,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_NAME_RATER",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 9,
+      "y": 17,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_FRIENDSHIP_HOUSE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 21,
+      "y": 35,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_BILLS_HOUSE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 50,
+      "y": 36,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_GAME_CORNER",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 51,
+      "y": 36,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_GAME_CORNER",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 38,
+      "y": 36,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_RECORDS_OFFICE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 46,
+      "y": 25,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_DEPARTMENT_STORE",
       "dest_warp_id": "1"
     }
   ],

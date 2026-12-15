@@ -1,7 +1,7 @@
 {
   "id": "MAP_GOLDENROD_CITY_WORKSHOP",
   "name": "GoldenrodCity_Workshop",
-  "layout": "LAYOUT_GOLDENROD_CITY_WORKSHOP",
+  "layout": "LAYOUT_LEDGER_GOLDENROD_CITY_WORKSHOP",
   "music": "MUS_LITTLEROOT",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_GOLDENROD_CITY",
@@ -25,7 +25,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Johto_GoldenrodCity_Workshop_Guide",
+      "script": "Goldenrod_Workshop",
       "flag": "0"
     }
   ],
@@ -39,14 +39,5 @@
     }
   ],
   "coord_events": [],
-  "bg_events": [
-    {
-      "type": "sign",
-      "x": 11,
-      "y": 2,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Johto_GoldenrodCity_Workshop_Notes"
-    }
-  ]
+  "bg_events": []
 }

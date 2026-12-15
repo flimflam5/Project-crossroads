@@ -46,7 +46,7 @@ def rendered(primary,secondary,n,baseline=False):
     return tuple(tuple(top if top is not None else bottom for bottom,top in zip(parts[j],parts[j+4])) for j in range(4))
 
 
-from route32_preservation import ROOMS, HEAL
+from route32_preservation import ROOMS, added_heals
 
 def validate():
     # Additional Ruins maps are accepted only with independent precise
@@ -93,7 +93,7 @@ def validate():
     next(h for h in expected_heals['heal_locations'] if h['id']=='HEAL_LOCATION_OLIVINE_CITY').update(x=16,y=34,respawn_x=8,respawn_y=13)
     from validate_eastern_metadata import cherrygrove_heal
     cherrygrove_heal(expected_heals)
-    expected_heals['heal_locations'].append(HEAL)
+    expected_heals['heal_locations'].extend(added_heals())
     assert load('src/data/heal_locations.json')==expected_heals,'Unexpected heal/save change outside the Olivine arrival and Route 32 append'
     layouts={l['id']:l for l in ls}
     for n,m in BASE['maps'].items():

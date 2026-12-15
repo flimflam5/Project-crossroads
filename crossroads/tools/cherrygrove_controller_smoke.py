@@ -118,7 +118,45 @@ def talk(point,direction,filename):
     assert read('sLockFieldControls',1),(current(),point,'interaction failed')
     capture(filename);game['close']()
 
-assert current()=='JohtoRoute30'
+def municipal_room(room):
+    spots = {
+        city + '_Gym': ((5, 6), (6, 7), (2, 3)),
+        city + '_Residence': ((5, 2), (9, 3), (4, 7)),
+        city + '_Workshop': ((3, 7), (4, 8), (10, 4), (12, 9)),
+    }
+    start_video(room + '-furniture')
+    for x, y in spots[room]:
+        count = 0
+        for dx, dy, direction in ((0, 1, 64), (-1, 0, 16), (1, 0, 32), (0, -1, 128)):
+            approach = (x + dx, y + dy)
+            if game['path'](room, approach) is None:
+                continue
+            walk(approach)
+            frames(35, direction)
+            frames(12)
+            assert current() == room and pos() == approach, (room, 'furniture crossed', (x, y), approach, pos())
+            count += 1
+        assert count, (room, 'no accessible furniture edge', x, y)
+        records.append([room, 'furniture collision', [x, y], count])
+    talk((3, 5), 64, room + '-guide')
+    talk((11, 3), 64, room + '-notices')
+    if room.endswith('_Residence'):
+        # Only the HP fixture is set in RAM. Use the attendant's normal
+        # prompt and confirm that her existing service heals the same party.
+        hp = read('gPlayerPartyPtr') + 86
+        maximum = read(hp + 2, 2)
+        assert maximum > 1
+        game['write'](hp, 1, 2)
+        talk((10, 8), 64, room + '-rest-prompt')
+        assert read(hp, 2) == maximum, ('Attendant did not restore HP', read(hp, 2), maximum)
+        records.append([room, 'rest attendant healed a fixture party member', 1, maximum])
+    walk((6, 10))
+    finish_video()
+    save_continue(room)
+
+assert current() in ('JohtoRoute30', city)
+if current() == city:
+    cross('JohtoRoute30')
 cross(city);capture('Cherrygrove-north-entrance')
 cross('JohtoRoute29');cross(city);capture('Cherrygrove-eastern-road')
 # Select each opening explicitly so the shortest-path choice cannot hide
@@ -161,6 +199,8 @@ for index,w in enumerate(maps[city]['warp_events']):
                 key(2);frames(100)
                 if not read('sLockFieldControls',1):break
             assert not read('sLockFieldControls',1),'Clerk did not release player'
+        if return_index == 0 and index in (2, 3, 4):
+            municipal_room(target)
         if return_index==0 and index>=5:
             resident=maps[target]['object_events'][0]
             for dx,dy,direction in ((0,1,64),(-1,0,16),(1,0,32),(0,-1,128)):
@@ -208,7 +248,7 @@ cross('JohtoRoute30');cross(city)
 capture('Cherrygrove-return')
 assert sha(a.save)==source_hash
 report = dict(rom_sha256=a.sha256,source_battery_sha256=source_hash,cases=records,
-              transfers=game['warp_trials'],fixtures=['wild encounters disabled in test RAM','Survey Surf toggled at Cherrygrove Center desk'],
+              transfers=game['warp_trials'],fixtures=['wild encounters disabled in test RAM','Survey Surf toggled at Cherrygrove Center desk','one party member set to 1 HP in RAM to verify the rest attendant'],
               result='PASS')
 (dest/'coverage.json').write_text(json.dumps(report,indent=2)+'\n')
 print('PASS',records)

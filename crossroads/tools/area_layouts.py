@@ -49,17 +49,22 @@ def decorate(name,data,w,h):
     return olivine_seam(name,route_data(name,repair(name,struct.pack('<'+str(len(t))+'H',*t),w,h),w,h),w,h)
 
 
-def rooms():
+def rooms(only=None, emit=None):
+    if emit is None:
+        def emit(path, data):
+            (R/path).write_bytes(data)
     specs=json.loads((R/'crossroads/art/western/rooms.json').read_text())
     for spec in specs:
         name=spec['name']
+        if only is not None and name not in only:continue
         if name.startswith(('OlivineCity_Lighthouse','OlivineCity_Gym')) and (R/'crossroads/hgss/authoring/OlivineCity.json').exists():continue
         if name in ['EcruteakCity_DanceTheater','EcruteakCity_Gym_Arena'] or name.startswith(('EcruteakCity_BellTower','EcruteakCity_BurnedTower')):continue # Dedicated canonical generator owns these layouts.
         w,h=spec['width'],spec['height'];theme=spec['theme'];floor=spec['floor']
-        m=json.loads((R/f'data/maps/{name}/map.json').read_text());t=[0x3223]*(w*h)
+        room_floor=0x3220 if theme in ('farmhouse','barn') else 0x3223
+        m=json.loads((R/f'data/maps/{name}/map.json').read_text());t=[room_floor]*(w*h)
         for x in range(w):t[x]=0x0605;t[w+x]=0x060d;t[(h-1)*w+x]=0x0601
         for y in range(h):t[y*w]=t[y*w+w-1]=0x0601
-        (R/f'data/layouts/{name}/border.bin').write_bytes(struct.pack('<4H',*([0x0601]*4)))
+        emit(f'data/layouts/{name}/border.bin',struct.pack('<4H',*([0x0601]*4)))
         def put(x,y,v):t[y*w+x]=v
         # Distinct pillar/aisle patterns, always leaving the perimeter walkable.
         if h>8:
@@ -83,8 +88,8 @@ def rooms():
             elif theme=='gym':put(x,y,0x0208)
             else:put(x,y,0x33fc if x>w//2 else 0x33fd)
         for o in m['object_events']:
-            put(o['x'],o['y'],0x3224 if theme=='theater' else 0x3223)
+            put(o['x'],o['y'],0x3224 if theme=='theater' else room_floor)
         # Clear interactable wall targets on upper floors.
-        (R/f'data/layouts/{name}/map.bin').write_bytes(struct.pack('<'+str(w*h)+'H',*t))
+        emit(f'data/layouts/{name}/map.bin',struct.pack('<'+str(w*h)+'H',*t))
 
 if __name__=='__main__':rooms();print('Landmark/arena/farm/theater rooms generated')

@@ -252,4 +252,15 @@ extern const struct Tileset gTileset_AlphWorld;
 extern const struct Tileset gTileset_AlphWorldSecondary;
 #endif
 // END ALPH WORLD
+// BEGIN LEDGER GOLDENROD
+#if !IS_FRLG
+extern const struct Tileset gTileset_LedgerGoldenrodDistrict;
+extern const struct Tileset gTileset_LedgerGoldenrodInterior;
+#endif
+// END LEDGER GOLDENROD
+// BEGIN LEDGER MOUNTAIN
+#if !IS_FRLG
+extern const struct Tileset gTileset_LedgerMountain;
+#endif
+// END LEDGER MOUNTAIN
 #endif //GUARD_tilesets_H

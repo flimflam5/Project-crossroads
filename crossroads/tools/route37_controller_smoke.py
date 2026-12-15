@@ -84,6 +84,8 @@ for name, label, face, reversed_face in (("EcruteakCity","ecruteak",UP,DOWN),
     sy, ty, dy = (0,peer_height-1,1) if face == UP else (38,0,-1)
     active = [x for x in range(39) if d["safe"](ROUTE,(x,sy)) and d["safe"](name,(x+offset,ty))]
     assert active and (name != "EcruteakCity" or active == [13,14,15]), active
+    if name == "JohtoRoute36":
+        assert active == list(range(11,23)), ("Partially obstructed Route 36 connection", active)
     for i,x in enumerate(active):
         walk((x,sy))
         def cross():
@@ -114,7 +116,7 @@ for i,(x,y) in enumerate([(23,13),(24,13)] + [(x,20) for x in [9,10,11,12,15,16,
         jump()
     passed(f"HGSS ledge {(x,y)} jumped south and blocked north")
 for name, point, art in (
-        ("route-sign",(11,13),None), ("dig-tip",(17,38),None), ("resident",(17,23),None),
+        ("route-sign",(11,13),None), ("dig-tip",(23,37),None), ("resident",(17,23),None),
         ("red-apricorn",(24,17),(0x3f10,0x1173,"Pink","Route37")),
         ("blue-apricorn",(29,17),(0x3f11,0x1173,"Black","Route37")),
         ("black-apricorn",(27,19),(0x3f0f,0x1172,"Black","Route33"))):

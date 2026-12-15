@@ -35,7 +35,9 @@ def validate():
     assert len(cells)==1521 and words(layout["border_filepath"]) == (0x04c6,)*4
     for y in range(7):
         assert cells[y*39:y*39+28] == old[y*28:y*28+28]
-    assert {(e["x"],e["y"]) for e in route["bg_events"]} == {(11,13),(17,38)}
+    assert {(e["x"],e["y"],e["script"]) for e in route["bg_events"]} == {
+        (11,13,"Route37_SignNorth"), (23,37,"Route37_SignDig")
+    }
     resident, red, blue, black = route["object_events"]
     accepted = document("crossroads/hgss/contracts/JohtoRoute37-metadata-0.9.1.json")
     assert resident == accepted["object_events"][0] and not route["warp_events"]
@@ -66,6 +68,12 @@ def validate():
     for i,perm in enumerate(src["cells"][0]["permissions"]):
         x,y = i%32+7,i//32+7
         v = cells[y*39+x]
+        if (x,y) == (17,38):
+            assert perm&0x8000 and v == 0x3121, "Former sign cell is now a continuous road"
+            continue
+        if (x,y) == (23,37):
+            assert perm&0x8000 and v == 0x0403, "Dig sign now uses the blocked shoulder"
+            continue
         assert bool(v&0xc00)==bool(perm&0x8000),(x,y,perm,v)
         if perm == 0x803b:
             assert behavior(x,y)==0x3b,(x,y,"south ledge",v)
@@ -116,7 +124,11 @@ def validate():
         for metatile in originals:
             assert signature(*other_sets,metatile,False)==signature("hgss_ecruteak_buffer","hns_routes30_31",metatile,False),(dest,"scrolling seam",hex(metatile))
         far_y,our_y=(across['height']-1,0) if dest=="EcruteakCity" else (0,38)
-        assert any((x,our_y) in dry and x+x_offset<across['width'] and not other[far_y*across['width']+x+x_offset]&0xc00 for x in range(39)),("sealed connection",dest)
+        paired = {x for x in range(39) if (x,our_y) in dry and x+x_offset<across["width"]
+                  and not other[far_y*across["width"]+x+x_offset]&0xc00}
+        assert paired, ("sealed connection",dest)
+        if dest == "JohtoRoute36" and across["id"] == "LAYOUT_HGSS_ROUTE36":
+            assert paired == set(range(11,23)), ("partially blocked south road", paired)
     legacy_dry={(i%28,i//28) for i,v in enumerate(old) if not v&0xc00}
     print(f"Route 37: 1,024 HGSS permissions, two pixel/behavior-matched seams, {len(dry)} mutually reachable landings. Of {len(legacy_dry)} former clear coordinates, {len(legacy_dry-dry)} need Continue recovery. Static checks.")
     return {"JohtoRoute37"}

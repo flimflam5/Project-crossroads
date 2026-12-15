@@ -23,6 +23,11 @@
       "map": "MAP_JOHTO_ROUTE46",
       "offset": 0,
       "direction": "down"
+    },
+    {
+      "direction": "right",
+      "map": "MAP_LEDGER_SILVER_RIDGE",
+      "offset": 25
     }
   ],
   "object_events": [
@@ -57,7 +62,7 @@
       "y": 35,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Johto_JohtoRoute45_Sign"
+      "script": "Ledger_JohtoRoute45_Directions"
     },
     {
       "type": "sign",
@@ -66,6 +71,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Johto_DarkCave_Mouth2"
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 36,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "LedgerSilver_Directions"
     }
   ]
 }

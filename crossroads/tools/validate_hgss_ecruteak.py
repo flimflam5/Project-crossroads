@@ -43,7 +43,7 @@ def load(p):
    assert value['warp_events'][15]==dict(value['warp_events'][4],x=25,dest_warp_id='1')
    value['warp_events'].pop(15)
  return value
-from route32_preservation import ROOMS, HEAL, restore_ruins_east_connection
+from route32_preservation import ROOMS, added_heals, restore_ruins_east_connection
 
 # This revision is the recovered draft PR #28 head. These exact headers were
 # already updated there. Keep the original whole-header checks everywhere else.
@@ -54,6 +54,9 @@ RECOVERED_MAPS = (
 )
 
 def validate():
+ from validate_johto_original_contracts import validate as validate_original
+ from johto_original_maps import baseline_header
+ original=validate_original()
  # Additional Ruins maps are accepted only with independent precise
  # reference-anchor, preserved-ID and reciprocal-threshold validation.
  from validate_hgss_union_cave_installed import validate as validate_union
@@ -88,10 +91,26 @@ def validate():
   if key=='gMapGroup_CrossroadsJohtoExpansion':assert groups[key][:len(old)]==old and groups[key][len(old):]==['EcruteakCity_BarrierStation','EcruteakCity_BarrierCorridor','BellchimeTrail','EcruteakCity_BellTower_10F','EcruteakCity_BellTower_Roof','EcruteakCity_DowsingHouse','EcruteakCity_PokemonCenter_B1F','EcruteakCity_WestGate','EcruteakCity_EastGate','VioletCity_PokemonCenter_B1F','VioletCity_WestGate','VioletCity_EastGate']+(['OlivineCity_FishingHouse','OlivineCity_TradeHouse','OlivineCity_SealHouse','OlivineCity_Cafe','OlivineCity_PokemonCenter_B1F','OlivineCity_Lighthouse_Balcony','OlivineCity_Lighthouse_Elevator','OlivineCity_PortTerminal','OlivineCity_PortQuay'] if olivine else [])+['SSAqua_1F','SSAqua_CaptainRoom','SSAqua_SoutheastCabins','SSAqua_SouthwestCabins','SSAqua_NortheastCabins','SSAqua_NorthwestCabins','SSAqua_B1F','AzaleaTown_CharcoalKiln','RuinsOfAlph_SouthwestPocket','RuinsOfAlph_NorthwestPocket','RuinsOfAlph_SouthwestChamber','RuinsOfAlph_NorthwestChamber','RuinsOfAlph_UndergroundHall','RuinsOfAlph_HallEntrance','RuinsOfAlph_SouthwestSecondRoom','RuinsOfAlph_NorthwestSecondRoom','RuinsOfAlph_SouthwestHiddenRoom','RuinsOfAlph_NorthwestHiddenRoom']+ROOMS
   else:assert groups[key]==old,('Map IDs reordered',key)
  assert [l['id'] for l in layouts['layouts'][:len(baseline['layouts']['layouts'])]]==[l['id'] for l in baseline['layouts']['layouts']]
+ gym_city_layouts={
+  (baseline_header(n) if n in original else load(f'data/maps/{n}/map.json'))['layout']:n
+  for n in CODES
+ }
+ mountain_names=original & {
+  'BlackthornCity_Residence','BlackthornCity_Workshop','JohtoRoute44','JohtoRoute45',
+  'DarkCave_1F','DarkCave_2F','DarkCave_3F','IcePath_1F','IcePath_2F','IcePath_3F','IcePath_4F',
+  'DragonsDen_1F','DragonsDen_2F',
+ }
+ mountain_layouts={baseline_header(n)['layout']:n for n in mountain_names}
  for old,new in zip(baseline['layouts']['layouts'],layouts['layouts']):
   if old['id'] in reviewed_layouts:continue # Strong reference geometry/ID contracts run above.
+  if old['id'] in mountain_layouts:
+   n=mountain_layouts[old['id']]
+   expected=dict(old,primary_tileset='gTileset_General',secondary_tileset='gTileset_LedgerMountain',
+                 border_filepath=f'data/layouts/LedgerMountainBorders/{n}.bin')
+   assert new==expected,('Unrelated mountain layout change',n)
+   continue
   if old['id']!='LAYOUT_ECRUTEAK_CITY':
-   expected=old.copy();name=next((n for n in CODES if load(f'data/maps/{n}/map.json')['layout']==old['id']),None)
+   expected=old.copy();name=gym_city_layouts.get(old['id'])
    if name:relocate_layout(name,expected)
    if old['id'] in ['LAYOUT_JOHTO_ROUTE37','LAYOUT_JOHTO_ROUTE38','LAYOUT_JOHTO_ROUTE42']:expected.update(primary_tileset='gTileset_HgssEcruteakGateBuffer',secondary_tileset='gTileset_WesternCity')
    if old['id'] in ['LAYOUT_JOHTO_ROUTE35','LAYOUT_NATIONAL_PARK']:
@@ -108,7 +127,7 @@ def validate():
     expected.update(primary_tileset='gTileset_HgssOlivineCoastBuffer' if old['id']=='LAYOUT_JOHTO_ROUTE40' else 'gTileset_HgssEcruteakBuffer')
    assert expected==new,('Unrelated layout change',old['id'])
   else:assert new['width']==64 and new['height']==64 and new['primary_tileset']=='gTileset_BlGymEcruteakPrimary' and new['secondary_tileset']=='gTileset_BlGymEcruteakSecondary'
- assert heals['heal_locations'][len(baseline['heals']['heal_locations']):] == [HEAL]
+ assert heals['heal_locations'][len(baseline['heals']['heal_locations']):] == added_heals()
  for old,new in zip(baseline['heals']['heal_locations'],heals['heal_locations']):
   assert old['id']==new['id']
   if old['id']=='HEAL_LOCATION_ECRUTEAK_CITY':assert dict(old,x=45,y=56,respawn_x=8,respawn_y=13)==new
@@ -138,6 +157,7 @@ def validate():
    old=json.loads(subprocess.check_output(['git','show','3138de89d9:data/maps/JohtoRoute33/map.json'],cwd=R))
    assert hashlib.sha256((json.dumps(old,indent=2)+'\n').encode()).hexdigest()==digest
    continue # Exact later reconstruction validated above.
+  if n in original:continue # Exact original authored output and old service/ID/warp contracts run above.
   if n in RECOVERED_MAPS:
    path=f'data/maps/{n}/map.json'
    saved=json.loads(subprocess.check_output(['git','show',RECOVERED_REVISION+':'+path],cwd=R))
@@ -186,7 +206,8 @@ def validate():
   # only route tile edits in this city pass. Pin all remaining route bytes to
   # the independently delivered QA08 B2 commit.
   for n in ['JohtoRoute39','JohtoRoute40']:
-   l=ls[load(f'data/maps/{n}/map.json')['layout']];w,h=l['width'],l['height'];data=subprocess.check_output(['git','show','fd151242458efe5759b18650f35a5e5b2fa47e45:'+l['blockdata_filepath']],cwd=R);tiles=list(struct.unpack('<'+str(w*h)+'H',data))
+   identity=baseline_header(n)['layout'] if n in original else load(f'data/maps/{n}/map.json')['layout']
+   l=ls[identity];w,h=l['width'],l['height'];data=subprocess.check_output(['git','show','fd151242458efe5759b18650f35a5e5b2fa47e45:'+l['blockdata_filepath']],cwd=R);tiles=list(struct.unpack('<'+str(w*h)+'H',data))
    if n=='JohtoRoute39':
     # The canonical five-wide city roadx21..25 maps tox9..13 at offset12.
     # Widen only the final seven-row buffer; preserve approved grass/encounters.
@@ -205,7 +226,16 @@ def validate():
   # Keep checking the former Route 37 layout retained for existing batteries.
   l=ls['LAYOUT_JOHTO_ROUTE37'] if n=='JohtoRoute37' else ls[m['layout']]
   from hgss_ecruteak_family import route_data
-  assert (R/l['blockdata_filepath']).read_bytes()==route_data(n,repair(n,old,l['width'],l['height']),l['width'],l['height']),('Only explicit shared-resource remapping/east gate footprint allowed',n)
+  w,h=l['width'],l['height']
+  actual=(R/l['blockdata_filepath']).read_bytes()
+  expected=route_data(n,repair(n,old,w,h),w,h)
+  if n=='JohtoRoute42' and n in original:
+   for y in range(h):
+    for x in (*range(7),*range(w-7,w)):
+     offset=2*(y*w+x)
+     assert actual[offset:offset+2]==expected[offset:offset+2],(n,'Historical shared camera strip changed',x,y)
+  else:
+   assert actual==expected,('Only explicit shared-resource remapping/east gate footprint allowed',n)
  m=load('data/maps/EcruteakCity/map.json');assert len(m['warp_events'])==15
  expected=[('MAP_ECRUTEAK_CITY_BURNED_TOWER',24,21),('MAP_ECRUTEAK_CITY_BARRIER_STATION',40,25),('MAP_ECRUTEAK_CITY_RESIDENCE',23,45),('MAP_ECRUTEAK_CITY_DANCE_THEATER',45,45),('MAP_ECRUTEAK_CITY_GYM',24,55),('MAP_ECRUTEAK_CITY_POKEMON_CENTER_1F',45,55),('MAP_ECRUTEAK_CITY_MART',53,45)]
  for e,(dest,x,y) in zip(m['warp_events'],expected):assert (e['dest_map'],e['x'],e['y'])==(dest,x,y)
@@ -228,4 +258,5 @@ def validate():
  for tile in art['reserved_primary_tiles']:
   x=tile%16*8;y=tile//16*8;box=x,y,x+8,y+8;assert old.crop(box).tobytes()==new.crop(box).tobytes(),('Terrain/animation tile overwritten',tile)
  print('HGSS Ecruteak stable IDs, reciprocal target positions, safe entire ground component, preserved animation slots and compatible buffers: PASS. Reference/visual completion is NOT asserted.')
+ return original
 if __name__=='__main__':validate()

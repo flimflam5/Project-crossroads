@@ -21,7 +21,17 @@ def primary_ids():
  ids={0x1ff,0,1,3,4,0x15,0x19,0x24,0x71,0x75,0x76,0x79,0x7c,0x7d,0xa7,0xc6,0x170,0x1d4,0x1d5,0x1dc,0x1dd,0x1e4,0x1e5}
  ls={l['id']:l for l in json.loads((R/'data/layouts/layouts.json').read_text())['layouts']}
  for n in ['JohtoRoute39','JohtoRoute40']:
-  m=json.loads((R/f'data/maps/{n}/map.json').read_text());ids.update(v&1023 for v in words(R/ls[m['layout']]['blockdata_filepath']) if v&1023<512)
+  m=json.loads((R/f'data/maps/{n}/map.json').read_text())
+  layout=ls[m['layout']]
+  route=words(R/layout['blockdata_filepath'])
+  if n=='JohtoRoute40' and layout['id']=='LAYOUT_BLACK_LEDGER_COAST_JOHTO_ROUTE40':
+   # Keep the accepted Olivine allocation, and include only the part of the
+   # expanded route that can be decoded inside Olivine's scrolling buffer.
+   old=words(R/'crossroads/johto/authoring/coast/route40-olivine-seam.bin')
+   w=layout['width']
+   visible=[value for i,value in enumerate(route) if i%w>=w-7]
+   route=old+visible
+  ids.update(v&1023 for v in route if v&1023<512)
  return ids|{n for n in legacy_ids() if n<512}
 
 def open_port_landing(port):

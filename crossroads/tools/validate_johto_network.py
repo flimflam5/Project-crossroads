@@ -31,10 +31,12 @@ for name,body in re.findall(r'const struct Tileset (gTileset_\w+)\s*=\s*\{([^}]+
  match=re.search(r'\.metatileAttributes\s*=\s*(\w+)',body)
  if match and match[1] in paths:
   data=(R/paths[match[1]]).read_bytes();lookup[name]=struct.unpack('<'+str(len(data)//2)+'H',data)
-inc=(R/'data/event_scripts.s').read_text();scripts='\n'.join(p.read_text() for p in (R/'crossroads/scripts').glob('*.inc'))+'\n'+'\n'.join((R/f'data/maps/{n}/scripts.inc').read_text() for n in names)
-# Route actors may use the native linked field-move scripts (e.g. Cut trees).
-for filename in re.findall(r'\.include "(data/scripts/[^"]+\.inc)"',inc):
- scripts+='\n'+(R/filename).read_text()
+inc=(R/'data/event_scripts.s').read_text()
+# Map actors can reuse a linked native handler, such as field moves or the
+# Name Rater. Keep failing undefined handlers and unused data/map sources.
+included=re.findall(r'\.include "(crossroads/scripts/[^"]+\.inc|data/scripts/[^"]+\.inc|data/maps/[^"/]+/scripts\.inc)"',inc)
+scripts='\n'.join((R/path).read_text() for path in included)
+linked_labels=set(re.findall(r'^(\w+)::?',scripts,re.M))
 for n,m in maps.items():
  assert m['id'] in ids and m['region']=='REGION_HOENN'
  assert f'data/maps/{n}/scripts.inc' in inc
@@ -42,7 +44,7 @@ for n,m in maps.items():
  actors[n]={(o['x'],o['y']) for o in m['object_events']};assert len(actors[n])==len(m['object_events'])<=16
  for e in m['object_events']+m['bg_events']:
   assert 0<=e['x']<w and 0<=e['y']<h,(n,e)
-  assert re.search(r'^'+re.escape(e['script'])+r'::?',scripts,re.M),(n,e['script'])
+  assert e['script'] in linked_labels,(n,e['script'])
  for index,e in enumerate(m['warp_events']):
   assert 0<=e['x']<w and 0<=e['y']<h
   if dynamic_pair(n,index,e,maps,ids):continue # Narrowly pinned native lift; every other reciprocal check remains.
@@ -119,6 +121,12 @@ reviewed|=validate_olivine_graph()
 # to pinned HGSS permissions and checks every installed warp threshold.
 from validate_hgss_union_cave_installed import validate as validate_union_installed
 reviewed|=validate_union_installed()
+from validate_johto_original_contracts import validate as validate_original
+original=validate_original()
+if "GoldenrodCity" in original:
+ from build_johto_goldenrod import OWNED as GOLDENROD
+ original-=set(GOLDENROD)
+reviewed|=original-{'TohjoFalls_1F','TohjoFalls_2F'}
 def behavior(n,x,y):
  w,h=sizes[n]
  if not(0<=x<w and 0<=y<h):return None

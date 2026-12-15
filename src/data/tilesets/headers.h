@@ -1907,3 +1907,16 @@ const struct Tileset gTileset_AlphWorldSecondary = { .isCompressed=TRUE, .isSeco
 #endif
 // END ALPH WORLD
 
+
+// BEGIN LEDGER GOLDENROD
+#if !IS_FRLG
+const struct Tileset gTileset_LedgerGoldenrodDistrict = { .isCompressed = TRUE, .isSecondary = TRUE, .tiles = gTilesetTiles_LedgerGoldenrodDistrict, .palettes = gTilesetPalettes_LedgerGoldenrodDistrict, .metatiles = gMetatiles_LedgerGoldenrodDistrict, .metatileAttributes = gMetatileAttributes_LedgerGoldenrodDistrict, .callback = InitTilesetAnim_Slateport };
+const struct Tileset gTileset_LedgerGoldenrodInterior = { .isCompressed = TRUE, .isSecondary = FALSE, .tiles = gTilesetTiles_LedgerGoldenrodInterior, .palettes = gTilesetPalettes_LedgerGoldenrodInterior, .metatiles = gMetatiles_LedgerGoldenrodInterior, .metatileAttributes = gMetatileAttributes_LedgerGoldenrodInterior, .callback = NULL };
+#endif
+// END LEDGER GOLDENROD
+
+// BEGIN LEDGER MOUNTAIN
+#if !IS_FRLG
+const struct Tileset gTileset_LedgerMountain = { .isCompressed = TRUE, .isSecondary = TRUE, .tiles = gTilesetTiles_LedgerMountain, .palettes = gTilesetPalettes_LedgerMountain, .metatiles = gMetatiles_LedgerMountain, .metatileAttributes = gMetatileAttributes_LedgerMountain, .callback = NULL };
+#endif
+// END LEDGER MOUNTAIN

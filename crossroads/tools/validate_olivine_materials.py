@@ -92,7 +92,36 @@ for n in range(512):
  box=(n%16*8,n//16*8,n%16*8+8,n//16*8+8)
  if n in refs:assert new.crop(box).tobytes()==city.crop(box).tobytes()
  else:assert new.crop(box).tobytes()==native.crop(box).tobytes(),('Unrelated route glyph changed',n)
-layouts={v['id']:v for v in js('data/layouts/layouts.json')['layouts']};route=js('data/maps/JohtoRoute40/map.json');l=layouts[route['layout']];assert l['primary_tileset']=='gTileset_HgssOlivineCoastBuffer' and l['secondary_tileset']=='gTileset_WesternCity';assert (R/l['blockdata_filepath']).read_bytes()==old(l['blockdata_filepath']);assert route==json.loads(old('data/maps/JohtoRoute40/map.json'))
+layouts={v['id']:v for v in js('data/layouts/layouts.json')['layouts']}
+route=js('data/maps/JohtoRoute40/map.json')
+l=layouts[route['layout']]
+assert (l['primary_tileset'],l['secondary_tileset'])==('gTileset_HgssOlivineCoastBuffer','gTileset_WesternCity')
+if l['id']=='LAYOUT_BLACK_LEDGER_COAST_JOHTO_ROUTE40':
+ from validate_black_ledger_coast import validate as validate_coast
+ validate_coast()
+ raw=words((R/l['blockdata_filepath']).read_bytes())
+ pinned=words((R/'crossroads/johto/authoring/coast/route40-olivine-seam.bin').read_bytes())
+ w,h=l['width'],l['height']
+ assert (w,h)==(32,48)
+ assert dict(map='MAP_OLIVINE_CITY',offset=-10,direction='right') in route['connections']
+ for y in range(h):
+  for x in range(w-7,w):
+   k=y*w+x
+   if 25<=x<=28 and 25<=y<=27:
+    assert raw[k]==0x3124,('Required new sand approach',x,y)
+   else:
+    assert raw[k]==pinned[k],('Only the shared dry extension can change the old margin',x,y)
+   i=raw[k]&1023
+   # The visible strip uses only General graphics and identical metatile
+   # behavior on both sides. The Olivine coastline still owns its own art.
+   assert i<512 and primary[i*8:i*8+8]==coast[i*8:i*8+8],(x,y,i)
+   for ref in coast[i*8:i*8+8]:
+    glyph=ref&1023
+    box=(glyph%16*8,glyph//16*8,glyph%16*8+8,glyph//16*8+8)
+    assert glyph<512 and new.crop(box).tobytes()==city.crop(box).tobytes(),(x,y,ref)
+else:
+ assert (R/l['blockdata_filepath']).read_bytes()==old(l['blockdata_filepath'])
+ assert route==json.loads(old('data/maps/JohtoRoute40/map.json'))
 # Palette3 is shared General on each side; no copied secondary palette slots are
 # needed for the fence, and no engine palette capacity is expanded.
 for n in [0x100,0x101,0x102]:assert all(v>>12==3 for v in coast[n*8:n*8+8]),'Seam fence uses shared native gray palette'

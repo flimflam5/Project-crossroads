@@ -31,6 +31,7 @@ parser.add_argument('--rom-sha256',required=True)
 parser.add_argument('--elf-sha256',required=True)
 parser.add_argument('--library',type=Path,required=True)
 parser.add_argument('--output',type=Path,required=True)
+parser.add_argument('--expect-unmarked-exits',action='store_true',help='Reproduce exits against plain cliff on an older exact ROM')
 args=parser.parse_args()
 out=args.output.resolve()
 if out.exists() and any(out.iterdir()):raise SystemExit('Use a new, empty output directory')
@@ -87,6 +88,10 @@ with tempfile.TemporaryDirectory(prefix='black-ledger-cave-private-') as tmp:
         go('UnionCave_1F',index);event=d['maps']['UnionCave_1F']['warp_events'][index]
         x,y=event['x'],event['y'];approach=(x,y-1);walk(approach)
         on_map('UnionCave_1F');assert pos()==approach and d['behavior']('UnionCave_1F',x,y)==0x65
+        width,_=d['size']['UnionCave_1F']
+        exit_art=0x0408 if args.expect_unmarked_exits else 0x040b
+        assert d['raw']['UnionCave_1F'][(y+1)*width+x] == exit_art,(index,'Unexpected cave exit artwork')
+        capture(f'arrow-{index}-opening-approach')
         folder=out/f'arrow-{index}-frames';folder.mkdir()
         samples=[]
         for frame in range(36):

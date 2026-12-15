@@ -32,6 +32,8 @@ def signature(p,s,n,old):
 def validate():
  from validate_ecruteak_court_qa10 import validate as validate_court
  validate_court()
+ from validate_original_mahogany import validate as validate_mahogany
+ original_maho=validate_mahogany()
  court={(x,y) for y in range(42,47) for x in range(31,39)}-{(36,45)}
  groups=js('data/maps/map_groups.json');oldgroups=js('data/maps/map_groups.json',True)
  assert groups['group_order']==oldgroups['group_order']
@@ -41,8 +43,8 @@ def validate():
  heals=js('src/data/heal_locations.json');oldheals=js('src/data/heal_locations.json',True)
  assert set(heals)==set(oldheals)
  current=heals['heal_locations'];previous=oldheals['heal_locations']
- from route32_preservation import HEAL
- assert current[len(previous):] == [HEAL]
+ from route32_preservation import added_heals
+ assert current[len(previous):] == added_heals()
  assert [h['id'] for h in current[:len(previous)]]==[h['id'] for h in previous]
  for before,after in zip(previous,current):
   if before['id']=='HEAL_LOCATION_OLIVINE_CITY' and after!=before:
@@ -64,6 +66,8 @@ def validate():
   op,os=('bl_gym_ecruteak','bl_gym_ecruteak') if n=='EcruteakCity' else ('hgss_ecruteak_buffer','western_city')
   for i,(a,b) in enumerate(zip(before,after)):
    x,y=i%w,i//w;local=None
+   if n in original_maho and 7<=x<w-7:
+    continue # The exact new basin is checked independently. Both camera strips stay pinned here.
    if n=='EcruteakCity' and x<7 and 36<=y<43:local=(x,y-36)
    elif n=='EcruteakCity' and x>=60 and 45<=y<52:local=(x-60,y-45)
    elif n=='JohtoRoute42' and x<3 and 12<=y<19:local=(x+4,y-12)

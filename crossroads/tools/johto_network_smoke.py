@@ -102,7 +102,9 @@ def walk(target):
   water=raw[n][to[1]*size[n][0]+to[0]]>>12==1
   surfing=read('gPlayerAvatar',1)&8
   if water and not surfing:
-   frames(1,k);frames(20);key(1);frames(180)
+   # Dry ground cannot advance into water. Hold long enough to finish the
+   # previous walk step and face the shoreline before pressing A.
+   frames(16,k);frames(30);key(1);frames(180)
    for _ in range(4):key(1);frames(180)
    frames(400);close()
    assert read('gPlayerAvatar',1)&8,('Survey Surf failed',n,old,to)

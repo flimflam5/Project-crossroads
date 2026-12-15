@@ -1,7 +1,7 @@
 {
   "id": "MAP_CIANWOOD_CITY_RESIDENCE",
   "name": "CianwoodCity_Residence",
-  "layout": "LAYOUT_CIANWOOD_CITY_RESIDENCE",
+  "layout": "LAYOUT_BLACK_LEDGER_COAST_CIANWOOD_CITY_RESIDENCE",
   "music": "MUS_LITTLEROOT",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_CIANWOOD_CITY",
@@ -25,7 +25,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Johto_CianwoodCity_Residence_Guide",
+      "script": "Coast_CianwoodCity_Residence_Guide",
       "flag": "0"
     },
     {
@@ -59,7 +59,7 @@
       "y": 2,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Johto_CianwoodCity_Residence_Notes"
+      "script": "Coast_CianwoodCity_Residence_Notice0"
     }
   ]
 }

@@ -154,6 +154,12 @@ def stage(write):
     assert (w, h) == (11, 14)
     # Preserve a complete centered carpet, the north-facing doorway and the
     # staffed counter. Four HGSS column bases delimit the public aisle.
+    # The pots occupy both cells of each stack. At x=1 the floors between
+    # those pots and the walls are decorative pockets without a public exit.
+    blocked_furnishings = {
+        (2, 4), (9, 4), (2, 11), (9, 11), (1, 4), (1, 11)
+    }
+    walkable = geometry["walkable"] - blocked_furnishings
     cells = []
     for y in range(h):
         for x in range(w):
@@ -166,7 +172,7 @@ def stage(write):
             if y in (5, 6, 7, 8, 9, 10) and x in (1, 2):
                 tile = 0x28D if x == 2 else 0x283
             cells.append(
-                (0x3000 if (x, y) in geometry["walkable"] else 0x400) | ids.index(tile)
+                (0x3000 if (x, y) in walkable else 0x400) | ids.index(tile)
             )
     assert (cells[2 * w + 5] & 1023) == ids.index(0x291)
     assert (cells[12 * w + 5] & 1023) == ids.index(0x2C6)

@@ -1,6 +1,7 @@
 """Later Johto additions allowed by the historic map/save regression tests."""
 
 from validate_hgss_route32 import ROOMS as ROUTE32_ROOMS
+from validate_johto_original_contracts import installed_original_rooms, appended_heals
 
 # The map group is append-only. Keep the historic order explicit even when
 # named location classes are implemented in separate generators.
@@ -19,7 +20,7 @@ ROOMS = ROUTE32_ROOMS + [
     "NewBarkTown_NeighborHouse_2F",
     "JohtoRoute36_ParkGate",
     "JohtoRoute36_AlphGate",
-]
+] + installed_original_rooms()
 
 # Independent of the map generators and mutable live data.
 HEAL = {
@@ -32,6 +33,10 @@ HEAL = {
     "respawn_x": 8,
     "respawn_y": 13,
 }
+
+
+def added_heals():
+    return [HEAL, *appended_heals()]
 
 
 def restore_ruins_east_connection(header):

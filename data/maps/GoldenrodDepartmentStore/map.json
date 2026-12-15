@@ -1,7 +1,7 @@
 {
   "id": "MAP_GOLDENROD_DEPARTMENT_STORE",
   "name": "GoldenrodDepartmentStore",
-  "layout": "LAYOUT_GOLDENROD_DEPARTMENT_STORE",
+  "layout": "LAYOUT_LEDGER_GOLDENROD_DEPARTMENT_STORE",
   "music": "MUS_LITTLEROOT",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_GOLDENROD_CITY",
@@ -16,7 +16,7 @@
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_1",
       "x": 3,
       "y": 4,
       "elevation": 3,
@@ -25,13 +25,13 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Johto_GoldenrodDepartmentStore_Guide",
+      "script": "Goldenrod_StoreGuide",
       "flag": "0"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_1",
       "x": 9,
-      "y": 7,
+      "y": 5,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -49,17 +49,29 @@
       "elevation": 0,
       "dest_map": "MAP_GOLDENROD_CITY",
       "dest_warp_id": "5"
+    },
+    {
+      "x": 11,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_CITY",
+      "dest_warp_id": "20"
+    },
+    {
+      "x": 17,
+      "y": 4,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_DEPARTMENT_STORE_2_F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_DEPARTMENT_STORE_B1_F",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
-  "bg_events": [
-    {
-      "type": "sign",
-      "x": 17,
-      "y": 2,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Johto_GoldenrodDepartmentStore_Notes"
-    }
-  ]
+  "bg_events": []
 }

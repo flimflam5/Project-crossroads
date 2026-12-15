@@ -21,7 +21,7 @@ Johto_GoldenrodCity_Gym_Notes::
     msgbox Johto_GoldenrodCity_Gym_Notes_Text, MSGBOX_SIGN
     end
 Johto_GoldenrodCity_Gym_Notes_Text:
-    .string "Please leave the displays as\nyou found them. Take care on\pthe stairs.$"
+    .string "Warm up along the side lanes.\nLeave the central court clear\pbetween sessions.$"
 
 Johto_GoldenrodCity_Residence_Guide::
     msgbox Johto_GoldenrodCity_Residence_Guide_Text, MSGBOX_NPC
@@ -201,7 +201,7 @@ Johto_AzaleaTown_Gym_Notes::
     msgbox Johto_AzaleaTown_Gym_Notes_Text, MSGBOX_SIGN
     end
 Johto_AzaleaTown_Gym_Notes_Text:
-    .string "Please leave the displays as\nyou found them. Take care on\pthe stairs.$"
+    .string "Practice footwork on the marked\npads. Keep the guide aisle\pclear.$"
 
 Johto_AzaleaTown_Residence_Guide::
     msgbox Johto_AzaleaTown_Residence_Guide_Text, MSGBOX_NPC
@@ -243,37 +243,37 @@ Johto_CherrygroveCity_Gym_Guide::
     msgbox Johto_CherrygroveCity_Gym_Guide_Text, MSGBOX_NPC
     end
 Johto_CherrygroveCity_Gym_Guide_Text:
-    .string "When I give directions, I start\nwith the sea. It has never\pmoved across town.$"
+    .string "The tables are here for\nneighbors to meet. The shelves\phold records of the town and\nits harbor.$"
 
 Johto_CherrygroveCity_Gym_Notes::
     msgbox Johto_CherrygroveCity_Gym_Notes_Text, MSGBOX_SIGN
     end
 Johto_CherrygroveCity_Gym_Notes_Text:
-    .string "Please leave the displays as\nyou found them. Take care on\pthe stairs.$"
+    .string "Community notices and a list of\nnames from the old harbor\pregister.$"
 
 Johto_CherrygroveCity_Residence_Guide::
     msgbox Johto_CherrygroveCity_Residence_Guide_Text, MSGBOX_NPC
     end
 Johto_CherrygroveCity_Residence_Guide_Text:
-    .string "When I give directions, I start\nwith the sea. It has never\pmoved across town.$"
+    .string "Travelers can take a break\nhere. Speak to the attendant\pnear the beds if your Pokémon\nneed a rest.$"
 
 Johto_CherrygroveCity_Residence_Notes::
     msgbox Johto_CherrygroveCity_Residence_Notes_Text, MSGBOX_SIGN
     end
 Johto_CherrygroveCity_Residence_Notes_Text:
-    .string "Please leave the displays as\nyou found them. Take care on\pthe stairs.$"
+    .string "Guest book. Please leave room\nfor the next traveler.$"
 
 Johto_CherrygroveCity_Workshop_Guide::
     msgbox Johto_CherrygroveCity_Workshop_Guide_Text, MSGBOX_NPC
     end
 Johto_CherrygroveCity_Workshop_Guide_Text:
-    .string "When I give directions, I start\nwith the sea. It has never\pmoved across town.$"
+    .string "I sort tools at the back bench\nand mend tackle at the low\ptable. Mind the crates by the\ndoor.$"
 
 Johto_CherrygroveCity_Workshop_Notes::
     msgbox Johto_CherrygroveCity_Workshop_Notes_Text, MSGBOX_SIGN
     end
 Johto_CherrygroveCity_Workshop_Notes_Text:
-    .string "Local maps, repair notes and a\nwell-used workbench.$"
+    .string "Cherrygrove workshop ledger.\nThe latest entry is for a set\pof fishing hooks.$"
 
 Johto_NewBarkTown_Sign::
     msgbox Johto_NewBarkTown_Sign_Text, MSGBOX_SIGN
@@ -459,7 +459,7 @@ Johto_SlowpokeWell_1F_Guide::
     msgbox Johto_SlowpokeWell_1F_Guide_Text, MSGBOX_NPC
     end
 Johto_SlowpokeWell_1F_Guide_Text:
-    .string "Keep the water clean. Even the\nsmallest dropped wrapper\ptravels farther than you think.$"
+    .string "The rain collects here before\ndraining below. The upper\pladder leads to the lower\ngallery.$"
 
 Johto_SlowpokeWell_1F_Notes::
     msgbox Johto_SlowpokeWell_1F_Notes_Text, MSGBOX_SIGN
@@ -471,7 +471,7 @@ Johto_SlowpokeWell_2F_Guide::
     msgbox Johto_SlowpokeWell_2F_Guide_Text, MSGBOX_NPC
     end
 Johto_SlowpokeWell_2F_Guide_Text:
-    .string "Keep the water clean. Even the\nsmallest dropped wrapper\ptravels farther than you think.$"
+    .string "The deeper channel feeds the\nupper pool. Follow the dry\pshelf back to the ladder.$"
 
 Johto_SlowpokeWell_2F_Notes::
     msgbox Johto_SlowpokeWell_2F_Notes_Text, MSGBOX_SIGN
@@ -483,25 +483,25 @@ Johto_TohjoFalls_1F_Guide::
     msgbox Johto_TohjoFalls_1F_Guide_Text, MSGBOX_NPC
     end
 Johto_TohjoFalls_1F_Guide_Text:
-    .string "The east passage ends at the\nregional boundary in this\psurvey. The west steps lead\nback to New Bark.$"
+    .string "The west and east paths both\nlead around the lower pools.\pThe brass ladder reaches the\noverlook.$"
 
 Johto_TohjoFalls_1F_Notes::
     msgbox Johto_TohjoFalls_1F_Notes_Text, MSGBOX_SIGN
     end
 Johto_TohjoFalls_1F_Notes_Text:
-    .string "Please leave the displays as\nyou found them. Take care on\pthe stairs.$"
+    .string "TOHJO FALLS. The shore path and\noverlook ladder are open. Keep\paway from the edge of the\nfalls.$"
 
 Johto_TohjoFalls_2F_Guide::
     msgbox Johto_TohjoFalls_2F_Guide_Text, MSGBOX_NPC
     end
 Johto_TohjoFalls_2F_Guide_Text:
-    .string "The east passage ends at the\nregional boundary in this\psurvey. The west steps lead\nback to New Bark.$"
+    .string "The survey team checks the\nfalling water from this\pgallery. The lower path leads\nback to New Bark.$"
 
 Johto_TohjoFalls_2F_Notes::
     msgbox Johto_TohjoFalls_2F_Notes_Text, MSGBOX_SIGN
     end
 Johto_TohjoFalls_2F_Notes_Text:
-    .string "Please leave the displays as\nyou found them. Take care on\pthe stairs.$"
+    .string "Water levels and rock\nconditions. Please leave the\plower pools clear after heavy\nrain.$"
 
 Johto_NewBarkLab_Guide::
     msgbox Johto_NewBarkLab_Guide_Text, MSGBOX_NPC
@@ -537,7 +537,7 @@ Johto_MahoganyTown_Gym_Notes::
     msgbox Johto_MahoganyTown_Gym_Notes_Text, MSGBOX_SIGN
     end
 Johto_MahoganyTown_Gym_Notes_Text:
-    .string "Please leave the displays as\nyou found them. Take care on\pthe stairs.$"
+    .string "The pale squares are footing\nmarkers. Walk through the\pcentre to the doors.$"
 
 Johto_MahoganyTown_Residence_Guide::
     msgbox Johto_MahoganyTown_Residence_Guide_Text, MSGBOX_NPC
@@ -585,7 +585,7 @@ Johto_BlackthornCity_Gym_Notes::
     msgbox Johto_BlackthornCity_Gym_Notes_Text, MSGBOX_SIGN
     end
 Johto_BlackthornCity_Gym_Notes_Text:
-    .string "Please leave the displays as\nyou found them. Take care on\pthe stairs.$"
+    .string "Return the practice equipment\nto its rack. Both lanes lead\pback to town.$"
 
 Johto_BlackthornCity_Residence_Guide::
     msgbox Johto_BlackthornCity_Residence_Guide_Text, MSGBOX_NPC
@@ -1791,6 +1791,540 @@ Route37_SignDig::
     end
 Route37_SignDig_Text:
     .string "TRAINER TIPS: Use DIG in a cave\nto return to its entrance.$"
+
+Goldenrod_StoreGuide::
+    msgbox Goldenrod_StoreGuide_Text, MSGBOX_NPC
+    end
+Goldenrod_StoreGuide_Text:
+    .string "Sales are upstairs. The\ntop-floor gallery looks out\pover the brick district.$"
+
+Goldenrod_TrainingGuide::
+    msgbox Goldenrod_TrainingGuide_Text, MSGBOX_NPC
+    end
+Goldenrod_TrainingGuide_Text:
+    .string "These displays explain status\nand field conditions. The\psupplies counter is on the\nthird floor.$"
+
+Goldenrod_RoofGuide::
+    msgbox Goldenrod_RoofGuide_Text, MSGBOX_NPC
+    end
+Goldenrod_RoofGuide_Text:
+    .string "You can see the rail shed\nbeyond the north street. Please\pleave the planted beds clear.$"
+
+Goldenrod_Stockkeeper::
+    msgbox Goldenrod_Stockkeeper_Text, MSGBOX_NPC
+    end
+Goldenrod_Stockkeeper_Text:
+    .string "The marked crates go up one\nflight for delivery. The aisle\pbetween the bins stays clear.$"
+
+Goldenrod_RadioReception::
+    msgbox Goldenrod_RadioReception_Text, MSGBOX_NPC
+    end
+Goldenrod_RadioReception_Text:
+    .string "The studio, archive and\nobservation room are upstairs.\pThe public stairs are along the\neast wall.$"
+
+Goldenrod_Engineer::
+    msgbox Goldenrod_Engineer_Text, MSGBOX_NPC
+    end
+Goldenrod_Engineer_Text:
+    .string "The red lamps mark a live\nmicrophone. The cabinet on the\pleft carries our weather\ninstruments.$"
+
+Goldenrod_Cataloguer::
+    msgbox Goldenrod_Cataloguer_Text, MSGBOX_NPC
+    end
+Goldenrod_Cataloguer_Text:
+    .string "The archive holds recordings of\nlocal music and weather\padvisories. The shelves are in\nbroadcast order.$"
+
+Goldenrod_Observation::
+    msgbox Goldenrod_Observation_Text, MSGBOX_NPC
+    end
+Goldenrod_Observation_Text:
+    .string "The high windows overlook the\nwest canal and the old brick\pworkshops.$"
+
+Goldenrod_PassageGuide::
+    msgbox Goldenrod_PassageGuide_Text, MSGBOX_NPC
+    end
+Goldenrod_PassageGuide_Text:
+    .string "The south stair goes to the\ncanal. The north stair comes up\pbehind the radio building. The\nrail platform is east.$"
+
+Goldenrod_DepotKeeper::
+    msgbox Goldenrod_DepotKeeper_Text, MSGBOX_NPC
+    end
+Goldenrod_DepotKeeper_Text:
+    .string "We keep replacement lights and\nrail tools here. The public\ppassage is through the lower\nmat.$"
+
+Goldenrod_StationClerk::
+    msgbox Goldenrod_StationClerk_Text, MSGBOX_NPC
+    end
+Goldenrod_StationClerk_Text:
+    .string "Use the stairs to reach the\nplatform and public underpass.\pIntercity train service is\npending.$"
+
+Goldenrod_PlatformGuide::
+    msgbox Goldenrod_PlatformGuide_Text, MSGBOX_NPC
+    end
+Goldenrod_PlatformGuide_Text:
+    .string "The far stairs connect to the\ncity passage. Stay behind the\pplatform edge.$"
+
+Goldenrod_Florist::
+    msgbox Goldenrod_Florist_Text, MSGBOX_NPC
+    end
+Goldenrod_Florist_Text:
+    .string "Those front beds come from the\npark plantings. The plants on\pthe bench need shade.$"
+
+Goldenrod_PCResearcher::
+    msgbox Goldenrod_PCResearcher_Text, MSGBOX_NPC
+    end
+Goldenrod_PCResearcher_Text:
+    .string "This room belongs to the local\nstorage researcher. The\pmachines are for diagnostics.\nThe public storage terminal is\pat the Center.$"
+
+Goldenrod_GameAttendant::
+    msgbox Goldenrod_GameAttendant_Text, MSGBOX_NPC
+    end
+Goldenrod_GameAttendant_Text:
+    .string "The board by the counter has a\nthree-light puzzle. There is no\pentry fee.$"
+
+Goldenrod_Archivist::
+    msgbox Goldenrod_Archivist_Text, MSGBOX_NPC
+    end
+Goldenrod_Archivist_Text:
+    .string "The records room keeps maps for\nthe park, the southern route\pand station passage. The city\natlas is at the Center.$"
+
+Goldenrod_Resident::
+    msgbox Goldenrod_Resident_Text, MSGBOX_NPC
+    end
+Goldenrod_Resident_Text:
+    .string "You can sit and rest while you\nare here. The east window gets\pmorning light.$"
+
+Goldenrod_Workshop::
+    msgbox Goldenrod_Workshop_Text, MSGBOX_NPC
+    end
+Goldenrod_Workshop_Text:
+    .string "That long table is a repair\nbench. I keep tools in the\pnumbered bins.$"
+
+BLForest_AzaleaGarden::
+    msgbox BLForest_AzaleaGarden_Text, MSGBOX_SIGN
+    end
+BLForest_AzaleaGarden_Text:
+    .string "AZALEA GARDEN. Town volunteers\ntend these beds below the\pclinic. WEST to ILEX FOREST.$"
+
+BLForest_AzaleaWellPost::
+    msgbox BLForest_AzaleaWellPost_Text, MSGBOX_SIGN
+    end
+BLForest_AzaleaWellPost_Text:
+    .string "WELL COURT. Listen for the\nsound of water before going\pbelow. The town ladder is north\nof this court.$"
+
+BLForest_EastPost::
+    msgbox BLForest_EastPost_Text, MSGBOX_SIGN
+    end
+BLForest_EastPost_Text:
+    .string "ILEX FOREST. East to AZALEA.\nFollow the firebreak north for\pthe gate and the ranch.$"
+
+BLForest_PoolPost::
+    msgbox BLForest_PoolPost_Text, MSGBOX_SIGN
+    end
+BLForest_PoolPost_Text:
+    .string "The spring drains into the low\nmeadow. The west firebreak\pcircles back to the main road.$"
+
+BLForest_Warden::
+    msgbox BLForest_Warden_Text, MSGBOX_NPC
+    end
+BLForest_Warden_Text:
+    .string "We leave windfall where it\nlands, except across the\pfirebreaks. The paths stay open\nin both directions.$"
+
+BLForest_RanchPost::
+    msgbox BLForest_RanchPost_Text, MSGBOX_SIGN
+    end
+BLForest_RanchPost_Text:
+    .string "ROUTE 34. North to GOLDENROD.\nThe Day Care is in the west\ppasture.$"
+
+BLForest_GatePost::
+    msgbox BLForest_GatePost_Text, MSGBOX_SIGN
+    end
+BLForest_GatePost_Text:
+    .string "South gate to ILEX FOREST. The\nroad continues east to AZALEA.$"
+
+BLForest_DayCarePost::
+    msgbox BLForest_DayCarePost_Text, MSGBOX_SIGN
+    end
+BLForest_DayCarePost_Text:
+    .string "DAY CARE. Speak to the\nattendant inside to leave a\pPokemon in care.$"
+
+BLForest_ParkPost::
+    msgbox BLForest_ParkPost_Text, MSGBOX_SIGN
+    end
+BLForest_ParkPost_Text:
+    .string "NATIONAL PARK. East gate to\nROUTE 36. South trail to\pGOLDENROD.$"
+
+BLForest_ParkPool::
+    msgbox BLForest_ParkPool_Text, MSGBOX_SIGN
+    end
+BLForest_ParkPool_Text:
+    .string "Please leave the pond plants\nundisturbed. The paved loop\pruns around the water.$"
+
+BLForest_Route35Post::
+    msgbox BLForest_Route35Post_Text, MSGBOX_SIGN
+    end
+BLForest_Route35Post_Text:
+    .string "ROUTE 35. North to NATIONAL\nPARK. The northeast spur leads\pto ROUTE 36.$"
+
+BLForest_WellUpperPost::
+    msgbox BLForest_WellUpperPost_Text, MSGBOX_SIGN
+    end
+BLForest_WellUpperPost_Text:
+    .string "SLOWPOKE WELL. Town access is\nby the south ladder.$"
+
+BLForest_WellLowerPost::
+    msgbox BLForest_WellLowerPost_Text, MSGBOX_SIGN
+    end
+BLForest_WellLowerPost_Text:
+    .string "LOWER WELL. This shelf loops\naround the water and leads back\pto the upper chamber.$"
+
+BLForest_WellSlowpoke::
+    msgbox BLForest_WellSlowpoke_Text, MSGBOX_NPC
+    end
+BLForest_WellSlowpoke_Text:
+    .string "Sloooow...$"
+
+BLForest_CareNotice::
+    msgbox BLForest_CareNotice_Text, MSGBOX_SIGN
+    end
+BLForest_CareNotice_Text:
+    .string "An attendant can care for two\nPokemon at a time. Leave enough\proom for your team to travel.$"
+
+BLForest_GateKeeper::
+    msgbox BLForest_GateKeeper_Text, MSGBOX_NPC
+    end
+BLForest_GateKeeper_Text:
+    .string "The north stairs lead to the\nranch road. The south door\popens onto the woods.$"
+
+BLForest_GateNotice::
+    msgbox BLForest_GateNotice_Text, MSGBOX_SIGN
+    end
+BLForest_GateNotice_Text:
+    .string "The west firebreak makes a\nloop. Keep to the paths during\prain.$"
+
+BLForest_PavilionKeeper::
+    msgbox BLForest_PavilionKeeper_Text, MSGBOX_NPC
+    end
+BLForest_PavilionKeeper_Text:
+    .string "The southern trail leads toward\nthe city. The east gate opens\ponto Route 36.$"
+
+BLForest_PavilionTrailMap::
+    msgbox BLForest_PavilionTrailMap_Text, MSGBOX_SIGN
+    end
+BLForest_PavilionTrailMap_Text:
+    .string "The pond is south of this\npavilion. Follow the paved\pperimeter to either gate.$"
+
+Coast_JohtoRoute40_Notice0::
+    msgbox Coast_JohtoRoute40_Notice0_Text, MSGBOX_SIGN
+    end
+Coast_JohtoRoute40_Notice0_Text:
+    .string "ROUTE 40. East to OLIVINE.\nSouth through the open channel\pto the island shelves.$"
+
+Coast_JohtoRoute41_Notice0::
+    msgbox Coast_JohtoRoute41_Notice0_Text, MSGBOX_SIGN
+    end
+Coast_JohtoRoute41_Notice0_Text:
+    .string "ROUTE 41. North to OLIVINE.\nWest along the channel to\pCIANWOOD.$"
+
+Coast_JohtoRoute41_Notice1::
+    msgbox Coast_JohtoRoute41_Notice1_Text, MSGBOX_SIGN
+    end
+Coast_JohtoRoute41_Notice1_Text:
+    .string "NORTHWEST SHELF. A dry ladder\ndescends into the outer\pgalleries.$"
+
+Coast_JohtoRoute41_Notice2::
+    msgbox Coast_JohtoRoute41_Notice2_Text, MSGBOX_SIGN
+    end
+Coast_JohtoRoute41_Notice2_Text:
+    .string "NORTHEAST SHELF. The cave leads\nto the tidal cistern.$"
+
+Coast_JohtoRoute41_Notice3::
+    msgbox Coast_JohtoRoute41_Notice3_Text, MSGBOX_SIGN
+    end
+Coast_JohtoRoute41_Notice3_Text:
+    .string "SOUTHWEST SHELF. Follow the\npale stone through the lower\pcuts.$"
+
+Coast_JohtoRoute41_Notice4::
+    msgbox Coast_JohtoRoute41_Notice4_Text, MSGBOX_SIGN
+    end
+Coast_JohtoRoute41_Notice4_Text:
+    .string "SOUTHEAST SHELF. The passage\nreaches the blowhole chamber.$"
+
+Coast_WhirlIslands_1F_Notice0::
+    msgbox Coast_WhirlIslands_1F_Notice0_Text, MSGBOX_SIGN
+    end
+Coast_WhirlIslands_1F_Notice0_Text:
+    .string "OUTER GALLERIES. The southern\nladder returns to the northwest\pshore.$"
+
+Coast_WhirlIslands_2F_Notice0::
+    msgbox Coast_WhirlIslands_2F_Notice0_Text, MSGBOX_SIGN
+    end
+Coast_WhirlIslands_2F_Notice0_Text:
+    .string "TIDAL CISTERN. A dry passage\nruns along the far side of the\ppool.$"
+
+Coast_WhirlIslands_3F_Notice0::
+    msgbox Coast_WhirlIslands_3F_Notice0_Text, MSGBOX_SIGN
+    end
+Coast_WhirlIslands_3F_Notice0_Text:
+    .string "LOWER CUTS. The east passage\nbends around the split pool.$"
+
+Coast_WhirlIslands_4F_Notice0::
+    msgbox Coast_WhirlIslands_4F_Notice0_Text, MSGBOX_SIGN
+    end
+Coast_WhirlIslands_4F_Notice0_Text:
+    .string "BLOWHOLE CHAMBER. The lower\nladder returns to the southeast\pshelf.$"
+
+Coast_CianwoodCity_Residence_Notice0::
+    msgbox Coast_CianwoodCity_Residence_Notice0_Text, MSGBOX_SIGN
+    end
+Coast_CianwoodCity_Residence_Notice0_Text:
+    .string "Coats and spare linens are\nstacked beside the window.$"
+
+Coast_CianwoodPharmacy_Notice0::
+    msgbox Coast_CianwoodPharmacy_Notice0_Text, MSGBOX_SIGN
+    end
+Coast_CianwoodPharmacy_Notice0_Text:
+    .string "Fresh dressings and spare\nbandages are kept above the\pdispensary shelves.$"
+
+Coast_CianwoodCity_Workshop_Notice0::
+    msgbox Coast_CianwoodCity_Workshop_Notice0_Text, MSGBOX_SIGN
+    end
+Coast_CianwoodCity_Workshop_Notice0_Text:
+    .string "DRY BENCH. Keep wet ropes\noutside. Spare pins are in the\plower cabinet.$"
+
+Coast_CianwoodCity_Gym_Notice0::
+    msgbox Coast_CianwoodCity_Gym_Notice0_Text, MSGBOX_SIGN
+    end
+Coast_CianwoodCity_Gym_Notice0_Text:
+    .string "TRAINING FLOOR. Clear the\nmarked pads before the next\psession.$"
+
+Coast_WhirlIslands_1F_Guide::
+    msgbox Coast_WhirlIslands_1F_Guide_Text, MSGBOX_NPC
+    end
+Coast_WhirlIslands_1F_Guide_Text:
+    .string "Water collects in these\ngalleries at high tide. The dry\ppath turns above the pool.$"
+
+Coast_WhirlIslands_2F_Guide::
+    msgbox Coast_WhirlIslands_2F_Guide_Text, MSGBOX_NPC
+    end
+Coast_WhirlIslands_2F_Guide_Text:
+    .string "The builders left a shelf\naround the cistern. Take it if\pyou prefer dry footing.$"
+
+Coast_WhirlIslands_3F_Guide::
+    msgbox Coast_WhirlIslands_3F_Guide_Text, MSGBOX_NPC
+    end
+Coast_WhirlIslands_3F_Guide_Text:
+    .string "The pale cuts in the rock catch\nthe light. The darker patches\pmark the pool edges.$"
+
+Coast_WhirlIslands_4F_Guide::
+    msgbox Coast_WhirlIslands_4F_Guide_Text, MSGBOX_NPC
+    end
+Coast_WhirlIslands_4F_Guide_Text:
+    .string "From the southern ledge you can\nhear the tide pulsing through\pthe rock.$"
+
+Coast_CianwoodCity_Residence_Guide::
+    msgbox Coast_CianwoodCity_Residence_Guide_Text, MSGBOX_NPC
+    end
+Coast_CianwoodCity_Residence_Guide_Text:
+    .string "I open the window on clear\ndays. The salt wears out its\phinges in storm weather.$"
+
+Coast_CianwoodPharmacy_Guide::
+    msgbox Coast_CianwoodPharmacy_Guide_Text, MSGBOX_NPC
+    end
+Coast_CianwoodPharmacy_Guide_Text:
+    .string "Keep medicines dry on the upper\nshelves. The clerk can help\pwith supplies.$"
+
+Coast_CianwoodCity_Workshop_Guide::
+    msgbox Coast_CianwoodCity_Workshop_Guide_Text, MSGBOX_NPC
+    end
+Coast_CianwoodCity_Workshop_Guide_Text:
+    .string "The long bench is for wet\nropes. Small fittings dry\pbeside the spare pin drawers.$"
+
+BlLakeRanger_HutSign::
+    msgbox BlLakeRanger_HutSign_Text, MSGBOX_SIGN
+    end
+BlLakeRanger_HutSign_Text:
+    .string "Lake Watch. Trail register and\npier conditions.$"
+
+BlLakeRanger_TrailKeeper::
+    msgbox BlLakeRanger_TrailKeeper_Text, MSGBOX_NPC
+    end
+BlLakeRanger_TrailKeeper_Text:
+    .string "Follow the west bank to the\nlookout. The island has a beach\pon its south shore.$"
+
+BlLakeRanger_BoatKeeper::
+    msgbox BlLakeRanger_BoatKeeper_Text, MSGBOX_NPC
+    end
+BlLakeRanger_BoatKeeper_Text:
+    .string "Both jetties lead back to the\nshore. Leave the north rocks\pclear for fishing.$"
+
+BlLakeRanger_TrailLog::
+    msgbox BlLakeRanger_TrailLog_Text, MSGBOX_SIGN
+    end
+BlLakeRanger_TrailLog_Text:
+    .string "Today's log lists both jetties\nopen. Fog tends to settle near\pthe island by dusk.$"
+
+BlSupplyOffice_Sign::
+    msgbox BlSupplyOffice_Sign_Text, MSGBOX_SIGN
+    end
+BlSupplyOffice_Sign_Text:
+    .string "Trail supply office. Public\nequipment inspection.$"
+
+BlSupplyOffice_Clerk::
+    msgbox BlSupplyOffice_Clerk_Text, MSGBOX_NPC
+    end
+BlSupplyOffice_Clerk_Text:
+    .string "The workshop handles repairs. I\nkeep a list of tools and\pblankets for the trail crew.$"
+
+BlSupplyOffice_Inspector::
+    msgbox BlSupplyOffice_Inspector_Text, MSGBOX_NPC
+    end
+BlSupplyOffice_Inspector_Text:
+    .string "The rope on this table is\ndrying. Wet rope goes on the\plower rack.$"
+
+BlSupplyOffice_Inventory::
+    msgbox BlSupplyOffice_Inventory_Text, MSGBOX_SIGN
+    end
+BlSupplyOffice_Inventory_Text:
+    .string "Thick ropes, oilcloth, spare\nlanterns and nails. Every\preturn goes in the ledger.$"
+
+BlMortar_1Guide::
+    msgbox BlMortar_1Guide_Text, MSGBOX_NPC
+    end
+BlMortar_1Guide_Text:
+    .string "The west opening leads down to\nRoute 42. Follow the upper\ppassage to reach the middle\ntrailhead.$"
+
+BlMortar_2Guide::
+    msgbox BlMortar_2Guide_Text, MSGBOX_NPC
+    end
+BlMortar_2Guide_Text:
+    .string "These shallow pools collect\nwater from the ridge. Both\pladders have a dry approach.$"
+
+BlMortar_3Guide::
+    msgbox BlMortar_3Guide_Text, MSGBOX_NPC
+    end
+BlMortar_3Guide_Text:
+    .string "Use the southern chamber to get\naround the pools. The northeast\pladder reaches the upper\nlanding.$"
+
+BlMortar_4Guide::
+    msgbox BlMortar_4Guide_Text, MSGBOX_NPC
+    end
+BlMortar_4Guide_Text:
+    .string "The east trailhead is through\nthe lower opening. The western\pladder returns to the deeper\nrooms.$"
+
+BlMortar_1Note::
+    msgbox BlMortar_1Note_Text, MSGBOX_SIGN
+    end
+BlMortar_1Note_Text:
+    .string "West trailhead. Northeast to\nthe middle gallery.$"
+
+BlMortar_2Note::
+    msgbox BlMortar_2Note_Text, MSGBOX_SIGN
+    end
+BlMortar_2Note_Text:
+    .string "Upper ladder to the central\ngallery. Lower exits to the\pwest gallery and middle\ntrailhead.$"
+
+BlMortar_3Note::
+    msgbox BlMortar_3Note_Text, MSGBOX_SIGN
+    end
+BlMortar_3Note_Text:
+    .string "Southwest returns to the middle\ngallery. Northeast to the\peastern landing.$"
+
+BlMortar_4Note::
+    msgbox BlMortar_4Note_Text, MSGBOX_SIGN
+    end
+BlMortar_4Note_Text:
+    .string "Eastern landing. Follow the\nlower path out to Route 42.$"
+
+Ledger_JohtoRoute44_Directions::
+    msgbox Ledger_JohtoRoute44_Directions_Text, MSGBOX_SIGN
+    end
+Ledger_JohtoRoute44_Directions_Text:
+    .string "ROUTE 44. West to MAHOGANY.\nCross the plank bridge to reach\pthe ICE PATH.$"
+
+Ledger_JohtoRoute45_Directions::
+    msgbox Ledger_JohtoRoute45_Directions_Text, MSGBOX_SIGN
+    end
+Ledger_JohtoRoute45_Directions_Text:
+    .string "ROUTE 45. North to BLACKTHORN.\nThe marked cliff jumps go\pdownhill only. Follow the\ngraded trail uphill.$"
+
+Ledger_JohtoRoute46_Directions::
+    msgbox Ledger_JohtoRoute46_Directions_Text, MSGBOX_SIGN
+    end
+Ledger_JohtoRoute46_Directions_Text:
+    .string "ROUTE 46. South through the\ngate to ROUTE 29. The low cave\pmouth leads into DARK CAVE.$"
+
+Ledger_BlackthornCity_Directions::
+    msgbox Ledger_BlackthornCity_Directions_Text, MSGBOX_SIGN
+    end
+Ledger_BlackthornCity_Directions_Text:
+    .string "BLACKTHORN CITY. ICE PATH and\nDRAGON'S DEN are north of the\pcivic square. ROUTE 45 is to\nthe south.$"
+
+LedgerSilver_Directions::
+    msgbox LedgerSilver_Directions_Text, MSGBOX_SIGN
+    end
+LedgerSilver_Directions_Text:
+    .string "SILVER RIDGE. Take the east\nspur for the signed trail and\pcave overlook.$"
+
+FrontierRouteSign::
+    msgbox FrontierRouteSign_Text, MSGBOX_SIGN
+    end
+FrontierRouteSign_Text:
+    .string "FRONTIER PROMENADE. Follow the\ntimber approach north to the\pvisitor gallery.$"
+
+FrontierPracticeGuide::
+    msgbox FrontierPracticeGuide_Text, MSGBOX_NPC
+    end
+FrontierPracticeGuide_Text:
+    .string "The square is for footwork.\nFollow the marked corners\pbefore you try a tighter turn.$"
+
+FrontierGallerySign::
+    msgbox FrontierGallerySign_Text, MSGBOX_SIGN
+    end
+FrontierGallerySign_Text:
+    .string "FRONTIER VISITOR GALLERY. Open\nexhibits and local charts.$"
+
+FrontierLookoutSign::
+    msgbox FrontierLookoutSign_Text, MSGBOX_SIGN
+    end
+FrontierLookoutSign_Text:
+    .string "EAST LOOKOUT. OLIVINE lies\nbeyond the headland.$"
+
+FrontierPracticeSign::
+    msgbox FrontierPracticeSign_Text, MSGBOX_SIGN
+    end
+FrontierPracticeSign_Text:
+    .string "PRACTICE SQUARE. Keep the\nmarked path clear for other\pvisitors.$"
+
+FrontierVisitorDesk::
+    msgbox FrontierVisitorDesk_Text, MSGBOX_NPC
+    end
+FrontierVisitorDesk_Text:
+    .string "Welcome. The cases pair\ntraining notes with shore\pcharts. The open practice\nsquare is just outside.$"
+
+FrontierVisitorNotes::
+    msgbox FrontierVisitorNotes_Text, MSGBOX_NPC
+    end
+FrontierVisitorNotes_Text:
+    .string "A good training note says where\nyou stood, what you tried, and\phow you got home.$"
+
+FrontierShoreChart::
+    msgbox FrontierShoreChart_Text, MSGBOX_SIGN
+    end
+FrontierShoreChart_Text:
+    .string "CHANNEL MARKERS. Keep the\ndarker reef on your left when\pheading to the outer shelves.$"
+
+FrontierTrainingCard::
+    msgbox FrontierTrainingCard_Text, MSGBOX_SIGN
+    end
+FrontierTrainingCard_Text:
+    .string "PRACTICE RECORD. Sketch the\nfacing, ground surface and\pdistance before repeating a\ndrill.$"
+
+FrontierRescueCase::
+    msgbox FrontierRescueCase_Text, MSGBOX_SIGN
+    end
+FrontierRescueCase_Text:
+    .string "RECOVERY KIT. Spare ropes, a\nlantern, and empty jars for wet\psamples.$"
 
 Johto_GoldenrodCity_CenterOnTransition::
     setrespawn HEAL_LOCATION_GOLDENROD_CITY

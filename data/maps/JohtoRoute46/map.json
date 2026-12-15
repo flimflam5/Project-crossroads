@@ -1,7 +1,7 @@
 {
   "id": "MAP_JOHTO_ROUTE46",
   "name": "JohtoRoute46",
-  "layout": "LAYOUT_HGSS_ROUTE46_GATE_APPROACH",
+  "layout": "LAYOUT_LEDGER_ROUTE46_FOOTHILLS",
   "music": "MUS_ROUTE119",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_JOHTO_ROUTE_46",
@@ -66,7 +66,7 @@
       "y": 23,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Johto_JohtoRoute46_Sign"
+      "script": "Ledger_JohtoRoute46_Directions"
     },
     {
       "type": "sign",

@@ -37,12 +37,17 @@ def main():
  append_route29_gate(plans)
  from build_cherrygrove_houses import append_rooms as append_cherrygrove_homes, stage as stage_cherrygrove_homes, NAMES as CHERRYGROVE_HOMES
  from build_hgss_cherrygrove import append_rooms as append_cherrygrove_basement, stage_basement, BASEMENT as CHERRYGROVE_B1F
+ from build_cherrygrove_municipal_rooms import ROOM_DIALOGUE as cherrygrove_dialogue, furnish as furnish_cherrygrove
+ from johto_gym_training_rooms import TRAINING_NOTICES
  append_cherrygrove_homes(plans)
  append_cherrygrove_basement(plans)
  from build_hgss_new_bark import append_rooms as append_new_bark, stage as stage_new_bark, install as install_new_bark, NEW as NEW_BARK_ROOMS
  append_new_bark(plans)
  from build_hgss_route36 import add_rooms as add_route36,rooms as route36_rooms,room_scripts as route36_scripts
  add_route36(plans)
+ from johto_original_maps import available, append_plans, new_header, write_save_cases
+ original_modules=available();append_plans(plans,original_modules)
+ original_enabled={p['name'] for p in plans if p['kind']=='original'}
  selected=[p for p in plans if CLUSTERS.index(p['cluster'])<=CLUSTERS.index(args.through)]
  # --check runs the deterministic writer against an in-memory file comparison.
  global write
@@ -150,6 +155,7 @@ def main():
  if CHERRYGROVE_B1F in names:reference_rooms.update(stage_basement(write))
  for p in selected:
   n=p['name'];parent=p.get('parent');kind=p['kind'];c=p['cluster'];section=parent or n
+  if kind=='original':continue # Authored modules supply complete rooms below.
   if n in NEW_BARK_ROOMS:
    m,l,data=new_bark[n];maps[n]=m;tiles[n]=data;sizes[n]=l['width'],l['height'];sections[n]=m['region_map_section']
    meta[n]=dict(kind='hgss',outdoor=False,parent=parent,theme='hgss',floor=0x3000)
@@ -201,10 +207,12 @@ def main():
   else:
    theme=n.split('_')[-1].lower()
    if n in ['NewBarkTown_Gym','CherrygroveCity_Gym']:theme='communityhall'
+   if n=='NewBarkTown_Gym':floor=0x3220
    if theme=='gym':w,h=18,20
    if n in ['GoldenrodDepartmentStore','VioletAcademy']:w,h=20,16
    if n=='GoldenrodRadioLobby':w,h=20,14
    if n=='GoldenrodUnderground':w,h=28,12
+  if n in ('CliffCave_1F','CliffCave_2F') or n.startswith('MtMortar_'):border=0x0645
   isout=n in CITIES or n.startswith('JohtoRoute') or any(n==s[0] for s in LANDMARKS)
   m=dict(id=mid(n),name=n,layout='',music=('MUS_ROUTE119' if 'Route' in n else 'MUS_PETALBURG_WOODS' if not isout else 'MUS_LILYCOVE'),region='REGION_HOENN',region_map_section=sec,requires_flash=False,weather='WEATHER_RAIN' if n=='JohtoRoute33' else 'WEATHER_NONE' if not isout else 'WEATHER_SUNNY',map_type='MAP_TYPE_CITY' if n in CITIES else 'MAP_TYPE_ROUTE' if isout else 'MAP_TYPE_UNDERGROUND' if primary=='gTileset_General' else 'MAP_TYPE_INDOOR',allow_cycling=isout,allow_escaping=False,allow_running=True,show_map_name=isout or kind in ['cave','ice','tower'],battle_scene='MAP_BATTLE_SCENE_NORMAL',connections=None,object_events=[],warp_events=[],coord_events=[],bg_events=[])
   if not isout and primary=='gTileset_Building':m['music']='MUS_GYM' if theme=='gym' else 'MUS_LITTLEROOT'
@@ -277,11 +285,20 @@ def main():
     else:
      for x in (2,3,4):rect(n,x,3,1,1,0x064c)
      rect(n,w-4,3,1,1,0x0654);rect(n,3,h-4,2,1,0x3224)
+    if n=='NewBarkTown_Gym':
+     rect(n,3,h-4,2,1,floor)
+     rect(n,5,5,5,4,0x3221)
+     for y,left,right in ((6,5,6),(7,7,8)):
+      for x,tile in zip((left,right),(0x066a,0x066b)):
+       rect(n,x,y,1,1,tile)
    label=script(n+'_Guide');x,y=3,4;rect(n,x,y,1,1,floor);m['object_events'].append(obj(x,y,label,'EXPERT_M'))
    text=ambient.get(n,ambient.get(n.rsplit('_',1)[0])) or ('The display cases hold local records and everyday tools. There is no admission charge.' if kind=='facility' else 'Visitors are welcome. Training sessions are not scheduled today.' if theme=='gym' else 'This is a quiet place to stop. The paths and stairs lead back the way you came.')
-   say(label,text)
+   default_notes='Local maps, repair notes and a well-used workbench.' if 'Workshop' in n else 'Please leave the displays as you found them. Take care on the stairs.'
+   notes=TRAINING_NOTICES.get(n,ambient.get(n+'_Notice',default_notes))
+   guide,notes=cherrygrove_dialogue.get(n,(text,notes))
+   say(label,guide)
    label=script(n+'_Notes');sign(m,w-3,2,label);rect(n,w-3,2,1,1,0x064c if primary=='gTileset_Building' else border)
-   say(label,('Local maps, repair notes and a well-used workbench.' if 'Workshop' in n else 'Please leave the displays as you found them. Take care on the stairs.'),'SIGN')
+   say(label,notes,'SIGN')
  # Border graph, with reciprocal offsets and matching edge corridors.
  for a,d,b in EDGES:
   if a not in maps or b not in maps:continue
@@ -444,12 +461,42 @@ def main():
  install_route29(maps,sizes,tiles,layouts['layouts'],bylayout,write,say)
  from build_hgss_cherrygrove import install as install_cherrygrove, install_services as cherrygrove_services
  install_cherrygrove(maps,sizes,tiles,layouts['layouts'],bylayout,services,write,say)
- if 'CherrygroveCity' in maps:cherrygrove_services(maps,sizes,tiles,write,say)
+ if 'CherrygroveCity' in maps:
+  cherrygrove_services(maps,sizes,tiles,write,say)
+  furnish_cherrygrove(maps,sizes,tiles)
  install_new_bark(new_bark,maps,sizes,tiles,layouts['layouts'],bylayout,write)
  from build_hgss_route37 import install as install_route37
  install_route37(maps,sizes,tiles,layouts['layouts'],bylayout,write,say)
+ original_names=set();original_scripts={}
+ if original_enabled<=set(names):
+  for module in original_modules:
+   owned=set(module.OWNED)
+   assert owned.isdisjoint(original_names),('Conflicting original map owners',owned & original_names)
+   original_names |= owned
+   for name,parent in module.NEW:
+    maps[name]=new_header(name,maps[parent]['region_map_section'],'MUS_LILYCOVE')
+   original_scripts.update(module.install(maps,sizes,tiles,layouts['layouts'],bylayout,write,say))
+   services.extend(getattr(module,'HEALS',()))
+ assert original_names<=set(names) and original_names<=set(maps), (original_names-set(names),original_names-set(maps))
+ write_save_cases(maps,original_names,original_enabled,write)
  from build_eight_gym_integration import patch_events,overlay,interior_overlay,relocate_layout
+ def center_callbacks(name):
+  parent=name.removesuffix('_PokemonCenter_1F')
+  label=script(parent+'_CenterOnTransition')
+  scripts.append(f'{label}::\n    setrespawn HEAL_LOCATION_{sym(parent)}\n    end\n')
+  return f'    map_script MAP_SCRIPT_ON_TRANSITION, {label}\n    map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume\n'
  for n,m in maps.items():
+  if n in original_names:
+   layout=bylayout[m['layout']]
+   w,h=sizes[n]
+   assert (w,h)==(layout['width'],layout['height']) and len(tiles[n])==w*h
+   js(f'data/maps/{n}/map.json',m)
+   if n in original_scripts:
+    write(f'data/maps/{n}/scripts.inc',original_scripts[n])
+   elif n.endswith('_PokemonCenter_1F'):
+    write(f'data/maps/{n}/scripts.inc',f'{n}_MapScripts::\n'+center_callbacks(n)+'    .byte 0\n')
+   write(layout['blockdata_filepath'],struct.pack(f'<{w*h}H',*tiles[n]))
+   continue
   if n in new_bark:continue
   patch_neighbor(n,m)
   if n=="JohtoRoute31":route31_layout(bylayout[m["layout"]])
@@ -470,9 +517,7 @@ def main():
   if n in existing and m==existing[n] and tiles[n]==list(struct.unpack('<'+str(len(oldbytes[n])//2)+'H',oldbytes[n])):continue
   js(f'data/maps/{n}/map.json',m)
   if n not in existing:
-   extra=''
-   if 'PokemonCenter_1F' in n:
-    parent=n.rsplit('_PokemonCenter_1F',1)[0];lab=script(parent+'_CenterOnTransition');extra=f'    map_script MAP_SCRIPT_ON_TRANSITION, {lab}\n    map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume\n';scripts.append(f'{lab}::\n    setrespawn HEAL_LOCATION_{sym(parent)}\n    end\n')
+   extra=center_callbacks(n) if n.endswith('_PokemonCenter_1F') else ''
    script_data=f'{n}_MapScripts::\n'+extra+'    .byte 0\n'
    if n=='JohtoRoute31':
     from build_hgss_route31 import dialogue as route31_dialogue
@@ -530,6 +575,11 @@ def main():
  for p in manifest['existing']:
   m=maps[p['name']];p.update(connections=m['connections'],entrances=m['warp_events'])
  manifest['dungeons']=DUNGEONS;manifest['border_topology']=EDGES
+ if 'FrontierPromenade' in maps:
+  old_boundary='Battle Frontier/future regions: closed'
+  if old_boundary in manifest['boundaries']:
+   index=manifest['boundaries'].index(old_boundary)
+   manifest['boundaries'][index]='Frontier promenade and visitor gallery open. Competitive facilities and future regions remain outside this map.'
  manifest['checkpoint']=args.through
  # These existing routes own native map scripts independently of map metadata.
  # Keep the reviewed gate arrival callback stable in normal/check generation.
@@ -537,8 +587,6 @@ def main():
  for n in ['JohtoRoute38','JohtoRoute42']:
   script_path=f'data/maps/{n}/scripts.inc'
   write(script_path,arrival_facing_scripts(n,(R/script_path).read_text()))
- from build_johto_atlas import generate as generate_atlas
- generate_atlas(args.check)
  from build_hgss_ecruteak import generate as generate_hgss
  generate_hgss(args.check)
  from build_hgss_ecruteak_chain import generate as generate_chain
@@ -553,9 +601,13 @@ def main():
    header = load('data/maps/' + location['name'] + '/map.json')
    location.update(entrances=header['warp_events'],connections=header['connections'],layout=header['layout'])
  js('crossroads/johto/manifest.json',manifest)
+ from build_johto_atlas import generate as generate_atlas
+ generate_atlas(args.check)
  if (R/'crossroads/hgss/authoring/OlivineCity.json').exists():
   from build_hgss_olivine import generate as generate_olivine
   generate_olivine(args.check)
  generate_gyms(args.check)
+ from area_layouts import rooms as author_farm_rooms
+ author_farm_rooms({'JohtoRoute39_FarmHouse','JohtoRoute39_Barn'},write)
  print('Johto cluster',args.through,':',len(names),'maps registered;',len(services),'new Centers; IDs preserved')
 if __name__=='__main__':main()

@@ -14,6 +14,8 @@ from pathlib import Path
 
 R = Path(__file__).resolve().parents[2]
 source = (R / 'src/crossroads_continue.c').read_text()
+source = re.sub(r'^#include "(data/johto_original_[^"]+)"',
+                lambda match: (R / 'src' / match.group(1)).read_text(), source, flags=re.M)
 source = re.sub(r'^#include .*\n', '', source, flags=re.M)
 # The shared Continue routine checks the eight private New Bark layouts. Use
 # the same engine predicate when running the historical Union/Crossroads matrix.
@@ -43,8 +45,11 @@ required_layouts = ['LAYOUT_HGSS_RUINS_ALPH_WORLD','LAYOUT_HGSS_ROUTE36','LAYOUT
 required_maps += ['MAP_JOHTO_ROUTE36','MAP_JOHTO_ROUTE37']
 required_layouts += ['LAYOUT_JOHTO_ROUTE36','LAYOUT_HGSS_ROUTE36','LAYOUT_JOHTO_ROUTE37','LAYOUT_HGSS_JOHTO_ROUTE37']
 required_layouts.extend(re.findall(r'case (LAYOUT_\w+):', town_predicate))
-defines = ''.join(f'#define {n} {map_ids[n]}\n' for n in required_maps)
-defines += ''.join(f'#define {n} {layout_ids[n]}\n' for n in required_layouts)
+required_maps.extend(re.findall(r'case (MAP_\w+):', source))
+required_maps.extend(re.findall(r'MAP_(?:GROUP|NUM)\((MAP_\w+)\)', source))
+required_layouts.extend(re.findall(r'mapLayoutId == (LAYOUT_\w+)', source))
+defines = ''.join(f'#define {n} {map_ids[n]}\n' for n in dict.fromkeys(required_maps))
+defines += ''.join(f'#define {n} {layout_ids[n]}\n' for n in dict.fromkeys(required_layouts))
 prelude = r'''
 #include <assert.h>
 #include <stdint.h>
@@ -397,14 +402,14 @@ static void runRoute(void) {
     assert(s1.objectEvents[1].currentCoords.x==19+MAP_OFFSET && gObjectEvents[1].currentCoords.x==19+MAP_OFFSET);
     initRoute(); initOldRouteResident(); s1.location.mapNum=MAP_NUM(MAP_AZALEA_TOWN); MigrateStationaryRouteResident();
     assert(s1.objectEvents[1].currentCoords.x==19+MAP_OFFSET && gObjectEvents[1].currentCoords.x==19+MAP_OFFSET);
-    initRoute(); cells[10*32+10]=0x3001; assert(!IsRoute33UnsafeContinueTile(10,10));
-    cells[10*32+10]=0x4001; assert(IsRoute33UnsafeContinueTile(10,10));
-    cells[10*32+10]=0x1001; assert(IsRoute33UnsafeContinueTile(10,10));
-    setSurf(); mockBehavior=0x15; assert(!IsRoute33UnsafeContinueTile(10,10));
-    mockBehavior=0; assert(IsRoute33UnsafeContinueTile(10,10));
-    cells[13*32+19]=0x3001; assert(IsRoute33UnsafeContinueTile(19,13));
-    s1.location.mapNum=MAP_NUM(MAP_AZALEA_TOWN); assert(!IsRoute33UnsafeContinueTile(19,13));
-    initRoute(); layout.height=24; cells[10*32+10]=0x4001; assert(!IsRoute33UnsafeContinueTile(10,10));
+    initRoute(); cells[10*32+10]=0x3001; assert(!NeedsRebuiltMapRelocation(10,10));
+    cells[10*32+10]=0x4001; assert(NeedsRebuiltMapRelocation(10,10));
+    cells[10*32+10]=0x1001; assert(NeedsRebuiltMapRelocation(10,10));
+    setSurf(); mockBehavior=0x15; assert(!NeedsRebuiltMapRelocation(10,10));
+    mockBehavior=0; assert(NeedsRebuiltMapRelocation(10,10));
+    cells[13*32+19]=0x3001; assert(NeedsRebuiltMapRelocation(19,13));
+    s1.location.mapNum=MAP_NUM(MAP_AZALEA_TOWN); assert(!NeedsRebuiltMapRelocation(19,13));
+    initRoute(); layout.height=24; cells[10*32+10]=0x4001; assert(!NeedsRebuiltMapRelocation(10,10));
     puts("Route33: resident migration and terrain/warp/Surf discriminator fixtures PASS");
 }
 static void runRoute30(void) {

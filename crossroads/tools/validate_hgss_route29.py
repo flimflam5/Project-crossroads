@@ -106,6 +106,26 @@ def main():
     )
     gc = shorts(ROOT / gate["blockdata_filepath"])
     w = gate["width"]
+    # Pin the actual pot tops and bases, including the four cells that
+    # previously let Joe stand inside the planter. The side aisle is floor.
+    pots = {(0, 3), (2, 3), (9, 3), (10, 3),
+            (0, 4), (2, 4), (9, 4), (10, 4),
+            (0, 11), (2, 11), (9, 11), (10, 11),
+            (0, 12), (2, 12), (9, 12), (10, 12)}
+    assert all(gc[y * w + x] & 0xC00 for x, y in pots)
+    assert all(not gc[y * w + 8] & 0xC00 for y in (4, 11))
+    open_room = {(i % w, i // w) for i, v in enumerate(gc) if not v & 0xC00}
+    reachable = {(5, 12)}
+    todo = deque(reachable)
+    while todo:
+        x, y = todo.popleft()
+        for pt in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+            if pt in open_room - reachable:
+                todo.append(pt)
+                reachable.add(pt)
+    assert (5, 2) in reachable and open_room == reachable
+    alph = json.loads((ROOT / "data/maps/JohtoRoute36_AlphGate/map.json").read_text())
+    assert alph["layout"] == gate["id"], "Alph gate must share the corrected footprint"
     for y in (2, 12):
         assert gc[y * w + 5] >> 10 == 12
     assert ga[gc[8 * w + 2] & 1023] & 255 == 0x80

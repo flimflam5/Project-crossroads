@@ -712,3 +712,19 @@ const u16 gMetatileAttributes_AlphWorld[] = INCBIN_U16("data/tilesets/primary/al
 #endif
 // END ALPH WORLD
 
+
+// BEGIN LEDGER GOLDENROD
+#if !IS_FRLG
+const u16 gMetatiles_LedgerGoldenrodDistrict[] = INCBIN_U16("data/tilesets/secondary/ledger_goldenrod/metatiles.bin");
+const u16 gMetatileAttributes_LedgerGoldenrodDistrict[] = INCBIN_U16("data/tilesets/secondary/ledger_goldenrod/metatile_attributes.bin");
+const u16 gMetatiles_LedgerGoldenrodInterior[] = INCBIN_U16("data/tilesets/primary/ledger_goldenrod/metatiles.bin");
+const u16 gMetatileAttributes_LedgerGoldenrodInterior[] = INCBIN_U16("data/tilesets/primary/ledger_goldenrod/metatile_attributes.bin");
+#endif
+// END LEDGER GOLDENROD
+
+// BEGIN LEDGER MOUNTAIN
+#if !IS_FRLG
+const u16 gMetatiles_LedgerMountain[] = INCBIN_U16("data/tilesets/secondary/ledger_mountain/metatiles.bin");
+const u16 gMetatileAttributes_LedgerMountain[] = INCBIN_U16("data/tilesets/secondary/ledger_mountain/metatile_attributes.bin");
+#endif
+// END LEDGER MOUNTAIN

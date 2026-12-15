@@ -36,7 +36,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Johto_SafariZoneGate_Resident",
+      "script": "Johto_SafariZoneGate_CoastGuide",
       "flag": "0"
     }
   ],
@@ -46,6 +46,20 @@
       "y": 23,
       "elevation": 0,
       "dest_map": "MAP_SAFARI_RECEPTION",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 6,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_SAFARI_GATE_CLINIC",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 23,
+      "y": 13,
+      "elevation": 0,
+      "dest_map": "MAP_SAFARI_GATE_MART",
       "dest_warp_id": "0"
     }
   ],
@@ -57,7 +71,7 @@
       "y": 19,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Johto_SafariZoneGate_Sign"
+      "script": "Johto_SafariZoneGate_CoastSign0"
     },
     {
       "type": "sign",
@@ -65,7 +79,23 @@
       "y": 24,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Johto_SafariReception_Entrance"
+      "script": "Johto_SafariZoneGate_CoastSign1"
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Johto_SafariZoneGate_CoastSign2"
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Johto_SafariZoneGate_CoastSign3"
     }
   ]
 }
