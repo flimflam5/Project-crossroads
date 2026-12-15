@@ -46,6 +46,7 @@ game["dry_only"] = True
 walk, current, pos, frames, lib, read, syms = [
     game[k] for k in ("walk", "current", "pos", "frames", "lib", "read", "syms")
 ]
+key = game["key"]
 city, terminal = "OlivineCity", "OlivineCity_PortTerminal"
 capture_dir = out / "frames"
 capture_dir.mkdir(exist_ok=True)
@@ -79,6 +80,43 @@ def check_view(label, facing=None):
     records.append(dict(case=label, map=current(), position=pos(), facing=actual_facing,
                         player_pixels_visible=visible, player_pixels_expected=total))
 
+def cold_continue_landing():
+    position = pos()
+    party = read("gPlayerPartyPtr")
+    count = read(read("gPlayerPartyCountPtr"), 1)
+    original_party = bytes(read(party + i, 1) for i in range(count * 100))
+    key(8)
+    frames(90)
+    for _ in range(12):
+        cursor = read("sStartMenuCursorPos", 1)
+        if read(syms["sCurrentStartMenuActions"] + cursor, 1) == 5:
+            break
+        key(128)
+    else:
+        raise AssertionError("Native Save menu unavailable")
+    key(1)
+    for _ in range(8):
+        frames(180)
+        key(1)
+    for _ in range(3):
+        frames(120)
+        key(2)
+    saved = out / "private-landing.sav"
+    assert lib.emu_save(str(saved).encode(), 0)
+    assert lib.emu_init(str(root / "pokeemerald.gba").encode())
+    assert lib.emu_save(str(saved).encode(), 1)
+    frames(4500)
+    key(8)
+    frames(180)
+    key(1)
+    frames(300)
+    assert read(syms["gMain"] + 4) == syms["CB2_Overworld"] | 1
+    assert current() == city and pos() == position
+    party = read("gPlayerPartyPtr")
+    assert count == read(read("gPlayerPartyCountPtr"), 1)
+    assert bytes(read(party + i, 1) for i in range(count * 100)) == original_party
+    check_view("landing-after-save-cold-continue")
+
 assert current() == city, "Use a normally saved Olivine City test battery"
 walk((23, 50))
 for x, interior in ((23, 7), (24, 8)):
@@ -94,6 +132,8 @@ for x, interior in ((23, 7), (24, 8)):
     check_view(f"{x}-arrival", facing=2)
     press(64, city, (x, 51))
     check_view(f"{x}-walk-off")
+    if x == 24:
+        cold_continue_landing()
     press(64, city, (x, 50))
 walk((24, 45))
 check_view("promenade-after-return")
