@@ -2,6 +2,8 @@
 
 import json
 from collections import deque
+
+from PIL import Image
 from build_hgss_route29 import (
     WIDTH,
     HEIGHT,
@@ -14,7 +16,7 @@ from build_hgss_route29 import (
     REAR_ID,
     front_tiles,
 )
-from build_route29_gate import NAME as GATE, MAP_ID, portal
+from build_route29_gate import ART_PATH, NAME as GATE, MAP_ID, portal
 from build_hgss_route31_assets import shorts, OUT, ground_cell
 from johto_movement import next_position
 
@@ -28,6 +30,12 @@ def main():
         l["id"]: l
         for l in json.loads((ROOT / "data/layouts/layouts.json").read_text())["layouts"]
     }
+    # Both the Route 29 and Route 36 Alph gatehouses use this primary bank.
+    # An opaque tile in slot zero masks the whole screen behind idle BG0.
+    with Image.open(ROOT / ART_PATH / "tiles.png") as sheet:
+        assert sheet.crop((0, 0, 8, 8)).getextrema() == (0, 0), (
+            "Unused BG0 window cells must be transparent in the shared gatehouse tileset."
+        )
     route = layouts[FRONT_ID]
     north = layouts[REAR_ID]
     gate = layouts[m[GATE]["layout"]]

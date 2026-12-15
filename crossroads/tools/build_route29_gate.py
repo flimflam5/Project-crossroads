@@ -64,7 +64,8 @@ def pack_room(donor, write):
     assert len(banks) <= 6
     sheet = Image.new("P", (128, 128))
     sheet.putpalette(sheets[0].getpalette())
-    slots = {}
+    # BG0 fills unused window cells with character zero. Keep it transparent.
+    slots = {bytes(64): 0}
 
     def convert(ref):
         tile = pixels[ref]
