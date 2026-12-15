@@ -23,7 +23,13 @@ def fixture(temporary):
     migration = re.sub(r'^#include .*\n', '', migration, flags=re.M)
     migration = re.sub(r'INCBIN_U8\("([^"]+)"\)', lambda m: embed((ROOT / m[1]).read_bytes()), migration)
     overworld = (ROOT / "src/overworld.c").read_text()
-    assert "LoadSaveblockMapHeader();\n    Crossroads_MigrateRoute32Continue();\n    crossroadsMap = Crossroads_PrepareContinue();" in overworld
+    callback = checked_function(overworld, "CB2_ContinueSavedGame")
+    assert (
+        "LoadSaveblockMapHeader();\n"
+        "    Crossroads_MigrateRoute32Continue();\n"
+        "    Crossroads_MigrateNewBarkResidents();\n"
+        "    crossroadsMap = Crossroads_PrepareContinue();"
+    ) in callback
     warps = "\n".join(checked_function(overworld, name) for name in [
         "SetWarpData", "SetWarpDestination", "SetDynamicWarpWithCoords", "SetLastHealLocationWarp",
         "SetEscapeWarp", "SetWarpDestinationToEscapeWarp", "SetWarpDestinationToHealLocation",
