@@ -490,12 +490,20 @@ void CameraUpdate(void)
 
     if (deltaX != 0 || deltaY != 0)
     {
-        CameraMove(deltaX, deltaY);
+        const struct MapLayout *previous = gMapHeader.mapLayout;
+        bool8 crossedBorder = CameraMove(deltaX, deltaY);
         UpdateObjectEventsForCameraUpdate(deltaX, deltaY);
         RotatingGatePuzzleCameraUpdate(deltaX, deltaY);
         SetBerryTreesSeen();
         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
-        RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+        // Neighboring Johto layouts can use different tile numbers for
+        // the same art. Rebuild the cached screen after a tileset change.
+        if (crossedBorder && Johto_IsExplorationGroup(gSaveBlock1Ptr->location.mapGroup)
+         && (previous->primaryTileset != gMapHeader.mapLayout->primaryTileset
+          || previous->secondaryTileset != gMapHeader.mapLayout->secondaryTileset))
+            DrawWholeMapView();
+        else
+            RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
         TryDespawnOWEsCrossingMapConnection();
     }
 

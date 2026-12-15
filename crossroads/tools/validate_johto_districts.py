@@ -83,6 +83,8 @@ def validate():
             assert {(e['x'],e['y']) for e in m['coord_events'] if e['script']=='HgssViolet_EastEnter'} == leaves
             assert {(e['x'],e['y']) for e in m['warp_events'] if e['dest_map']=='MAP_VIOLET_CITY_EAST_GATE'} == leaves
             assert (62,54) not in warps and cells[w*54+62] & 0xfc00 == 0x3000
+    from validate_johto_edges import check_edges
+    check_edges([load(f"data/maps/{n}/map.json") for n in locations], layouts, banks, words)
     athletics()
     print(f'{count} map cells on {len(locations)} maps passed terrain and active threshold checks.')
 

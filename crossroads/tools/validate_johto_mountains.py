@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import struct
 
+from PIL import Image
+
 from build_johto_mountains import ART, CAVERNS, OWNED, ROUTES, ROOT, UPPER_ROUTE46_LAYOUT
 from ledger_mountain_tiles import ASSETS, IDS
 from ledger_silver_spur import RIDGE, FIRST, SECOND, RIDGE_OFFSET
@@ -45,9 +47,37 @@ def main():
     by_code = {m['id']:m for m in all_headers.values()}
     mountain_assets = 'data/tilesets/secondary/ledger_mountain'
     attributes = words(f'{mountain_assets}/metatile_attributes.bin')
-    assert len(ASSETS) == len(attributes)
-    assert {v & 255 for v in attributes} == {0,2,0x20,0x3b,0x60,0x61,0x65}
-    assert all(v>>12==1 for v in attributes), 'Floor overlays must not hide Joe'
+    base = attributes[:len(ASSETS)]
+    assert base == tuple(0x1000|behavior for palette,behavior in ASSETS.values())
+    assert {v & 255 for v in base} == {0,2,0x20,0x3b,0x60,0x61,0x65}
+    assert all(v>>12==1 for v in base), 'Floor overlays must not hide Joe'
+    # Route 44 sees three blocks from the east edge of the Supply Office.
+    # Confirm exact placements and that every unused slot stays empty.
+    dest = ROOT/mountain_assets
+    office = ROOT/'data/tilesets/secondary/bl_gym_mahogany'
+    blocks = words(f'{mountain_assets}/metatiles.bin')
+    assert len(attributes)==0x3D3-512 and len(blocks)==8*len(attributes)
+    first = len(ASSETS)*4+512
+    assert first==0x3B0
+    for block in range(512+len(ASSETS),0x3D3):
+        i=block-512
+        if block in (0x3CA,0x3CE,0x3D2):
+            start=first+1+block-0x3CA
+            expected=(0x6000|first,)*4 + tuple(0xC000|v for v in range(start,start+4))
+            assert attributes[i]==(0 if block==0x3CA else 0x1000)
+            assert blocks[8*i:8*i+8]==expected,hex(block)
+        else:
+            assert attributes[i]==0 and not any(blocks[8*i:8*i+8]),hex(block)
+    for src,dst in ((6,6),(9,12)):
+        assert (office/f'palettes/{src:02}.pal').read_bytes()==(dest/f'palettes/{dst:02}.pal').read_bytes()
+    def pixels(image,tile):
+        x,y=tile%16*8,(tile-512)//16*8
+        return image.crop((x,y,x+8,y+8)).tobytes()
+    with Image.open(office/'tiles.png') as source, Image.open(dest/'tiles.png') as sheet:
+        assert sheet.size==(128,224)
+        ids=(0x246,*range(0x2F6,0x2FA),*range(0x306,0x30A),0x319,0x31A,0x31F,0x320)
+        for i,tile in enumerate(ids):
+            assert pixels(source,tile)==pixels(sheet,first+i),hex(tile)
     new_maps = {'BlackthornMoveHouse':(15,12,1),'BlackthornGymLoft':(19,16,1),
                 'DragonsDenShrine':(21,17,1),'LedgerSilverSummit':(32,27,1)}
     extra = {

@@ -11959,7 +11959,7 @@
       "width": 32,
       "height": 48,
       "primary_tileset": "gTileset_HgssOlivineCoastBuffer",
-      "secondary_tileset": "gTileset_WesternCity",
+      "secondary_tileset": "gTileset_LedgerCoastEdge",
       "border_filepath": "data/layouts/BlackLedgerCoastJohtoRoute40/border.bin",
       "blockdata_filepath": "data/layouts/BlackLedgerCoastJohtoRoute40/map.bin",
       "layout_version": "emerald"

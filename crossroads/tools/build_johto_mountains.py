@@ -88,6 +88,11 @@ def route_44(size):
     t.put(38,6,floor('portal'))
     t.rect(37,7,3,3,floor('track'))
     t.restore(baseline('JohtoRoute44'),0,0,7,size[1])
+    # Mahogany's east connection can draw eight columns of this map.
+    # Match its primary path, grass and hedges before either bank switches.
+    t.rect(7,0,1,size[1],NATIVE_TREE)
+    t.rect(7,2,1,22,NATIVE_MEADOW)
+    t.rect(0,13,8,3,0x3129)
     return t
 
 

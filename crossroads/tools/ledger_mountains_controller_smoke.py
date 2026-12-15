@@ -115,6 +115,16 @@ def move_clear():
               if p not in exits and d['path'](current(),p)==[p])
     walk(dest)
 
+def shared_road(label):
+    # The sand texture repeats across the whole east road. Check both banks
+    # on the frame actually presented, outside the banner and Joe's sprite.
+    with Image.open(out/(label+'.png')) as shot:
+        road=shot.convert('RGB')
+        samples=[road.crop((x,72,x+16,88)) for x in range(0,240,16) if x!=112]
+        counts=sorted(n for n,_ in samples[0].getcolors())
+        assert counts==[3,6,8,34,205], (label,'Invalid east road texture',counts)
+        assert all(block.tobytes()==samples[0].tobytes() for block in samples), (label,'Torn road')
+
 def border_to(target,expected=3):
     start=current()
     to_id=maps[target]['id']
@@ -137,11 +147,17 @@ def border_to(target,expected=3):
             frames(16,k[dct]);frames(100)
             if current()==target:break
         assert current()==target and pos()==dest,(start,target,dct,t,current(),pos(),dest)
-        note(start+'-to-'+target+'-'+str(t))
+        label=start+'-to-'+target+'-'+str(t)
+        note(label)
+        if start=='JohtoRoute44' and target=='MahoganyTown':
+            shared_road(label)
         for _ in range(3):
             frames(16,k[opposite]);frames(100)
             if current()==start:break
         assert current()==start and pos()==sb,(target,start,dct,t,current(),pos(),sb)
+        if start=='JohtoRoute44' and target=='MahoganyTown':
+            note(label+'-return')
+            shared_road(label+'-return')
         expected-=1
     assert expected==0,(start,target,expected)
     # Start the next leg from the far map via ordinary movement again.

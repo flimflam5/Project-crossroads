@@ -737,3 +737,10 @@ const u16 gMetatiles_LedgerAthleticInterior[] = INCBIN_U16("data/tilesets/primar
 const u16 gMetatileAttributes_LedgerAthleticInterior[] = INCBIN_U16("data/tilesets/primary/ledger_athletics/metatile_attributes.bin");
 #endif
 // END LEDGER ATHLETICS
+
+// BEGIN LEDGER COAST EDGE
+#if !IS_FRLG
+const u16 gMetatiles_LedgerCoastEdge[] = INCBIN_U16("data/tilesets/secondary/ledger_coast_edge/metatiles.bin");
+const u16 gMetatileAttributes_LedgerCoastEdge[] = INCBIN_U16("data/tilesets/secondary/ledger_coast_edge/metatile_attributes.bin");
+#endif
+// END LEDGER COAST EDGE

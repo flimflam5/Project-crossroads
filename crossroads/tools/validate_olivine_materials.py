@@ -101,7 +101,7 @@ for n in range(512):
 layouts={v['id']:v for v in js('data/layouts/layouts.json')['layouts']}
 route=js('data/maps/JohtoRoute40/map.json')
 l=layouts[route['layout']]
-assert (l['primary_tileset'],l['secondary_tileset'])==('gTileset_HgssOlivineCoastBuffer','gTileset_WesternCity')
+assert (l['primary_tileset'],l['secondary_tileset'])==('gTileset_HgssOlivineCoastBuffer','gTileset_LedgerCoastEdge')
 if l['id']=='LAYOUT_BLACK_LEDGER_COAST_JOHTO_ROUTE40':
  from validate_black_ledger_coast import validate as validate_coast
  validate_coast()

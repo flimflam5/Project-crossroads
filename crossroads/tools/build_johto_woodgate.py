@@ -13,12 +13,14 @@ def install(maps, sizes, tiles, layouts, by_layout, write, say):
     # Join the two firebreaks without moving the existing three-lane road.
     # Both entrances are outside the neighbor map's streamed strip.
     gate, floor = new_room(LODGE, 'MAP_ILEX_FOREST_EAST_GATE', 'MAPSEC_ILEX_FOREST', 16, 12)
-    floor.rows(2, 2, [[0x0781,0x0782,0x0719]])
-    floor.rows(11, 2, [[0x0719,0x0781,0x0782]])
-    floor.rows(5, 5, [[0x0705, 0x060A, 0x060A, 0x060A, 0x060A, 0x070D]])
-    floor.rows(7, 8, [[0x0692, 0x0693], [0x06B0, 0x06B1]])
-    floor.set(1, 9, 0x0719)
-    floor.set(14, 9, 0x0719)
+    for x in (3, 6, 9, 12):
+        floor.set(x, 1, 0x060E if x in (3,12) else 0x060F)
+    floor.rows(2, 2, [[0x0781,0x0782,0x0694]])
+    floor.rows(11, 2, [[0x0694,0x0781,0x0782]])
+    floor.rows(5, 5, [[0x07D6, 0x07F6, 0x07F6, 0x07F6, 0x07F6, 0x07D7]])
+    floor.rows(7, 8, [[0x0683, 0x0684], [0x068B, 0x068C]])
+    floor.set(1, 9, 0x0694)
+    floor.set(14, 9, 0x0694)
     gate['object_events'] = [
         actor(7, 4, 'Woodgate_Warden', 'POLICEMAN'),
         actor(9, 8, 'Woodgate_Forester', 'MAN_4', 'LEFT'),
@@ -26,9 +28,9 @@ def install(maps, sizes, tiles, layouts, by_layout, write, say):
     say('Woodgate_Warden', 'The left mat leads to ILEX FOREST. The right mat leads to AZALEA GARDEN.')
     say('Woodgate_Forester', 'I leave the wet logs here to dry. The kiln crew takes them down the road at dawn.')
     sign(floor, gate, 2, 7, 'Woodgate_Trail',
-         'FOREST EXIT. Follow the spring trail north to the ranch road.', say, 0x064C)
+         'FOREST EXIT. Follow the spring trail north to the ranch road.', say, 0x0685)
     sign(floor, gate, 13, 7, 'Woodgate_Town',
-         'TOWN EXIT. The clinic is north of the garden. The kiln is south of the main road.', say, 0x064C)
+         'TOWN EXIT. The clinic is north of the garden. The kiln is south of the main road.', say, 0x0685)
     for town, x, y, mat in ((FOREST, 27, 21, 3), (AZALEA, 10, 17, 11)):
         outer = Scene(*sizes[town], 0)
         outer.cells = tiles[town]

@@ -83,6 +83,14 @@ def district(maps,sizes,tiles):
             i=y*48+x
             assert tiles[TOWN][i]==(old[i]&0x3ff)|0x400,("Roof collision",x,y)
     assert not {0x3209,0x072E,0x0736,0x073E}.intersection(tiles[TOWN]),"Exterior stairs"
+    # Route 44 scrolls into a different secondary bank. Its track and the
+    # town paving formerly shared the ID 0x202 but not the constituent tiles.
+    east=read_words((ROOT/"data/layouts/JohtoRoute44/map.bin").read_bytes())
+    assert all((east[y*48+x]&0x3ff)<512 for y in range(28) for x in range(8))
+    assert all(east[y*48+x]==tiles[TOWN][(y+8)*48+40+x]==0x3129
+               for y in range(13,16) for x in range(8)), "East road bank mismatch"
+    assert {(x,y) for y in range(8,36) for x in range(41,48)
+            if (tiles[TOWN][y*48+x]&0x3ff)>=512}=={(41,26),(41,27),(41,28)}
     for n in EXT:
         hdr=maps[n]
         w,_=sizes[n]

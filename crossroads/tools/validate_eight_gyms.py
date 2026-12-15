@@ -16,6 +16,7 @@ ORIGINAL_CITY_LAYOUTS = {
     'BlackthornCity': ('LAYOUT_LEDGER_BLACKTHORN_GARDENS', 'LedgerBlackthornGardens', None),
 }
 ORIGINAL_CITY_WARPS = {
+    'AzaleaTown': ((11,19,'MAP_ILEX_FOREST_EAST_GATE','2'),),
     'CianwoodCity': ((17,8,'MAP_CIANWOOD_CITY_CAMERA_HOUSE','0'),
                      (33,30,'MAP_CIANWOOD_CITY_HARBOR_HOUSE','0')),
     'BlackthornCity': ((15,32,'MAP_BLACKTHORN_MOVE_HOUSE','0'),),
@@ -132,8 +133,8 @@ def validate():
   allowed=set()
   for x,y,ww,hh in [p['old_footprint'],[*p['origin'],8,7]]:allowed|={(X,Y) for Y in range(y,y+hh) for X in range(x,x+ww)}
   if n=='AzaleaTown':
-   # The separately attributed donor kiln is the only authorised non-Gym
-   # change. Verify its source pixels and attributes before excluding its
+   # The separately attributed donor kiln sits in the legacy city
+   # layout. Verify its source pixels and attributes before excluding its
    # sixteen tiles from the unchanged-baseline comparison below.
    from hns_kiln_facade import D
    kp=p['kiln'];assert kp['origin']==[19,30] and kp['door']==[20,33]

@@ -148,6 +148,15 @@ def town(plan, header):
     p.fill(37,25,6,7,GROUND)
     p.path(2, ((43,22),(43,30),(41,30)), TRAIL)
     p.fill(42,32,2,1,GRASS)
+    # The mountain tileset on Route 44 has a different secondary road at
+    # 0x202 and no pine bases at 0x3E8/9. Use common primary terrain across
+    # the scroll margin. Keep every passability bit and the office footprint.
+    for y in range(8,36):
+        for x in range(40,48):
+            if p.get(x,y)==TRAIL:
+                p.put(x,y,GROUND)
+    for x,y in ((42,6),(46,4),(46,10),(46,16),(46,28),(46,34)):
+        p.fill(x,y,2,3,STONE)
 
 
 def foothills(plan, header):

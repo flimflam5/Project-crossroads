@@ -4473,3 +4473,27 @@ const u16 gTilesetPalettes_LedgerAthleticInterior[][16] = {
 };
 #endif
 // END LEDGER ATHLETICS
+
+// BEGIN LEDGER COAST EDGE
+#if !IS_FRLG
+const u32 gTilesetTiles_LedgerCoastEdge[] = INCGFX_U32("data/tilesets/secondary/ledger_coast_edge/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_LedgerCoastEdge[][16] = {
+    INCGFX_U16("data/tilesets/secondary/western_city/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/western_city/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/western_city/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/western_city/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/western_city/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/western_city/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/western_city/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/western_city/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/western_city/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bl_gym_olivine/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/western_city/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/western_city/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bl_gym_olivine/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/western_city/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/western_city/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/western_city/palettes/15.pal", ".gbapal"),
+};
+#endif
+// END LEDGER COAST EDGE

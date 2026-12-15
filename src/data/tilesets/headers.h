@@ -1927,3 +1927,9 @@ const struct Tileset gTileset_LedgerAthleticGrounds = { .isCompressed = TRUE, .i
 const struct Tileset gTileset_LedgerAthleticInterior = { .isCompressed = TRUE, .isSecondary = FALSE, .tiles = gTilesetTiles_LedgerAthleticInterior, .palettes = gTilesetPalettes_LedgerAthleticInterior, .metatiles = gMetatiles_LedgerAthleticInterior, .metatileAttributes = gMetatileAttributes_LedgerAthleticInterior, .callback = NULL };
 #endif
 // END LEDGER ATHLETICS
+
+// BEGIN LEDGER COAST EDGE
+#if !IS_FRLG
+const struct Tileset gTileset_LedgerCoastEdge = { .isCompressed = TRUE, .isSecondary = TRUE, .tiles = gTilesetTiles_LedgerCoastEdge, .palettes = gTilesetPalettes_LedgerCoastEdge, .metatiles = gMetatiles_LedgerCoastEdge, .metatileAttributes = gMetatileAttributes_LedgerCoastEdge, .callback = InitTilesetAnim_Slateport };
+#endif
+// END LEDGER COAST EDGE

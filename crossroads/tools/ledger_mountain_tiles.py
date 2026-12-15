@@ -299,8 +299,39 @@ def draw_asset(name, index):
     return image
 
 
+# Route 44 renders the eastern column of the Supply Office before the
+# camera switches to Mahogany's tileset. Keep its map IDs, but relocate
+# the 13 unique 8x8 references after the original mountain artwork.
+OFFICE = ROOT/'data/tilesets/secondary/bl_gym_mahogany'
+OFFICE_BLOCKS = (0x3CA, 0x3CE, 0x3D2)
+OFFICE_TILES = (0x246, *range(0x2F6,0x2FA), *range(0x306,0x30A), 0x319,0x31A,0x31F,0x320)
+OFFICE_PALETTES = {6:6, 9:12}
+
+
+def add_supply_office(sheet, meta, attrs):
+    first = len(ASSETS)*4
+    lookup = {tile:512+first+i for i,tile in enumerate(OFFICE_TILES)}
+    with Image.open(OFFICE/'tiles.png') as source:
+        assert source.mode=='P' and source.width==128
+        for tile,dest in lookup.items():
+            x,y = tile%16*8, (tile-512)//16*8
+            sheet.paste(source.crop((x,y,x+8,y+8)), (dest%16*8,(dest-512)//16*8))
+    blocks = (OFFICE/'metatiles.bin').read_bytes()
+    layers = (OFFICE/'metatile_attributes.bin').read_bytes()
+    count = OFFICE_BLOCKS[-1]-512+1
+    meta.extend([0]*(count*8-len(meta)))
+    attrs.extend([0]*(count-len(attrs)))
+    for block in OFFICE_BLOCKS:
+        index = block-512
+        refs = struct.unpack_from('<8H',blocks,index*16)
+        meta[8*index:8*index+8] = [lookup[t&1023] | (t&0xC00) | OFFICE_PALETTES[t>>12]<<12 for t in refs]
+        attrs[index] = struct.unpack_from('<H',layers,index*2)[0]
+
+
 def generate(write):
-    sheet = Image.new('P', (128, 8 * ((len(ASSETS)*4 + 15)//16)))
+    count = len(ASSETS)*4 + len(OFFICE_TILES)
+    assert count<=512 and len(ASSETS)<=OFFICE_BLOCKS[0]-512
+    sheet = Image.new('P', (128, 8 * ((count + 15)//16)))
     sheet.putpalette([channel for color in OUTDOOR for channel in color])
     meta, attrs = [], []
     for i, (name, (palette, behavior)) in enumerate(ASSETS.items()):
@@ -313,12 +344,17 @@ def generate(write):
                 slots.append(512 + slot | (palette << 12))
         meta.extend(slots + [0] * 4)
         attrs.append(0x1000 | behavior)
+    add_supply_office(sheet, meta, attrs)
     target = io.BytesIO()
     sheet.save(target, format='PNG')
     write(FOLDER+'/tiles.png', target.getvalue())
     write(FOLDER+'/metatiles.bin', struct.pack(f'<{len(meta)}H', *meta))
     write(FOLDER+'/metatile_attributes.bin', struct.pack(f'<{len(attrs)}H', *attrs))
+    extra_palettes = {dest:(OFFICE/f'palettes/{src:02}.pal').read_bytes() for src,dest in OFFICE_PALETTES.items()}
     for index in range(16):
+        if index in extra_palettes:
+            write(FOLDER+f'/palettes/{index:02}.pal',extra_palettes[index])
+            continue
         colors = {7: OUTDOOR, 8: CAVE, 9: LANTERN, 10: LACQUER, 11: ALPINE}.get(index, [(0, 0, 0)]*16)
         data = 'JASC-PAL\r\n0100\r\n16\r\n' + '\r\n'.join(' '.join(map(str, rgb)) for rgb in colors) + '\r\n'
         write(FOLDER+f'/palettes/{index:02}.pal', data.encode())

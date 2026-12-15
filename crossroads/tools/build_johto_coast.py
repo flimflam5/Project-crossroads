@@ -453,7 +453,10 @@ def install(maps, sizes, tiles, layouts, by_layout, write, say):
         layout = dict(old, id=identifier, name="BlackLedgerCoast" + name.replace("_", "") + "_Layout",
                       blockdata_filepath=folder + "/map.bin", border_filepath=folder + "/border.bin")
         if name == ROUTE40:
+            from ledger_coast_edge import generate
+            generate(write)
             layout["primary_tileset"] = "gTileset_HgssOlivineCoastBuffer"
+            layout["secondary_tileset"] = "gTileset_LedgerCoastEdge"
             # Olivine owns the opposite approach and the original offset.
             connection = dict(map="MAP_OLIVINE_CITY", direction="right", offset=-10)
             if connection not in header["connections"]:
@@ -485,7 +488,10 @@ def install(maps, sizes, tiles, layouts, by_layout, write, say):
             else:
                 scene.cell(x, y, 0x0660)
         if identifier in by_layout:
-            assert by_layout[identifier] == layout, (name, "layout ID changed")
+            installed = by_layout[identifier]
+            if name == ROUTE40 and installed == dict(layout, secondary_tileset="gTileset_WesternCity"):
+                installed["secondary_tileset"] = layout["secondary_tileset"]
+            assert installed == layout, (name, "layout ID changed")
         else:
             layouts.append(layout)
             by_layout[identifier] = layout
