@@ -318,7 +318,9 @@ def add_supply_office(sheet, meta, attrs):
             sheet.paste(source.crop((x,y,x+8,y+8)), (dest%16*8,(dest-512)//16*8))
     blocks = (OFFICE/'metatiles.bin').read_bytes()
     layers = (OFFICE/'metatile_attributes.bin').read_bytes()
-    count = OFFICE_BLOCKS[-1]-512+1
+    # The far west buffer of Route 44 also receives Mahogany IDs 0x3e8
+    # and 0x3e9 outside camera range. Leave those records empty but valid.
+    count = 512
     meta.extend([0]*(count*8-len(meta)))
     attrs.extend([0]*(count-len(attrs)))
     for block in OFFICE_BLOCKS:

@@ -63,6 +63,30 @@ def dry_component(header, w, data, starts):
     return floor,public
 
 
+def check_foothills(cells, width):
+    """Keep the gate on the west seam, with dry paths and unbroken cliff faces inland."""
+    from hgss_ecruteak_family import FOOTHILL_FACE, FOOTHILL_TRAIL, GATE_PRIMARY
+    from validate_ecruteak_family import signature
+
+    gate = {(i % width, i // width) for i, cell in enumerate(cells)
+            if GATE_PRIMARY <= cell & 0x3FF < GATE_PRIMARY + 49}
+    assert gate == {(x, y) for x in range(3) for y in range(12, 19)}, "Gate graphics on Route 42 terrain"
+    assert cells.count(0x3000 | FOOTHILL_TRAIL) == 76, "Missing dry foothill trail"
+    for left, length in ((8, 10), (20, 9), (33, 9), (45, 10)):
+        start = 3 * width + left
+        row = [0x0478] + [0x0400 | FOOTHILL_FACE] * (length - 2) + [0x047D]
+        assert list(cells[start:start + length]) == row, ("Broken cliff face", left)
+
+    # Check actual decoded pixels as well as the IDs. Gate packing can replace
+    # individual 8x8 graphics even on metatiles outside the gate's own range.
+    for tile, original, attribute in ((FOOTHILL_TRAIL, 0x129, 0x1000),
+                                      (FOOTHILL_FACE, 0x7C, 0x1000),
+                                      (0x78, 0x78, 0x1000), (0x7D, 0x7D, 0)):
+        _, pixels = signature("general", "western_city", original, False)
+        decoded = signature("hgss_ecruteak_gate_buffer", "western_city", tile, False)
+        assert decoded == (attribute, pixels), ("Route 42 terrain pixels or layer", hex(tile))
+
+
 def district(maps,sizes,tiles):
     # A clipped trunk can leave an invisible wall without blocking any route.
     # Infer the intended origin from each surviving piece in both directions.
@@ -77,6 +101,7 @@ def district(maps,sizes,tiles):
                 assert 0<=x<w-1 and 0<=y<h-2
                 assert all(cells[(y+b)*w+x+a]==k for k,(a,b) in parts.items()),(n,"Clipped tree",x,y)
         assert 0x04D3 not in cells,(n,"Invisible grass blocker")
+    check_foothills(tiles[ROAD], sizes[ROAD][0])
     old=read_words(source("data/layouts/MahoganyTown/map.bin"))
     for left,y in ((33,29),(20,7),(7,7),(34,7)):
         for x in range(left,left+4):

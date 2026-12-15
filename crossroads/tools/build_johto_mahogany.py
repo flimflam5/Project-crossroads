@@ -6,6 +6,8 @@ from pathlib import Path
 import struct
 import subprocess
 
+from hgss_ecruteak_family import FOOTHILL_FACE, FOOTHILL_TRAIL
+
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "189325b4ed2b00ce86f36b7bf2413ad5faf32459"
 TOWN = "MahoganyTown"
@@ -170,13 +172,13 @@ def foothills(plan, header):
     p.path(2, ((10, 7), (10, 13), (20, 13)))
     p.path(2, ((31, 7), (31, 17)))
     p.path(2, ((51, 7), (51, 13)))
-    p.path(2, ((16, 16), (16, 22), (39, 22), (39, 17)), GROUND)
-    p.path(2, ((36, 12), (43, 12), (43, 16)), GROUND)
+    p.path(2, ((16, 16), (16, 22), (39, 22), (39, 17)), 0x3000 | FOOTHILL_TRAIL)
+    p.path(2, ((36, 12), (43, 12), (43, 16)), 0x3000 | FOOTHILL_TRAIL)
     for x,y,length in ((8,2,10),(20,2,9),(33,2,9),(45,2,10)):
         p.fill(x,y,length,1,0x0471)
-        p.fill(x,y+1,length,1,0x0472)
-        p.put(x,y+1,0x0470)
-        p.put(x+length-1,y+1,0x0475)
+        p.fill(x,y+1,length,1,0x0400 | FOOTHILL_FACE)
+        p.put(x,y+1,0x0478)
+        p.put(x+length-1,y+1,0x047D)
     for x, y, w, h in ((12, 18, 7, 3), (24, 22, 5, 3), (45, 21, 9, 3), (21, 9, 6, 3), (37, 5, 8, 3)):
         p.fill(x, y, w, h, TALL_GRASS)
     for x,y in ((12,5),(16,5),(21,4),(24,5),(34,5),(40,5),(45,5),(54,5),(52,22),

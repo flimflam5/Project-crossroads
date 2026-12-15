@@ -85,6 +85,7 @@ jobs:
           python3 crossroads/tools/build_johto_network.py --through west --check
           python3 crossroads/tools/validate_johto_network.py --built
           python3 crossroads/tools/validate_johto_districts.py
+          python3 crossroads/tools/verify_johto_terrain.py
           python3 crossroads/tools/validate_visual_repairs.py
           python3 crossroads/tools/build_eight_gym_integration.py --check
           python3 crossroads/tools/validate_eight_gyms.py

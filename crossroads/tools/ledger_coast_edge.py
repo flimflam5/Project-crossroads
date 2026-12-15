@@ -24,6 +24,11 @@ def generate(write):
     base = Image.open(WEST/'tiles.png').copy()
     sheets = [Image.open(p/'tiles.png') for p in (LAND, CITY)]
     rows, attrs = [words(WEST/name) for name in ('metatiles.bin','metatile_attributes.bin')]
+    # Route 40's private copy predates the empty Route 35 connection
+    # padding. That tail is unused here. Preserve the original bank size.
+    assert len(rows)==len(attrs)*8 and len(attrs)==512
+    assert not any(rows[490*8:]) and not any(attrs[490:])
+    rows,attrs=rows[:490*8],attrs[:490]
     source, flags = [words(CITY/name) for name in ('metatiles.bin','metatile_attributes.bin')]
     used = {v & 1023 for n in (2,0x136) for v in rows[n*8:n*8+8]}
     free = iter(i for i in range(0x2a0,0x2e0) if i not in used)

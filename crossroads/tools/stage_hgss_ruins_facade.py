@@ -70,7 +70,11 @@ def stage(write, original_map, original_tiles, border, read=None, *, research=Fa
     extra_refs=[a for cell in research_cells for a in donor_meta(cell&1023)[0]]
     donor_tiles.extend(sorted({a&1023 for a in extra_refs} - set(donor_tiles)))
     mm=readwords(WEST/'metatiles.bin');ma=readwords(WEST/'metatile_attributes.bin')
-    assert len(mm)==len(ma)*8 and len(ma)==490
+    # The private Ruins facade starts at the original end of WesternCity.
+    # Exclude only the verified empty tail reserved for scrolling on Route 35.
+    assert len(mm)==len(ma)*8 and len(ma)==512
+    assert not any(mm[490*8:]) and not any(ma[490:])
+    mm,ma=mm[:490*8],ma[:490]
     used_meta={v&1023 for v in list(original_tiles)+list(border) if v&1023>=512}
     assert all(v-512<len(ma) for v in used_meta)
     used_words=[w for index in used_meta for w in mm[(index-512)*8:(index-512)*8+8]]

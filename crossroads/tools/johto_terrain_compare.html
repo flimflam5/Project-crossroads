@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<title>Black Ledger • Johto field notes</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f2e8;color:#162c28;font:16px/1.44 system-ui,-apple-system,sans-serif}
+main{width:min(1080px,96%);margin:auto;padding:24px 10px}
+header{border-bottom:2px solid #162c28;padding-bottom:16px}
+header small{color:#14614e;font:bold 13px ui-monospace,monospace;letter-spacing:.12em}
+h1{font-size:clamp(24px,4vw,38px);letter-spacing:-.045em;margin:2px 0 5px}
+p{margin:4px 0 8px}
+nav,footer,figcaption,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+nav{margin:16px 0;justify-content:space-between}
+button,select,input{accent-color:#14614e}
+button,select{background:#fffdf8;color:#162c28;font:inherit;border:1px solid #98aaa2;border-radius:6px;padding:.46em .7em;cursor:pointer}
+button:enabled:hover,button[aria-current=true]{background:#155f50;color:#fff}
+button:disabled{opacity:.4;cursor:auto}
+select{max-width:100%}
+#frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+figure{margin:0}
+figcaption{background:#203c35;color:#f5f2e8;padding:8px 12px;justify-content:space-between;font-weight:650}
+figure:last-child figcaption{background:#14614e}
+img{object-fit:contain;image-rendering:pixelated;width:100%;height:auto;display:block;background:#2a3a38}
+.row{justify-content:space-between}
+code,.mono{font:14px ui-monospace,monospace;overflow-wrap:anywhere}
+small,summary{font-size:14px}
+summary{cursor:pointer;font-weight:650}
+footer{margin:12px 0 20px;justify-content:space-between}
+#slots{display:flex;gap:6px;flex-wrap:wrap}
+#slots button{font-size:14px}
+details{padding:12px 0;border-top:1px solid #bfcbc2}
+details p{max-width:900px;margin-top:10px}
+#note,.tag{color:#3f5e55}
+a{color:inherit}
+h2{font-size:21px;letter-spacing:-.02em;margin:0}
+#stage{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 0 10px}
+#prev,#next{font-weight:600}
+@media(max-width:700px){main{padding:12px 6px}#frames{grid-template-columns:1fr;gap:8px}nav{margin:10px 0}button,select{font-size:14px}figcaption{padding:4px 8px;font-size:14px}footer{margin-bottom:12px}details{font-size:14px}}
+</style>
+<main>
+<header><small>BLACK LEDGER &nbsp; / &nbsp; FIELD NOTES</small>
+<h1>Johto side by side</h1>
+<p id="count"></p>
+<label><input id="only" type="checkbox"> Show only frames with different pixels</label></header>
+<nav><select id="pick" aria-label="Location"></select><div><button id="prev">← Previous</button> <button id="next">Next →</button></div></nav>
+<div id="stage" aria-live="polite"><h2 id="area"></h2><span id="pose" class="mono"></span><span id="index" class="tag"></span></div>
+<div id="frames">
+<figure><figcaption>Before <a download id="oldLink" class="mono"></a></figcaption><img id="old" width="240" height="160" alt="Before"></figure>
+<figure><figcaption>After <a download id="newLink" class="mono"></a></figcaption><img id="new" width="240" height="160" alt="After"></figure>
+</div>
+<footer><div id="slots" aria-label="Views in this location"></div><small id="delta"></small></footer>
+<details open><summary>What these captures show</summary>
+<p id="note"></p>
+<p>Each frame is an unedited 240 × 160 libmGBA capture. Both runs used the same battery data, controller sequence, position, facing and daylight hour. The emulator suppressed random battles in memory. Surf used temporary access from the Harbor Office desk.</p>
+<p>These are automated samples. An animation can also change pixels. Comparing these views does not check every tile, door or interaction. Delta review is separate.</p>
+</details>
+<details><summary>ROM hashes and controls</summary>
+<p><strong>Before</strong><br><code id="shaOld"></code></p>
+<p><strong>After</strong><br><code id="shaNew"></code></p>
+<p>Use the left and right arrow keys to step through the views. Select the short hash to save either original screenshot.</p></details>
+</main>
+<script>
+const spec=/*SPEC*/{},pairs=/*PAIRS*/[],by=id=>document.getElementById(id);
+const areaName=n=>n.startsWith("JohtoRoute")?n.replace("JohtoRoute","Route "):n.replace("_1F"," 1F").replace(/([a-z])([A-Z])/g,"$1 $2").replace("Of ","of ");
+const places=[...new Set(pairs.map(x=>x.map))].sort((a,b)=>areaName(a).localeCompare(areaName(b),undefined,{numeric:true}));
+const sorted=places.flatMap(a=>pairs.filter(p=>p.map===a));
+let list=sorted,i=0;
+function update(){
+ const p=list[i], name=areaName(p.map);
+ by("pick").value=p.map;
+ by("area").textContent=name;
+ by("index").textContent=(i+1)+" of "+list.length;
+ by("pose").textContent="("+p.position.join(", ")+")  ·  Facing "+["","south","north","west","east"][p.facing];
+ for (const [k,v] of [["old","before"],["new","after"]]){
+  by(k).src=p[v];by(k).alt=name+" "+v+" at "+p.position.join(", ");
+  const link=by(k+"Link");link.textContent=spec[v].slice(0,10)+" ↓";link.href=p[v];link.download=p.label+"-"+v+".png"
+ }
+ by("delta").textContent=p.changed_pixels?p.changed_pixels.toLocaleString()+" pixels differ":"Identical pixels";
+ by("slots").replaceChildren();
+ list.filter(x=>x.map===p.map).forEach((x,j)=>{
+  const b=document.createElement("button");b.textContent="View "+(j+1);b.setAttribute("aria-current",x===p);b.title=x.position.join(", ");
+  b.onclick=()=>{i=list.indexOf(x);update()};by("slots").appendChild(b)
+ });
+}
+function refresh(){
+ const last=list[i];
+ list=by("only").checked?sorted.filter(p=>p.changed_pixels):sorted;
+ by("pick").replaceChildren();
+ for (const map of places){
+  const n=list.filter(p=>p.map===map).length;
+  if(n)by("pick").add(new Option(areaName(map)+" ("+n+")",map));
+ }
+ const same=list.indexOf(last);i=same<0?0:same;update()
+}
+const step=n=>{i=(i+n+list.length)%list.length;update()};
+by("only").disabled=spec.changed===0;
+by("only").onchange=refresh;
+by("pick").onchange=()=>{i=list.findIndex(p=>p.map===by("pick").value);update()};
+by("prev").onclick=()=>step(-1);by("next").onclick=()=>step(1);
+document.addEventListener("keydown",e=>{if(e.target.tagName!=="SELECT"&&["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();step(e.key==="ArrowLeft"?-1:1)}});
+by("count").textContent=spec.views+" matched views across "+spec.maps+" maps, including all ten towns and cities and Routes 29–48.";
+by("note").textContent="The controller replay loaded "+spec.saves+" old battery copies through Continue and made "+spec.transitions+" map transitions and "+spec.surf+" Surf entries per build. "+spec.changed+" of "+spec.views+" frames differ.";
+by("shaOld").textContent=spec.before;by("shaNew").textContent=spec.after;
+i=Math.max(0,sorted.findIndex(p=>p.label==='mah-shop'));refresh();
+</script>
+</html>

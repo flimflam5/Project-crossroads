@@ -626,5 +626,8 @@ def main():
  generate_gyms(args.check)
  from area_layouts import rooms as author_farm_rooms
  author_farm_rooms({'JohtoRoute39_FarmHouse','JohtoRoute39_Barn'},write)
+ if args.through=='west':
+  from build_johto_terrain import generate as generate_terrain
+  generate_terrain(args.check)
  print('Johto cluster',args.through,':',len(names),'maps registered;',len(services),'new Centers; IDs preserved')
 if __name__=='__main__':main()

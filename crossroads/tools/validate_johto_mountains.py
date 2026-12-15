@@ -56,10 +56,10 @@ def main():
     dest = ROOT/mountain_assets
     office = ROOT/'data/tilesets/secondary/bl_gym_mahogany'
     blocks = words(f'{mountain_assets}/metatiles.bin')
-    assert len(attributes)==0x3D3-512 and len(blocks)==8*len(attributes)
+    assert len(attributes)==512 and len(blocks)==8*len(attributes)
     first = len(ASSETS)*4+512
     assert first==0x3B0
-    for block in range(512+len(ASSETS),0x3D3):
+    for block in range(512+len(ASSETS),1024):
         i=block-512
         if block in (0x3CA,0x3CE,0x3D2):
             start=first+1+block-0x3CA

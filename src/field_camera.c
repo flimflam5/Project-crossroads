@@ -13,6 +13,7 @@
 #include "text.h"
 #include "tilesets.h"
 #include "johto_exploration.h"
+#include "johto_terrain.h"
 
 //EWRAM_DATA bool8 gUnusedBikeCameraAheadPanback = FALSE;   //  Old EWRAM variable that was never set to anything other than false
 
@@ -229,8 +230,13 @@ static void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x,
 {
     u16 metatileId = MapGridGetMetatileIdAt(x, y);
     u8 layer = MapGridGetMetatileLayerTypeAt(x, y);
-    const u16 *metatiles;
+    const u16 *metatiles = Johto_GetTerrain(mapLayout, x, y, metatileId);
 
+    if (metatiles != NULL)
+    {
+        DrawMetatile(METATILE_LAYER_TYPE_COVERED, metatiles, offset);
+        return;
+    }
     if (metatileId > NUM_METATILES_TOTAL)
         metatileId = 0;
     if (metatileId < GetNumMetatilesInPrimary(mapLayout))
@@ -497,10 +503,9 @@ void CameraUpdate(void)
         SetBerryTreesSeen();
         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
         // Neighboring Johto layouts can use different tile numbers for
-        // the same art. Rebuild the cached screen after a tileset change.
+        // the same art, even when both underlying tilesets are shared.
         if (crossedBorder && Johto_IsExplorationGroup(gSaveBlock1Ptr->location.mapGroup)
-         && (previous->primaryTileset != gMapHeader.mapLayout->primaryTileset
-          || previous->secondaryTileset != gMapHeader.mapLayout->secondaryTileset))
+         && previous != gMapHeader.mapLayout)
             DrawWholeMapView();
         else
             RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);

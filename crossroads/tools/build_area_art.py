@@ -105,7 +105,12 @@ def build():
     assert 512+len(attrs)==0x3e8
     for root in (0x1e6,0x1e7):
         words.extend(struct.unpack('<8H',general[root*16:(root+1)*16]));attrs.append(0x1000)
-    assert len(attrs)<=512
+    # Route 35 copies two off-camera Goldenrod rows containing 0x3ea..0x3fa.
+    # Back these IDs with empty records so the renderer never reads past
+    # the bank. Goldenrod itself supplies the actual art after crossing.
+    assert len(attrs)==490 and len(words)==len(attrs)*8
+    words.extend([0]*(512*8-len(words)))
+    attrs.extend([0]*(512-len(attrs)))
     tiles.save(CITY/'tiles.png',bits=4)
     (CITY/'metatiles.bin').write_bytes(struct.pack('<'+str(len(words))+'H',*words))
     (CITY/'metatile_attributes.bin').write_bytes(struct.pack('<'+str(len(attrs))+'H',*attrs))
