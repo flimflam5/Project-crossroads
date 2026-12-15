@@ -64,6 +64,52 @@ def main():
 
     rows = []
 
+    def facing():
+        player = read(syms['gPlayerAvatar'] + 5, 1)
+        return read(syms['gObjectEvents'] + player * 36 + 0x18, 1) & 15
+
+    def save_and_continue():
+        original_position = pos()
+        starter = read(game['sb']() + 0x1590, 2)
+        count = read(read('gPlayerPartyCountPtr'), 1)
+        def party():
+            start = read('gPlayerPartyPtr')
+            return bytes(read(start + i, 1) for i in range(count * 100))
+        team = party()
+        key(8)
+        frames(90)
+        for _ in range(12):
+            cursor = read('sStartMenuCursorPos', 1)
+            if read(syms['sCurrentStartMenuActions'] + cursor, 1) == 5:
+                break
+            key(128)
+        else:
+            raise AssertionError('Save menu unavailable')
+        key(1)
+        for _ in range(8):
+            frames(180)
+            key(1)
+        for _ in range(3):
+            frames(120)
+            key(2)
+        assert read(syms['gMain'] + 4) == syms['CB2_Overworld'] | 1
+        saved = out / 'gate-test.sav'
+        assert lib.emu_save(str(saved).encode(), 0)
+        assert lib.emu_init(str(rom).encode())
+        assert lib.emu_save(str(saved).encode(), 1)
+        frames(4500)
+        key(8)
+        frames(180)
+        key(1)
+        frames(300)
+        assert read(syms['gMain'] + 4) == syms['CB2_Overworld'] | 1
+        assert current() == gate and pos() == original_position
+        assert read(read('gPlayerPartyCountPtr'), 1) == count and party() == team
+        assert read(game['sb']() + 0x1590, 2) == starter
+        game['write']('sWildEncountersDisabled', 1, 1)
+        rows.append(dict(case='in-game-save-and-cold-continue', map=gate,
+                         position=pos(), party_and_starter_preserved=True))
+
     def check_frame(label):
         path = out / (label + '.png')
         assert lib.emu_image(str(path).encode())
@@ -71,7 +117,7 @@ def main():
             colors = len(set(pixels.convert('RGB').getdata()))
         visible, expected = visible_pixels(path, syms, read)
         rows.append(dict(case=label, map=current(), position=pos(), png=path.name,
-                         colors=colors, visible_player_pixels=visible, opaque_player_pixels=expected))
+                         facing=facing(), colors=colors, visible_player_pixels=visible, opaque_player_pixels=expected))
         if args.expect_blank:
             assert colors == 1 and visible == 0, rows[-1]
         else:
@@ -90,10 +136,11 @@ def main():
             check_frame(f'{region}-{x}-arrival')
             warp(return_warp)
             assert current() == region
+            arrival, orientation = pos(), facing()
             target = (leaves[0], y-1 if direction==128 else y+1)
             walk(target)
             assert pos() == target
-            rows.append(dict(case=f'{region}-{x}-return-and-walk-away', map=region, position=pos()))
+            rows.append(dict(case=f'{region}-{x}-return-and-walk-away', map=region, arrival=arrival, facing=orientation, position=pos()))
 
     # Walk all the way across the room in each direction. Capture actual
     # controller frames through the visible passage with a stable sample rate.
@@ -115,6 +162,8 @@ def main():
     walk(resident_stance)
     game['frames'] = frames
     check_frame('interior-aisle')
+    save_and_continue()
+    check_frame('after-cold-continue')
     frames(1, face)
     frames(30)
     key(1)
