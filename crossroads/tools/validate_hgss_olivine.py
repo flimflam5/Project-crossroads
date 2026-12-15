@@ -42,7 +42,10 @@ def validate(built=False):
  for i,(before_warp,position) in enumerate(zip(previous_city['warp_events'],expected_legacy_doors)):
   assert city['warp_events'][i]==dict(before_warp,x=position[0],y=position[1]),('Accepted destination/warp identity changed',i)
  tile={n:words(layouts[m['layout']]['blockdata_filepath']) for n,m in maps.items() if n.startswith('OlivineCity')}
- current=load('src/data/heal_locations.json')['heal_locations'];previous=old('src/data/heal_locations.json')['heal_locations']
+ from validate_eastern_metadata import cherrygrove_heal
+ historical_heals=old('src/data/heal_locations.json')
+ cherrygrove_heal(historical_heals)
+ current=load('src/data/heal_locations.json')['heal_locations'];previous=historical_heals['heal_locations']
  assert [h['id'] for h in current[:len(previous)]]==[h['id'] for h in previous]
  for i,h in enumerate(previous):
   if h['id']!='HEAL_LOCATION_OLIVINE_CITY':assert current[i]==h,('Unrelated heal changed',h['id'])

@@ -45,7 +45,17 @@ for mid,m in maps.items():
  for e in m['object_events']+m['bg_events']:
   x,y=e['x'],e['y'];assert 0<=x<w and 0<=y<h,(mid,e)
   assert re.search(r'^'+e['script']+r'::?',scripts,re.M),(mid,e)
- for o in m['object_events']:assert raw[mid][o['y']*w+o['x']] & 0xC00==0,(mid,o)
+ for o in m['object_events']:
+  if not raw[mid][o['y']*w+o['x']] & 0xC00:
+   continue
+  # The stationary Route 29 guard stands behind a solid service counter.
+  assert (mid,o['x'],o['y'],o['script'])==('MAP_JOHTO_ROUTE29_ROUTE46_GATE',1,8,'HgssRoute29Gate_Guard'),(mid,o)
+  assert o['movement_type']=='MOVEMENT_TYPE_FACE_RIGHT'
+  assert layouts[m['layout']]['primary_tileset']=='gTileset_JohtoRoute29Gate'
+  counter=raw[mid][8*w+2]&1023
+  attrs=(root/'data/tilesets/primary/johto_route29_gate/metatile_attributes.bin').read_bytes()
+  assert attrs[counter*2]==0x80 and raw[mid][8*w+2]&0xC00
+  assert raw[mid][8*w+3]>>10==12
  assert len({(o['x'],o['y']) for o in m['object_events']})==len(m['object_events'])<=16
  for index,warp in enumerate(m['warp_events']):
   if dynamic_pair(m['name'],index,warp,bynames,idnames):continue # Exact native two-stop lift contracts checked independently.

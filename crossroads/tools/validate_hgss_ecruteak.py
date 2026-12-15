@@ -45,6 +45,14 @@ def load(p):
  return value
 from route32_preservation import ROOMS, HEAL, restore_ruins_east_connection
 
+# This revision is the recovered draft PR #28 head. These exact headers were
+# already updated there. Keep the original whole-header checks everywhere else.
+RECOVERED_REVISION = 'e026f656dd1955841fbf5a207eed63c7a77ee3b2'
+RECOVERED_MAPS = (
+ 'JohtoRoute29', 'JohtoRoute31', 'JohtoRoute35', 'JohtoRoute36', 'JohtoRoute46',
+ 'NationalPark', 'NewBarkTown', 'NewBarkLab', 'NewBarkTown_Residence', 'NewBarkTown_Workshop',
+)
+
 def validate():
  # Additional Ruins maps are accepted only with independent precise
  # reference-anchor, preserved-ID and reciprocal-threshold validation.
@@ -86,6 +94,8 @@ def validate():
    expected=old.copy();name=next((n for n in CODES if load(f'data/maps/{n}/map.json')['layout']==old['id']),None)
    if name:relocate_layout(name,expected)
    if old['id'] in ['LAYOUT_JOHTO_ROUTE37','LAYOUT_JOHTO_ROUTE38','LAYOUT_JOHTO_ROUTE42']:expected.update(primary_tileset='gTileset_HgssEcruteakGateBuffer',secondary_tileset='gTileset_WesternCity')
+   if old['id'] in ['LAYOUT_JOHTO_ROUTE35','LAYOUT_NATIONAL_PARK']:
+    expected.update(primary_tileset='gTileset_HgssRoute36GateBuffer')
    if old['id']=='LAYOUT_JOHTO_ROUTE32':
     expected.update(primary_tileset='gTileset_HgssVioletRoutePrimary')
    if old['id']=='LAYOUT_JOHTO_ROUTE33':
@@ -128,6 +138,11 @@ def validate():
    old=json.loads(subprocess.check_output(['git','show','3138de89d9:data/maps/JohtoRoute33/map.json'],cwd=R))
    assert hashlib.sha256((json.dumps(old,indent=2)+'\n').encode()).hexdigest()==digest
    continue # Exact later reconstruction validated above.
+  if n in RECOVERED_MAPS:
+   path=f'data/maps/{n}/map.json'
+   saved=json.loads(subprocess.check_output(['git','show',RECOVERED_REVISION+':'+path],cwd=R))
+   assert load(path)==saved,('Unexpected changes to recovered map header',n)
+   continue
   if n in reviewed:continue
   if olivine and n in ['JohtoRoute39','JohtoRoute40']:
    # Normalize only the two exact connection offsets; even connection ordering
