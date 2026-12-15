@@ -13,7 +13,8 @@ from player_sprite_visibility import visible_pixels
 
 
 def digest(path):
-    return hashlib.file_digest(path.open('rb'), 'sha256').hexdigest()
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
 def main():
@@ -59,7 +60,7 @@ def main():
         gate = 'JohtoRoute36_AlphGate'
         sides = [('JohtoRoute36', (78,79), 27, 128, 0),
                  ('RuinsOfAlph', (14,15), 6, 64, 1)]
-        resident_stance, face = (3, 8), 32
+        resident_stance, face = (3, 8), 64
 
     rows = []
 
