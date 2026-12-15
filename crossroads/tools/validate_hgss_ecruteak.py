@@ -86,10 +86,10 @@ def validate():
   reviewed|=validate_olivine_graph()|{'OlivineCity'}
   reviewed_layouts|={load(f'data/maps/{n}/map.json')['layout'] for n in reviewed if n!='OlivineCity'}
  baseline=load('crossroads/hgss/contracts/save-contracts.json');groups=load('data/maps/map_groups.json');layouts=load('data/layouts/layouts.json');heals=load('src/data/heal_locations.json')
- assert groups['group_order']==baseline['groups']['group_order']
+ assert groups['group_order']==baseline['groups']['group_order'] + ['gMapGroup_CrossroadsJohtoDistricts']
  for key,old in baseline['groups'].items():
   if key=='gMapGroup_CrossroadsJohtoExpansion':assert groups[key][:len(old)]==old and groups[key][len(old):]==['EcruteakCity_BarrierStation','EcruteakCity_BarrierCorridor','BellchimeTrail','EcruteakCity_BellTower_10F','EcruteakCity_BellTower_Roof','EcruteakCity_DowsingHouse','EcruteakCity_PokemonCenter_B1F','EcruteakCity_WestGate','EcruteakCity_EastGate','VioletCity_PokemonCenter_B1F','VioletCity_WestGate','VioletCity_EastGate']+(['OlivineCity_FishingHouse','OlivineCity_TradeHouse','OlivineCity_SealHouse','OlivineCity_Cafe','OlivineCity_PokemonCenter_B1F','OlivineCity_Lighthouse_Balcony','OlivineCity_Lighthouse_Elevator','OlivineCity_PortTerminal','OlivineCity_PortQuay'] if olivine else [])+['SSAqua_1F','SSAqua_CaptainRoom','SSAqua_SoutheastCabins','SSAqua_SouthwestCabins','SSAqua_NortheastCabins','SSAqua_NorthwestCabins','SSAqua_B1F','AzaleaTown_CharcoalKiln','RuinsOfAlph_SouthwestPocket','RuinsOfAlph_NorthwestPocket','RuinsOfAlph_SouthwestChamber','RuinsOfAlph_NorthwestChamber','RuinsOfAlph_UndergroundHall','RuinsOfAlph_HallEntrance','RuinsOfAlph_SouthwestSecondRoom','RuinsOfAlph_NorthwestSecondRoom','RuinsOfAlph_SouthwestHiddenRoom','RuinsOfAlph_NorthwestHiddenRoom']+ROOMS
-  else:assert groups[key]==old,('Map IDs reordered',key)
+  elif key!='group_order':assert groups[key]==old,('Map IDs reordered',key)
  assert [l['id'] for l in layouts['layouts'][:len(baseline['layouts']['layouts'])]]==[l['id'] for l in baseline['layouts']['layouts']]
  gym_city_layouts={
   (baseline_header(n) if n in original else load(f'data/maps/{n}/map.json'))['layout']:n

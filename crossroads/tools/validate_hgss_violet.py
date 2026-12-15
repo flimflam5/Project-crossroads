@@ -56,7 +56,8 @@ def validate():
   assert len(actors[n])==len(m['object_events'])<=16
   for x,y in actors[n]:assert not raw[n][y*w+x]&0xc00,(n,'Actor in solid object',x,y)
   for e in m['warp_events']:assert 0<=e['x']<w and 0<=e['y']<h and not raw[n][e['y']*w+e['x']]&0xc00,(n,'Blocked/outside portal',e)
- c=maps['VioletCity'];expected=[(49,55),(21,41),(31,41),(36,61),(11,38),(47,41),(39,12),(32,41),(46,41),(6,30),(6,31),(63,53),(63,54)]
+ c=maps['VioletCity'];expected=[(49,55),(21,41),(31,41),(36,61),(11,38),(47,41),(39,12),(32,41),(46,41),(6,30),(6,31),(63,53),(63,54),(62,53)]
+ assert maps['VioletCity_EastGate']['warp_events'][0]['dest_warp_id']=='13'
  assert [(e['x'],e['y']) for e in c['warp_events']]==expected
  assert c['connections']==[dict(map='MAP_JOHTO_ROUTE32',direction='down',offset=9)]
  route=load('data/maps/JohtoRoute32/map.json'); route_layout=ls[route['layout']]

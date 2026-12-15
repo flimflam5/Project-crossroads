@@ -54,7 +54,9 @@ class Tiles:
             # graphic used by visible old map cells or neighboring camera strips.
             refs = {r for i in preserve if i>=512 for r in self.metas[(i-512)*8:(i-511)*8]}
             assert all(r>>12 != 12 for r in refs)
-            used = {r&1023 for r in refs} | set(range(512,640))
+            # Slateport overwrites characters 736..739 every sixteen frames.
+            # They were allocated to the Name Rater roof on the old ROM.
+            used = {r&1023 for r in refs} | set(range(512,640)) | set(range(736,740))
             self.char_slots = (i for i in range(640,1024) if i not in used)
             self.meta_slots = (i for i in range(511,-1,-1) if i+512 not in preserve)
 

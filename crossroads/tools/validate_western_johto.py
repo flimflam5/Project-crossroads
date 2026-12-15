@@ -6,6 +6,7 @@ import re
 import struct
 from collections import deque
 from pathlib import Path
+from johto_original_maps import registered
 from build_western_johto_layouts import generate
 from hgss_olivine_validation import active as olivine_active,dynamic_pair
 root=Path(__file__).resolve().parents[2]
@@ -13,7 +14,7 @@ parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--built',action='store_true')
 args=parser.parse_args()
 def load(path):return json.loads((root/path).read_text())
-groups=load('data/maps/map_groups.json');names=groups['gMapGroup_CrossroadsOlivine']+groups.get('gMapGroup_CrossroadsJohtoExpansion',[])
+groups=load('data/maps/map_groups.json');names=list(registered(groups))
 assert names[:9]==['OlivineCity','OlivineCity_Residence','OlivineCity_NeighborHouse','OlivineCity_Gym','OlivineCity_PokemonCenter_1F','OlivineCity_Mart','OlivineCity_SilphOffice','OlivineCity_HarborOffice','JohtoRoute39']
 assert names[9:11]==['JohtoRoute38','EcruteakCity']
 maps={m['id']:m for m in [load(f'data/maps/{n}/map.json') for n in names]}
@@ -22,6 +23,9 @@ layouts={l['id']:l for l in load('data/layouts/layouts.json')['layouts']}
 raw={mid:struct.unpack('<'+'H'*(layouts[m['layout']]['width']*layouts[m['layout']]['height']),(root/layouts[m['layout']]['blockdata_filepath']).read_bytes()) for mid,m in maps.items()}
 linked=(root/'data/event_scripts.s').read_text()
 scripts='\n'.join(p.read_text() for p in (root/'crossroads/scripts').glob('johto*.inc'))+'\n'+(root/'crossroads/scripts/area_completion.inc').read_text()+'\n'+(root/'crossroads/scripts/olivine_interiors.inc').read_text()+'\n'+'\n'.join((root/f'data/maps/{n}/scripts.inc').read_text() for n in names)+'\n'+(root/'crossroads/scripts/olivine.inc').read_text()+'\n'+(root/'crossroads/scripts/western_johto.inc').read_text()+'\n'+(root/'crossroads/scripts/starter_rescue.inc').read_text()
+for service in ('data/scripts/pc.inc','data/scripts/move_relearner.inc'):
+ assert f'.include "{service}"' in linked
+ scripts+='\n'+(root/service).read_text()
 day_care='data/scripts/day_care.inc'
 assert f'.include "{day_care}"' in linked
 scripts+='\n'+(root/day_care).read_text()

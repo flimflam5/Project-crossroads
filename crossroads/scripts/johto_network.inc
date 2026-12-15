@@ -2326,6 +2326,582 @@ FrontierRescueCase::
 FrontierRescueCase_Text:
     .string "RECOVERY KIT. Spare ropes, a\nlantern, and empty jars for wet\psamples.$"
 
+Canal_TerminalSign::
+    msgbox Canal_TerminalSign_Text, MSGBOX_SIGN
+    end
+Canal_TerminalSign_Text:
+    .string "GLOBAL TERMINAL. Local storage\nand maps downstairs. Dispatch\phistory and signal relay\nupstairs.$"
+
+Canal_Reception::
+    msgbox Canal_Reception_Text, MSGBOX_NPC
+    end
+Canal_Reception_Text:
+    .string "Local services are open. Use\nthe PC on the left and the\proute atlas on the right.\nUpstairs you can follow a\psignal all the way to the\nrelay.$"
+
+Canal_Gallery::
+    msgbox Canal_Gallery_Text, MSGBOX_NPC
+    end
+Canal_Gallery_Text:
+    .string "I kept the dispatch slips from\nthe last winter storm. Look\pclosely at the dates on the\nthree tables.$"
+
+Canal_Relay::
+    msgbox Canal_Relay_Text, MSGBOX_NPC
+    end
+Canal_Relay_Text:
+    .string "The three lamps trace our local\nline. Try the console to check\pthe return signal.$"
+
+Canal_Mixer::
+    msgbox Canal_Mixer_Text, MSGBOX_NPC
+    end
+Canal_Mixer_Text:
+    .string "I watch the levels here while\nthe studio goes live. The\pmiddle console plays the\nstation chime.$"
+
+Canal_Aerial::
+    msgbox Canal_Aerial_Text, MSGBOX_NPC
+    end
+Canal_Aerial_Text:
+    .string "I can hear the wind through the\nguy wires. Keep to the marked\pwalkway when the tower shifts.$"
+
+Canal_Sorter::
+    msgbox Canal_Sorter_Text, MSGBOX_NPC
+    end
+Canal_Sorter_Text:
+    .string "The blue stripe leads past the\nsorting machine. Freight for\pthe shop goes around the far\nside of the stacks.$"
+
+Canal_Freight::
+    msgbox Canal_Freight_Text, MSGBOX_NPC
+    end
+Canal_Freight_Text:
+    .string "The stair at the back leads to\nthe department store stockroom.\pThe west stair takes you to the\npassage.$"
+
+Canal_Storm::
+    msgbox Canal_Storm_Text, MSGBOX_SIGN
+    end
+Canal_Storm_Text:
+    .string "Day one. Heavy snow on the\nridge. Hold the trucks at the\plake.$"
+
+Canal_Storm2::
+    msgbox Canal_Storm2_Text, MSGBOX_SIGN
+    end
+Canal_Storm2_Text:
+    .string "Day two. The relay on the hill\nis down. Send paper slips by\prail.$"
+
+Canal_Storm3::
+    msgbox Canal_Storm3_Text, MSGBOX_SIGN
+    end
+Canal_Storm3_Text:
+    .string "Day three. All twelve crates\nsigned for. Someone drew a sun\pnext to the last signature.$"
+
+Canal_Sort::
+    msgbox Canal_Sort_Text, MSGBOX_SIGN
+    end
+Canal_Sort_Text:
+    .string "The sorter reads the painted\nstripe on each crate. Blue for\pthe shop, red for the platform.$"
+
+BLPark_CitySign::
+    msgbox BLPark_CitySign_Text, MSGBOX_SIGN
+    end
+BLPark_CitySign_Text:
+    .string "NORTH LODGE. Covered passage to\nROUTE 35.$"
+
+BLPark_SouthSign::
+    msgbox BLPark_SouthSign_Text, MSGBOX_SIGN
+    end
+BLPark_SouthSign_Text:
+    .string "SOUTH LODGE. Return to\nGOLDENROD by the lower doors.$"
+
+BLPark_NorthSign::
+    msgbox BLPark_NorthSign_Text, MSGBOX_SIGN
+    end
+BLPark_NorthSign_Text:
+    .string "PARK GATE. West stairs for the\nATHLETIC DOME. East for\pNATIONAL PARK.$"
+
+BLPark_ParkSign::
+    msgbox BLPark_ParkSign_Text, MSGBOX_SIGN
+    end
+BLPark_ParkSign_Text:
+    .string "ATHLETIC DOME. Take the west\nstairs inside. South exit to\pROUTE 35.$"
+
+BLPark_CityGuide::
+    msgbox BLPark_CityGuide_Text, MSGBOX_NPC
+    end
+BLPark_CityGuide_Text:
+    .string "The park lodge is by the pond.\nWalk north from the stairs to\pfind it.$"
+
+BLPark_Return::
+    msgbox BLPark_Return_Text, MSGBOX_SIGN
+    end
+BLPark_Return_Text:
+    .string "NATIONAL PARK and ROUTE 35\nthrough this gate.$"
+
+BLPark_DomePost::
+    msgbox BLPark_DomePost_Text, MSGBOX_SIGN
+    end
+BLPark_DomePost_Text:
+    .string "ATHLETIC DOME. Relay practice,\ngallery and refreshments.$"
+
+BLPark_Starter::
+    msgbox BLPark_Starter_Text, MSGBOX_NPC
+    end
+BLPark_Starter_Text:
+    .string "I practice starts on the dirt\nhere. Inside, the track has\pfour posts to tag in order.$"
+
+BLPark_Runner::
+    msgbox BLPark_Runner_Text, MSGBOX_NPC
+    end
+BLPark_Runner_Text:
+    .string "I run the outside loop to warm\nup. The last stretch smells\plike flowers.$"
+
+BLPark_ParkGuide::
+    msgbox BLPark_ParkGuide_Text, MSGBOX_NPC
+    end
+BLPark_ParkGuide_Text:
+    .string "West stairs to the DOME. East\nstairs to the park. South is\pthe pond on ROUTE 35.$"
+
+BLPark_ParkClerk::
+    msgbox BLPark_ParkClerk_Text, MSGBOX_NPC
+    end
+BLPark_ParkClerk_Text:
+    .string "The runners pass here in pairs.\nI can hear their shoes from the\plake.$"
+
+BLPark_Usher::
+    msgbox BLPark_Usher_Text, MSGBOX_NPC
+    end
+BLPark_Usher_Text:
+    .string "The left stairs lead to the\ntrack. The right stairs lead to\pthe gallery. Drinks are by the\nbenches.$"
+
+BLPark_Baton::
+    msgbox BLPark_Baton_Text, MSGBOX_SIGN
+    end
+BLPark_Baton_Text:
+    .string "RELAY BATON. The scuffed end\ntells you which hand held it\plast.$"
+
+BLPark_Spikes::
+    msgbox BLPark_Spikes_Text, MSGBOX_SIGN
+    end
+BLPark_Spikes_Text:
+    .string "TRACK SHOES. Fine spikes for\ncinder. Flat soles for the\pindoor lanes.$"
+
+BLPark_Bell::
+    msgbox BLPark_Bell_Text, MSGBOX_SIGN
+    end
+BLPark_Bell_Text:
+    .string "LAP BELL. The official rings it\nwhen the leader starts the\pfinal lap.$"
+
+BLPark_Curator::
+    msgbox BLPark_Curator_Text, MSGBOX_NPC
+    end
+BLPark_Curator_Text:
+    .string "Each table holds a different\npiece of equipment. Look at the\pwear on that baton.$"
+
+BLPark_Coach::
+    msgbox BLPark_Coach_Text, MSGBOX_NPC
+    end
+BLPark_Coach_Text:
+    .string "Tag the four posts with A.\nStart at the bottom left. Go\pclockwise. Count the stripes on\neach post.$"
+
+BlUnder_TownPost::
+    msgbox BlUnder_TownPost_Text, MSGBOX_SIGN
+    end
+BlUnder_TownPost_Text:
+    .string "North gate. Covered steps to\nRoute 43.$"
+
+BlUnder_SouthPost::
+    msgbox BlUnder_SouthPost_Text, MSGBOX_SIGN
+    end
+BlUnder_SouthPost_Text:
+    .string "Mahogany gate. Lower hall to\ntown.$"
+
+BlUnder_RidgePost::
+    msgbox BlUnder_RidgePost_Text, MSGBOX_SIGN
+    end
+BlUnder_RidgePost_Text:
+    .string "High trail shelter. Steps to\nthe upper ridge.$"
+
+BlUnder_NorthPost::
+    msgbox BlUnder_NorthPost_Text, MSGBOX_SIGN
+    end
+BlUnder_NorthPost_Text:
+    .string "High trail shelter. Down to the\nsouthern bend.$"
+
+BlUnder_Warden::
+    msgbox BlUnder_Warden_Text, MSGBOX_NPC
+    end
+BlUnder_Warden_Text:
+    .string "The north stairs open on the\nlake road. Both lanes are\pclear.$"
+
+BlUnder_GateLog::
+    msgbox BlUnder_GateLog_Text, MSGBOX_SIGN
+    end
+BlUnder_GateLog_Text:
+    .string "Trail map. Mahogany to the\nsouth. Lake of Rage to the\pnorth.$"
+
+BlUnder_Walker::
+    msgbox BlUnder_Walker_Text, MSGBOX_NPC
+    end
+BlUnder_Walker_Text:
+    .string "My socks are still drying. You\ncan take the stairs while I\pwait.$"
+
+BlUnder_RidgeLog::
+    msgbox BlUnder_RidgeLog_Text, MSGBOX_SIGN
+    end
+BlUnder_RidgeLog_Text:
+    .string "Upper ridge. The path bends\nwest toward the lake.$"
+
+BlUnder_FishPost::
+    msgbox BlUnder_FishPost_Text, MSGBOX_SIGN
+    end
+BlUnder_FishPost_Text:
+    .string "Anglers' cottage. The catch log\nis on the back wall.$"
+
+BlUnder_Angler::
+    msgbox BlUnder_Angler_Text, MSGBOX_NPC
+    end
+BlUnder_Angler_Text:
+    .string "A fish stretched my old\nmeasuring tape. Now I mark the\plengths on a board.$"
+
+BlUnder_FishLog::
+    msgbox BlUnder_FishLog_Text, MSGBOX_SIGN
+    end
+BlUnder_FishLog_Text:
+    .string "Catch log. The biggest entry is\na pencil line that runs off the\ppage.$"
+
+BlUnder_Stock::
+    msgbox BlUnder_Stock_Text, MSGBOX_SIGN
+    end
+BlUnder_Stock_Text:
+    .string "B1. Receiving. The stairs in\nthe southeast lead to the relay\pfloor.$"
+
+BlUnder_Crates::
+    msgbox BlUnder_Crates_Text, MSGBOX_SIGN
+    end
+BlUnder_Crates_Text:
+    .string "Dispatch log. Oilcloth and\nlanterns went to the trail\pshelters.$"
+
+BlUnder_Porter::
+    msgbox BlUnder_Porter_Text, MSGBOX_NPC
+    end
+BlUnder_Porter_Text:
+    .string "I count the crates twice. There\nare two rows behind the\ppartition.$"
+
+BlUnder_Relay::
+    msgbox BlUnder_Relay_Text, MSGBOX_SIGN
+    end
+BlUnder_Relay_Text:
+    .string "B2. Relay room. Archive stairs\nin the west. Cable works to the\peast.$"
+
+BlUnder_Meter::
+    msgbox BlUnder_Meter_Text, MSGBOX_SIGN
+    end
+BlUnder_Meter_Text:
+    .string "The meter needles rise and fall\ntogether.$"
+
+BlUnder_Cable::
+    msgbox BlUnder_Cable_Text, MSGBOX_NPC
+    end
+BlUnder_Cable_Text:
+    .string "The two sets of stairs below\nmeet in the archive. The\psoutheast stairs go up.$"
+
+BlUnder_Records::
+    msgbox BlUnder_Records_Text, MSGBOX_SIGN
+    end
+BlUnder_Records_Text:
+    .string "B3. A drawer of lake reports.\nThe damp pages curl at the\pedges.$"
+
+BlUnder_Bench::
+    msgbox BlUnder_Bench_Text, MSGBOX_SIGN
+    end
+BlUnder_Bench_Text:
+    .string "A few chalk arrows show how the\ncoils fit together.$"
+
+BlUnder_Archivist::
+    msgbox BlUnder_Archivist_Text, MSGBOX_NPC
+    end
+BlUnder_Archivist_Text:
+    .string "The little player on the\npartition can read the old\pfield recordings.$"
+
+BlUnder_Balance::
+    msgbox BlUnder_Balance_Text, MSGBOX_SIGN
+    end
+BlUnder_Balance_Text:
+    .string "Short course. Step onto the\nblue ice to glide. Gravel stops\pa slide.$"
+
+BlUnder_Coach::
+    msgbox BlUnder_Coach_Text, MSGBOX_NPC
+    end
+BlUnder_Coach_Text:
+    .string "Try each strip from the side.\nThe far ladder leads to the big\prink.$"
+
+BlUnder_Court::
+    msgbox BlUnder_Court_Text, MSGBOX_SIGN
+    end
+BlUnder_Court_Text:
+    .string "Ice court. Plan a turn at each\ngravel mark. Walk the rim to\preturn.$"
+
+BlUnder_Skater::
+    msgbox BlUnder_Skater_Text, MSGBOX_NPC
+    end
+BlUnder_Skater_Text:
+    .string "Try gliding south from the left\nbench. Where will you stop?$"
+
+BlUnder_Time::
+    msgbox BlUnder_Time_Text, MSGBOX_SIGN
+    end
+BlUnder_Time_Text:
+    .string "The timing board lists practice\nlaps in careful handwriting.$"
+
+Summit_MoveSign::
+    msgbox Summit_MoveSign_Text, MSGBOX_SIGN
+    end
+Summit_MoveSign_Text:
+    .string "MOVE HOUSE. Relearn a move at\nthe left desk. Forget one at\pthe right desk.$"
+
+Summit_ToShrine::
+    msgbox Summit_ToShrine_Text, MSGBOX_SIGN
+    end
+Summit_ToShrine_Text:
+    .string "LANTERN SHRINE. The stair by\nthe east pool leads down to the\pbell.$"
+
+Tidelands_CameraSign::
+    msgbox Tidelands_CameraSign_Text, MSGBOX_SIGN
+    end
+Tidelands_CameraSign_Text:
+    .string "NORTH LIGHT STUDIO. Portraits\nand coastal prints.$"
+
+Tidelands_HarborSign::
+    msgbox Tidelands_HarborSign_Text, MSGBOX_SIGN
+    end
+Tidelands_HarborSign_Text:
+    .string "HARBOR HOUSE. A quiet home for\nlittle travelers.$"
+
+Tidelands_TowerSign::
+    msgbox Tidelands_TowerSign_Text, MSGBOX_SIGN
+    end
+Tidelands_TowerSign_Text:
+    .string "EMBEDDED TOWER. Listen for the\nsound of the crystal stairs.$"
+
+Tidelands_CliffSign::
+    msgbox Tidelands_CliffSign_Text, MSGBOX_SIGN
+    end
+Tidelands_CliffSign_Text:
+    .string "CLIFF CAVE. High gallery. A\nladder joins the western\pchamber.$"
+
+Tidelands_Prints::
+    msgbox Tidelands_Prints_Text, MSGBOX_SIGN
+    end
+Tidelands_Prints_Text:
+    .string "One print shows a fishing boat\nwith a whole family of sleepy\pbirds on its roof.$"
+
+Tidelands_Desk::
+    msgbox Tidelands_Desk_Text, MSGBOX_SIGN
+    end
+Tidelands_Desk_Text:
+    .string "A wet print is pinned by its\ncorners. A lighthouse appears\pin the mist.$"
+
+Tidelands_Host::
+    msgbox Tidelands_Host_Text, MSGBOX_NPC
+    end
+Tidelands_Host_Text:
+    .string "My last guest slept in a shoe.\nI put out two beds and it\ppicked a shoe!$"
+
+Tidelands_Visitor::
+    msgbox Tidelands_Visitor_Text, MSGBOX_NPC
+    end
+Tidelands_Visitor_Text:
+    .string "He keeps a lamp on in the hall\nfor the little ones afraid of\pthunder.$"
+
+Tidelands_Feeding::
+    msgbox Tidelands_Feeding_Text, MSGBOX_SIGN
+    end
+Tidelands_Feeding_Text:
+    .string "Two tin bowls. One has tiny\nteeth marks around the rim.$"
+
+Tidelands_Book::
+    msgbox Tidelands_Book_Text, MSGBOX_SIGN
+    end
+Tidelands_Book_Text:
+    .string "The guest book is full of paw\nprints in different colors.$"
+
+Tidelands_Surveyor::
+    msgbox Tidelands_Surveyor_Text, MSGBOX_NPC
+    end
+Tidelands_Surveyor_Text:
+    .string "Salt water pools here. The red\nstones upstairs stay dry even\pin a storm.$"
+
+Tidelands_Tone0C_Read::
+    msgbox Tidelands_Tone0C_Read_Text, MSGBOX_SIGN
+    end
+Tidelands_Tone0C_Read_Text:
+    .string "A low note rolls between the\npools.$"
+
+Tidelands_Tone1E_Read::
+    msgbox Tidelands_Tone1E_Read_Text, MSGBOX_SIGN
+    end
+Tidelands_Tone1E_Read_Text:
+    .string "The red stone answers with a\nclear middle note.$"
+
+Tidelands_Chord::
+    msgbox Tidelands_Chord_Text, MSGBOX_SIGN
+    end
+Tidelands_Chord_Text:
+    .string "TONE CHAMBER. Touch the blue,\nred and pale stones to hear the\ptower sing.$"
+
+Tidelands_Tone2C_Read::
+    msgbox Tidelands_Tone2C_Read_Text, MSGBOX_SIGN
+    end
+Tidelands_Tone2C_Read_Text:
+    .string "The blue stone echoes the pool\nbelow.$"
+
+Tidelands_Tone2G_Read::
+    msgbox Tidelands_Tone2G_Read_Text, MSGBOX_SIGN
+    end
+Tidelands_Tone2G_Read_Text:
+    .string "The sharpest note rings from\nthe ceiling.$"
+
+Tidelands_Tone2E_Read::
+    msgbox Tidelands_Tone2E_Read_Text, MSGBOX_SIGN
+    end
+Tidelands_Tone2E_Read_Text:
+    .string "The red stone sings back to\nyou.$"
+
+Tidelands_Hiker::
+    msgbox Tidelands_Hiker_Text, MSGBOX_NPC
+    end
+Tidelands_Hiker_Text:
+    .string "The west ladder leads to the\nother caves. The sea looks very\pclose from this ledge.$"
+
+Tidelands_High::
+    msgbox Tidelands_High_Text, MSGBOX_SIGN
+    end
+Tidelands_High_Text:
+    .string "CLIFF CAVE. West to the ladder.\nSouth to the high trail.$"
+
+Courts_Steward::
+    msgbox Courts_Steward_Text, MSGBOX_NPC
+    end
+Courts_Steward_Text:
+    .string "Up the steps for the gardens.\nEach court has a practice\pdrill. No points or entry fee.$"
+
+Courts_GateChart::
+    msgbox Courts_GateChart_Text, MSGBOX_SIGN
+    end
+Courts_GateChart_Text:
+    .string "Factory and Arcade west. Hall\nand Castle east. Tower at the\pnorth end.$"
+
+Courts_Technician::
+    msgbox Courts_Technician_Text, MSGBOX_NPC
+    end
+Courts_Technician_Text:
+    .string "The racks hold sample team\nsheets. Test your eye for a\ploaner on the screen behind\nyou.$"
+
+Courts_Mechanic::
+    msgbox Courts_Mechanic_Text, MSGBOX_NPC
+    end
+Courts_Mechanic_Text:
+    .string "I sort by job first. A fast\nattacker and a steady defender\pcover different risks.$"
+
+Courts_Sprinter::
+    msgbox Courts_Sprinter_Text, MSGBOX_NPC
+    end
+Courts_Sprinter_Text:
+    .string "One partner, one lane. When I\nlose a race, I review the order\pof moves at the central\nmonitor.$"
+
+Courts_Official::
+    msgbox Courts_Official_Text, MSGBOX_NPC
+    end
+Courts_Official_Text:
+    .string "Start at the far end. Stop on\nthe dark strip in the middle.\pTry it from both ends.$"
+
+Courts_Player::
+    msgbox Courts_Player_Text, MSGBOX_NPC
+    end
+Courts_Player_Text:
+    .string "The dial landed on sun all\nmorning. I got caught in a\pshower on the way here.$"
+
+Courts_Keeper::
+    msgbox Courts_Keeper_Text, MSGBOX_NPC
+    end
+Courts_Keeper_Text:
+    .string "Every supply costs space in\nyour bag. Which remedy would\pyou pack for a sleeping\npartner?$"
+
+Courts_Curator::
+    msgbox Courts_Curator_Text, MSGBOX_NPC
+    end
+Courts_Curator_Text:
+    .string "The practice screen asks you to\npick a remedy. You can try it\pwith an empty bag.$"
+
+Courts_LiftGuide::
+    msgbox Courts_LiftGuide_Text, MSGBOX_NPC
+    end
+Courts_LiftGuide_Text:
+    .string "The court is upstairs on the\nright. Take your time with the\plast drill.$"
+
+Courts_Archive::
+    msgbox Courts_Archive_Text, MSGBOX_SIGN
+    end
+Courts_Archive_Text:
+    .string "Training log. Feet apart, knees\nbent. Watch the other side of\pthe floor.$"
+
+Courts_Umpire::
+    msgbox Courts_Umpire_Text, MSGBOX_NPC
+    end
+Courts_Umpire_Text:
+    .string "The sea breeze is strong up\nhere. Even a small change in\pthe wind can change a flight\npath.$"
+
+Courts_Gardener::
+    msgbox Courts_Gardener_Text, MSGBOX_NPC
+    end
+Courts_Gardener_Text:
+    .string "I race my brother around the\nbeds. He cuts through the\pflowers. I tell him that costs\na lap.$"
+
+Courts_Spectator::
+    msgbox Courts_Spectator_Text, MSGBOX_NPC
+    end
+Courts_Spectator_Text:
+    .string "There are five practice\nscreens. The last one is all\pthe way up the tower.$"
+
+Courts_PierReturn::
+    msgbox Courts_PierReturn_Text, MSGBOX_SIGN
+    end
+Courts_PierReturn_Text:
+    .string "PIER GATE. Take the steps down\nfor Route 40 and Olivine.$"
+
+Courts_FrontierBattleFactory::
+    msgbox Courts_FrontierBattleFactory_Text, MSGBOX_SIGN
+    end
+Courts_FrontierBattleFactory_Text:
+    .string "FACTORY. Rental team workshop.$"
+
+Courts_FrontierBattleHall::
+    msgbox Courts_FrontierBattleHall_Text, MSGBOX_SIGN
+    end
+Courts_FrontierBattleHall_Text:
+    .string "HALL. Solo training lanes.$"
+
+Courts_FrontierBattleArcade::
+    msgbox Courts_FrontierBattleArcade_Text, MSGBOX_SIGN
+    end
+Courts_FrontierBattleArcade_Text:
+    .string "ARCADE. Weather wheel.$"
+
+Courts_FrontierBattleCastle::
+    msgbox Courts_FrontierBattleCastle_Text, MSGBOX_SIGN
+    end
+Courts_FrontierBattleCastle_Text:
+    .string "CASTLE. Supply challenge.$"
+
+Courts_FrontierBattleTower::
+    msgbox Courts_FrontierBattleTower_Text, MSGBOX_SIGN
+    end
+Courts_FrontierBattleTower_Text:
+    .string "TOWER. Upper practice court.$"
+
+Courts_Front::
+    msgbox Courts_Front_Text, MSGBOX_SIGN
+    end
+Courts_Front_Text:
+    .string "PIER GATE. Steps up to the five\nFrontier courts.$"
+
 Johto_GoldenrodCity_CenterOnTransition::
     setrespawn HEAL_LOCATION_GOLDENROD_CITY
     end

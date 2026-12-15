@@ -9,6 +9,8 @@ from collections import deque
 from copy import deepcopy
 from pathlib import Path
 
+from build_johto_habitats import trailhead
+from build_johto_tidelands import tower_approach
 from build_johto_safari import EXISTING, HEALS, NEW, OWNED, SEAMS, install
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -23,9 +25,9 @@ ATTRIBUTES = {
     'gTileset_Shop': 'secondary/shop',
 }
 DOORS = {
-    'JohtoRoute47': (0x60, 0x60, 0x60, 0x60),
+    'JohtoRoute47': (0x60,) * 6,
     'CliffEdgeGate_1F': (0x65, 0x65),
-    'CliffCave_1F': (0x61, 0x65),
+    'CliffCave_1F': (0x61, 0x65, 0x61),
     'CliffCave_2F': (0x61, 0x65),
     'SafariZoneGate': (0x60, 0x69, 0x69),
     'SafariReception': (0x65,),
@@ -144,7 +146,7 @@ def validate(root):
     assert [n for n, _ in NEW] == [n for n in OWNED if all(n not in historic[group] for group in historic)]
     old_layouts = old_json(layouts_path)['layouts']
     assert [r['id'] for r in layouts][:len(old_layouts)] == [r['id'] for r in old_layouts]
-    names = (*OWNED, 'CianwoodCity')
+    names = (*OWNED, 'CianwoodCity', 'LedgerEmbeddedTower_1F', 'CliffCave_3F')
     records = {name: read(f'data/maps/{name}/map.json') for name in names}
     peer_by_id = {record['id']: record for record in records.values()}
     attrs = {key: unpack((root / 'data/tilesets' / path / 'metatile_attributes.bin').read_bytes())
@@ -155,7 +157,10 @@ def validate(root):
         after = records[name]
         for stable in ('id', 'layout', 'music', 'region_map_section', 'connections', 'map_type',
                        'weather', 'show_map_name'):
-            assert before[stable] == after[stable], (name, stable)
+            expected = before[stable]
+            if name == 'SafariWetlands' and stable == 'connections':
+                expected = expected + [dict(map='MAP_SAFARI_PLAINS', direction='up', offset=4)]
+            assert expected == after[stable], (name, stable)
         for event_type in ('warp_events', 'object_events', 'bg_events', 'coord_events'):
             for old_event, new_event in zip(before[event_type], after[event_type]):
                 assert {k: v for k, v in old_event.items() if k != 'script'} == {
@@ -187,9 +192,13 @@ def validate(root):
     private_lookup = {item['id']: item for item in private_layouts}
     scripts = install(seeds, dict(size), generated, private_layouts, private_lookup,
                       lambda path, payload: None, None)
+    tower_approach(seeds, size, generated, lambda *args: None)
+    trailhead(seeds['SafariWetlands'], generated['SafariWetlands'])
     for name in OWNED:
         assert records[name] == seeds[name] and list(raw[name]) == generated[name], name
         assert (root / f'data/maps/{name}/scripts.inc').read_text() == scripts[name], name
+    from validate_safari_habitats import validate as validate_habitats
+    validate_habitats(root)
     print('Safari coast: stable map/warp IDs, three three-lane seams, collision, dry paths and generated files pass')
 
 

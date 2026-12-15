@@ -133,7 +133,7 @@ def install(maps, sizes, tiles, layouts, by_layout, write, say):
 
     return {
         RIDGE:script_text(RIDGE,(
-            ('LedgerSilver_Surveyor','We keep the east spur marked. The trail ends at the ridge shelter inside the cave.','NPC'),
+            ('LedgerSilver_Surveyor','We keep the east spur marked. The ridge shelter inside the cave is the last stop before the summit.','NPC'),
             ('LedgerSilver_RidgeMarker','SILVER RIDGE. The west path leads to Route 45. The upper path reaches Silver Cavern.','SIGN'),
             ('LedgerSilver_CaveMarker','SILVER CAVERN. Past the lower pool, take the ladder to the outlook.','SIGN'))),
         FIRST:script_text(FIRST,(
@@ -141,5 +141,5 @@ def install(maps, sizes, tiles, layouts, by_layout, write, say):
             ('LedgerSilver_LowerSign','LOWER GALLERY. The south stair returns to the ridge.','SIGN'))),
         SECOND:script_text(SECOND,(
             ('LedgerSilver_UpperGuide','When the clouds lift, you can see both ridgelines from the window.','NPC'),
-            ('LedgerSilver_UpperSign','UPPER OUTLOOK. Return the way you came.','SIGN'))),
+            ('LedgerSilver_UpperSign','UPPER OUTLOOK. The ladder on the right climbs to the snow line.','SIGN'))),
     }

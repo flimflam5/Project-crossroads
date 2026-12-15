@@ -9,7 +9,8 @@ static EWRAM_DATA bool8 sJohtoTestAccess = FALSE;
 
 bool32 Johto_IsExplorationGroup(u8 group)
 {
-    return !IS_FRLG && (group == MAP_GROUP(MAP_OLIVINE_CITY) || group == JOHTO_EXTRA_MAP_GROUP);
+    return !IS_FRLG && (group == MAP_GROUP(MAP_OLIVINE_CITY)
+        || group == JOHTO_EXTRA_MAP_GROUP || group == JOHTO_DISTRICT_MAP_GROUP);
 }
 
 bool32 Johto_CanTestSurf(void)

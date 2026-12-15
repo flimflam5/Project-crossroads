@@ -179,6 +179,11 @@ def azalea(maps, sizes, layouts, by_layout, write, say):
     scene.flowers([(37,29),(37,30),(37,31),(39,29),(39,31),(40,29),(40,30),(40,31)])
     sign(scene,header,38,31,"BLForest_AzaleaWellPost",
          "WELL COURT. Listen for the sound of water before going below. The town ladder is north of this court.",say)
+    # Retain these four roofs, but give the north fascia the same body
+    # collision as the wall directly under it. Do not restamp the kiln/Gym.
+    for x,y in ((22,5),(33,9),(8,10),(32,30)):
+        for xx in range(x,x+4):
+            scene.set(xx,y,0x400|(scene.get(xx,y)&1023))
     layout_id = "LAYOUT_LEDGER_AZALEA_TOWN"
     layout = dict(base,id=layout_id,name="LedgerAzaleaTown_Layout",
                   blockdata_filepath="data/layouts/LedgerAzaleaTown/map.bin",

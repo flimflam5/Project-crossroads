@@ -8,6 +8,7 @@ from build_johto_forest import (AZALEA, DAYCARE, FOREST, GATE, OWNED, PARK,
                                PARK_ROAD, PAVILION, RANCH, RESIDENCE,
                                WELL_DEEP, WELL_TOP, WORKSHOP)
 from johto_original_maps import baseline_file, baseline_header
+from build_johto_athletics import CITY_GATE, PARK_GATE
 
 ROOT = Path(__file__).resolve().parents[2]
 EXTERIOR = (AZALEA, FOREST, RANCH, PARK_ROAD, PARK)
@@ -15,7 +16,7 @@ SWIM_MAPS = (FOREST, RANCH, PARK_ROAD, PARK, WELL_TOP, WELL_DEEP)
 EXISTING = (AZALEA, FOREST, RANCH, PARK_ROAD, PARK, WELL_TOP, WELL_DEEP, RESIDENCE, WORKSHOP)
 ADJACENT = ("GoldenrodCity", "JohtoRoute33", "JohtoRoute36", "JohtoRoute36_ParkGate",
             "AzaleaTown_Gym", "AzaleaTown_CharcoalKiln", "AzaleaTown_PokemonCenter_1F",
-            "AzaleaTown_Mart")
+            "AzaleaTown_Mart", CITY_GATE, PARK_GATE)
 TILE_BANKS = {
     "gTileset_BlGymAzaleaPrimary": ("primary", "bl_gym_azalea"),
     "gTileset_BlGymAzaleaSecondary": ("secondary", "bl_gym_azalea"),
@@ -66,6 +67,16 @@ def verify_accepted_azalea(maps, layouts, legacy_layouts):
     allowed |= {(27,7),(27,8),(30,8),(30,9)}
     allowed |= {(x, y) for x in range(37,41) for y in range(28,32)}
     width = current_layout["width"]
+    for x,y in ((22,5),(33,9),(8,10),(32,30)):
+        for xx in range(x,x+4):
+            i=y*width+xx
+            assert original[i]>>12 == 3 and map_cells[i] == 0x400|(original[i]&1023)
+            allowed.add((xx,y))
+    for row,left,right in ((30,9,12),(31,8,13),(32,8,13)):
+        for x in range(left,right+1):
+            i=row*width+x
+            assert map_cells[i]==(original[i]|0x400)
+            allowed.add((x,row))
     assert width == old_layout["width"] and current_layout["height"] == old_layout["height"]
     assert current["warp_events"] == old["warp_events"]
     assert current["object_events"] == old["object_events"]

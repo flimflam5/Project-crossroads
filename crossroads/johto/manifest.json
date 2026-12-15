@@ -1861,6 +1861,34 @@
           "elevation": 0,
           "dest_map": "MAP_GOLDENROD_DEPARTMENT_STORE",
           "dest_warp_id": "1"
+        },
+        {
+          "x": 20,
+          "y": 42,
+          "elevation": 0,
+          "dest_map": "MAP_GOLDENROD_GLOBAL_TERMINAL",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 21,
+          "y": 42,
+          "elevation": 0,
+          "dest_map": "MAP_GOLDENROD_GLOBAL_TERMINAL",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 22,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE35_CITY_GATE",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 23,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE35_CITY_GATE",
+          "dest_warp_id": "1"
         }
       ],
       "display_name": "GoldenrodCity",
@@ -2153,6 +2181,13 @@
         {
           "x": 63,
           "y": 54,
+          "elevation": 0,
+          "dest_map": "MAP_VIOLET_CITY_EAST_GATE",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 62,
+          "y": 53,
           "elevation": 0,
           "dest_map": "MAP_VIOLET_CITY_EAST_GATE",
           "dest_warp_id": "0"
@@ -2515,6 +2550,20 @@
           "elevation": 0,
           "dest_map": "MAP_JOHTO_ROUTE36",
           "dest_warp_id": "7"
+        },
+        {
+          "x": 10,
+          "y": 27,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE35_CITY_GATE",
+          "dest_warp_id": "2"
+        },
+        {
+          "x": 11,
+          "y": 6,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE35_PARK_GATE",
+          "dest_warp_id": "0"
         }
       ],
       "display_name": "JohtoRoute35",
@@ -2574,6 +2623,13 @@
           "elevation": 0,
           "dest_map": "MAP_JOHTO_PARK_PAVILION",
           "dest_warp_id": "0"
+        },
+        {
+          "x": 11,
+          "y": 29,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE35_PARK_GATE",
+          "dest_warp_id": "2"
         }
       ],
       "display_name": "NationalPark",
@@ -3020,6 +3076,13 @@
           "y": 9,
           "elevation": 0,
           "dest_map": "MAP_GOLDENROD_PASSAGE_DEPOT",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 25,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_GOLDENROD_SORTING_TUNNEL",
           "dest_warp_id": "0"
         }
       ],
@@ -4637,6 +4700,20 @@
           "elevation": 0,
           "dest_map": "MAP_MAHOGANY_TOWN_SUPPLY_OFFICE",
           "dest_warp_id": "0"
+        },
+        {
+          "x": 29,
+          "y": 10,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE43_MAHOGANY_GATE",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 30,
+          "y": 10,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE43_MAHOGANY_GATE",
+          "dest_warp_id": "1"
         }
       ]
     },
@@ -4745,6 +4822,13 @@
           "elevation": 0,
           "dest_map": "MAP_MAHOGANY_TOWN",
           "dest_warp_id": "5"
+        },
+        {
+          "x": 9,
+          "y": 3,
+          "elevation": 0,
+          "dest_map": "MAP_MAHOGANY_GYM_BALANCE_ROOM",
+          "dest_warp_id": "0"
         }
       ]
     },
@@ -4890,6 +4974,13 @@
           "elevation": 0,
           "dest_map": "MAP_BLACKTHORN_CITY_GYM",
           "dest_warp_id": "1"
+        },
+        {
+          "x": 15,
+          "y": 32,
+          "elevation": 0,
+          "dest_map": "MAP_BLACKTHORN_MOVE_HOUSE",
+          "dest_warp_id": "0"
         }
       ]
     },
@@ -4998,6 +5089,13 @@
           "elevation": 0,
           "dest_map": "MAP_BLACKTHORN_CITY",
           "dest_warp_id": "7"
+        },
+        {
+          "x": 12,
+          "y": 4,
+          "elevation": 0,
+          "dest_map": "MAP_BLACKTHORN_GYM_LOFT",
+          "dest_warp_id": "0"
         }
       ]
     },
@@ -5291,7 +5389,50 @@
           "direction": "up"
         }
       ],
-      "entrances": []
+      "entrances": [
+        {
+          "x": 19,
+          "y": 30,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE43_MAHOGANY_GATE",
+          "dest_warp_id": "2"
+        },
+        {
+          "x": 20,
+          "y": 30,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE43_MAHOGANY_GATE",
+          "dest_warp_id": "3"
+        },
+        {
+          "x": 20,
+          "y": 24,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE43_RIDGE_GATE",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 21,
+          "y": 24,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE43_RIDGE_GATE",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 20,
+          "y": 11,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE43_RIDGE_GATE",
+          "dest_warp_id": "2"
+        },
+        {
+          "x": 21,
+          "y": 11,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE43_RIDGE_GATE",
+          "dest_warp_id": "3"
+        }
+      ]
     },
     {
       "name": "JohtoRoute44",
@@ -5365,6 +5506,13 @@
           "y": 35,
           "elevation": 0,
           "dest_map": "MAP_LAKE_OF_RAGE_RANGER_HUT",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 10,
+          "y": 6,
+          "elevation": 0,
+          "dest_map": "MAP_LAKE_OF_RAGE_FISHING_HOUSE",
           "dest_warp_id": "0"
         }
       ]
@@ -5814,6 +5962,13 @@
           "elevation": 0,
           "dest_map": "MAP_DRAGONS_DEN_1_F",
           "dest_warp_id": "0"
+        },
+        {
+          "x": 20,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_DRAGONS_DEN_SHRINE",
+          "dest_warp_id": "0"
         }
       ],
       "status": "implemented",
@@ -5915,6 +6070,20 @@
           "elevation": 0,
           "dest_map": "MAP_CIANWOOD_CITY_GYM",
           "dest_warp_id": "1"
+        },
+        {
+          "x": 17,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_CIANWOOD_CITY_CAMERA_HOUSE",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 33,
+          "y": 30,
+          "elevation": 0,
+          "dest_map": "MAP_CIANWOOD_CITY_HARBOR_HOUSE",
+          "dest_warp_id": "0"
         }
       ]
     },
@@ -6244,6 +6413,20 @@
           "elevation": 0,
           "dest_map": "MAP_CLIFF_OBSERVATORY_1_F",
           "dest_warp_id": "0"
+        },
+        {
+          "x": 16,
+          "y": 9,
+          "elevation": 0,
+          "dest_map": "MAP_LEDGER_EMBEDDED_TOWER_1_F",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 33,
+          "y": 10,
+          "elevation": 0,
+          "dest_map": "MAP_CLIFF_CAVE_3_F",
+          "dest_warp_id": "0"
         }
       ]
     },
@@ -6365,6 +6548,11 @@
           "map": "MAP_SAFARI_ZONE_GATE",
           "offset": 4,
           "direction": "down"
+        },
+        {
+          "map": "MAP_SAFARI_PLAINS",
+          "offset": 4,
+          "direction": "up"
         }
       ],
       "entrances": [
@@ -6583,6 +6771,13 @@
           "y": 19,
           "elevation": 0,
           "dest_map": "MAP_JOHTO_ROUTE47",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "elevation": 0,
+          "dest_map": "MAP_CLIFF_CAVE_3_F",
           "dest_warp_id": "1"
         }
       ],
@@ -7131,7 +7326,7 @@
           "y": 7,
           "elevation": 0,
           "dest_map": "MAP_VIOLET_CITY",
-          "dest_warp_id": "11"
+          "dest_warp_id": "13"
         },
         {
           "x": 10,
@@ -9190,6 +9385,13 @@
           "elevation": 0,
           "dest_map": "MAP_GOLDENROD_DEPARTMENT_STORE",
           "dest_warp_id": "3"
+        },
+        {
+          "x": 19,
+          "y": 5,
+          "elevation": 0,
+          "dest_map": "MAP_GOLDENROD_FREIGHT_WAREHOUSE",
+          "dest_warp_id": "1"
         }
       ],
       "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
@@ -9276,6 +9478,13 @@
           "elevation": 0,
           "dest_map": "MAP_GOLDENROD_RADIO_ARCHIVES",
           "dest_warp_id": "1"
+        },
+        {
+          "x": 16,
+          "y": 4,
+          "elevation": 0,
+          "dest_map": "MAP_GOLDENROD_RADIO_CONTROL",
+          "dest_warp_id": "0"
         }
       ],
       "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
@@ -9486,6 +9695,13 @@
           "elevation": 0,
           "dest_map": "MAP_MAHOGANY_TOWN",
           "dest_warp_id": "6"
+        },
+        {
+          "x": 2,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_MAHOGANY_HIDEOUT_B1_F",
+          "dest_warp_id": "0"
         }
       ],
       "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
@@ -9712,6 +9928,13 @@
           "elevation": 0,
           "dest_map": "MAP_LEDGER_SILVER_CAVE_1_F",
           "dest_warp_id": "1"
+        },
+        {
+          "x": 22,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_LEDGER_SILVER_SUMMIT",
+          "dest_warp_id": "0"
         }
       ],
       "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
@@ -9742,6 +9965,13 @@
           "elevation": 0,
           "dest_map": "MAP_FRONTIER_VISITOR_GALLERY",
           "dest_warp_id": "0"
+        },
+        {
+          "x": 10,
+          "y": 9,
+          "elevation": 0,
+          "dest_map": "MAP_FRONTIER_PIER_GATE",
+          "dest_warp_id": "0"
         }
       ],
       "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
@@ -9768,6 +9998,1636 @@
           "dest_warp_id": "0"
         }
       ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "GoldenrodGlobalTerminal",
+      "parent": "GoldenrodCity",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 0,
+      "display_name": "GoldenrodGlobalTerminal",
+      "role": "original",
+      "id": "MAP_GOLDENROD_GLOBAL_TERMINAL",
+      "layout": "LAYOUT_LEDGER_GOLDENROD_GLOBAL_TERMINAL",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 9,
+          "y": 14,
+          "elevation": 0,
+          "dest_map": "MAP_GOLDENROD_CITY",
+          "dest_warp_id": "21"
+        },
+        {
+          "x": 10,
+          "y": 14,
+          "elevation": 0,
+          "dest_map": "MAP_GOLDENROD_CITY",
+          "dest_warp_id": "22"
+        },
+        {
+          "x": 17,
+          "y": 3,
+          "elevation": 0,
+          "dest_map": "MAP_GOLDENROD_EXCHANGE_GALLERY",
+          "dest_warp_id": "0"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "GoldenrodExchangeGallery",
+      "parent": "GoldenrodCity",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 1,
+      "display_name": "GoldenrodExchangeGallery",
+      "role": "original",
+      "id": "MAP_GOLDENROD_EXCHANGE_GALLERY",
+      "layout": "LAYOUT_LEDGER_GOLDENROD_EXCHANGE_GALLERY",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 2,
+          "y": 3,
+          "elevation": 0,
+          "dest_map": "MAP_GOLDENROD_GLOBAL_TERMINAL",
+          "dest_warp_id": "2"
+        },
+        {
+          "x": 16,
+          "y": 10,
+          "elevation": 0,
+          "dest_map": "MAP_GOLDENROD_RELAY_ROOM",
+          "dest_warp_id": "0"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "GoldenrodRelayRoom",
+      "parent": "GoldenrodCity",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 2,
+      "display_name": "GoldenrodRelayRoom",
+      "role": "original",
+      "id": "MAP_GOLDENROD_RELAY_ROOM",
+      "layout": "LAYOUT_LEDGER_GOLDENROD_RELAY_ROOM",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 2,
+          "y": 3,
+          "elevation": 0,
+          "dest_map": "MAP_GOLDENROD_EXCHANGE_GALLERY",
+          "dest_warp_id": "1"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "GoldenrodRadioControl",
+      "parent": "GoldenrodCity",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 3,
+      "display_name": "GoldenrodRadioControl",
+      "role": "original",
+      "id": "MAP_GOLDENROD_RADIO_CONTROL",
+      "layout": "LAYOUT_LEDGER_GOLDENROD_RADIO_CONTROL",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 2,
+          "y": 3,
+          "elevation": 0,
+          "dest_map": "MAP_GOLDENROD_RADIO_OBSERVATION",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 18,
+          "y": 9,
+          "elevation": 0,
+          "dest_map": "MAP_GOLDENROD_ANTENNA_DECK",
+          "dest_warp_id": "0"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "GoldenrodAntennaDeck",
+      "parent": "GoldenrodCity",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 4,
+      "display_name": "GoldenrodAntennaDeck",
+      "role": "original",
+      "id": "MAP_GOLDENROD_ANTENNA_DECK",
+      "layout": "LAYOUT_LEDGER_GOLDENROD_ANTENNA_DECK",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 2,
+          "y": 3,
+          "elevation": 0,
+          "dest_map": "MAP_GOLDENROD_RADIO_CONTROL",
+          "dest_warp_id": "1"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "GoldenrodSortingTunnel",
+      "parent": "GoldenrodCity",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 5,
+      "display_name": "GoldenrodSortingTunnel",
+      "role": "original",
+      "id": "MAP_GOLDENROD_SORTING_TUNNEL",
+      "layout": "LAYOUT_LEDGER_GOLDENROD_SORTING_TUNNEL",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 2,
+          "y": 4,
+          "elevation": 0,
+          "dest_map": "MAP_GOLDENROD_UNDERGROUND",
+          "dest_warp_id": "4"
+        },
+        {
+          "x": 22,
+          "y": 5,
+          "elevation": 0,
+          "dest_map": "MAP_GOLDENROD_FREIGHT_WAREHOUSE",
+          "dest_warp_id": "0"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "GoldenrodFreightWarehouse",
+      "parent": "GoldenrodCity",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 6,
+      "display_name": "GoldenrodFreightWarehouse",
+      "role": "original",
+      "id": "MAP_GOLDENROD_FREIGHT_WAREHOUSE",
+      "layout": "LAYOUT_LEDGER_GOLDENROD_FREIGHT_WAREHOUSE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 2,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_GOLDENROD_SORTING_TUNNEL",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 20,
+          "y": 3,
+          "elevation": 0,
+          "dest_map": "MAP_GOLDENROD_DEPARTMENT_STORE_B1_F",
+          "dest_warp_id": "1"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "JohtoRoute35_CityGate",
+      "parent": "JohtoRoute35",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 7,
+      "display_name": "JohtoRoute35_CityGate",
+      "role": "original",
+      "id": "MAP_JOHTO_ROUTE35_CITY_GATE",
+      "layout": "LAYOUT_LEDGER_JOHTO_ROUTE35_CITY_GATE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 5,
+          "y": 11,
+          "elevation": 0,
+          "dest_map": "MAP_GOLDENROD_CITY",
+          "dest_warp_id": "23"
+        },
+        {
+          "x": 6,
+          "y": 11,
+          "elevation": 0,
+          "dest_map": "MAP_GOLDENROD_CITY",
+          "dest_warp_id": "24"
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE35",
+          "dest_warp_id": "2"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "JohtoRoute35_ParkGate",
+      "parent": "JohtoRoute35",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 8,
+      "display_name": "JohtoRoute35_ParkGate",
+      "role": "original",
+      "id": "MAP_JOHTO_ROUTE35_PARK_GATE",
+      "layout": "LAYOUT_LEDGER_JOHTO_ROUTE35_PARK_GATE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 7,
+          "y": 11,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE35",
+          "dest_warp_id": "3"
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ATHLETIC_GROUNDS",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 12,
+          "y": 2,
+          "elevation": 0,
+          "dest_map": "MAP_NATIONAL_PARK",
+          "dest_warp_id": "4"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "JohtoAthleticGrounds",
+      "parent": "NationalPark",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 9,
+      "display_name": "JohtoAthleticGrounds",
+      "role": "original",
+      "id": "MAP_JOHTO_ATHLETIC_GROUNDS",
+      "layout": "LAYOUT_LEDGER_JOHTO_ATHLETIC_GROUNDS",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 22,
+          "y": 18,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE35_PARK_GATE",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 15,
+          "y": 11,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ATHLETIC_DOME",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 16,
+          "y": 11,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ATHLETIC_DOME",
+          "dest_warp_id": "1"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "JohtoAthleticDome",
+      "parent": "NationalPark",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 10,
+      "display_name": "JohtoAthleticDome",
+      "role": "original",
+      "id": "MAP_JOHTO_ATHLETIC_DOME",
+      "layout": "LAYOUT_LEDGER_JOHTO_ATHLETIC_DOME",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 10,
+          "y": 14,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ATHLETIC_GROUNDS",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 11,
+          "y": 14,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ATHLETIC_GROUNDS",
+          "dest_warp_id": "2"
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ATHLETIC_TRACK",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 18,
+          "y": 2,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ATHLETIC_GALLERY",
+          "dest_warp_id": "0"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "JohtoAthleticGallery",
+      "parent": "NationalPark",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 11,
+      "display_name": "JohtoAthleticGallery",
+      "role": "original",
+      "id": "MAP_JOHTO_ATHLETIC_GALLERY",
+      "layout": "LAYOUT_LEDGER_JOHTO_ATHLETIC_GALLERY",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 10,
+          "y": 11,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ATHLETIC_DOME",
+          "dest_warp_id": "3"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "JohtoAthleticTrack",
+      "parent": "NationalPark",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 12,
+      "display_name": "JohtoAthleticTrack",
+      "role": "original",
+      "id": "MAP_JOHTO_ATHLETIC_TRACK",
+      "layout": "LAYOUT_LEDGER_JOHTO_ATHLETIC_TRACK",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 11,
+          "y": 17,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ATHLETIC_DOME",
+          "dest_warp_id": "2"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "MahoganyHideout_B1F",
+      "parent": "MahoganyTown_SupplyOffice",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 13,
+      "display_name": "MahoganyHideout_B1F",
+      "role": "original",
+      "id": "MAP_MAHOGANY_HIDEOUT_B1_F",
+      "layout": "LAYOUT_LEDGER_MAHOGANY_HIDEOUT_B1_F",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 3,
+          "y": 3,
+          "elevation": 0,
+          "dest_map": "MAP_MAHOGANY_TOWN_SUPPLY_OFFICE",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 22,
+          "y": 14,
+          "elevation": 0,
+          "dest_map": "MAP_MAHOGANY_HIDEOUT_B2_F",
+          "dest_warp_id": "0"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "MahoganyHideout_B2F",
+      "parent": "MahoganyTown_SupplyOffice",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 14,
+      "display_name": "MahoganyHideout_B2F",
+      "role": "original",
+      "id": "MAP_MAHOGANY_HIDEOUT_B2_F",
+      "layout": "LAYOUT_LEDGER_MAHOGANY_HIDEOUT_B2_F",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 22,
+          "y": 14,
+          "elevation": 0,
+          "dest_map": "MAP_MAHOGANY_HIDEOUT_B1_F",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 3,
+          "y": 14,
+          "elevation": 0,
+          "dest_map": "MAP_MAHOGANY_HIDEOUT_B3_F",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 22,
+          "y": 3,
+          "elevation": 0,
+          "dest_map": "MAP_MAHOGANY_HIDEOUT_B3_F",
+          "dest_warp_id": "1"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "MahoganyHideout_B3F",
+      "parent": "MahoganyTown_SupplyOffice",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 15,
+      "display_name": "MahoganyHideout_B3F",
+      "role": "original",
+      "id": "MAP_MAHOGANY_HIDEOUT_B3_F",
+      "layout": "LAYOUT_LEDGER_MAHOGANY_HIDEOUT_B3_F",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 3,
+          "y": 14,
+          "elevation": 0,
+          "dest_map": "MAP_MAHOGANY_HIDEOUT_B2_F",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 22,
+          "y": 3,
+          "elevation": 0,
+          "dest_map": "MAP_MAHOGANY_HIDEOUT_B2_F",
+          "dest_warp_id": "2"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "JohtoRoute43_MahoganyGate",
+      "parent": "JohtoRoute43",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 16,
+      "display_name": "JohtoRoute43_MahoganyGate",
+      "role": "original",
+      "id": "MAP_JOHTO_ROUTE43_MAHOGANY_GATE",
+      "layout": "LAYOUT_LEDGER_JOHTO_ROUTE43_MAHOGANY_GATE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 6,
+          "y": 11,
+          "elevation": 0,
+          "dest_map": "MAP_MAHOGANY_TOWN",
+          "dest_warp_id": "7"
+        },
+        {
+          "x": 7,
+          "y": 11,
+          "elevation": 0,
+          "dest_map": "MAP_MAHOGANY_TOWN",
+          "dest_warp_id": "8"
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE43",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE43",
+          "dest_warp_id": "1"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "JohtoRoute43_RidgeGate",
+      "parent": "JohtoRoute43",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 17,
+      "display_name": "JohtoRoute43_RidgeGate",
+      "role": "original",
+      "id": "MAP_JOHTO_ROUTE43_RIDGE_GATE",
+      "layout": "LAYOUT_LEDGER_JOHTO_ROUTE43_RIDGE_GATE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 6,
+          "y": 11,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE43",
+          "dest_warp_id": "2"
+        },
+        {
+          "x": 7,
+          "y": 11,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE43",
+          "dest_warp_id": "3"
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE43",
+          "dest_warp_id": "4"
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE43",
+          "dest_warp_id": "5"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "LakeOfRage_FishingHouse",
+      "parent": "LakeOfRage",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 18,
+      "display_name": "LakeOfRage_FishingHouse",
+      "role": "original",
+      "id": "MAP_LAKE_OF_RAGE_FISHING_HOUSE",
+      "layout": "LAYOUT_LEDGER_LAKE_OF_RAGE_FISHING_HOUSE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 6,
+          "y": 10,
+          "elevation": 0,
+          "dest_map": "MAP_LAKE_OF_RAGE",
+          "dest_warp_id": "1"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "MahoganyGymBalanceRoom",
+      "parent": "MahoganyTown_Gym",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 19,
+      "display_name": "MahoganyGymBalanceRoom",
+      "role": "original",
+      "id": "MAP_MAHOGANY_GYM_BALANCE_ROOM",
+      "layout": "LAYOUT_LEDGER_MAHOGANY_GYM_BALANCE_ROOM",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 3,
+          "y": 3,
+          "elevation": 0,
+          "dest_map": "MAP_MAHOGANY_TOWN_GYM",
+          "dest_warp_id": "2"
+        },
+        {
+          "x": 16,
+          "y": 12,
+          "elevation": 0,
+          "dest_map": "MAP_MAHOGANY_GYM_ICE_COURT",
+          "dest_warp_id": "0"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "MahoganyGymIceCourt",
+      "parent": "MahoganyTown_Gym",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 20,
+      "display_name": "MahoganyGymIceCourt",
+      "role": "original",
+      "id": "MAP_MAHOGANY_GYM_ICE_COURT",
+      "layout": "LAYOUT_LEDGER_MAHOGANY_GYM_ICE_COURT",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 3,
+          "y": 3,
+          "elevation": 0,
+          "dest_map": "MAP_MAHOGANY_GYM_BALANCE_ROOM",
+          "dest_warp_id": "1"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "BlackthornMoveHouse",
+      "parent": "BlackthornCity",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 21,
+      "display_name": "BlackthornMoveHouse",
+      "role": "original",
+      "id": "MAP_BLACKTHORN_MOVE_HOUSE",
+      "layout": "LAYOUT_LEDGER_BLACKTHORN_MOVE_HOUSE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 7,
+          "y": 11,
+          "elevation": 0,
+          "dest_map": "MAP_BLACKTHORN_CITY",
+          "dest_warp_id": "8"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "BlackthornGymLoft",
+      "parent": "BlackthornCity_Gym",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 22,
+      "display_name": "BlackthornGymLoft",
+      "role": "original",
+      "id": "MAP_BLACKTHORN_GYM_LOFT",
+      "layout": "LAYOUT_LEDGER_BLACKTHORN_GYM_LOFT",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 16,
+          "y": 13,
+          "elevation": 0,
+          "dest_map": "MAP_BLACKTHORN_CITY_GYM",
+          "dest_warp_id": "2"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "DragonsDenShrine",
+      "parent": "DragonsDen_2F",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 23,
+      "display_name": "DragonsDenShrine",
+      "role": "original",
+      "id": "MAP_DRAGONS_DEN_SHRINE",
+      "layout": "LAYOUT_LEDGER_DRAGONS_DEN_SHRINE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 10,
+          "y": 14,
+          "elevation": 0,
+          "dest_map": "MAP_DRAGONS_DEN_2_F",
+          "dest_warp_id": "1"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "LedgerSilverSummit",
+      "parent": "LedgerSilverCave_2F",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 24,
+      "display_name": "LedgerSilverSummit",
+      "role": "original",
+      "id": "MAP_LEDGER_SILVER_SUMMIT",
+      "layout": "LAYOUT_LEDGER_LEDGER_SILVER_SUMMIT",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 15,
+          "y": 22,
+          "elevation": 0,
+          "dest_map": "MAP_LEDGER_SILVER_CAVE_2_F",
+          "dest_warp_id": "1"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "CianwoodCity_CameraHouse",
+      "parent": "CianwoodCity",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 25,
+      "display_name": "CianwoodCity_CameraHouse",
+      "role": "original",
+      "id": "MAP_CIANWOOD_CITY_CAMERA_HOUSE",
+      "layout": "LAYOUT_LEDGER_CIANWOOD_CITY_CAMERA_HOUSE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 6,
+          "y": 11,
+          "elevation": 0,
+          "dest_map": "MAP_CIANWOOD_CITY",
+          "dest_warp_id": "8"
+        },
+        {
+          "x": 7,
+          "y": 11,
+          "elevation": 0,
+          "dest_map": "MAP_CIANWOOD_CITY",
+          "dest_warp_id": "8"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "CianwoodCity_HarborHouse",
+      "parent": "CianwoodCity",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 26,
+      "display_name": "CianwoodCity_HarborHouse",
+      "role": "original",
+      "id": "MAP_CIANWOOD_CITY_HARBOR_HOUSE",
+      "layout": "LAYOUT_LEDGER_CIANWOOD_CITY_HARBOR_HOUSE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 6,
+          "y": 11,
+          "elevation": 0,
+          "dest_map": "MAP_CIANWOOD_CITY",
+          "dest_warp_id": "9"
+        },
+        {
+          "x": 7,
+          "y": 11,
+          "elevation": 0,
+          "dest_map": "MAP_CIANWOOD_CITY",
+          "dest_warp_id": "9"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "LedgerEmbeddedTower_1F",
+      "parent": "JohtoRoute47",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 27,
+      "display_name": "LedgerEmbeddedTower_1F",
+      "role": "original",
+      "id": "MAP_LEDGER_EMBEDDED_TOWER_1_F",
+      "layout": "LAYOUT_LEDGER_LEDGER_EMBEDDED_TOWER_1_F",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 11,
+          "y": 17,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE47",
+          "dest_warp_id": "4"
+        },
+        {
+          "x": 18,
+          "y": 6,
+          "elevation": 0,
+          "dest_map": "MAP_LEDGER_EMBEDDED_TOWER_2_F",
+          "dest_warp_id": "0"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "LedgerEmbeddedTower_2F",
+      "parent": "JohtoRoute47",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 28,
+      "display_name": "LedgerEmbeddedTower_2F",
+      "role": "original",
+      "id": "MAP_LEDGER_EMBEDDED_TOWER_2_F",
+      "layout": "LAYOUT_LEDGER_LEDGER_EMBEDDED_TOWER_2_F",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 5,
+          "y": 4,
+          "elevation": 0,
+          "dest_map": "MAP_LEDGER_EMBEDDED_TOWER_1_F",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 17,
+          "y": 9,
+          "elevation": 0,
+          "dest_map": "MAP_LEDGER_EMBEDDED_TOWER_3_F",
+          "dest_warp_id": "0"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "LedgerEmbeddedTower_3F",
+      "parent": "JohtoRoute47",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 29,
+      "display_name": "LedgerEmbeddedTower_3F",
+      "role": "original",
+      "id": "MAP_LEDGER_EMBEDDED_TOWER_3_F",
+      "layout": "LAYOUT_LEDGER_LEDGER_EMBEDDED_TOWER_3_F",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 11,
+          "y": 15,
+          "elevation": 0,
+          "dest_map": "MAP_LEDGER_EMBEDDED_TOWER_2_F",
+          "dest_warp_id": "1"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "CliffCave_3F",
+      "parent": "JohtoRoute47",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 30,
+      "display_name": "CliffCave_3F",
+      "role": "original",
+      "id": "MAP_CLIFF_CAVE_3_F",
+      "layout": "LAYOUT_LEDGER_CLIFF_CAVE_3_F",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 8,
+          "y": 17,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE47",
+          "dest_warp_id": "5"
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "elevation": 0,
+          "dest_map": "MAP_CLIFF_CAVE_1_F",
+          "dest_warp_id": "2"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "FrontierPierGate",
+      "parent": "FrontierPromenade",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 31,
+      "display_name": "FrontierPierGate",
+      "role": "original",
+      "id": "MAP_FRONTIER_PIER_GATE",
+      "layout": "LAYOUT_LEDGER_FRONTIER_PIER_GATE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 7,
+          "y": 11,
+          "elevation": 0,
+          "dest_map": "MAP_FRONTIER_PROMENADE",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 8,
+          "y": 11,
+          "elevation": 0,
+          "dest_map": "MAP_FRONTIER_PROMENADE",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "elevation": 0,
+          "dest_map": "MAP_FRONTIER_COURT_GARDENS",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 8,
+          "y": 2,
+          "elevation": 0,
+          "dest_map": "MAP_FRONTIER_COURT_GARDENS",
+          "dest_warp_id": "0"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "FrontierCourtGardens",
+      "parent": "FrontierPierGate",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 32,
+      "display_name": "FrontierCourtGardens",
+      "role": "original",
+      "id": "MAP_FRONTIER_COURT_GARDENS",
+      "layout": "LAYOUT_LEDGER_FRONTIER_COURT_GARDENS",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 21,
+          "y": 24,
+          "elevation": 0,
+          "dest_map": "MAP_FRONTIER_PIER_GATE",
+          "dest_warp_id": "2"
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_FRONTIER_BATTLE_FACTORY",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 33,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_FRONTIER_BATTLE_HALL",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 7,
+          "y": 20,
+          "elevation": 0,
+          "dest_map": "MAP_FRONTIER_BATTLE_ARCADE",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 32,
+          "y": 20,
+          "elevation": 0,
+          "dest_map": "MAP_FRONTIER_BATTLE_CASTLE",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 20,
+          "y": 7,
+          "elevation": 0,
+          "dest_map": "MAP_FRONTIER_BATTLE_TOWER",
+          "dest_warp_id": "1"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "FrontierBattleFactory",
+      "parent": "FrontierCourtGardens",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 33,
+      "display_name": "FrontierBattleFactory",
+      "role": "original",
+      "id": "MAP_FRONTIER_BATTLE_FACTORY",
+      "layout": "LAYOUT_LEDGER_FRONTIER_BATTLE_FACTORY",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 9,
+          "y": 13,
+          "elevation": 0,
+          "dest_map": "MAP_FRONTIER_COURT_GARDENS",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 10,
+          "y": 13,
+          "elevation": 0,
+          "dest_map": "MAP_FRONTIER_COURT_GARDENS",
+          "dest_warp_id": "1"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "FrontierBattleHall",
+      "parent": "FrontierCourtGardens",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 34,
+      "display_name": "FrontierBattleHall",
+      "role": "original",
+      "id": "MAP_FRONTIER_BATTLE_HALL",
+      "layout": "LAYOUT_LEDGER_FRONTIER_BATTLE_HALL",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 10,
+          "y": 13,
+          "elevation": 0,
+          "dest_map": "MAP_FRONTIER_COURT_GARDENS",
+          "dest_warp_id": "2"
+        },
+        {
+          "x": 11,
+          "y": 13,
+          "elevation": 0,
+          "dest_map": "MAP_FRONTIER_COURT_GARDENS",
+          "dest_warp_id": "2"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "FrontierBattleArcade",
+      "parent": "FrontierCourtGardens",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 35,
+      "display_name": "FrontierBattleArcade",
+      "role": "original",
+      "id": "MAP_FRONTIER_BATTLE_ARCADE",
+      "layout": "LAYOUT_LEDGER_FRONTIER_BATTLE_ARCADE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 8,
+          "y": 14,
+          "elevation": 0,
+          "dest_map": "MAP_FRONTIER_COURT_GARDENS",
+          "dest_warp_id": "3"
+        },
+        {
+          "x": 9,
+          "y": 14,
+          "elevation": 0,
+          "dest_map": "MAP_FRONTIER_COURT_GARDENS",
+          "dest_warp_id": "3"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "FrontierBattleCastle",
+      "parent": "FrontierCourtGardens",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 36,
+      "display_name": "FrontierBattleCastle",
+      "role": "original",
+      "id": "MAP_FRONTIER_BATTLE_CASTLE",
+      "layout": "LAYOUT_LEDGER_FRONTIER_BATTLE_CASTLE",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 9,
+          "y": 15,
+          "elevation": 0,
+          "dest_map": "MAP_FRONTIER_COURT_GARDENS",
+          "dest_warp_id": "4"
+        },
+        {
+          "x": 10,
+          "y": 15,
+          "elevation": 0,
+          "dest_map": "MAP_FRONTIER_COURT_GARDENS",
+          "dest_warp_id": "4"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "FrontierBattleTower",
+      "parent": "FrontierCourtGardens",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 37,
+      "display_name": "FrontierBattleTower",
+      "role": "original",
+      "id": "MAP_FRONTIER_BATTLE_TOWER",
+      "layout": "LAYOUT_LEDGER_FRONTIER_BATTLE_TOWER",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 14,
+          "y": 3,
+          "elevation": 0,
+          "dest_map": "MAP_FRONTIER_TOWER_COURT",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 8,
+          "y": 12,
+          "elevation": 0,
+          "dest_map": "MAP_FRONTIER_COURT_GARDENS",
+          "dest_warp_id": "5"
+        },
+        {
+          "x": 9,
+          "y": 12,
+          "elevation": 0,
+          "dest_map": "MAP_FRONTIER_COURT_GARDENS",
+          "dest_warp_id": "5"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "FrontierTowerCourt",
+      "parent": "FrontierBattleTower",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 38,
+      "display_name": "FrontierTowerCourt",
+      "role": "original",
+      "id": "MAP_FRONTIER_TOWER_COURT",
+      "layout": "LAYOUT_LEDGER_FRONTIER_TOWER_COURT",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 3,
+          "y": 11,
+          "elevation": 0,
+          "dest_map": "MAP_FRONTIER_BATTLE_TOWER",
+          "dest_warp_id": "0"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "SafariPlains",
+      "parent": "SafariWetlands",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 39,
+      "display_name": "SafariPlains",
+      "role": "original",
+      "id": "MAP_SAFARI_PLAINS",
+      "layout": "LAYOUT_LEDGER_SAFARI_PLAINS",
+      "connections": [
+        {
+          "map": "MAP_SAFARI_FOREST",
+          "offset": 0,
+          "direction": "up"
+        },
+        {
+          "map": "MAP_SAFARI_MEADOW",
+          "offset": 0,
+          "direction": "right"
+        },
+        {
+          "map": "MAP_SAFARI_WETLANDS",
+          "offset": -4,
+          "direction": "down"
+        },
+        {
+          "map": "MAP_SAFARI_SWAMP",
+          "offset": 0,
+          "direction": "left"
+        }
+      ],
+      "entrances": [],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "SafariMeadow",
+      "parent": "SafariWetlands",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 40,
+      "display_name": "SafariMeadow",
+      "role": "original",
+      "id": "MAP_SAFARI_MEADOW",
+      "layout": "LAYOUT_LEDGER_SAFARI_MEADOW",
+      "connections": [
+        {
+          "map": "MAP_SAFARI_WETLAND",
+          "offset": 0,
+          "direction": "up"
+        },
+        {
+          "map": "MAP_SAFARI_PLAINS",
+          "offset": 0,
+          "direction": "left"
+        }
+      ],
+      "entrances": [],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "SafariSavannah",
+      "parent": "SafariWetlands",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 41,
+      "display_name": "SafariSavannah",
+      "role": "original",
+      "id": "MAP_SAFARI_SAVANNAH",
+      "layout": "LAYOUT_LEDGER_SAFARI_SAVANNAH",
+      "connections": [
+        {
+          "map": "MAP_SAFARI_PEAK",
+          "offset": 0,
+          "direction": "up"
+        },
+        {
+          "map": "MAP_SAFARI_ROCKY_BEACH",
+          "offset": 0,
+          "direction": "right"
+        },
+        {
+          "map": "MAP_SAFARI_FOREST",
+          "offset": 0,
+          "direction": "down"
+        },
+        {
+          "map": "MAP_SAFARI_WASTELAND",
+          "offset": 0,
+          "direction": "left"
+        }
+      ],
+      "entrances": [],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "SafariPeak",
+      "parent": "SafariWetlands",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 42,
+      "display_name": "SafariPeak",
+      "role": "original",
+      "id": "MAP_SAFARI_PEAK",
+      "layout": "LAYOUT_LEDGER_SAFARI_PEAK",
+      "connections": [
+        {
+          "map": "MAP_SAFARI_MOUNTAIN",
+          "offset": 0,
+          "direction": "right"
+        },
+        {
+          "map": "MAP_SAFARI_SAVANNAH",
+          "offset": 0,
+          "direction": "down"
+        },
+        {
+          "map": "MAP_SAFARI_DESERT",
+          "offset": 0,
+          "direction": "left"
+        }
+      ],
+      "entrances": [],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "SafariRockyBeach",
+      "parent": "SafariWetlands",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 43,
+      "display_name": "SafariRockyBeach",
+      "role": "original",
+      "id": "MAP_SAFARI_ROCKY_BEACH",
+      "layout": "LAYOUT_LEDGER_SAFARI_ROCKY_BEACH",
+      "connections": [
+        {
+          "map": "MAP_SAFARI_MOUNTAIN",
+          "offset": 0,
+          "direction": "up"
+        },
+        {
+          "map": "MAP_SAFARI_WETLAND",
+          "offset": 0,
+          "direction": "down"
+        },
+        {
+          "map": "MAP_SAFARI_SAVANNAH",
+          "offset": 0,
+          "direction": "left"
+        }
+      ],
+      "entrances": [],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "SafariForest",
+      "parent": "SafariWetlands",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 44,
+      "display_name": "SafariForest",
+      "role": "original",
+      "id": "MAP_SAFARI_FOREST",
+      "layout": "LAYOUT_LEDGER_SAFARI_FOREST",
+      "connections": [
+        {
+          "map": "MAP_SAFARI_SAVANNAH",
+          "offset": 0,
+          "direction": "up"
+        },
+        {
+          "map": "MAP_SAFARI_WETLAND",
+          "offset": 0,
+          "direction": "right"
+        },
+        {
+          "map": "MAP_SAFARI_PLAINS",
+          "offset": 0,
+          "direction": "down"
+        },
+        {
+          "map": "MAP_SAFARI_MARSHLAND",
+          "offset": 0,
+          "direction": "left"
+        }
+      ],
+      "entrances": [],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "SafariWetland",
+      "parent": "SafariWetlands",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 45,
+      "display_name": "SafariWetland",
+      "role": "original",
+      "id": "MAP_SAFARI_WETLAND",
+      "layout": "LAYOUT_LEDGER_SAFARI_WETLAND",
+      "connections": [
+        {
+          "map": "MAP_SAFARI_ROCKY_BEACH",
+          "offset": 0,
+          "direction": "up"
+        },
+        {
+          "map": "MAP_SAFARI_MEADOW",
+          "offset": 0,
+          "direction": "down"
+        },
+        {
+          "map": "MAP_SAFARI_FOREST",
+          "offset": 0,
+          "direction": "left"
+        }
+      ],
+      "entrances": [],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "SafariMarshland",
+      "parent": "SafariWetlands",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 46,
+      "display_name": "SafariMarshland",
+      "role": "original",
+      "id": "MAP_SAFARI_MARSHLAND",
+      "layout": "LAYOUT_LEDGER_SAFARI_MARSHLAND",
+      "connections": [
+        {
+          "map": "MAP_SAFARI_WASTELAND",
+          "offset": 0,
+          "direction": "up"
+        },
+        {
+          "map": "MAP_SAFARI_FOREST",
+          "offset": 0,
+          "direction": "right"
+        },
+        {
+          "map": "MAP_SAFARI_SWAMP",
+          "offset": 0,
+          "direction": "down"
+        }
+      ],
+      "entrances": [],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "SafariDesert",
+      "parent": "SafariWetlands",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 47,
+      "display_name": "SafariDesert",
+      "role": "original",
+      "id": "MAP_SAFARI_DESERT",
+      "layout": "LAYOUT_LEDGER_SAFARI_DESERT",
+      "connections": [
+        {
+          "map": "MAP_SAFARI_PEAK",
+          "offset": 0,
+          "direction": "right"
+        },
+        {
+          "map": "MAP_SAFARI_WASTELAND",
+          "offset": 0,
+          "direction": "down"
+        }
+      ],
+      "entrances": [],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "SafariWasteland",
+      "parent": "SafariWetlands",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 48,
+      "display_name": "SafariWasteland",
+      "role": "original",
+      "id": "MAP_SAFARI_WASTELAND",
+      "layout": "LAYOUT_LEDGER_SAFARI_WASTELAND",
+      "connections": [
+        {
+          "map": "MAP_SAFARI_DESERT",
+          "offset": 0,
+          "direction": "up"
+        },
+        {
+          "map": "MAP_SAFARI_SAVANNAH",
+          "offset": 0,
+          "direction": "right"
+        },
+        {
+          "map": "MAP_SAFARI_MARSHLAND",
+          "offset": 0,
+          "direction": "down"
+        }
+      ],
+      "entrances": [],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "SafariMountain",
+      "parent": "SafariWetlands",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 49,
+      "display_name": "SafariMountain",
+      "role": "original",
+      "id": "MAP_SAFARI_MOUNTAIN",
+      "layout": "LAYOUT_LEDGER_SAFARI_MOUNTAIN",
+      "connections": [
+        {
+          "map": "MAP_SAFARI_ROCKY_BEACH",
+          "offset": 0,
+          "direction": "down"
+        },
+        {
+          "map": "MAP_SAFARI_PEAK",
+          "offset": 0,
+          "direction": "left"
+        }
+      ],
+      "entrances": [],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "SafariSwamp",
+      "parent": "SafariWetlands",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 50,
+      "display_name": "SafariSwamp",
+      "role": "original",
+      "id": "MAP_SAFARI_SWAMP",
+      "layout": "LAYOUT_LEDGER_SAFARI_SWAMP",
+      "connections": [
+        {
+          "map": "MAP_SAFARI_MARSHLAND",
+          "offset": 0,
+          "direction": "up"
+        },
+        {
+          "map": "MAP_SAFARI_PLAINS",
+          "offset": 0,
+          "direction": "right"
+        }
+      ],
+      "entrances": [],
       "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
     }
   ],

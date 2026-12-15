@@ -128,16 +128,26 @@ def town(plan, header):
     p.path(2, ((19, 22), (19, 35), (33, 35), (33, 33)))
     p.path(2, ((11, 35), (19, 35), (19, 38), (34, 38)))
     p.fill(29,36,11,4,0x3202)
-    p.trees(((16,26),(16,31),(22,28),(23,38),(27,31),(27,37),(29,25),(41,39),(42,30),(17,39)))
+    p.trees(((16,31),(22,28),(27,31),(27,37),(29,25),(41,39),(17,39)))
     p.fill(24,24,4,2,GROUND)
     for x,y in ((24,24),(25,25),(28,28),(31,27),(25,40),(31,31)):
         p.put(x,y,0x3004)
     p.stamp(22,24,((0x0406,0x0407),))
-    p.stamp(24,39,((0x0406,0x0407),))
+    p.fill(16,26,2,1,0x3004)
     p.stamp(32,37,((0x0406,0x0407),))
     p.stamp(36,37,((0x0406,0x0407),))
+    # Restore whole roadside pines after paving. Retire the stray stairs
+    # that were a remnant of the old test map east of the workshop.
+    p.fill(39,16,3,2,GRASS)
+    p.trees(((39,16),(40,36)))
+    # The rear fascia draws above Joe on these inherited shop and home roofs.
+    # Retain their exact graphics and mark all sixteen cells impassable.
+    for left,y in ((33,29),(20,7),(7,7),(34,7)):
+        for x in range(left,left+4):
+            p.put(x,y,(p.get(x,y)&0x3FF)|0x400)
     p.fill(37,25,6,7,GROUND)
     p.path(2, ((43,22),(43,30),(41,30)), TRAIL)
+    p.fill(42,32,2,1,GRASS)
 
 
 def foothills(plan, header):
@@ -169,7 +179,7 @@ def foothills(plan, header):
     for x in (10, 31, 51):
         p.restore(base, range(x - 1, x + 2), range(4, 9))
     for x,y in ((21,20),(37,19),(25,13),(24,15),(9,19),(40,9),(51,16),(44,20)):
-        p.put(x,y,0x04d3)
+        p.put(x,y,0x3004)
 
 
 def ridge(plan, header):
@@ -184,7 +194,7 @@ def ridge(plan, header):
                 (23,14),(24,7),(11,11),(14,10),(12,20),(16,20),(5,15),(8,22)):
         p.trees(((x,y),))
     for x,y in ((7,13),(7,20),(17,15),(15,22),(23,12),(18,31)):
-        p.put(x,y,0x04d3)
+        p.put(x,y,0x3004)
 
 
 def lake(plan, header):
@@ -295,6 +305,13 @@ def residence(p, header):
     p.stamp(2, 7, ((0x0766, 0x0767), (0x076E, 0x076F), (0x3376, 0x3377)))
     p.stamp(10, 8, ((0x0779, 0x077A), (0x0781, 0x0782), (0x3389, 0x338A)))
     pin_anchors(header,p,base)
+    # Keep the readable shelf event on a complete plinth. Remove dangling
+    # fragments of the old three-part table and the isolated corner tile.
+    p.fill(2,3,3,1,FLOOR)
+    p.put(10,3,FLOOR)
+    p.put(11,2,0x0789)
+    p.put(4,4,0x062B)
+    p.put(7,4,0x062C)
 
 
 def service(plan, center):
@@ -325,7 +342,7 @@ def facility(name, parent, parent_index, layout, map_id):
         p.stamp(5,4,((0x376A,0x376B),(0x3772,0x3773)))
         p.stamp(9,0,((0x0738,0x0738),(0x0756,0x0757),(0x335E,0x335F)))
         p.stamp(2,7,((0x0766,0x0767),(0x076E,0x076F),(0x3376,0x3377)))
-        p.put(11,2,0x064C)
+        p.put(11,2,0x0680)
     else:
         actors=[room_actor(3,5,"EXPERT_M","BlSupplyOffice_Clerk"),
                 room_actor(10,4,"MAN_3","BlSupplyOffice_Inspector")]
@@ -334,7 +351,7 @@ def facility(name, parent, parent_index, layout, map_id):
         p.stamp(7,0,((0x0779,0x077A),(0x0781,0x0782),(0x3389,0x338A)))
         p.stamp(7,4,((0x376A,0x376B),(0x3772,0x3773)))
         p.stamp(9,7,((0x0766,0x0767),(0x076E,0x076F),(0x3376,0x3377)))
-        p.put(4,2,0x064C)
+        p.put(4,2,0x078A)
     path=f"data/layouts/{name}"
     l=dict(id=layout,name=name+"_Layout",width=w,height=h,border_width=2,border_height=2,
            primary_tileset="gTileset_Building",secondary_tileset="gTileset_WesternInteriors",
@@ -437,7 +454,7 @@ def install(maps, sizes, tiles, layouts, by_layout, write, say):
                    blockdata_filepath=folder+"/map.bin",border_filepath=folder+"/border.bin")
             m["layout"]=LAKE_LAYOUT
             append_layout(l,layouts,by_layout,write,source(historical["border_filepath"]))
-            write(folder+"/continue.bin",lake_continue_mask(p,m))
+            # The underworks pass writes the safe landing mask after the cottage.
         elif name==ROAD:
             foothills(p,m)
         elif name==RIDGE:

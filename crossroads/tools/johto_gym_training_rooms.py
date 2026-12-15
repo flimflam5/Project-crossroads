@@ -12,6 +12,13 @@ TRAINING_NOTICES = {
     'BlackthornCity_Gym': 'Return the practice equipment to its rack. Both lanes lead back to town.',
 }
 
+# Only these two side courts have a second storey. Both original exterior
+# leaves stay in order and every other cell retains its previous physics.
+STAIRS = {
+    'MahoganyTown_Gym': (9,3,'MAP_MAHOGANY_GYM_BALANCE_ROOM'),
+    'BlackthornCity_Gym': (12,4,'MAP_BLACKTHORN_GYM_LOFT'),
+}
+
 # floor, court, line, and the original court motif within the old walkable room
 ROOMS = {
     'AzaleaTown_Gym': (0x218, 0x220, 0x323, ((5, 6, 3, 4), (10, 6, 3, 4), (5, 12, 3, 4), (10, 12, 3, 4))),
@@ -56,6 +63,10 @@ def furnish(name, data, width, height):
     for x in range(1, width - 1):
         if x not in (6, 7):
             put(x, height - 1, 0x20D)
+    if name in STAIRS:
+        x,y,_ = STAIRS[name]
+        assert cells[y*width+x] & 0xfc00 == 0x3000
+        put(x,y,0x3fc)
     return NORMAL_FORM.pack(*cells)
 
 
@@ -69,13 +80,21 @@ def verify_training_floor(name, old, current, header):
     attributes = struct.unpack(f'<{len(data)//2}H', data)
     before = list(NORMAL_FORM.unpack(old))
     after = NORMAL_FORM.unpack(current)
-    left_entry, right_entry = header['warp_events']
+    left_entry, right_entry, *upper = header['warp_events']
+    if name in STAIRS:
+        x,y,dest = STAIRS[name]
+        assert upper == [dict(x=x,y=y,elevation=0,dest_map=dest,dest_warp_id='0')]
+        assert after[y*18+x] == 0x33fc and attributes[0x1fc] & 255 == 0x61
+    else:
+        assert not upper
     assert (left_entry['x'], left_entry['y'], right_entry['x'], right_entry['y']) == (6, 19, 7, 19)
     before[19 * 18 + 7] = 0x209  # Established two-leaf entrance alias.
     assert [word & 0xFC00 for word in before] == [word & 0xFC00 for word in after], name
     for x, tile in ((6, 0x208), (7, 0x209)):
         assert after[19 * 18 + x] == tile and attributes[tile % 512] & 255 == 0x65, name
     assert not set(after).intersection(OLD_FLOOR), (name, 'Striped old floor')
-    assert len({word & 1023 for word in after if word >> 10 == 12}) == 3, (name, 'Incomplete court')
+    walking = [word for word in after if word >> 10 == 12]
+    assert walking.count(0x33fc) == int(name in STAIRS)
+    assert len(set(walking)-{0x33fc}) == 3, (name, 'Incomplete court')
     assert all(attributes[(word & 1023) % 512] & 255 == 0
-               for word in after if word >> 10 == 12), (name, 'New walking behaviour')
+               for word in walking if word != 0x33fc), (name, 'New walking behaviour')

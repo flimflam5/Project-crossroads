@@ -27,6 +27,30 @@ def symbol(name,primary=False):return 'gTileset_BlGym'+CODES[name].title()+('Pri
 def relocate_layout(name,l):
  if name in CODES:l.update(primary_tileset=symbol(name,True),secondary_tileset=symbol(name))
  return l
+# Imported Gym stamps place the painted roof in front of the player.
+# A walkable underside is sensible at the eaves, but the inner rows used to
+# hide Joe completely. Define the occupied volume per facade, keeping both
+# entrance leaves, original elevations, palettes and every tile index.
+GYM_BODY = {
+ 'EcruteakCity': ((3,1,6), (4,1,6)),
+ 'OlivineCity': ((3,1,6), (4,0,7)),
+ 'VioletCity': ((2,2,5), (3,1,6), (4,1,6)),
+ 'AzaleaTown': ((2,2,5), (3,1,6), (4,1,6)),
+ 'GoldenrodCity': ((3,0,7), (4,0,7)),
+ 'CianwoodCity': ((3,1,6), (4,0,7)),
+ 'MahoganyTown': ((3,1,6), (4,0,7)),
+ 'BlackthornCity': ((3,1,6), (4,1,6)),
+}
+def protect_gym_body(name,cells,width):
+ plan=load('crossroads/art/eight_gyms_v1/integration.json')['cities'][name]
+ x,y=plan['origin']
+ for row,left,right in GYM_BODY[name]:
+  for col in range(left,right+1):
+   i=(y+row)*width+x+col
+   expected=plan['stamp'][8*row+col]
+   assert expected is not None and (cells[i]&~0x400)==expected,(name,x+col,y+row)
+   cells[i] |= 0x400
+
 def overlay(name,data,w,h):
  if name not in CODES or not PLANS.exists():return data
  p=json.loads(PLANS.read_text())['cities'][name];t=list(struct.unpack('<'+str(w*h)+'H',data));x,y,ww,hh=p['old_footprint']
@@ -36,6 +60,7 @@ def overlay(name,data,w,h):
  for i,value in enumerate(p['stamp']):
   X,Y=x+i%8,y+i//8
   if value is not None:t[Y*w+X]=value
+ if name in ('EcruteakCity','OlivineCity','VioletCity'):protect_gym_body(name,t,w)
  if name=='AzaleaTown':
   from hns_kiln_facade import overlay as kiln_overlay
   kiln_overlay(t,w,h,p.get('kiln'))
@@ -207,6 +232,7 @@ def generate(check=False):
   if n=='AzaleaTown':
    from hns_kiln_facade import overlay as kiln_overlay
    kiln_overlay(t,l['width'],l['height'],plan.get('kiln'))
+  if n in ('EcruteakCity','OlivineCity','VioletCity'):protect_gym_body(n,t,l['width'])
   write(l['blockdata_filepath'],struct.pack('<'+str(len(t))+'H',*t))
  js('data/layouts/layouts.json',layouts)
  for key,path in [('graphics','src/data/tilesets/graphics.h'),('metatiles','src/data/tilesets/metatiles.h'),('headers','src/data/tilesets/headers.h'),('externs','include/tilesets.h')]:

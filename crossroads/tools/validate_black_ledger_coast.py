@@ -93,6 +93,10 @@ def validate():
             # The new public promenade appends one northern dry connection.
             # Both historical borders retain their order and offsets.
             old["connections"].append(dict(map="MAP_FRONTIER_PROMENADE",offset=0,direction="up"))
+        if name == "CianwoodCity":
+            for x, y, destination in ((17,8,"MAP_CIANWOOD_CITY_CAMERA_HOUSE"),
+                                      (33,30,"MAP_CIANWOOD_CITY_HARBOR_HOUSE")):
+                old["warp_events"].append(dict(x=x,y=y,elevation=0,dest_map=destination,dest_warp_id="0"))
         assert current["layout"] == "LAYOUT_BLACK_LEDGER_COAST_" + old["layout"].removeprefix("LAYOUT_")
         assert old["layout"] in layouts
         for key in old:
@@ -144,7 +148,23 @@ def validate():
                   (8, 28, 4, 4), (24, 34, 4, 4), (11, 34, 3, 3))
     for x, y, width, height in footprints:
         for row in range(y, y + height):
-            assert city[row*48+x:row*48+x+width] == old_city[row*48+x:row*48+x+width]
+            expected = old_city[row*48+x:row*48+x+width]
+            # The four ordinary buildings used walkable roof tops. Keep
+            # every historical pixel and add exactly one row of collision.
+            if width == height == 4 and row == y:
+                assert all((v & 0xfc00) == 0x3000 for v in expected)
+                expected = tuple(v | 0x400 for v in expected)
+            if (x,y) == (8,12) and row in (15,16):
+                solid = range(1,7) if row == 15 else range(8)
+                expected = tuple(v | 0x400 if i in solid else v for i,v in enumerate(expected))
+            assert city[row*48+x:row*48+x+width] == expected
+    for x, y, width in ((17,8,5), (33,30,4)):
+        house = [city[(y-3+j)*48+x-1+i] for j in range(4) for i in range(width)]
+        assert [k for k,v in enumerate(house) if not v & 0xc00] == [width*3+1]
+        assert house[width*3+1] == 0x02dc and city[(y+1)*48+x] == 0x3202
+    for x,y in ((6,11),(16,12),(33,33)):
+        for row in (y,y+1):
+            assert city[row*48+x:row*48+x+2] == (0x04c6,0x04c7)
     pharmacy = [city[(30+y)*48+(17+x)] for y in range(4) for x in range(4)]
     assert [word&1023 for word in pharmacy]==list(range(0x3E0,0x3F0))
     assert [i for i,word in enumerate(pharmacy) if not word&0xc00]==[13]
@@ -172,7 +192,70 @@ def validate():
     for warp in r41[0]["warp_events"]:
         point = warp["x"], warp["y"]+1
         assert point in r41[3] and point in reachable, (point, "Cave shelf unreachable")
-    return set(NAMES)
+    return set(NAMES) | validate_tidelands(layouts, attributes)
+
+
+def validate_tidelands(layouts, attributes):
+    """All six new rooms, every physical stair, threshold and usable floor."""
+    city, route, low = "CianwoodCity", "JohtoRoute47", "CliffCave_1F"
+    camera, harbor = "CianwoodCity_CameraHouse", "CianwoodCity_HarborHouse"
+    tower, mid, upper = [f"LedgerEmbeddedTower_{i}F" for i in (1, 2, 3)]
+    high = "CliffCave_3F"
+    # Coordinates, behavior, exact destination and ordinal are all required.
+    expected = {
+        camera: ((6,11,0x65,city,8), (7,11,0x65,city,8)),
+        harbor: ((6,11,0x65,city,9), (7,11,0x65,city,9)),
+        tower: ((11,17,0x65,route,4), (18,6,0x61,mid,0)),
+        mid: ((5,4,0x61,tower,1), (17,9,0x61,upper,0)),
+        upper: ((11,15,0x61,mid,1),),
+        high: ((8,17,0x65,route,5), (5,5,0x61,low,2)),
+    }
+    maps = {n:disk(f"data/maps/{n}/map.json") for n in (*expected,city,route,low)}
+    for n, exits in expected.items():
+        record = maps[n]
+        layout = layouts[record["layout"]]
+        raw = words(layout["blockdata_filepath"])
+        w,h = layout["width"],layout["height"]
+        attrs = [attributes[layout[k]] for k in ("primary_tileset","secondary_tileset")]
+        plates = {(x,y):b for x,y,b,_,_ in exits}
+        actors = {(e["x"],e["y"]) for e in record["object_events"]}
+        land, water = set(), set()
+        assert len(raw) == w*h
+        for i,word in enumerate(raw):
+            tile, point = word & 1023, (i%w,i//w)
+            behavior = attrs[tile>=512][tile%512] & 255
+            if point in plates:
+                assert not word & 0xc00 and behavior == plates[point], (n,point)
+                continue
+            assert not 0x60 <= behavior <= 0x6f, (n,point,"Stray warp")
+            if word & 0xc00:
+                continue
+            if word >> 12 == 1:
+                assert behavior in SURF_BEHAVIORS
+                water.add(point)
+            else:
+                assert word >> 12 == 3, (n,point)
+                land.add(point)
+        assert actors <= land
+        public = land - actors
+        assert flood(min(public),public) == public, (n,"Non-escaping floor")
+        assert flood(min(public),public|water) == public|water, (n,"Trapped Surf tile")
+        for event in record["bg_events"]+record["object_events"]:
+            assert public.intersection(adjacent(event["x"],event["y"])), (n,event)
+        assert len(record["warp_events"]) == len(exits)
+        for i,(x,y,kind,peer,index) in enumerate(exits):
+            assert record["warp_events"][i] == dict(
+                x=x,y=y,elevation=0,dest_map=maps[peer]["id"],dest_warp_id=str(index))
+            back = maps[peer]["warp_events"][index]
+            assert back["dest_map"] == record["id"]
+            assert back["dest_warp_id"] == str(0 if peer == city else i)
+            sides = public.intersection(adjacent(x,y))
+            if kind == 0x61:
+                assert len(sides) == 4, (n,"Ladder blocked",x,y,sides)
+            else:
+                assert sides == {(x,y-1)}, (n,"No clear exit",x,y,sides)
+    print("Cianwood, tower and upper cliff: six rooms, linked stairs, paired mats and dry returns PASS")
+    return set(expected)
 
 
 if __name__ == "__main__":

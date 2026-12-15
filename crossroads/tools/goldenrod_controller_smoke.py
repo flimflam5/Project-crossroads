@@ -74,7 +74,8 @@ def main():
         assert current() == CITY and positions() != (35, 8) and game['safe'](CITY, positions())
         print('Old station-floor position relocated on Continue:', positions(), flush=True)
         rows = []
-        toured = set(OWNED)
+        from build_johto_exchange import OWNED as CANAL
+        toured = set(OWNED) | set(CANAL)
         toured |= {CITY + '_Gym', CITY + '_Mart'}
         movie = private / 'frames'
         movie.mkdir()

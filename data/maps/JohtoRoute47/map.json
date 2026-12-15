@@ -63,6 +63,20 @@
       "elevation": 0,
       "dest_map": "MAP_CLIFF_OBSERVATORY_1_F",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 16,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_LEDGER_EMBEDDED_TOWER_1_F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 33,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_CLIFF_CAVE_3_F",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
@@ -106,6 +120,22 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Johto_LedgerCliffObservatorySign"
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Tidelands_TowerSign"
+    },
+    {
+      "type": "sign",
+      "x": 32,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Tidelands_CliffSign"
     }
   ]
 }

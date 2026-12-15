@@ -10,6 +10,21 @@ import sys
 from build_johto_mahogany import MORTAR, LAKE, ROAD, RIDGE, CENTER, MART, RESIDENCE, RANGER, TOWN, YARD
 
 
+# Generate fixtures on the previous release with the same menu input as an
+# actual player. Each coordinate is covered or a new warp on this release.
+LEGACY = {
+    "home-roof": (TOWN,(9,7)),
+    "mart-roof": (TOWN,(22,7)),
+    "workshop-roof": (TOWN,(36,7)),
+    "center-roof": (TOWN,(35,29)),
+    "gym-roof": (TOWN,(10,31)),
+    "future-gate": (TOWN,(29,9)),
+    "future-ridge": (RIDGE,(20,23)),
+    "future-gate-threshold": (RIDGE,(20,30)),
+    "future-cottage": (LAKE,(11,5)),
+}
+
+
 def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
@@ -21,7 +36,11 @@ def main():
     parser.add_argument("--rom-sha256",required=True)
     parser.add_argument("--library",type=Path,required=True)
     parser.add_argument("--output",type=Path,required=True)
-    parser.add_argument("--migration",choices=("walk","surf","island"))
+    modes=parser.add_mutually_exclusive_group()
+    modes.add_argument("--migration",choices=("walk","surf","island"))
+    modes.add_argument("--district",action="store_true",help="Test the new lake, ridge and Mahogany rooms")
+    modes.add_argument("--capture-legacy",action="store_true",help="Create fixtures from the previous release")
+    modes.add_argument("--legacy",choices=tuple(LEGACY),help="Continue a matching --capture-legacy fixture")
     args=parser.parse_args()
     root=args.root.resolve()
     out=args.output.resolve()
@@ -120,7 +139,25 @@ def main():
         border(c)
         assert current()==dst,(current(),dst)
 
-    if args.migration:
+    if args.capture_legacy:
+        for label,(n,point) in LEGACY.items():
+            go(n)
+            walk(point)
+            capture(label)
+            save_reload(label+"-save")
+    elif args.legacy:
+        n,previous=LEGACY[args.legacy]
+        assert current()==n and pos()!=previous
+        assert game["safe"](n,pos()) and pos() not in game["active_warps"](n)
+        capture(args.legacy,from_pos=previous)
+        x,y=pos()
+        walk(next(p for p in ((x+1,y),(x,y+1),(x-1,y),(x,y-1))
+                  if game["safe"](n,p) and p not in game["active_warps"](n)))
+        capture(args.legacy+"-move")
+    elif args.district:
+        from underworks_controller_smoke import tour
+        tour(game,capture,save_reload,interact,connection,out)
+    elif args.migration:
         assert current()==LAKE
         mode=args.migration
         expected_mode=mode=="surf"
@@ -151,7 +188,7 @@ def main():
     else:
         go(LAKE)
         old=maps[LAKE]["warp_events"]
-        assert len(old)==1
+        assert [e["dest_map"] for e in old]==[maps[RANGER]["id"],maps["LakeOfRage_FishingHouse"]["id"]]
         warp(0)
         assert current()==RANGER
         interact(3,4,64,(3,5))

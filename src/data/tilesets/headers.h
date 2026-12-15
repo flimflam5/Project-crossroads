@@ -1920,3 +1920,10 @@ const struct Tileset gTileset_LedgerGoldenrodInterior = { .isCompressed = TRUE, 
 const struct Tileset gTileset_LedgerMountain = { .isCompressed = TRUE, .isSecondary = TRUE, .tiles = gTilesetTiles_LedgerMountain, .palettes = gTilesetPalettes_LedgerMountain, .metatiles = gMetatiles_LedgerMountain, .metatileAttributes = gMetatileAttributes_LedgerMountain, .callback = NULL };
 #endif
 // END LEDGER MOUNTAIN
+
+// BEGIN LEDGER ATHLETICS
+#if !IS_FRLG
+const struct Tileset gTileset_LedgerAthleticGrounds = { .isCompressed = TRUE, .isSecondary = TRUE, .tiles = gTilesetTiles_LedgerAthleticGrounds, .palettes = gTilesetPalettes_LedgerAthleticGrounds, .metatiles = gMetatiles_LedgerAthleticGrounds, .metatileAttributes = gMetatileAttributes_LedgerAthleticGrounds, .callback = NULL };
+const struct Tileset gTileset_LedgerAthleticInterior = { .isCompressed = TRUE, .isSecondary = FALSE, .tiles = gTilesetTiles_LedgerAthleticInterior, .palettes = gTilesetPalettes_LedgerAthleticInterior, .metatiles = gMetatiles_LedgerAthleticInterior, .metatileAttributes = gMetatileAttributes_LedgerAthleticInterior, .callback = NULL };
+#endif
+// END LEDGER ATHLETICS

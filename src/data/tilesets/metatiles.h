@@ -728,3 +728,12 @@ const u16 gMetatiles_LedgerMountain[] = INCBIN_U16("data/tilesets/secondary/ledg
 const u16 gMetatileAttributes_LedgerMountain[] = INCBIN_U16("data/tilesets/secondary/ledger_mountain/metatile_attributes.bin");
 #endif
 // END LEDGER MOUNTAIN
+
+// BEGIN LEDGER ATHLETICS
+#if !IS_FRLG
+const u16 gMetatiles_LedgerAthleticGrounds[] = INCBIN_U16("data/tilesets/secondary/ledger_athletics/metatiles.bin");
+const u16 gMetatileAttributes_LedgerAthleticGrounds[] = INCBIN_U16("data/tilesets/secondary/ledger_athletics/metatile_attributes.bin");
+const u16 gMetatiles_LedgerAthleticInterior[] = INCBIN_U16("data/tilesets/primary/ledger_athletics/metatiles.bin");
+const u16 gMetatileAttributes_LedgerAthleticInterior[] = INCBIN_U16("data/tilesets/primary/ledger_athletics/metatile_attributes.bin");
+#endif
+// END LEDGER ATHLETICS

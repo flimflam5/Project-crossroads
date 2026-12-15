@@ -109,7 +109,7 @@ def generate(check=False):
  put(46,41,0x3000|art['school']['start']+art['school']['door_y']*art['school']['width']+2)
  # Pixel entry is static; add proper warp behavior to the second school panel
  # using the existing public entrance metatile (paired door remains legible).
- for name,points in [('West',[(6,30),(6,31)]),('East',[(63,53),(63,54)])]:
+ for name,points in [('West',[(6,30),(6,31)]),('East',[(63,53),(63,54),(62,53)])]:
   mid='MAP_VIOLET_CITY_'+name.upper()+'_GATE'
   for x,y in points:c['warp_events'].append(dict(x=x,y=y,elevation=0,dest_map=mid,dest_warp_id='0'))
  # Keep the source west/east road portals usable, while the map-to-map connection
@@ -212,7 +212,7 @@ def generate(check=False):
   save(m,data,w,h,header)
  # Gatehouses use the verified source floor/pillar geometry and safe city/route
  # destinations. Current external routes are preserved pending their own rebuild.
- for direction,route_name,city_index,route_x,route_y in [('West','JohtoRoute36',9,55,14),('East','JohtoRoute31',11,0,14)]:
+ for direction,route_name,city_index,route_x,route_y in [('West','JohtoRoute36',9,55,14),('East','JohtoRoute31',13,0,14)]:
   n='VioletCity_'+direction+'Gate';header=ROOM_HEADERS[n];m=copy.deepcopy(load('data/maps/EcruteakCity_WestGate/map.json'));m.update(name=n,id='MAP_VIOLET_CITY_'+direction.upper()+'_GATE',layout='LAYOUT_HGSS_'+n.upper(),region_map_section='MAPSEC_VIOLET_CITY',object_events=[],warp_events=[],bg_events=[],coord_events=[]);room=project(header,'stone',facts=facts);w,h=room['width'],room['height'];data=room['tiles'];route=patch_neighbor(route_name,load(f'data/maps/{route_name}/map.json'));index=next(i for i,e in enumerate(route['warp_events']) if e['dest_map']==m['id']);js(f'data/maps/{route_name}/map.json',route)
   # Canonical source order in both gatehouses: city endpoint0, route endpoint1.
   for i,e in enumerate(facts[header]['warps']):m['warp_events'].append(warp(e['x'],e['z'],c['id'] if i==0 else route['id'],city_index if i==0 else index));data[e['z']*w+e['x']]=0x3000|ART['stone_warp']['start']

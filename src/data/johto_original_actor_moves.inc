@@ -1,3 +1,6 @@
+    case MAP_GOLDENROD_CITY:
+        MigrateStationaryActor(4, 23, 34, 24, 36, OBJ_EVENT_GFX_EXPERT_M, MOVEMENT_TYPE_FACE_DOWN);
+        break;
     case MAP_GOLDENROD_DEPARTMENT_STORE:
         MigrateStationaryActor(2, 9, 7, 9, 5, OBJ_EVENT_GFX_MAN_1, MOVEMENT_TYPE_FACE_DOWN);
         break;

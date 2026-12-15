@@ -43,6 +43,13 @@
       "elevation": 0,
       "dest_map": "MAP_BLACKTHORN_CITY",
       "dest_warp_id": "7"
+    },
+    {
+      "x": 12,
+      "y": 4,
+      "elevation": 0,
+      "dest_map": "MAP_BLACKTHORN_GYM_LOFT",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

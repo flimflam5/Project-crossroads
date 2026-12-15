@@ -43,6 +43,27 @@ ORIGINAL_ROOMS = (
     "FrontierVisitorGallery",
 )
 
+# The 240-map release freezes both older groups. The third group has
+# independent save ordinals in the exact order listed here.
+DISTRICT_ROOMS = (
+    "GoldenrodGlobalTerminal", "GoldenrodExchangeGallery", "GoldenrodRelayRoom",
+    "GoldenrodRadioControl", "GoldenrodAntennaDeck", "GoldenrodSortingTunnel",
+    "GoldenrodFreightWarehouse", "JohtoRoute35_CityGate", "JohtoRoute35_ParkGate",
+    "JohtoAthleticGrounds", "JohtoAthleticDome", "JohtoAthleticGallery", "JohtoAthleticTrack",
+    "MahoganyHideout_B1F", "MahoganyHideout_B2F", "MahoganyHideout_B3F",
+    "JohtoRoute43_MahoganyGate", "JohtoRoute43_RidgeGate", "LakeOfRage_FishingHouse",
+    "MahoganyGymBalanceRoom", "MahoganyGymIceCourt", "BlackthornMoveHouse",
+    "BlackthornGymLoft", "DragonsDenShrine", "LedgerSilverSummit",
+    "CianwoodCity_CameraHouse", "CianwoodCity_HarborHouse", "LedgerEmbeddedTower_1F",
+    "LedgerEmbeddedTower_2F", "LedgerEmbeddedTower_3F", "CliffCave_3F",
+    "FrontierPierGate", "FrontierCourtGardens", "FrontierBattleFactory",
+    "FrontierBattleHall", "FrontierBattleArcade", "FrontierBattleCastle",
+    "FrontierBattleTower", "FrontierTowerCourt",
+    "SafariPlains", "SafariMeadow", "SafariSavannah", "SafariPeak", "SafariRockyBeach",
+    "SafariForest", "SafariWetland", "SafariMarshland", "SafariDesert",
+    "SafariWasteland", "SafariMountain", "SafariSwamp",
+)
+
 SAFARI_HEAL = dict(id="HEAL_LOCATION_LEDGER_SAFARI", map="MAP_SAFARI_ZONE_GATE",
                    x=6, y=12, respawn_map="MAP_SAFARI_GATE_CLINIC",
                    respawn_npc="LOCALID_LEDGER_SAFARI_NURSE")
@@ -64,7 +85,7 @@ def original_owned():
     from johto_original_maps import available
     modules = available()
     rooms = {n for module in modules for n,_ in module.NEW}
-    registered = set(installed_original_rooms())
+    registered = set(installed_original_rooms()) | set(DISTRICT_ROOMS)
     if not registered:
         return set()
     assert rooms == registered, ("Original room catalogue",rooms-registered,registered-rooms)
@@ -77,8 +98,10 @@ def validate():
         return set()
     groups = read("data/maps/map_groups.json")
     previous_groups = json.loads(baseline_file("data/maps/map_groups.json"))
-    assert groups["group_order"] == previous_groups["group_order"]
-    for group in groups["group_order"]:
+    district = "gMapGroup_CrossroadsJohtoDistricts"
+    assert groups["group_order"] == previous_groups["group_order"] + [district]
+    assert groups[district] == list(DISTRICT_ROOMS)
+    for group in previous_groups["group_order"]:
         previous = previous_groups[group]
         assert groups[group][:len(previous)]==previous,("Original map IDs shifted",group)
     johto_group = "gMapGroup_CrossroadsJohtoExpansion"
@@ -88,7 +111,7 @@ def validate():
     assert [l["id"] for l in current_layouts[:len(former_layouts)]] == [l["id"] for l in former_layouts]
     lookup = {l["id"]:l for l in current_layouts}
     base_lookup = {l["id"]:l for l in former_layouts}
-    all_johto = groups["gMapGroup_CrossroadsOlivine"]+groups[johto_group]
+    all_johto = groups["gMapGroup_CrossroadsOlivine"]+groups[johto_group]+groups[district]
     maps = {n:read(f"data/maps/{n}/map.json") for n in all_johto}
     by_id = {m["id"]:m for m in maps.values()}
     editable = {"layout","warp_events","object_events","bg_events","connections"}
@@ -101,7 +124,7 @@ def validate():
         for e in m["warp_events"]:
             target=by_id[e["dest_map"]]
             assert target["warp_events"][int(e["dest_warp_id"])]["dest_map"]==m["id"],(name,e)
-        if name not in ORIGINAL_ROOMS:
+        if name not in ORIGINAL_ROOMS and name not in DISTRICT_ROOMS:
             earlier=baseline_header(name)
             assert {k:v for k,v in m.items() if k not in editable}=={
                    k:v for k,v in earlier.items() if k not in editable}, (name,"Original gameplay changed")
@@ -124,6 +147,8 @@ def validate():
                 expected_edges=expected_edges+[dict(direction="right",map="MAP_LEDGER_SILVER_RIDGE",offset=25)]
             if name=="JohtoRoute40" and "FrontierPromenade" in maps:
                 expected_edges=expected_edges+[dict(direction="up",map="MAP_FRONTIER_PROMENADE",offset=0)]
+            if name=="SafariWetlands" and "SafariPlains" in maps:
+                expected_edges=(expected_edges or [])+[dict(direction="up",map="MAP_SAFARI_PLAINS",offset=4)]
             assert m["connections"]==expected_edges,(name,"Changed unrelated border")
             legacy=base_lookup[earlier["layout"]]
             if legacy["id"]!=active["id"]:
@@ -152,7 +177,7 @@ def validate():
     if "FrontierPromenade" in owners:
         from validate_black_ledger_frontier import validate as validate_frontier
         assert validate_frontier()<=owners
-    print(f"Original map edit contracts verified {len(owners)} maps and {len(installed_original_rooms())} appended map IDs.")
+    print(f"Original map edit contracts verified {len(owners)} maps and {len(installed_original_rooms()) + len(DISTRICT_ROOMS)} appended map IDs.")
     return owners
 
 

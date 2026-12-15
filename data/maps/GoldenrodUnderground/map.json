@@ -57,6 +57,13 @@
       "elevation": 0,
       "dest_map": "MAP_GOLDENROD_PASSAGE_DEPOT",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 25,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_SORTING_TUNNEL",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

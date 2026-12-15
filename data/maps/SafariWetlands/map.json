@@ -18,6 +18,11 @@
       "map": "MAP_SAFARI_ZONE_GATE",
       "offset": 4,
       "direction": "down"
+    },
+    {
+      "map": "MAP_SAFARI_PLAINS",
+      "offset": 4,
+      "direction": "up"
     }
   ],
   "object_events": [
@@ -61,6 +66,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Johto_SafariWetlands_CoastSign1"
+    },
+    {
+      "type": "sign",
+      "x": 18,
+      "y": 10,
+      "elevation": 0,
+      "script": "SafariTrailhead",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY"
     }
   ]
 }

@@ -2,6 +2,7 @@
 """Independent visible-threshold contracts; complements controller segment trials."""
 import json,re,struct
 from pathlib import Path
+from johto_original_maps import registered
 R=Path(__file__).resolve().parents[2]
 def load(p):return json.loads((R/p).read_text())
 ls={l['id']:l for l in load('data/layouts/layouts.json')['layouts']}
@@ -11,7 +12,7 @@ for name,body in re.findall(r'const struct Tileset (gTileset_\w+)\s*=\s*\{([^}]+
  m=re.search(r'\.metatileAttributes\s*=\s*(\w+)',body)
  if m and m[1] in files:
   b=(R/files[m[1]]).read_bytes();attrs[name]=struct.unpack('<'+str(len(b)//2)+'H',b)
-groups=load('data/maps/map_groups.json');names=groups['gMapGroup_CrossroadsOlivine']+groups['gMapGroup_CrossroadsJohtoExpansion'];maps={n:load(f'data/maps/{n}/map.json') for n in names};ids={m['id']:n for n,m in maps.items()};count=0
+groups=load('data/maps/map_groups.json');names=list(registered(groups));maps={n:load(f'data/maps/{n}/map.json') for n in names};ids={m['id']:n for n,m in maps.items()};count=0
 manifest='crossroads/hgss/doorways-qa10.json' if (R/'crossroads/hgss/doorways-qa10.json').exists() else 'crossroads/hgss/doorways-qa09.json' if (R/'crossroads/hgss/authoring/OlivineCity.json').exists() else 'crossroads/hgss/doorways-qa08.json'
 for group in load(manifest)['groups']:
  for side in ['outside','inside']:

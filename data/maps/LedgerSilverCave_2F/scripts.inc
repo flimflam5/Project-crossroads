@@ -11,4 +11,4 @@ LedgerSilver_UpperSign::
     msgbox LedgerSilver_UpperSign_Text, MSGBOX_SIGN
     end
 LedgerSilver_UpperSign_Text:
-    .string "UPPER OUTLOOK. Return the way\nyou came.$"
+    .string "UPPER OUTLOOK. The ladder on\nthe right climbs to the snow\pline.$"

@@ -45,7 +45,7 @@ def main():
  append_new_bark(plans)
  from build_hgss_route36 import add_rooms as add_route36,rooms as route36_rooms,room_scripts as route36_scripts
  add_route36(plans)
- from johto_original_maps import available, append_plans, new_header, write_save_cases
+ from johto_original_maps import available, append_plans, new_header, write_save_cases, location as group_slot, registered, DISTRICTS
  original_modules=available();append_plans(plans,original_modules)
  original_enabled={p['name'] for p in plans if p['kind']=='original'}
  selected=[p for p in plans if CLUSTERS.index(p['cluster'])<=CLUSTERS.index(args.through)]
@@ -57,6 +57,8 @@ def main():
    if isinstance(b,str):b=b.encode()
    assert (R/p).read_bytes()==b,('Regenerate',p)
   write=compare
+ from build_area_art import western_interiors
+ western_interiors(write)
  from build_hns_route33 import generate as generate_route33
  route33_tiles = generate_route33(write)
  from build_hgss_route31_assets import generate as generate_routes30_31_assets
@@ -65,7 +67,7 @@ def main():
  # Keep private cave tiles reproducible even while live Ruins destinations are unfinished.
  from build_hgss_union_cave import generate_assets as generate_union_assets
  generate_union_assets(write)
- groups=load('data/maps/map_groups.json');old=groups['gMapGroup_CrossroadsOlivine']+groups.get('gMapGroup_CrossroadsJohtoExpansion',[]);names=[p['name'] for p in manifest['existing']]+[p['name'] for p in selected]
+ groups=load('data/maps/map_groups.json');old=list(registered(groups));names=[p['name'] for p in manifest['existing']]+[p['name'] for p in selected]
  assert old==names[:len(old)],'Never discard newer maps/IDs when selecting an earlier checkpoint'
  layouts=load('data/layouts/layouts.json');bylayout={l['id']:l for l in layouts['layouts']}
  service_templates=load('crossroads/hgss/contracts/ecruteak-rooms-qa04.json')
@@ -478,7 +480,9 @@ def main():
    original_scripts.update(module.install(maps,sizes,tiles,layouts['layouts'],bylayout,write,say))
    services.extend(getattr(module,'HEALS',()))
  assert original_names<=set(names) and original_names<=set(maps), (original_names-set(names),original_names-set(maps))
- write_save_cases(maps,original_names,original_enabled,write)
+ # Upper Gym stairs occupy former walking cells. Include both source
+ # floors in safe Continue checks while retaining the Gym art generators.
+ write_save_cases(maps,original_names | {'MahoganyTown_Gym','BlackthornCity_Gym'},original_enabled,write)
  from build_eight_gym_integration import patch_events,overlay,interior_overlay,relocate_layout
  def center_callbacks(name):
   parent=name.removesuffix('_PokemonCenter_1F')
@@ -490,6 +494,9 @@ def main():
    layout=bylayout[m['layout']]
    w,h=sizes[n]
    assert (w,h)==(layout['width'],layout['height']) and len(tiles[n])==w*h
+   if n in ('GoldenrodCity','AzaleaTown','CianwoodCity','MahoganyTown','BlackthornCity'):
+    from build_eight_gym_integration import protect_gym_body
+    protect_gym_body(n,tiles[n],w)
    js(f'data/maps/{n}/map.json',m)
    if n in original_scripts:
     write(f'data/maps/{n}/scripts.inc',original_scripts[n])
@@ -541,8 +548,12 @@ def main():
    write(path,olivine_tiles(n,route_data(n,neighbor_tiles(n,interior_overlay(n,overlay(n,repair(n,struct.pack('<'+str(len(tiles[n]))+'H',*tiles[n]),*sizes[n]),*sizes[n]),*sizes[n]),*sizes[n]),*sizes[n]),*sizes[n]))
  groups['gMapGroup_CrossroadsOlivine']=names[:127]
  if len(names)>127:
-  groups['gMapGroup_CrossroadsJohtoExpansion']=names[127:]
+  groups['gMapGroup_CrossroadsJohtoExpansion']=names[127:240]
   if 'gMapGroup_CrossroadsJohtoExpansion' not in groups['group_order']:groups['group_order'].append('gMapGroup_CrossroadsJohtoExpansion')
+ if len(names)>240:
+  groups[DISTRICTS]=names[240:]
+  if DISTRICTS not in groups['group_order']:groups['group_order'].append(DISTRICTS)
+ assert list(registered(groups))==names
  js('data/maps/map_groups.json',groups);js('data/layouts/layouts.json',layouts)
  heals=load('src/data/heal_locations.json');byheal={h['id']:h for h in heals['heal_locations']}
  for s in services:
@@ -568,9 +579,9 @@ def main():
  write('data/event_scripts.s',linked)
  # Record actual IDs, warps, services and explicit unverified runtime state.
  for linear,p in enumerate(plans,37):
-  p['map_group']=75 if linear<127 else 76;p['map_num']=linear if linear<127 else linear-127
+  p['map_group'],p['map_num']=group_slot(linear)
   if p['name'] in maps:
-   n=p['name'];m=maps[n];linear=names.index(n);p['map_group']=75 if linear<127 else 76;p['map_num']=linear if linear<127 else linear-127;p.update(display_name=n.replace('_Gym','_CommunityHall') if n in ['NewBarkTown_Gym','CherrygroveCity_Gym'] else n,role='community hall (stable internal slot suffix Gym)' if n in ['NewBarkTown_Gym','CherrygroveCity_Gym'] else p['kind'],status='reference-runtime-review-pending' if n in VIOLET_OWNED else 'implemented',id=m['id'],layout=m['layout'],connections=m['connections'],entrances=m['warp_events']);p.setdefault('coverage','structural/build/runtime checks recorded separately; no owner QA yet')
+   n=p['name'];m=maps[n];linear=names.index(n);p['map_group'],p['map_num']=group_slot(linear);p.update(display_name=n.replace('_Gym','_CommunityHall') if n in ['NewBarkTown_Gym','CherrygroveCity_Gym'] else n,role='community hall (stable internal slot suffix Gym)' if n in ['NewBarkTown_Gym','CherrygroveCity_Gym'] else p['kind'],status='reference-runtime-review-pending' if n in VIOLET_OWNED else 'implemented',id=m['id'],layout=m['layout'],connections=m['connections'],entrances=m['warp_events']);p.setdefault('coverage','structural/build/runtime checks recorded separately; no owner QA yet')
    if n in ruins_selected or n in hidden_selected:p['status']='draft-unverified';p['coverage']='Prototype: temporary no-flag gates, movement, old-save compatibility and owner visual QA pending.'
  for p in manifest['existing']:
   m=maps[p['name']];p.update(connections=m['connections'],entrances=m['warp_events'])

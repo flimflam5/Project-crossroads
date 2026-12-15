@@ -40,7 +40,12 @@ def validate():
         assert (x,0) in flood((14,27),r[3])
         assert (x,23) in flood((17,10),g[3])
         assert r[2][x]==g[2][23*g[0]+x]==0x3336
-    assert promenade["warp_events"]==[dict(x=17,y=9,elevation=0,dest_map=room["id"],dest_warp_id="0")]
+    assert promenade["warp_events"]==[
+        dict(x=17,y=9,elevation=0,dest_map=room["id"],dest_warp_id="0"),
+        dict(x=10,y=9,elevation=0,dest_map="MAP_FRONTIER_PIER_GATE",dest_warp_id="0"),
+    ]
+    assert behavior(g[4],g[2][9*g[0]+10]) == 0x60
+    assert (10,10) in flood((17,10),g[3])
     assert room["warp_events"]==[dict(x=9,y=13,elevation=0,dest_map=promenade["id"],dest_warp_id="0")]
     assert behavior(g[4],g[2][9*g[0]+17])==0x60 and behavior(h[4],h[2][13*h[0]+9])==0x65
     for m, item, start in ((promenade,g,(17,10)),(room,h,(9,13))):
@@ -53,7 +58,10 @@ def validate():
     assert sum(e["script"]=="Johto_AtlasBoard" for e in room["bg_events"])==1
     assert {e["script"] for e in room["object_events"]}=={"FrontierVisitorDesk","FrontierVisitorNotes"}
     print("Frontier grounds, three reciprocal walking lanes, visitor exhibits, counter and dry public return PASS")
-    return set(names[1:])
+    from validate_frontier_courts import verify_courts
+    from validate_western_furniture import verify as verify_furniture
+    verify_furniture()
+    return set(names[1:]) | verify_courts()
 
 
 if __name__=="__main__":

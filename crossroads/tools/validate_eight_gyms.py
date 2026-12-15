@@ -16,6 +16,9 @@ ORIGINAL_CITY_LAYOUTS = {
     'BlackthornCity': ('LAYOUT_LEDGER_BLACKTHORN_GARDENS', 'LedgerBlackthornGardens', None),
 }
 ORIGINAL_CITY_WARPS = {
+    'CianwoodCity': ((17,8,'MAP_CIANWOOD_CITY_CAMERA_HOUSE','0'),
+                     (33,30,'MAP_CIANWOOD_CITY_HARBOR_HOUSE','0')),
+    'BlackthornCity': ((15,32,'MAP_BLACKTHORN_MOVE_HOUSE','0'),),
     'GoldenrodCity': (
         (35,8,'MAP_GOLDENROD_RAIL_STATION','0'),(36,8,'MAP_GOLDENROD_RAIL_STATION','1'),
         (33,18,'MAP_GOLDENROD_BICYCLE_SHOP','0'),(46,18,'MAP_GOLDENROD_FLOWER_SHOP','0'),
@@ -23,12 +26,19 @@ ORIGINAL_CITY_WARPS = {
         (21,35,'MAP_GOLDENROD_BILLS_HOUSE','0'),(50,36,'MAP_GOLDENROD_GAME_CORNER','0'),
         (51,36,'MAP_GOLDENROD_GAME_CORNER','1'),(38,36,'MAP_GOLDENROD_RECORDS_OFFICE','0'),
         (46,25,'MAP_GOLDENROD_DEPARTMENT_STORE','1'),
+        (20,42,'MAP_GOLDENROD_GLOBAL_TERMINAL','0'),(21,42,'MAP_GOLDENROD_GLOBAL_TERMINAL','1'),
+        (22,8,'MAP_JOHTO_ROUTE35_CITY_GATE','0'),(23,8,'MAP_JOHTO_ROUTE35_CITY_GATE','1'),
     ),
-    'MahoganyTown': ((40,28,'MAP_MAHOGANY_TOWN_SUPPLY_OFFICE','0'),),
+    'MahoganyTown': ((40,28,'MAP_MAHOGANY_TOWN_SUPPLY_OFFICE','0'),
+                     (29,10,'MAP_JOHTO_ROUTE43_MAHOGANY_GATE','0'),
+                     (30,10,'MAP_JOHTO_ROUTE43_MAHOGANY_GATE','1')),
 }
 ORIGINAL_CITY_SIGNS = {
+    'CianwoodCity': ((16,10,'Tidelands_CameraSign'),(32,32,'Tidelands_HarborSign')),
+    'GoldenrodCity': ((18,43,'Canal_TerminalSign'), (20,9,'BLPark_CitySign')),
+    'BlackthornCity': ((14,33,'Summit_MoveSign'),),
     'AzaleaTown': ((6,19,'BLForest_AzaleaGarden'),(38,31,'BLForest_AzaleaWellPost')),
-    'MahoganyTown': ((38,29,'BlSupplyOffice_Sign'),),
+    'MahoganyTown': ((38,29,'BlSupplyOffice_Sign'),(28,11,'BlUnder_TownPost')),
 }
 
 def original_city_events(city, normal, canonical):
@@ -45,6 +55,11 @@ def original_city_events(city, normal, canonical):
                     for x,y,label in signs]
         assert normal['bg_events'][-len(expected):] == expected,(city,'Wrong appended signs')
         del normal['bg_events'][-len(expected):]
+    if city == 'GoldenrodCity':
+        old = canonical['object_events'][3]
+        assert (old['x'],old['y'])==(23,34)
+        assert normal['object_events'][3]==dict(old,x=24,y=36)
+        normal['object_events'][3]=old
     if city == 'BlackthornCity':
         expected = dict(canonical['bg_events'][0],script='Ledger_BlackthornCity_Directions')
         assert normal['bg_events'][0] == expected
@@ -107,7 +122,12 @@ def validate():
   for i,expected in enumerate(p['stamp']):
    if expected is None:continue
    live_cell=live[(y+i//8)*w+x+i%8]
-   assert live_cell==expected,(n,'Owner facade cell replaced',i)
+   row,col=divmod(i,8)
+   body = row in (3,4) and 1<=col<=6
+   body |= n in ('AzaleaTown','VioletCity') and row==2 and 2<=col<=5
+   body |= n in ('OlivineCity','MahoganyTown','GoldenrodCity','CianwoodCity') and row==4
+   body |= n=='GoldenrodCity' and row==3
+   assert live_cell==(expected | (0x400 if body else 0)),(n,'Owner facade cell or roof mask changed',i)
    assert signature(live_resources,live_cell&1023)==signature(newres,expected&1023),(n,'Live owner facade graphics changed',i)
   allowed=set()
   for x,y,ww,hh in [p['old_footprint'],[*p['origin'],8,7]]:allowed|={(X,Y) for Y in range(y,y+hh) for X in range(x,x+ww)}
@@ -182,6 +202,11 @@ def validate():
    e=m['warp_events'][i];assert [e['x'],e['y']]==point;inside=load('data/maps/'+p['interior']+'/map.json');back=inside['warp_events'][int(e['dest_warp_id'])];assert back['dest_map']==m['id'] and int(back['dest_warp_id'])==i
    raw=live[point[1]*w+point[0]];assert raw&0xc00==0 and live_resources[2][raw&1023>=512][(raw&1023)%512]&255==0x60
   normalized_inside=normalize_map(p['interior'],inside)
+  from johto_gym_training_rooms import STAIRS
+  if inside['name'] in STAIRS:
+   sx,sy,upper_id=STAIRS[inside['name']]
+   assert normalized_inside['warp_events'].pop()==dict(x=sx,y=sy,elevation=0,dest_map=upper_id,dest_warp_id='0')
+   assert len(inside['warp_events'])==3
   if coast:
    normalized_inside['layout']=c['interior']['layout']
    assert normalized_inside['bg_events'][0]['script']=='Coast_CianwoodCity_Gym_Notice0'

@@ -263,4 +263,10 @@ extern const struct Tileset gTileset_LedgerGoldenrodInterior;
 extern const struct Tileset gTileset_LedgerMountain;
 #endif
 // END LEDGER MOUNTAIN
+// BEGIN LEDGER ATHLETICS
+#if !IS_FRLG
+extern const struct Tileset gTileset_LedgerAthleticGrounds;
+extern const struct Tileset gTileset_LedgerAthleticInterior;
+#endif
+// END LEDGER ATHLETICS
 #endif //GUARD_tilesets_H

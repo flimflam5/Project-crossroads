@@ -165,6 +165,13 @@
       "elevation": 0,
       "dest_map": "MAP_VIOLET_CITY_EAST_GATE",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 62,
+      "y": 53,
+      "elevation": 0,
+      "dest_map": "MAP_VIOLET_CITY_EAST_GATE",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [
@@ -199,6 +206,15 @@
       "type": "trigger",
       "x": 63,
       "y": 54,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "HgssViolet_EastEnter"
+    },
+    {
+      "type": "trigger",
+      "x": 62,
+      "y": 53,
       "elevation": 0,
       "var": "VAR_TEMP_0",
       "var_value": "0",

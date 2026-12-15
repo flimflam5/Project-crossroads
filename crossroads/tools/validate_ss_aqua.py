@@ -177,7 +177,7 @@ def assert_public(name, actual, expected):
 
 def preservation():
  groups = load('data/maps/map_groups.json'); prior = old_json('data/maps/map_groups.json')
- assert groups['group_order'] == prior['group_order'], 'Map group ordinals changed'
+ assert groups['group_order'] == prior['group_order'] + ['gMapGroup_CrossroadsJohtoDistricts'], 'Map group ordinals changed'
  for name in prior['group_order']:
   assert_prefix(groups[name], prior[name], name)
  before = old_json('data/layouts/layouts.json')['layouts']

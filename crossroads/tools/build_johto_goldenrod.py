@@ -228,7 +228,7 @@ def landscape(city, builder, base, details):
     for x,y,w,h in [(22,10,6,2),(6,12,8,1),(32,43,6,2),(49,40,6,2),(3,34,7,1)]:
         span(x,y,w,h,details['flowers'])
         for xx in (x,x+w-2):set_(xx,y,details['tree'])
-    for x,y in ((5,21),(25,39),(38,46),(51,41),(19,29)):
+    for x,y in ((5,21),(27,40),(38,46),(51,41),(19,29)):
         assert not base[y*width+x]&0xc00,(x,y,hex(base[y*width+x]))
         set_(x,y,details['bench'])
 
@@ -243,8 +243,25 @@ def landscape(city, builder, base, details):
 
     for event in city['bg_events']:
         set_(event['x'],event['y'],0x403)
+    # North roof rows are foreground art and hide almost the entire avatar.
+    for x, y in ((16,5), (19,21), (7,22), (12,34), (42,40), (7,42)):
+        for col in range(x,x+4):
+            old = base[y*width+col]
+            assert old>>12==3 and not old&0xc00
+            set_(col,y,0x400|(old&1023))
+    # Join the isolated strip behind the radio building to the west lane.
+    for col in (6,7):
+        for row in (2,3):
+            set_(col,row,0x3001)
+
+    # The old fourth resident was stamped through a window on Bill's house.
+    # Moving him onto the pavement preserves his local ID and conversation.
+    resident = city['object_events'][3]
+    assert (resident['x'],resident['y'])==(23,34)
+    resident.update(x=24,y=36)
     # Keep every previously occupied resident tile exposed and on usable elevation.
     for event in city['object_events']:
+        assert not (base[event['y']*width+event['x']]&0xc00)
         set_(event['x'],event['y'],details['paving'])
 
 
@@ -358,6 +375,9 @@ def install(maps, sizes, tiles, layouts, by_layout, write, say):
     register_layout(first,layouts,by_layout,14,9,'gTileset_Building','gTileset_PokemonCenter',write,0x608)
 
     landscape(city,exterior,surface_cells,props)
+    from build_johto_exchange import canal_front, exchange_art
+    canal_front(exterior, surface_cells, props)
+    exchange_art(interior)
     maps[CITY]=city;sizes[CITY]=(60,56);tiles[CITY]=surface_cells
     register_layout(city,layouts,by_layout,60,56,'gTileset_BlGymGoldenrodPrimary',SURFACE,write,0x4c6)
     for name,m in rooms.items():

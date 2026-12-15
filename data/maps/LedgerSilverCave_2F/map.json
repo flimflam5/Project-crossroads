@@ -36,6 +36,13 @@
       "elevation": 0,
       "dest_map": "MAP_LEDGER_SILVER_CAVE_1_F",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 22,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_LEDGER_SILVER_SUMMIT",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

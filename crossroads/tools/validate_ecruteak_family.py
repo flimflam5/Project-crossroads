@@ -36,7 +36,7 @@ def validate():
  original_maho=validate_mahogany()
  court={(x,y) for y in range(42,47) for x in range(31,39)}-{(36,45)}
  groups=js('data/maps/map_groups.json');oldgroups=js('data/maps/map_groups.json',True)
- assert groups['group_order']==oldgroups['group_order']
+ assert groups['group_order']==oldgroups['group_order'] + ['gMapGroup_CrossroadsJohtoDistricts']
  for name in oldgroups['group_order']:assert groups[name][:len(oldgroups[name])]==oldgroups[name],('Existing map IDs shifted',name)
  # QA09 appends Olivine interiors and relocates only its canonical Center.
  # Every Ecruteak/other heal entry remains byte-for-byte equivalent as data.
@@ -76,7 +76,9 @@ def validate():
     gatecells+=1;continue
    if n=='EcruteakCity' and (x,y) in {(59,52),(9,40)}:assert b==0x403;continue # Existing signs, relocated outside door/wall footprints.
    if n=='EcruteakCity' and (x,y)==(8,37):assert b==0x3000|js('crossroads/hgss/art/native-manifest.json')['specs']['paving'];continue
-   assert a&0xfc00==b&0xfc00,(n,'Unrelated collision/elevation changed',x,y)
+   if n=='EcruteakCity' and 22<=x<=27 and y in (52,53):
+    assert a>>10==12 and b==(a|0x400),('Unexpected Gym roof migration',x,y)
+   else:assert a&0xfc00==b&0xfc00,(n,'Unrelated collision/elevation changed',x,y)
    if n=='EcruteakCity' and (x,y) in court:
     continue # Exact authenticated39-cell art-only finish checked above.
    np,ns=('bl_gym_ecruteak','bl_gym_ecruteak') if n=='EcruteakCity' else ('hgss_ecruteak_gate_buffer','western_city')
@@ -97,5 +99,5 @@ def validate():
  for i in range(49):
   assert signature('bl_gym_ecruteak','bl_gym_ecruteak',0x100+i,False)==signature('hgss_ecruteak_gate_buffer','western_city',0x100+i,False),('Gate decodes differently across city/route seam',i)
  print('All six adjacent-map scrolling strips preserve their original decoded pixels/attributes:',views,'unique-per-view tiles; all49 gate cells decode identically on both sides: PASS')
- print('Immutable QA08 A1 IDs/heals and exact per-layer pixels/attributes/collision outside98 gate cells: PASS',count,'preserved cells; no engine limits increased')
+ print('Immutable QA08 A1 IDs/heals and exact per-layer pixels/attributes/collision outside 98 gate cells and 12 corrected roof collisions: PASS',count,'preserved cells; no engine limits increased')
 if __name__=='__main__':validate()

@@ -59,7 +59,8 @@ def main():
         city = args.gym.removesuffix('_Gym')
         results = dict(rom_sha256=args.rom_sha256, fixture_sha256=original_save, gym=args.gym,
                        initial_map=current(), initial_position=pos(), doors=[])
-        exits = state['maps'][args.gym]['warp_events']
+        exits = [e for e in state['maps'][args.gym]['warp_events'] if e['dest_map']==state['maps'][city]['id']]
+        assert len(exits)==2
         events = state['maps'][city]['warp_events']
         movie_frame = 0
 

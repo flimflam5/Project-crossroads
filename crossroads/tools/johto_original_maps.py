@@ -8,7 +8,30 @@ from subprocess import check_output
 
 ROOT = Path(__file__).resolve().parents[2]
 BASELINE = '189325b4ed2b00ce86f36b7bf2413ad5faf32459'
-MODULES = ('goldenrod', 'forest', 'coast', 'mahogany', 'safari', 'mountains', 'frontier', 'tohjo')
+MODULES = ('goldenrod', 'forest', 'coast', 'mahogany', 'safari', 'mountains', 'frontier', 'tohjo',
+           'exchange', 'athletics', 'underworks', 'summit', 'tidelands', 'courts', 'habitats')
+
+# The two shipping groups are frozen. Each WarpData index is a signed byte,
+# and 127 denotes a dynamic warp. Keep space for future additions in group 77.
+DISTRICTS = 'gMapGroup_CrossroadsJohtoDistricts'
+def location(linear):
+    assert 0 <= linear < 240 + 127
+    if linear >= 240:
+        return 77, linear-240
+    return (76, linear-127) if linear >= 127 else (75, linear)
+
+
+def registered(groups):
+    result = {}
+    for number, key in enumerate(('gMapGroup_CrossroadsOlivine',
+                                  'gMapGroup_CrossroadsJohtoExpansion', DISTRICTS), 75):
+        if key not in groups:
+            continue
+        assert groups['group_order'][number] == key and len(groups[key]) <= 127
+        for index, name in enumerate(groups[key]):
+            assert name not in result and location(len(result)) == (number,index)
+            result[name] = number,index
+    return result
 
 
 def available():

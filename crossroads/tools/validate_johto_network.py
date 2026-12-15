@@ -16,7 +16,9 @@ arrival_only.update({('RuinsOfAlph_SouthwestChamber',1):2,
 from validate_hgss_ruins_hidden_installed import validate as validate_hidden
 hidden_falls=validate_hidden()
 dynamic_hidden_gates={('RuinsOfAlph_SouthwestChamber',2),('RuinsOfAlph_NorthwestChamber',2)}
-groups=load('data/maps/map_groups.json');base=groups['gMapGroup_CrossroadsOlivine'];west=groups.get('gMapGroup_CrossroadsJohtoExpansion',[]);names=base+west;locations={n:(75,i) for i,n in enumerate(base)}|{n:(76,i) for i,n in enumerate(west)};manifest=load('crossroads/johto/manifest.json')
+groups=load('data/maps/map_groups.json');base=groups['gMapGroup_CrossroadsOlivine'];west=groups.get('gMapGroup_CrossroadsJohtoExpansion',[]);
+from johto_original_maps import registered
+locations=registered(groups);names=list(locations);manifest=load('crossroads/johto/manifest.json')
 for preserved,digest in manifest.get('preserved_sources',{}).items():
  assert hashlib.sha256((R/preserved).read_bytes()).hexdigest()==digest,('Accepted source changed',preserved)
 assert names[:37]==[p['name'] for p in manifest['existing']]

@@ -85,6 +85,7 @@ def validate():
         if key=='gMapGroup_CrossroadsJohtoExpansion':
             assert groups[key][:len(values)]==values,'Existing map IDs changed'
             assert groups[key][len(values):]==['OlivineCity_FishingHouse','OlivineCity_TradeHouse','OlivineCity_SealHouse','OlivineCity_Cafe','OlivineCity_PokemonCenter_B1F','OlivineCity_Lighthouse_Balcony','OlivineCity_Lighthouse_Elevator','OlivineCity_PortTerminal','OlivineCity_PortQuay','SSAqua_1F','SSAqua_CaptainRoom','SSAqua_SoutheastCabins','SSAqua_SouthwestCabins','SSAqua_NortheastCabins','SSAqua_NorthwestCabins','SSAqua_B1F','AzaleaTown_CharcoalKiln','RuinsOfAlph_SouthwestPocket','RuinsOfAlph_NorthwestPocket','RuinsOfAlph_SouthwestChamber','RuinsOfAlph_NorthwestChamber','RuinsOfAlph_UndergroundHall','RuinsOfAlph_HallEntrance','RuinsOfAlph_SouthwestSecondRoom','RuinsOfAlph_NorthwestSecondRoom','RuinsOfAlph_SouthwestHiddenRoom','RuinsOfAlph_NorthwestHiddenRoom']+ROOMS,'Unexpected appended map IDs'
+        elif key=='group_order':assert groups[key]==values+['gMapGroup_CrossroadsJohtoDistricts'],'Unexpected district group'
         else:assert groups[key]==values,'Map group/order changed'
     ls=load('data/layouts/layouts.json')['layouts']
     assert [l['id'] for l in ls[:len(BASE['all_layout_ids'])]]==BASE['all_layout_ids'],'Existing layout IDs changed'
@@ -272,7 +273,9 @@ def validate():
             if n=='EcruteakCity' and (x,y) in court:
                 assert a&0xfc00==b&0xfc00
                 continue  # Exact positive39-cell drawing/layer proof above.
-            if n=='EcruteakCity' and i==45*64+44:
+            if n=='EcruteakCity' and 22<=x<=27 and y in (52,53):
+                assert not a&0xc00 and b==(a|0x400),'Solid Gym body below the roof'
+            elif n=='EcruteakCity' and i==45*64+44:
                 assert a&0xfc00==0x400 and b&0xfc00==0x3000,'Theater left threshold is not open'
             else:assert a&0xfc00==b&0xfc00,(n,'Collision/elevation changed',i)
             an,bn=a&1023,b&1023

@@ -50,6 +50,92 @@ ASSETS = {
     'alcove': (9, 0), 'bench': (9, 0), 'table': (9, 0), 'plaque': (9, 0),
     'rug': (9, 0), 'stool': (9, 0), 'crate': (9, 0), 'window': (9, 0), 'depth': (8, 0),
 }
+# Dedicated palettes for the timber shrine and the high-altitude panorama.
+# Slots are appended, retaining all older floor, ladder and rock indices.
+LACQUER = (
+    (0,0,0), (38,31,48), (66,44,54), (100,57,61), (136,60,55),
+    (181,72,54), (224,114,73), (255,180,81), (255,228,146), (255,251,213),
+    (45,57,70), (60,85,88), (98,126,117), (164,173,130),
+    (106,78,60), (177,125,83),
+)
+ALPINE = (
+    (0,0,0), (43,60,78), (61,77,105), (80,106,133),
+    (101,141,165), (129,163,182), (159,190,208), (179,210,218), (205,228,226),
+    (228,241,235), (254,254,246), (42,88,92), (52,112,102),
+    (142,69,74), (219,99,73), (255,205,121),
+)
+ASSETS.update({f'altar_{x}_{y}':(10,0) for y in range(4) for x in range(7)})
+ASSETS.update({f'horizon_{x}_{y}':(11,0) for y in range(3) for x in range(12)})
+ASSETS.update({key:(11,0) for key in ('sky','rock_face','snow','snow_fir','flag')})
+assert len(ASSETS)*4 <= 512
+
+
+def mountain_view():
+    """Seamless distant peaks in three planes, wrapping every twelve blocks."""
+    image = Image.new('P', (192,48), 4)
+    d = ImageDraw.Draw(image)
+    for y,shade in ((3,5),(7,6),(12,7),(21,8)):
+        d.rectangle((0,y,191,47),fill=shade)
+    for x,y in ((27,8),(70,11),(118,5),(169,9)):
+        d.line((x-12,y,x+11,y),fill=8)
+        d.line((x-6,y-1,x+7,y-1),fill=8)
+    for x,y,w,shade in ((-8,7,39,6),(49,4,32,6),(97,7,28,6),(160,5,34,6),(184,7,39,6),
+                        (16,13,31,4),(84,10,44,4),(137,17,37,4),
+                        (41,24,39,3),(113,22,36,3),(174,19,40,3),(-18,19,40,3)):
+        d.polygon(((x-w,y+34),(x-6,y+6),(x,y),(x+9,y+9),(x+w,y+34)),fill=shade)
+        d.polygon(((x,y),(x+7,y+8),(x+w,y+34),(x+9,y+23),(x+4,y+13),(x+7,y+22),(x-2,y+10)),fill=shade-1)
+        d.polygon(((x-14,y+13),(x,y),(x+9,y+9),(x+3,y+6),(x+4,y+10),
+                   (x-1,y+6),(x-8,y+14),(x-6,y+8)),fill=9)
+    for x in range(0,192,3):
+        h = 5 + (x*7 % 9)
+        d.polygon(((x-3,47),(x,47-h),(x+3,47)),fill=2)
+    d.line((0,47,191,47),fill=1)
+    return image
+
+
+def lantern_shrine():
+    """Carved lintel, hanging lanterns, brass bell and stone foundation."""
+    image = Image.new('P', (112,64), 2)
+    d = ImageDraw.Draw(image)
+    for x in range(0,112,8):
+        d.rectangle((x,0,x+6,63),fill=3)
+        d.line((x+1,0,x+1,60),fill=14)
+    for x in (16,38,73,95):
+        d.rectangle((x-4,20,x+4,58), fill=1)
+        d.rectangle((x-3,20,x+3,55), fill=4)
+        d.line((x-2,20,x-2,54),fill=6,width=2)
+        d.rectangle((x-5,53,x+5,58),fill=10)
+        d.line((x-4,54,x+4,54), fill=12)
+        for y in (29,49):
+            d.line((x-3,y,x+3,y),fill=7)
+    d.rectangle((43,23,68,56),fill=1)
+    d.line((56,21,56,53),fill=8,width=2)
+    d.ellipse((49,33,63,48),fill=15)
+    d.rectangle((49,40,63,48),fill=15)
+    d.line((52,37,52,46),fill=7,width=3)
+    d.line((52,38,52,41),fill=9)
+    d.rectangle((47,47,65,49),fill=7)
+    d.line((49,47,63,47),fill=8)
+    d.line((0,56,111,56),fill=7,width=2)
+    d.rectangle((0,58,111,63),fill=10)
+    d.line((0,59,111,59),fill=12)
+    for x in (5,27,84,106):
+        d.line((x,23,x,31),fill=1)
+        d.rounded_rectangle((x-5,31,x+5,43),radius=4,fill=5,outline=1)
+        d.rectangle((x-2,32,x+2,42),fill=7)
+        d.line((x-1,34,x-1,40),fill=8)
+        d.line((x-2,44,x+2,44),fill=1)
+    for x in range(112):
+        y=3+int(10*(1-abs(x-56)/56)**0.5)
+        d.line((x,y,x,y+12),fill=10 if x%4==0 else 11)
+        d.line((x,y+12,x,y+16),fill=1)
+        for off,c in ((0,13),(2,12),(10,12),(14,7)):
+            d.point((x,y+off),fill=c)
+    d.rectangle((48,19,63,30),outline=7,fill=1)
+    d.polygon(((56,20),(60,25),(56,29),(52,25)),fill=7)
+    return image
+
+
 IDS = {name: 512 + i for i, name in enumerate(ASSETS)}
 
 
@@ -72,7 +158,35 @@ def draw_asset(name, index):
                    (x+7, y+7), (x+3, y+8)), fill=10)
         d.line((x+3, y+2, x+6, y+2, x+8, y+4), fill=12)
 
-    if name == 'depth':
+    if name.startswith(('horizon_', 'altar_')):
+        panel, x, y = name.split('_')
+        x, y = 16*int(x),16*int(y)
+        art = mountain_view() if panel=='horizon' else lantern_shrine()
+        return art.crop((x,y,x+16,y+16))
+    if name == 'sky':
+        d.rectangle((0,0,15,15),fill=4)
+    elif name == 'rock_face':
+        flecks(2,(3,4),16)
+        d.polygon(((0,2),(4,1),(11,3),(15,1),(15,7),(7,9),(2,6),(0,7)),fill=3)
+        d.line((0,6,4,4,11,7,15,5),fill=5)
+        d.line((8,8,6,13,9,15),fill=1)
+    elif name in ('snow','snow_fir','flag'):
+        flecks(9,(8,10),13)
+        if name=='snow_fir':
+            d.ellipse((1,9,14,15),fill=6)
+            d.rectangle((7,11,8,14),fill=1)
+            for y,radius in ((12,7),(9,6),(6,4)):
+                d.polygon(((7-radius,y),(7,y-6),(7+radius,y)),fill=11)
+                d.polygon(((7-radius,y-1),(7,y-6),(7+radius-1,y-2),(5,y-2)),fill=7)
+                d.line((7-radius+2,y-3,7,y-6,7+radius-1,y-3),fill=10)
+        elif name=='flag':
+            d.ellipse((1,9,12,15),fill=2)
+            d.ellipse((2,10,11,12),fill=5)
+            d.line((5,0,5,12),fill=1,width=2)
+            d.polygon(((7,0),(15,3),(7,7)),fill=13)
+            d.polygon(((7,0),(14,3),(7,4)),fill=14)
+            d.line((7,0,7,6),fill=15)
+    elif name == 'depth':
         d.rectangle((0,0,15,15),fill=7)
     elif name in ('meadow', 'heath', 'grass'):
         flecks(1 if name != 'heath' else 2, (2, 3), 20)
@@ -205,7 +319,7 @@ def generate(write):
     write(FOLDER+'/metatiles.bin', struct.pack(f'<{len(meta)}H', *meta))
     write(FOLDER+'/metatile_attributes.bin', struct.pack(f'<{len(attrs)}H', *attrs))
     for index in range(16):
-        colors = {7: OUTDOOR, 8: CAVE, 9: LANTERN}.get(index, [(0, 0, 0)]*16)
+        colors = {7: OUTDOOR, 8: CAVE, 9: LANTERN, 10: LACQUER, 11: ALPINE}.get(index, [(0, 0, 0)]*16)
         data = 'JASC-PAL\r\n0100\r\n16\r\n' + '\r\n'.join(' '.join(map(str, rgb)) for rgb in colors) + '\r\n'
         write(FOLDER+f'/palettes/{index:02}.pal', data.encode())
     blocks = {

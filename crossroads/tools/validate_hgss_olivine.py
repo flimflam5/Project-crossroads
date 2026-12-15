@@ -17,7 +17,7 @@ def validate(built=False):
  from hgss_olivine_preservation import validate as validate_accepted_exteriors
  validate_accepted_exteriors()
  groups=load('data/maps/map_groups.json');prior=old('data/maps/map_groups.json')
- assert groups['group_order']==prior['group_order'],'Existing map groups must not shift'
+ assert groups['group_order']==prior['group_order'] + ['gMapGroup_CrossroadsJohtoDistricts'],'Existing map groups must not shift'
  for name in prior['group_order']:assert groups[name][:len(prior[name])]==prior[name],('Map IDs shifted',name)
  ls=load('data/layouts/layouts.json')['layouts'];before=old('data/layouts/layouts.json')['layouts']
  assert [x['id'] for x in ls[:len(before)]]==[x['id'] for x in before],'Layout IDs shifted'

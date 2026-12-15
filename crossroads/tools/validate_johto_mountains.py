@@ -48,7 +48,19 @@ def main():
     assert len(ASSETS) == len(attributes)
     assert {v & 255 for v in attributes} == {0,2,0x20,0x3b,0x60,0x61,0x65}
     assert all(v>>12==1 for v in attributes), 'Floor overlays must not hide Joe'
-    for n in OWNED:
+    new_maps = {'BlackthornMoveHouse':(15,12,1),'BlackthornGymLoft':(19,16,1),
+                'DragonsDenShrine':(21,17,1),'LedgerSilverSummit':(32,27,1)}
+    extra = {
+        'BlackthornCity': (15,32,'MAP_BLACKTHORN_MOVE_HOUSE',8,7,11),
+        'BlackthornCity_Gym': (12,4,'MAP_BLACKTHORN_GYM_LOFT',2,16,13),
+        'DragonsDen_2F': (20,8,'MAP_DRAGONS_DEN_SHRINE',1,10,14),
+        SECOND: (22,8,'MAP_LEDGER_SILVER_SUMMIT',1,15,22),
+    }
+    for parent,(x,y,target,ordinal,u,v) in extra.items():
+        m=all_headers[parent]
+        assert m['warp_events'][ordinal:]==[dict(x=x,y=y,elevation=0,dest_map=target,dest_warp_id='0')]
+        assert by_code[target]['warp_events']==[dict(x=u,y=v,elevation=0,dest_map=m['id'],dest_warp_id=str(ordinal))]
+    for n in (*OWNED,*new_maps):
         expected=contract['maps'].get(n)
         header=all_headers[n]
         if expected:
@@ -62,9 +74,10 @@ def main():
             edges=expected['connections']
             if n=='JohtoRoute45':
                 edges=edges+[dict(direction='right',map=all_headers[RIDGE]['id'],offset=RIDGE_OFFSET)]
-            assert header['warp_events']==expected['warps'] and header['connections']==edges,n
+            prior = header['warp_events'][:-1] if n in extra else header['warp_events']
+            assert prior==expected['warps'] and header['connections']==edges,n
         else:
-            footprints={RIDGE:(32,28,1),FIRST:(30,24,2),SECOND:(26,20,1)}
+            footprints={RIDGE:(32,28,1),FIRST:(30,24,2),SECOND:(26,20,2),**new_maps}
             assert (w,h,len(header['warp_events']))==footprints[n],n
         if n=='JohtoRoute46':
             assert layout['id']==UPPER_ROUTE46_LAYOUT and 'LAYOUT_HGSS_ROUTE46_GATE_APPROACH' in layouts
@@ -97,6 +110,30 @@ def main():
                 assert behaviour(p) in (0x60,0x61,0x65),(n,'door art has wrong behavior',p)
         if original_tileset:
             assert {p for p in public if behaviour(p) in (0x60,0x61,0x65)}==active,n
+        if n in new_maps:
+            walkable=dry-active
+            assert flood(walkable,min(walkable))==walkable,(n,'Stair used as walk-through')
+            for sign in header['bg_events']:
+                xy=(sign['x'],sign['y'])
+                assert tile(xy)&0xc00 and walkable.intersection(adjacent(*xy)),(n,'Unavailable sign',xy)
+            assert all(t&0xc00 or t&0xfc00==0x3000 or t==0x1170 for t in actual),n
+            if n=='DragonsDenShrine':
+                for y in range(4):
+                    for x in range(7):
+                        assert tile((7+x,2+y))==0x400|IDS[f'altar_{x}_{y}']
+                assert all(tile((x,10))==0x3000|IDS['ford'] for x in (*range(2,8),*range(13,19)))
+            elif n=='LedgerSilverSummit':
+                assert header['weather']=='WEATHER_SNOW'
+                assert all(tile((x,y))&0xc00 for y in range(8) for x in range(w))
+                assert all(tile((x,y))&0xc00 for x,y in ((16,8),(17,22),(5,16),(25,16)))
+            else:
+                assert layout['primary_tileset']=='gTileset_LedgerGoldenrodInterior'
+                attrs=words('data/tilesets/primary/ledger_goldenrod/metatile_attributes.bin')
+                assert all(attrs[tile(p)&1023]&255==0 for p in walkable)
+                assert attrs[tile(next(iter(active)))&1023]&255==(0x65 if n=='BlackthornMoveHouse' else 0x61)
+                if n=='BlackthornMoveHouse':
+                    for x in (3,11):
+                        assert (x,4) in occupied and attrs[tile((x,5))&1023]&255==0x80 and (x,6) in walkable
         if n.startswith('IcePath'):
             assert len(public-dry)>=25,(n,'sliding ice omitted')
         print(n, len(dry), 'connected dry positions,', len(active), 'reciprocal thresholds')
@@ -123,8 +160,18 @@ def main():
     area=layouts[gym['layout']]
     actual=words(area['blockdata_filepath'])
     approved=words('crossroads/johto/mountain-foundation/BlackthornCity.bin')
+    for left,top in ((8,29),(34,29),(8,18),(34,17),(14,29)):
+        for j in range(4):
+            for i in range(4):
+                cell=actual[(top+j)*48+left+i]
+                ref=approved[(top+j)*48+left+i] if left!=14 else approved[(18+j)*48+8+i]
+                assert cell&0xc00 and cell&1023==ref&1023,('Incomplete Blackthorn facade',left+i,top+j)
     for y in range(11,18):
-        assert actual[y*48+21:y*48+29]==approved[y*48+21:y*48+29],('Gym graphic touched',y)
+        for x in range(21,29):
+            expected=approved[y*48+x]
+            if 22<=x<=27 and 14<=y<=15:
+                expected |= 0x400
+            assert actual[y*48+x]==expected,('Unexpected Gym tile, elevation or collision',x,y)
     print('Original eastern layout contracts, regional seams and terrain behavior PASS')
 
 if __name__=='__main__':

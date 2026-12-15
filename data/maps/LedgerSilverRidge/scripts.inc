@@ -5,7 +5,7 @@ LedgerSilver_Surveyor::
     msgbox LedgerSilver_Surveyor_Text, MSGBOX_NPC
     end
 LedgerSilver_Surveyor_Text:
-    .string "We keep the east spur marked.\nThe trail ends at the ridge\pshelter inside the cave.$"
+    .string "We keep the east spur marked.\nThe ridge shelter inside the\pcave is the last stop before\nthe summit.$"
 
 LedgerSilver_RidgeMarker::
     msgbox LedgerSilver_RidgeMarker_Text, MSGBOX_SIGN
