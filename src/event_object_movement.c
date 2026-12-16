@@ -532,15 +532,16 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Lugia,                 OBJ_EVENT_PAL_TAG_LUGIA},
     {gObjectEventPal_RubySapphireBrendan,   OBJ_EVENT_PAL_TAG_RS_BRENDAN},
     {gObjectEventPal_RubySapphireMay,       OBJ_EVENT_PAL_TAG_RS_MAY},
+// Shared with the Johto gates, Apricorn House and both Well floors.
+    {gObjectEventPal_NpcBlue,               OBJ_EVENT_PAL_TAG_NPC_BLUE},
+    {gObjectEventPal_NpcPink,               OBJ_EVENT_PAL_TAG_NPC_PINK},
+    {gObjectEventPal_NpcWhite,              OBJ_EVENT_PAL_TAG_NPC_WHITE},
 #if IS_FRLG
     {gObjectEventPal_PlayerFrlg,            OBJ_EVENT_PAL_TAG_PLAYER_RED},
     {gObjectEventPal_PlayerReflectionFrlg,  OBJ_EVENT_PAL_TAG_PLAYER_RED_REFLECTION},
     {gObjectEventPal_PlayerFrlg,            OBJ_EVENT_PAL_TAG_PLAYER_GREEN},
     {gObjectEventPal_PlayerReflectionFrlg,  OBJ_EVENT_PAL_TAG_PLAYER_GREEN_REFLECTION},
-    {gObjectEventPal_NpcBlue,               OBJ_EVENT_PAL_TAG_NPC_BLUE},
-    {gObjectEventPal_NpcPink,               OBJ_EVENT_PAL_TAG_NPC_PINK},
     {gObjectEventPal_NpcGreen,              OBJ_EVENT_PAL_TAG_NPC_GREEN},
-    {gObjectEventPal_NpcWhite,              OBJ_EVENT_PAL_TAG_NPC_WHITE},
     {gObjectEventPal_NpcBlueReflection,     OBJ_EVENT_PAL_TAG_NPC_BLUE_REFLECTION},
     {gObjectEventPal_NpcPinkReflection,     OBJ_EVENT_PAL_TAG_NPC_PINK_REFLECTION},
     {gObjectEventPal_NpcGreenReflection,    OBJ_EVENT_PAL_TAG_NPC_GREEN_REFLECTION},
@@ -593,6 +594,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_EcruteakMonk, OBJ_EVENT_PAL_TAG_ECRUTEAK_MONK},
     {gObjectEventPal_EcruteakPerformer, OBJ_EVENT_PAL_TAG_ECRUTEAK_PERFORMER},
     {gObjectEventPal_Route33Apricorn, OBJ_EVENT_PAL_TAG_ROUTE33_APRICORN},
+    {gObjectEventPal_Route37Apricorn, OBJ_EVENT_PAL_TAG_ROUTE37_APRICORN},
 #ifdef BUGFIX
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
 #else
@@ -3249,6 +3251,10 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId)
         return &gObjectEventGraphicsInfo_Route33ApricornPink;
     if (graphicsId == OBJ_EVENT_GFX_ROUTE33_APRICORN_BLACK)
         return &gObjectEventGraphicsInfo_Route33ApricornBlack;
+    if (graphicsId == OBJ_EVENT_GFX_ROUTE37_APRICORN_RED)
+        return &gObjectEventGraphicsInfo_Route37ApricornRed;
+    if (graphicsId == OBJ_EVENT_GFX_ROUTE37_APRICORN_BLUE)
+        return &gObjectEventGraphicsInfo_Route37ApricornBlue;
     if (graphicsId >= NUM_OBJ_EVENT_GFX)
         graphicsId = OBJ_EVENT_GFX_NINJA_BOY;
 

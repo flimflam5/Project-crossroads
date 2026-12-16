@@ -1,7 +1,7 @@
 {
   "id": "MAP_JOHTO_ROUTE41",
   "name": "JohtoRoute41",
-  "layout": "LAYOUT_JOHTO_ROUTE41",
+  "layout": "LAYOUT_BLACK_LEDGER_COAST_JOHTO_ROUTE41",
   "music": "MUS_ROUTE119",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_JOHTO_ROUTE_41",
@@ -130,7 +130,7 @@
       "y": 27,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Johto_JohtoRoute41_Sign"
+      "script": "Coast_JohtoRoute41_Notice0"
     },
     {
       "type": "sign",
@@ -138,7 +138,7 @@
       "y": 11,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Johto_WhirlIslands_Mouth0"
+      "script": "Coast_JohtoRoute41_Notice1"
     },
     {
       "type": "sign",
@@ -146,7 +146,7 @@
       "y": 11,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Johto_WhirlIslands_Mouth1"
+      "script": "Coast_JohtoRoute41_Notice2"
     },
     {
       "type": "sign",
@@ -154,7 +154,7 @@
       "y": 32,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Johto_WhirlIslands_Mouth2"
+      "script": "Coast_JohtoRoute41_Notice3"
     },
     {
       "type": "sign",
@@ -162,7 +162,7 @@
       "y": 32,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Johto_WhirlIslands_Mouth3"
+      "script": "Coast_JohtoRoute41_Notice4"
     }
   ]
 }

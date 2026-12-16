@@ -51,3 +51,27 @@ data/tilesets/secondary/hgss_ruins_public/palettes/*.pal -whitespace
 data/tilesets/primary/hgss_ruins_hidden_second/palettes/*.pal -text
 data/tilesets/primary/hgss_ruins_hidden_southwest/palettes/*.pal -text
 data/tilesets/primary/hgss_ruins_hidden_northwest/palettes/*.pal -text
+
+# Route 30's converter copies donor palette files byte-for-byte.
+data/tilesets/primary/route30_apricorn_house/palettes/*.pal -text
+data/tilesets/primary/route30_mr_pokemon_house/palettes/*.pal -text
+
+data/tilesets/primary/hgss_route32/palettes/*.pal -text
+# Keep authoring bytes stable for deterministic Route 30/31 palettes.
+data/tilesets/secondary/hns_routes30_31/palettes/*.pal -text -whitespace
+# Use the exact donor palette bytes written by the Alph lab generator.
+data/tilesets/primary/alph_research_lab/palettes/*.pal -text
+
+data/tilesets/primary/alph_research_lab/palettes/*.pal -text
+
+data/tilesets/primary/cherrygrove_*house/palettes/*.pal -text
+
+# Keep donor and generated gate palette bytes reproducible.
+crossroads/donor/hns-route29-gate/**/*.pal -text -whitespace
+data/tilesets/primary/johto_route29_gate/palettes/*.pal -text -whitespace
+# New Bark copies the pinned Heart & Soul palette bytes into private tilesets.
+data/tilesets/primary/new_bark_*/palettes/*.pal -text
+data/tilesets/secondary/new_bark_town/palettes/*.pal -text
+
+# Preserve the generated LF-formatted palette bank files on every checkout.
+data/tilesets/primary/alph_public_hgss/palettes/*.pal -text

@@ -43,6 +43,10 @@ contract=json.loads(contract_bytes)
 assert contract['baseline']=='285cfa4ebddcb390a8a5bde6116748cbb5eaba6b' and contract['physical_changed_cells']==82
 assert contract['raw_before_sha256']==hashlib.sha256(qa09_bytes).hexdigest()=='74cbcf16c294259e0ebbce0c541bd70cf061c5617654a802510411ac4d9fba6c'
 changes={(e['x'],e['y']):e for e in contract['changes']};assert len(changes)==82
+# The central rear roof hid Joe. Preserve every tile and elevation while
+# requiring the fourteen occupied Gym cells to gain only the collision bit.
+gym_roof={(x,11) for x in range(11,17)} | {(x,12) for x in range(10,18)}
+assert gym_roof.isdisjoint(changes)
 seen_changes=set()
 for i,(a,b)in enumerate(zip(qa09,t)):
  point=i%64,i//64
@@ -50,6 +54,8 @@ for i,(a,b)in enumerate(zip(qa09,t)):
   rec=changes[point];assert a==rec['before_word'] and a&0xfc00==rec['before_physics']
   assert b&0xfc00==rec['after_physics'] and rec['before_physics']!=rec['after_physics'],('Exact north-port physics delta missing/changed',point,hex(a),hex(b))
   seen_changes.add(point)
+ elif point in gym_roof:
+  assert a&0xfc00==0x3000 and b==a|0x400,('Gym body',point,hex(a),hex(b))
  else:assert a&0xfc00==b&0xfc00,('Unrelated QA09 physical/elevation change',point,hex(a),hex(b))
 assert seen_changes==set(changes)
 primary=words((R/'data/tilesets/primary/bl_gym_olivine/metatiles.bin').read_bytes());secondary=words((R/'data/tilesets/secondary/bl_gym_olivine/metatiles.bin').read_bytes());coast=words((R/'data/tilesets/primary/hgss_olivine_coast_buffer/metatiles.bin').read_bytes());ca=words((R/'data/tilesets/primary/hgss_olivine_coast_buffer/metatile_attributes.bin').read_bytes())
@@ -92,8 +98,37 @@ for n in range(512):
  box=(n%16*8,n//16*8,n%16*8+8,n//16*8+8)
  if n in refs:assert new.crop(box).tobytes()==city.crop(box).tobytes()
  else:assert new.crop(box).tobytes()==native.crop(box).tobytes(),('Unrelated route glyph changed',n)
-layouts={v['id']:v for v in js('data/layouts/layouts.json')['layouts']};route=js('data/maps/JohtoRoute40/map.json');l=layouts[route['layout']];assert l['primary_tileset']=='gTileset_HgssOlivineCoastBuffer' and l['secondary_tileset']=='gTileset_WesternCity';assert (R/l['blockdata_filepath']).read_bytes()==old(l['blockdata_filepath']);assert route==json.loads(old('data/maps/JohtoRoute40/map.json'))
+layouts={v['id']:v for v in js('data/layouts/layouts.json')['layouts']}
+route=js('data/maps/JohtoRoute40/map.json')
+l=layouts[route['layout']]
+assert (l['primary_tileset'],l['secondary_tileset'])==('gTileset_HgssOlivineCoastBuffer','gTileset_LedgerCoastEdge')
+if l['id']=='LAYOUT_BLACK_LEDGER_COAST_JOHTO_ROUTE40':
+ from validate_black_ledger_coast import validate as validate_coast
+ validate_coast()
+ raw=words((R/l['blockdata_filepath']).read_bytes())
+ pinned=words((R/'crossroads/johto/authoring/coast/route40-olivine-seam.bin').read_bytes())
+ w,h=l['width'],l['height']
+ assert (w,h)==(32,48)
+ assert dict(map='MAP_OLIVINE_CITY',offset=-10,direction='right') in route['connections']
+ for y in range(h):
+  for x in range(w-7,w):
+   k=y*w+x
+   if 25<=x<=28 and 25<=y<=27:
+    assert raw[k]==0x3124,('Required new sand approach',x,y)
+   else:
+    assert raw[k]==pinned[k],('Only the shared dry extension can change the old margin',x,y)
+   i=raw[k]&1023
+   # The visible strip uses only General graphics and identical metatile
+   # behavior on both sides. The Olivine coastline still owns its own art.
+   assert i<512 and primary[i*8:i*8+8]==coast[i*8:i*8+8],(x,y,i)
+   for ref in coast[i*8:i*8+8]:
+    glyph=ref&1023
+    box=(glyph%16*8,glyph//16*8,glyph%16*8+8,glyph//16*8+8)
+    assert glyph<512 and new.crop(box).tobytes()==city.crop(box).tobytes(),(x,y,ref)
+else:
+ assert (R/l['blockdata_filepath']).read_bytes()==old(l['blockdata_filepath'])
+ assert route==json.loads(old('data/maps/JohtoRoute40/map.json'))
 # Palette3 is shared General on each side; no copied secondary palette slots are
 # needed for the fence, and no engine palette capacity is expanded.
 for n in [0x100,0x101,0x102]:assert all(v>>12==3 for v in coast[n*8:n*8+8]),'Seam fence uses shared native gray palette'
-print('Olivine material classification,12relocated tables,',fences,'white fence cells, timber/parasols, gray breakwater and Route40 buffer: PASS; exact V7→QA09 12table/65model migration retained; exact82-cell QA09→QA10 north-port migration, all other physics unchanged')
+print('Olivine material classification,12relocated tables,',fences,'white fence cells, timber/parasols, gray breakwater and Route40 buffer: PASS; exact V7→QA09 12table/65model migration retained; exact82-cell QA09→QA10 north-port migration and exact 14-cell rear Gym collision repair')

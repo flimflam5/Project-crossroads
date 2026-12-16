@@ -46,6 +46,8 @@ def rendered(primary,secondary,n,baseline=False):
     return tuple(tuple(top if top is not None else bottom for bottom,top in zip(parts[j],parts[j+4])) for j in range(4))
 
 
+from route32_preservation import ROOMS, added_heals
+
 def validate():
     # Additional Ruins maps are accepted only with independent precise
     # reference-anchor, preserved-ID and reciprocal-threshold validation.
@@ -82,14 +84,18 @@ def validate():
     for key,values in BASE['groups'].items():
         if key=='gMapGroup_CrossroadsJohtoExpansion':
             assert groups[key][:len(values)]==values,'Existing map IDs changed'
-            assert groups[key][len(values):]==['OlivineCity_FishingHouse','OlivineCity_TradeHouse','OlivineCity_SealHouse','OlivineCity_Cafe','OlivineCity_PokemonCenter_B1F','OlivineCity_Lighthouse_Balcony','OlivineCity_Lighthouse_Elevator','OlivineCity_PortTerminal','OlivineCity_PortQuay','SSAqua_1F','SSAqua_CaptainRoom','SSAqua_SoutheastCabins','SSAqua_SouthwestCabins','SSAqua_NortheastCabins','SSAqua_NorthwestCabins','SSAqua_B1F','AzaleaTown_CharcoalKiln','RuinsOfAlph_SouthwestPocket','RuinsOfAlph_NorthwestPocket','RuinsOfAlph_SouthwestChamber','RuinsOfAlph_NorthwestChamber','RuinsOfAlph_UndergroundHall','RuinsOfAlph_HallEntrance','RuinsOfAlph_SouthwestSecondRoom','RuinsOfAlph_NorthwestSecondRoom','RuinsOfAlph_SouthwestHiddenRoom','RuinsOfAlph_NorthwestHiddenRoom'],'Unexpected appended map IDs'
+            assert groups[key][len(values):]==['OlivineCity_FishingHouse','OlivineCity_TradeHouse','OlivineCity_SealHouse','OlivineCity_Cafe','OlivineCity_PokemonCenter_B1F','OlivineCity_Lighthouse_Balcony','OlivineCity_Lighthouse_Elevator','OlivineCity_PortTerminal','OlivineCity_PortQuay','SSAqua_1F','SSAqua_CaptainRoom','SSAqua_SoutheastCabins','SSAqua_SouthwestCabins','SSAqua_NortheastCabins','SSAqua_NorthwestCabins','SSAqua_B1F','AzaleaTown_CharcoalKiln','RuinsOfAlph_SouthwestPocket','RuinsOfAlph_NorthwestPocket','RuinsOfAlph_SouthwestChamber','RuinsOfAlph_NorthwestChamber','RuinsOfAlph_UndergroundHall','RuinsOfAlph_HallEntrance','RuinsOfAlph_SouthwestSecondRoom','RuinsOfAlph_NorthwestSecondRoom','RuinsOfAlph_SouthwestHiddenRoom','RuinsOfAlph_NorthwestHiddenRoom']+ROOMS,'Unexpected appended map IDs'
+        elif key=='group_order':assert groups[key]==values+['gMapGroup_CrossroadsJohtoDistricts'],'Unexpected district group'
         else:assert groups[key]==values,'Map group/order changed'
     ls=load('data/layouts/layouts.json')['layouts']
     assert [l['id'] for l in ls[:len(BASE['all_layout_ids'])]]==BASE['all_layout_ids'],'Existing layout IDs changed'
     assert len({l['id'] for l in ls})==len(ls),'Duplicate layout ID'
     expected_heals=json.loads(json.dumps(BASE['heals']))
     next(h for h in expected_heals['heal_locations'] if h['id']=='HEAL_LOCATION_OLIVINE_CITY').update(x=16,y=34,respawn_x=8,respawn_y=13)
-    assert load('src/data/heal_locations.json')==expected_heals,'Heal/save IDs changed beyond exact Olivine arrival'
+    from validate_eastern_metadata import cherrygrove_heal
+    cherrygrove_heal(expected_heals)
+    expected_heals['heal_locations'].extend(added_heals())
+    assert load('src/data/heal_locations.json')==expected_heals,'Unexpected heal/save change outside the Olivine arrival and Route 32 append'
     layouts={l['id']:l for l in ls}
     for n,m in BASE['maps'].items():
         expected=json.loads(json.dumps(m))
@@ -118,6 +124,12 @@ def validate():
             expected['warp_events'].append(dict(x=10,y=11,elevation=0,dest_map='MAP_ECRUTEAK_CITY',dest_warp_id='1'))
         elif n=='EcruteakCity_DanceTheater':
             expected['warp_events'][0]['dest_warp_id']='16'
+        elif n=='EcruteakCity_BurnedTower_B1F':
+            # The existing memorial is now read from the adjacent stone floor
+            # while facing the visible timbers. Only its event column moved.
+            assert expected['bg_events']==[dict(type='sign',x=14,y=12,elevation=0,
+                player_facing_dir='BG_EVENT_PLAYER_FACING_ANY',script='Area_BurnedMemorial')]
+            expected['bg_events'][0]['x']=13
         elif n=='EcruteakCity_PokemonCenter_B1F':
             expected['bg_events']=basement_contract['new_bg_events']
         elif n in ('EcruteakCity_WestGate','EcruteakCity_EastGate'):
@@ -261,7 +273,9 @@ def validate():
             if n=='EcruteakCity' and (x,y) in court:
                 assert a&0xfc00==b&0xfc00
                 continue  # Exact positive39-cell drawing/layer proof above.
-            if n=='EcruteakCity' and i==45*64+44:
+            if n=='EcruteakCity' and 22<=x<=27 and y in (52,53):
+                assert not a&0xc00 and b==(a|0x400),'Solid Gym body below the roof'
+            elif n=='EcruteakCity' and i==45*64+44:
                 assert a&0xfc00==0x400 and b&0xfc00==0x3000,'Theater left threshold is not open'
             else:assert a&0xfc00==b&0xfc00,(n,'Collision/elevation changed',i)
             an,bn=a&1023,b&1023

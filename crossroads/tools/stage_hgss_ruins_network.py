@@ -54,15 +54,11 @@ def stage(write, read=None):
     assert (7,6) in flood(sw,22,14,(14,2))
     assert (14,2) in flood(sw,22,14,(7,6))
     assert (5,4) in flood(tiles[1],16,17,(13,6))
-    # A provisional hall entry uses donor hall wall/floor graphics. Exact HGSS
-    # room art, ladder presentation, and the entrance width require visual QA.
-    # Warp tiles use the hall's ladder metatile; its source collision is cleared.
-    entrance=[0x040c]*(13*15)
-    for y in range(2,14):
-        for x in range(2,11):entrance[y*13+x]=0x3001
-    entrance[7*13+6]=entrance[7*13+7]=entrance[13*13+6]=0x3019
-    tiles.append(entrance)
-    from build_hgss_ruins_hall_reference import build as build_hall, NEW_LAYOUT
+    from build_hgss_ruins_hall_reference import (
+        build as build_hall, NEW_LAYOUT, ROOT, add_replica_events, render_entrance)
+    import json
+    hall_facts = json.loads((ROOT/'crossroads/hgss/canonical_events/ruins-hidden-geometry.json').read_text())['hall']
+    tiles.append(render_entrance(hall_facts))
     hall,_,_=build_hall(write);tiles[4]=hall
     assert (18,24) in flood(hall,32,64,(5,42))
     assert (18,23) in flood(hall,32,64,(5,24))
@@ -84,6 +80,8 @@ def stage(write, read=None):
                           f'    warp {IDS[4]}, {landing[0]}, {landing[1]}\n'
                           f'    waitstate\n    releaseall\n    end\n')
         assert (5,5) in flood(tiles[index],10,11,(4,9))
+    add_replica_events(maps[4], scripts, hall_facts['background_positions'])
+    add_replica_events(maps[5], scripts, hall_facts['entrance_replicas'])
     maps[4]['warp_events']=[warp(18,24,IDS[5],1),warp(18,23,IDS[5],2)]
     maps[5]['warp_events']=[warp(6,13,'MAP_RUINS_OF_ALPH',2),warp(6,7,IDS[4],0),warp(7,7,IDS[4],1)]
     primaries=('gTileset_HgssRuinsPocket','gTileset_HgssRuinsPocket',

@@ -13,13 +13,44 @@ CODES={'EcruteakCity':'ecruteak','OlivineCity':'olivine','VioletCity':'violet','
 def load(p):return json.loads((R/p).read_text())
 def source_contract(name):
  p=R/f'crossroads/hgss/authoring/{name}.json'
- return json.loads(p.read_text()) if p.exists() else BASE['cities'][name]
+ c=json.loads(p.read_text()) if p.exists() else BASE['cities'][name]
+ if name=='CianwoodCity' and (R/'crossroads/johto/authoring/coast/cianwood-established.bin').exists():
+  # The original coast painters use these General shoreline, rock and
+  # planting metatiles. Preserve their glyphs when packing the owner Gym.
+  from build_johto_coast import make_city
+  coastline={v&1023 for v in make_city((48,44)).cells if v&1023<512}
+  c=dict(c,shared_primary_ids=sorted(coastline|set(c.get('shared_primary_ids',[]))))
+ return c
 def source_bytes(name,c):
  return (R/c['raw_path']).read_bytes() if 'raw_path' in c else (B/(name+'.bin')).read_bytes()
 def symbol(name,primary=False):return 'gTileset_BlGym'+CODES[name].title()+('Primary' if primary else 'Secondary')
 def relocate_layout(name,l):
  if name in CODES:l.update(primary_tileset=symbol(name,True),secondary_tileset=symbol(name))
  return l
+# Imported Gym stamps place the painted roof in front of the player.
+# A walkable underside is sensible at the eaves, but the inner rows used to
+# hide Joe completely. Define the occupied volume per facade, keeping both
+# entrance leaves, original elevations, palettes and every tile index.
+GYM_BODY = {
+ 'EcruteakCity': ((3,1,6), (4,1,6)),
+ 'OlivineCity': ((3,1,6), (4,0,7)),
+ 'VioletCity': ((2,2,5), (3,1,6), (4,1,6)),
+ 'AzaleaTown': ((2,2,5), (3,1,6), (4,1,6)),
+ 'GoldenrodCity': ((3,0,7), (4,0,7)),
+ 'CianwoodCity': ((3,1,6), (4,0,7)),
+ 'MahoganyTown': ((3,1,6), (4,0,7)),
+ 'BlackthornCity': ((3,1,6), (4,1,6)),
+}
+def protect_gym_body(name,cells,width):
+ plan=load('crossroads/art/eight_gyms_v1/integration.json')['cities'][name]
+ x,y=plan['origin']
+ for row,left,right in GYM_BODY[name]:
+  for col in range(left,right+1):
+   i=(y+row)*width+x+col
+   expected=plan['stamp'][8*row+col]
+   assert expected is not None and (cells[i]&~0x400)==expected,(name,x+col,y+row)
+   cells[i] |= 0x400
+
 def overlay(name,data,w,h):
  if name not in CODES or not PLANS.exists():return data
  p=json.loads(PLANS.read_text())['cities'][name];t=list(struct.unpack('<'+str(w*h)+'H',data));x,y,ww,hh=p['old_footprint']
@@ -29,6 +60,7 @@ def overlay(name,data,w,h):
  for i,value in enumerate(p['stamp']):
   X,Y=x+i%8,y+i//8
   if value is not None:t[Y*w+X]=value
+ if name in ('EcruteakCity','OlivineCity','VioletCity'):protect_gym_body(name,t,w)
  if name=='AzaleaTown':
   from hns_kiln_facade import overlay as kiln_overlay
   kiln_overlay(t,w,h,p.get('kiln'))
@@ -50,10 +82,12 @@ def patch_events(name,m):
    m['warp_events'][1]['dest_warp_id']=str(plans[city]['exterior_warps'][1])
  return m
 def interior_overlay(name,data,w,h):
+ from johto_gym_training_rooms import ROOMS, furnish
  city=next((n for n,c in BASE['cities'].items() if c['interior']['name']==name),None)
  if not city or 'raw_path' in source_contract(city) or len(BASE['cities'][city]['interior']['warp_events'])!=1:return data
  t=list(struct.unpack('<'+str(w*h)+'H',data));e=BASE['cities'][city]['interior']['warp_events'][0];t[e['y']*w+e['x']+1]=0x209
- return struct.pack('<'+str(len(t))+'H',*t)
+ data=struct.pack('<'+str(len(t))+'H',*t)
+ return furnish(name,data,w,h) if name in ROOMS else data
 def normalize_map(name,m):
  """Project only the explicitly contracted Gym edits back to QA05 for validators."""
  if not PLANS.exists():return copy.deepcopy(m)
@@ -141,10 +175,14 @@ def generate(check=False):
    under=metas[old_id>=512][(old_id%512)*8:(old_id%512)*8+4];top=[(tile_mapping[v&1023]&1023)|((tile_mapping[v&1023]^v)&0xc00)|(bank<<12) for v in asset_metas[i*8+4:i*8+8]];metas[1][(dest_id-512)*8:(dest_id-511)*8]=under+top;attrs[1][dest_id-512]=asset_attrs[i]
    empty=all(not any(source.crop((((v&1023)-512)%16*8,((v&1023)-512)//16*8,((v&1023)-512)%16*8+8,((v&1023)-512)//16*8+8)).tobytes()) for v in asset_metas[i*8+4:i*8+8])
    stamp.append(None if empty else (asset_stamp[i]&~1023)|dest_id)
-  kiln_plan=None;kiln_palettes={}
+  kiln_plan=None;kiln_palettes={};pharmacy_palettes={}
   if n=='AzaleaTown':
    from hns_kiln_facade import augment
    kiln_plan,kiln_palettes=augment(metas,attrs,sheets,protected,banks|{bank},secondary_ids,gym_meta)
+  if n=='CianwoodCity' and (R/'crossroads/johto/authoring/coast/cianwood-established.bin').exists():
+   from build_johto_coast import pack_pharmacy
+   pharmacy_bank,pharmacy_palette=pack_pharmacy(metas,attrs,sheets,protected,banks|{bank},secondary_ids|set(gym_meta))
+   pharmacy_palettes[pharmacy_bank]=pharmacy_palette
   # Own every resource explicitly. Shared General/Western/HGSS files stay intact.
   for is_primary in [True,False]:
    k=0 if is_primary else 1;kind='primary' if is_primary else 'secondary';path=f'data/tilesets/{kind}/bl_gym_{code}';sym=symbol(n,is_primary).removeprefix('gTileset_');im=sheets[k]
@@ -152,7 +190,8 @@ def generate(check=False):
     oldim=Image.open(R/path/'tiles.png');assert oldim.tobytes()==im.tobytes(),(n,'Changed private tiles')
    else:(R/path).mkdir(parents=True,exist_ok=True);im.save(R/path/'tiles.png',bits=4)
    write(path+'/metatiles.bin',struct.pack('<'+str(len(metas[k]))+'H',*metas[k]));write(path+'/metatile_attributes.bin',struct.pack('<'+str(len(attrs[k]))+'H',*attrs[k]))
-   for pal in range(16):write(path+f'/palettes/{pal:02}.pal',kiln_palettes[pal] if not is_primary and pal in kiln_palettes else (gym/'palette.pal').read_bytes() if not is_primary and pal==bank else (dirs[k]/f'palettes/{pal:02}.pal').read_bytes())
+   special_palettes=kiln_palettes|pharmacy_palettes
+   for pal in range(16):write(path+f'/palettes/{pal:02}.pal',special_palettes[pal] if not is_primary and pal in special_palettes else (gym/'palette.pal').read_bytes() if not is_primary and pal==bank else (dirs[k]/f'palettes/{pal:02}.pal').read_bytes())
    blocks['graphics'].append(f'const u32 gTilesetTiles_{sym}[] = INCGFX_U32("{path}/tiles.png", ".4bpp.fastSmol");\nconst u16 gTilesetPalettes_{sym}[][16] = {{\n'+''.join(f'    INCGFX_U16("{path}/palettes/{i:02}.pal", ".gbapal"),\n' for i in range(16))+'};\n')
    blocks['metatiles'].append(f'const u16 gMetatiles_{sym}[] = INCBIN_U16("{path}/metatiles.bin");\nconst u16 gMetatileAttributes_{sym}[] = INCBIN_U16("{path}/metatile_attributes.bin");\n')
    blocks['headers'].append(f'const struct Tileset gTileset_{sym} = {{\n .isCompressed=TRUE, .isSecondary={"FALSE" if is_primary else "TRUE"},\n .tiles=gTilesetTiles_{sym}, .palettes=gTilesetPalettes_{sym},\n .metatiles=gMetatiles_{sym}, .metatileAttributes=gMetatileAttributes_{sym},\n .callback={SOURCES[l["primary_tileset" if is_primary else "secondary_tileset"]][2]},\n}};\n');blocks['externs'].append(f'extern const struct Tileset gTileset_{sym};\n')
@@ -166,7 +205,13 @@ def generate(check=False):
   if len(inside['warp_events'])==1:inside['warp_events'].append(dict(inside['warp_events'][0],x=inside['warp_events'][0]['x']+1))
   inside['warp_events'][1]['dest_warp_id']=str(alias_index)
   if len(c['interior']['warp_events'])==1:
-   il=ls[inside['layout']];ib=(R/il['blockdata_filepath']).read_bytes();it=list(struct.unpack('<'+str(il['width']*il['height'])+'H',ib));entry=inside['warp_events'][1];it[entry['y']*il['width']+entry['x']]=0x209;write(il['blockdata_filepath'],struct.pack('<'+str(len(it))+'H',*it))
+   from johto_gym_training_rooms import ROOMS
+   il=ls[inside['layout']];interior=inside['name']
+   if interior in ROOMS:
+    base=(B/(interior+'.bin')).read_bytes()
+    write(il['blockdata_filepath'],interior_overlay(interior,base,il['width'],il['height']))
+   else:
+    ib=(R/il['blockdata_filepath']).read_bytes();it=list(struct.unpack('<'+str(il['width']*il['height'])+'H',ib));entry=inside['warp_events'][1];it[entry['y']*il['width']+entry['x']]=0x209;write(il['blockdata_filepath'],struct.pack('<'+str(len(it))+'H',*it))
   plan=dict(code=code,origin=origin,doors=[list(door),[door[0]+1,door[1]]],old_footprint=oldfoot,background=background,stamp=stamp,metatile_ids=gym_meta,tile_mapping=tile_mapping,palette=bank,source_sha256=hashlib.sha256((gym/'building.png').read_bytes()).hexdigest(),exterior_warps=[index,alias_index],interior=inside['name'],legacy_primary_ids=sorted(primary_ids),legacy_secondary_ids=sorted(secondary_ids),allocated_new_tiles=len({v&1023 for v in allocated.values()}),adaptations=['Owner-provided custom Black Ledger Gym, not literal HGSS art']+(['Entrance one tile east for border clearance; old warp ID retained'] if dx else []))
   if kiln_plan:plan['kiln']=kiln_plan
   plans[n]=plan;relocate_layout(n,ls[l['id']]);js(f'data/maps/{n}/map.json',current);js(f'data/maps/{inside["name"]}/map.json',inside)
@@ -187,6 +232,7 @@ def generate(check=False):
   if n=='AzaleaTown':
    from hns_kiln_facade import overlay as kiln_overlay
    kiln_overlay(t,l['width'],l['height'],plan.get('kiln'))
+  if n in ('EcruteakCity','OlivineCity','VioletCity'):protect_gym_body(n,t,l['width'])
   write(l['blockdata_filepath'],struct.pack('<'+str(len(t))+'H',*t))
  js('data/layouts/layouts.json',layouts)
  for key,path in [('graphics','src/data/tilesets/graphics.h'),('metatiles','src/data/tilesets/metatiles.h'),('headers','src/data/tilesets/headers.h'),('externs','include/tilesets.h')]:

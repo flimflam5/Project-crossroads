@@ -2,12 +2,13 @@
 """Verify completed-area graph, indoor access, graphics budgets and save invariants."""
 import json,struct,re
 from pathlib import Path
+from johto_original_maps import registered
 from collections import deque
 R=Path(__file__).resolve().parents[2]
 def load(p):return json.loads((R/p).read_text())
 layouts={l['id']:l for l in load('data/layouts/layouts.json')['layouts']}
 groups=load('data/maps/map_groups.json')
-names=groups['gMapGroup_CrossroadsOlivine']+groups.get('gMapGroup_CrossroadsJohtoExpansion',[])
+names=list(registered(groups))
 maps={m['id']:m for m in [load(f'data/maps/{n}/map.json') for n in names]}
 from hgss_tower_validation import validate_towers
 reviewed=validate_towers()

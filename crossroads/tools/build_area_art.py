@@ -43,6 +43,26 @@ def indexed(im,pal):
 def palfile(path,p):
     path.write_text('JASC-PAL\n0100\n16\n'+'\n'.join(' '.join(map(str,p[i:i+3])) for i in range(0,48,3))+'\n')
 
+def western_interiors(write):
+    """Generate the project-only interior bank and preserve all metatile IDs."""
+    source = R/'data/tilesets/secondary/generic_building'
+    destination = 'data/tilesets/secondary/western_interiors/'
+    blocks = bytearray((source/'metatiles.bin').read_bytes())
+    attrs = bytearray((source/'metatile_attributes.bin').read_bytes())
+    for target, original in ((0x3fc,0x20b),(0x3fd,0x219)):
+        blocks[(target-512)*16:(target-511)*16] = blocks[(original-512)*16:(original-511)*16]
+        struct.pack_into('<H',attrs,(target-512)*2,0x61)
+    # These are solid, single-cell plants and a counter end throughout
+    # Black Ledger. BG1 would cover Joe on the dry floor immediately south.
+    # Move their upper pixels to BG2 without losing the counter behavior.
+    for tile, original in ((0x222,0), (0x305,0x80), (0x319,0)):
+        offset = (tile-512)*2
+        assert struct.unpack_from('<H',attrs,offset)[0] == original
+        struct.pack_into('<H',attrs,offset,original | 0x1000)
+    write(destination+'metatiles.bin', bytes(blocks))
+    write(destination+'metatile_attributes.bin', bytes(attrs))
+
+
 def build():
     CITY.mkdir(parents=True,exist_ok=True)
     meta_path=ART/'preserved-city-metatiles.json'
@@ -85,20 +105,20 @@ def build():
     assert 512+len(attrs)==0x3e8
     for root in (0x1e6,0x1e7):
         words.extend(struct.unpack('<8H',general[root*16:(root+1)*16]));attrs.append(0x1000)
-    assert len(attrs)<=512
+    # Route 35 copies two off-camera Goldenrod rows containing 0x3ea..0x3fa.
+    # Back these IDs with empty records so the renderer never reads past
+    # the bank. Goldenrod itself supplies the actual art after crossing.
+    assert len(attrs)==490 and len(words)==len(attrs)*8
+    words.extend([0]*(512*8-len(words)))
+    attrs.extend([0]*(512-len(attrs)))
     tiles.save(CITY/'tiles.png',bits=4)
     (CITY/'metatiles.bin').write_bytes(struct.pack('<'+str(len(words))+'H',*words))
     (CITY/'metatile_attributes.bin').write_bytes(struct.pack('<'+str(len(attrs))+'H',*attrs))
     manifest['tile_slots']=free[:cursor]
     manifest['source_sha256']=hashlib.sha256((ART/'architecture-source.png').read_bytes()).hexdigest()
     (ART/'architecture.json').write_text(json.dumps(manifest,indent=2)+'\n')
-    # Shared GenericBuilding graphics with dedicated ladder behaviors, no old ID changes.
-    dest=R/'data/tilesets/secondary/western_interiors';dest.mkdir(exist_ok=True)
-    g=R/'data/tilesets/secondary/generic_building';m=bytearray((g/'metatiles.bin').read_bytes());a=bytearray((g/'metatile_attributes.bin').read_bytes())
-    for target,src in [(0x3fc,0x20b),(0x3fd,0x219)]:
-        m[(target-512)*16:(target-511)*16]=m[(src-512)*16:(src-511)*16]
-        struct.pack_into('<H',a,(target-512)*2,0x61)
-    (dest/'metatiles.bin').write_bytes(m);(dest/'metatile_attributes.bin').write_bytes(a)
+    (R/"data/tilesets/secondary/western_interiors").mkdir(exist_ok=True)
+    western_interiors(lambda path, data: (R/path).write_bytes(data))
     # Trainer portraits and fixed front-facing arena NPCs share each character palette.
     src=Image.open(ART/'leaders-source.png').convert('RGBA')
     for name,frontbox,owbox in [('jasmine',(30,20,580,860),(100,880,500,1312)),('morty',(610,20,1199,860),(690,880,1199,1312))]:

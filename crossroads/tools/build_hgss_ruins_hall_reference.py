@@ -27,6 +27,57 @@ def source_component(perms,seed):
     return seen
 
 
+def render_entrance(facts):
+    # DS model 477 includes a second disconnected room for the Sinjoh event.
+    # Crop the connected ordinary foyer at its original coordinates.
+    width, height = 13, 15
+    permissions = facts['entrance_terrain']['permissions']
+    door = (6, 13)
+    queue = deque([door])
+    floor = {door}
+    while queue:
+        x, y = queue.popleft()
+        for nx, ny in ((x-1,y), (x+1,y), (x,y-1), (x,y+1)):
+            if not (0 <= nx < width and 0 <= ny < height) or (nx, ny) in floor:
+                continue
+            if not permissions[ny * 32 + nx] & 0x8000:
+                floor.add((nx, ny))
+                queue.append((nx, ny))
+
+    plane = [0x0400] * (width * height)
+    for y in range(height):
+        for x in range(width):
+            if (x, y) in floor:
+                tile = 0x3001
+            elif (x, y+1) in floor:
+                tile = 0x040c
+            elif (x, y-1) in floor:
+                tile = 0x040f
+            elif (x-1, y) in floor or (x+1, y) in floor:
+                tile = 0x0409
+            else:
+                continue
+            plane[y * width + x] = tile
+    replicas = {tuple(p) for p in facts['entrance_replicas']}
+    for x, y in replicas:
+        assert (x, y) not in floor
+        plane[y * width + x] = 0x0417 if (x, y+1) in replicas else 0x0402
+    for x, y in (door, (6,7), (7,7)):
+        assert (x, y) in floor
+        plane[y * width + x] = 0x3019
+    return plane
+
+
+def add_replica_events(map_data, scripts, positions):
+    name = map_data['name']
+    label = name + '_InspectReplica'
+    for x, y in positions:
+        map_data['bg_events'].append(dict(type='sign', x=x, y=y, elevation=0,
+            player_facing_dir='BG_EVENT_PLAYER_FACING_ANY', script=label))
+    scripts[name] += (f'{label}::\n    msgbox {label}_Text, MSGBOX_SIGN\n    end\n'
+                      f'{label}_Text:\n    .string "A replica of an ancient POKéMON.$"\n')
+
+
 def build(write):
     facts=json.loads((ROOT/'crossroads/hgss/canonical_events/ruins-hidden-geometry.json').read_text())
     assert facts['revision']=='6bf138d6035aa6b43d6f8f4132a12df70f86dcec'

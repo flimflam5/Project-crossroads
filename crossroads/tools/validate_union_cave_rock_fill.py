@@ -59,6 +59,9 @@ def main():
         assert arrows==EXIT_ARROWS[floor] and arrows<=expected_warps,(floor,'stray arrow-warp behavior',arrows)
         for event in events['warp_events']:
             i=event['y']*w+event['x'];assert vals[i]==result[i],(floor,'warp changed')
+        mouths={(i%w,i//w) for i,v in enumerate(vals) if v==cave.EXIT_MOUTH}
+        assert mouths=={(x,y+1) for x,y in arrows},(floor,'Cave mouths must mark actual exits only')
+        assert attrs[cave.EXIT_MOUTH&1023]==attrs[8],(floor,'Cave mouth cliff behavior changed')
     print('PASS cave rock fills, external void, collision and warp preservation; emulator visual QA pending')
 
 if __name__=='__main__':main()

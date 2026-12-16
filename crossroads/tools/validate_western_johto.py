@@ -6,6 +6,7 @@ import re
 import struct
 from collections import deque
 from pathlib import Path
+from johto_original_maps import registered
 from build_western_johto_layouts import generate
 from hgss_olivine_validation import active as olivine_active,dynamic_pair
 root=Path(__file__).resolve().parents[2]
@@ -13,7 +14,7 @@ parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--built',action='store_true')
 args=parser.parse_args()
 def load(path):return json.loads((root/path).read_text())
-groups=load('data/maps/map_groups.json');names=groups['gMapGroup_CrossroadsOlivine']+groups.get('gMapGroup_CrossroadsJohtoExpansion',[])
+groups=load('data/maps/map_groups.json');names=list(registered(groups))
 assert names[:9]==['OlivineCity','OlivineCity_Residence','OlivineCity_NeighborHouse','OlivineCity_Gym','OlivineCity_PokemonCenter_1F','OlivineCity_Mart','OlivineCity_SilphOffice','OlivineCity_HarborOffice','JohtoRoute39']
 assert names[9:11]==['JohtoRoute38','EcruteakCity']
 maps={m['id']:m for m in [load(f'data/maps/{n}/map.json') for n in names]}
@@ -22,8 +23,17 @@ layouts={l['id']:l for l in load('data/layouts/layouts.json')['layouts']}
 raw={mid:struct.unpack('<'+'H'*(layouts[m['layout']]['width']*layouts[m['layout']]['height']),(root/layouts[m['layout']]['blockdata_filepath']).read_bytes()) for mid,m in maps.items()}
 linked=(root/'data/event_scripts.s').read_text()
 scripts='\n'.join(p.read_text() for p in (root/'crossroads/scripts').glob('johto*.inc'))+'\n'+(root/'crossroads/scripts/area_completion.inc').read_text()+'\n'+(root/'crossroads/scripts/olivine_interiors.inc').read_text()+'\n'+'\n'.join((root/f'data/maps/{n}/scripts.inc').read_text() for n in names)+'\n'+(root/'crossroads/scripts/olivine.inc').read_text()+'\n'+(root/'crossroads/scripts/western_johto.inc').read_text()+'\n'+(root/'crossroads/scripts/starter_rescue.inc').read_text()
+for service in ('data/scripts/pc.inc','data/scripts/move_relearner.inc'):
+ assert f'.include "{service}"' in linked
+ scripts+='\n'+(root/service).read_text()
+day_care='data/scripts/day_care.inc'
+assert f'.include "{day_care}"' in linked
+scripts+='\n'+(root/day_care).read_text()
 scripts+='\n'+(root/'crossroads/scripts/hgss_ecruteak.inc').read_text()+'\n'+(root/'crossroads/scripts/hgss_gates.inc').read_text()+'\n'+(root/'crossroads/scripts/hgss_violet.inc').read_text()
 scripts+='\n'+'\n'.join(p.read_text() for p in (root/'crossroads/scripts').glob('hgss_olivine_*.inc'))
+field_moves='data/scripts/field_move_scripts.inc'
+assert f'.include "{field_moves}"' in (root/'data/event_scripts.s').read_text()
+scripts+='\n'+(root/field_moves).read_text()
 assert 'crossroads/scripts/hgss_ecruteak.inc' in linked
 assert 'crossroads/scripts/hgss_violet.inc' in linked
 # QA10 ships use their own linked ambient script instead of imported Tidal
@@ -42,7 +52,17 @@ for mid,m in maps.items():
  for e in m['object_events']+m['bg_events']:
   x,y=e['x'],e['y'];assert 0<=x<w and 0<=y<h,(mid,e)
   assert re.search(r'^'+e['script']+r'::?',scripts,re.M),(mid,e)
- for o in m['object_events']:assert raw[mid][o['y']*w+o['x']] & 0xC00==0,(mid,o)
+ for o in m['object_events']:
+  if not raw[mid][o['y']*w+o['x']] & 0xC00:
+   continue
+  # The stationary Route 29 guard stands behind a solid service counter.
+  assert (mid,o['x'],o['y'],o['script'])==('MAP_JOHTO_ROUTE29_ROUTE46_GATE',1,8,'HgssRoute29Gate_Guard'),(mid,o)
+  assert o['movement_type']=='MOVEMENT_TYPE_FACE_RIGHT'
+  assert layouts[m['layout']]['primary_tileset']=='gTileset_JohtoRoute29Gate'
+  counter=raw[mid][8*w+2]&1023
+  attrs=(root/'data/tilesets/primary/johto_route29_gate/metatile_attributes.bin').read_bytes()
+  assert attrs[counter*2]==0x80 and raw[mid][8*w+2]&0xC00
+  assert raw[mid][8*w+3]>>10==12
  assert len({(o['x'],o['y']) for o in m['object_events']})==len(m['object_events'])<=16
  for index,warp in enumerate(m['warp_events']):
   if dynamic_pair(m['name'],index,warp,bynames,idnames):continue # Exact native two-stop lift contracts checked independently.

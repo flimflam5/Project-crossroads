@@ -1,7 +1,7 @@
 {
   "id": "MAP_MAHOGANY_TOWN_MART",
   "name": "MahoganyTown_Mart",
-  "layout": "LAYOUT_MART",
+  "layout": "LAYOUT_BL_MAHOGANY_MART",
   "music": "MUS_POKE_MART",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MAHOGANY_TOWN",

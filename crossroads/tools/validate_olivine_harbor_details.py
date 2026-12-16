@@ -6,6 +6,7 @@ this does not replace normal-movement emulator tests or owner visual review.
 """
 import json,struct
 from pathlib import Path
+from PIL import Image
 R=Path(__file__).resolve().parents[2]
 def js(p):return json.loads((R/p).read_text())
 def words(p):b=(R/p).read_bytes();return struct.unpack('<'+str(len(b)//2)+'H',b)
@@ -43,20 +44,40 @@ assert a['doors']==[[3,1],[4,1]] and a['canopy']==[[3,0],[4,0]]
 expected_solid={(x,y)for y in range(1,6)for x in range(8)if(y>=4 or x not in(0,7))and(x,y)not in{(3,1),(4,1)}}
 assert set(map(tuple,a['solid']))==expected_solid,'Port body mask cannot shrink to hide entry faults'
 deck_id=art['deck']['metatiles'][0];deck=metas[(deck_id-512)*8:(deck_id-512)*8+4]
+port_sheets=tuple(Image.open(R/f'data/tilesets/{side}/bl_gym_olivine/tiles.png')
+                  for side in ('primary','secondary'))
+
+def foreground_pixel(metatile, x, y):
+    ref=metas[(metatile-512)*8+4+(y//8)*2+x//8]
+    glyph=ref&1023
+    index=glyph%512
+    px,py=x%8,y%8
+    if ref&0x400:
+        px=7-px
+    if ref&0x800:
+        py=7-py
+    return port_sheets[glyph>=512].getpixel((index%16*8+px,index//16*8+py))
+
 for y in range(6):
  for x in range(8):
   v=t[(oy+y)*64+ox+x];n=v&1023;at=attrs[n-512];door=(x,y)in{(3,1),(4,1)};canopy=(x,y)in{(3,0),(4,0)};solid=(x,y)in expected_solid
   assert n==a['metatiles'][y*8+x],('Port sign/other stamp overwrote visible body',x,y)
   assert bool(v&0xc00)==solid,('Port solid wall or visible opening mismatch',x,y)
-  # The two public north landings must not hide Joe's torso/legs under the
-  # blue arch. COVERED1 draws these unchanged pixels below Joe; all other
-  # roof/eave/body layers retain the exact reviewed original profile.
+  # COVERED1 draws both dry portal rows below Joe. Keep the original water
+  # and solid-body layer semantics independently of the landing art.
   expected_layer=0x1000 if y>=4 or door or canopy else 0
   expected_behavior=0x61 if door else 0x15 if not solid and not canopy else 0
   assert at==expected_layer|expected_behavior,('Port arrival canopy or other exact layer/behavior differs',x,y,hex(at),hex(expected_layer|expected_behavior))
   if door or canopy:
    assert v>>12==3 and metas[(n-512)*8:(n-512)*8+4]==deck,'Covered portal needs real dry deck under its artwork'
    assert at&255==(0x61 if door else 0),'Both north-facing leaves need actual native warp behavior; canopy itself is ordinary floor'
+   # A deck behind fully opaque roof pixels is still visually a roof. Check
+   # tile pixels after the final private Gym pack, including flipped glyphs.
+   if canopy:
+    assert all(foreground_pixel(n,px,py)==0 for px in range(16) for py in range(15)), 'The pier must be visible across both approach leaves'
+   else:
+    span=range(2,16) if x==3 else range(14)
+    assert all(foreground_pixel(n,px,py)==0 for px in span for py in range(24-16,16)), 'Both thresholds need visible timber beneath the recessed doorway'
   else:
    assert v>>12==1 and metas[(n-512)*8:(n-512)*8+4]==general[0x170*8:0x170*8+4],'Waterfront roof/body must retain native sea underlay'
    if not solid:assert at&255==0x15,'Thin eaves are real water, never a hidden pedestrian bypass'

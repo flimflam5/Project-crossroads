@@ -32,29 +32,42 @@ def signature(p,s,n,old):
 def validate():
  from validate_ecruteak_court_qa10 import validate as validate_court
  validate_court()
+ from validate_original_mahogany import validate as validate_mahogany
+ original_maho=validate_mahogany()
  court={(x,y) for y in range(42,47) for x in range(31,39)}-{(36,45)}
  groups=js('data/maps/map_groups.json');oldgroups=js('data/maps/map_groups.json',True)
- assert groups['group_order']==oldgroups['group_order']
+ assert groups['group_order']==oldgroups['group_order'] + ['gMapGroup_CrossroadsJohtoDistricts']
  for name in oldgroups['group_order']:assert groups[name][:len(oldgroups[name])]==oldgroups[name],('Existing map IDs shifted',name)
  # QA09 appends Olivine interiors and relocates only its canonical Center.
  # Every Ecruteak/other heal entry remains byte-for-byte equivalent as data.
  heals=js('src/data/heal_locations.json');oldheals=js('src/data/heal_locations.json',True)
  assert set(heals)==set(oldheals)
  current=heals['heal_locations'];previous=oldheals['heal_locations']
- assert [h['id'] for h in current]==[h['id'] for h in previous]
+ from route32_preservation import added_heals
+ assert current[len(previous):] == added_heals()
+ assert [h['id'] for h in current[:len(previous)]]==[h['id'] for h in previous]
  for before,after in zip(previous,current):
   if before['id']=='HEAL_LOCATION_OLIVINE_CITY' and after!=before:
    wanted=dict(before,x=16,y=34,respawn_x=8,respawn_y=13);assert after==wanted,('Unexpected Olivine heal migration',after)
+  elif before['id']=='HEAL_LOCATION_CHERRYGROVE_CITY':assert after==dict(before,x=52,y=8,respawn_x=8,respawn_y=13)
   else:assert after==before,('Unrelated heal metadata changed',before['id'])
  oldls=js('data/layouts/layouts.json',True)['layouts'];ls=js('data/layouts/layouts.json')['layouts'];assert [l['id'] for l in ls[:len(oldls)]]==[l['id'] for l in oldls]
  byid={l['id']:l for l in ls};oldbyid={l['id']:l for l in oldls};count=0;gatecells=0
  spec=js('crossroads/hgss/art/native-manifest.json')['specs']['gate']
  for n in ['EcruteakCity','JohtoRoute37','JohtoRoute38','JohtoRoute42']:
-  m=js(f'data/maps/{n}/map.json');old=js(f'data/maps/{n}/map.json',True);l=byid[m['layout']];ol=oldbyid[old['layout']];w,h=l['width'],l['height'];assert (w,h)==(ol['width'],ol['height'])
+  m=js(f'data/maps/{n}/map.json');old=js(f'data/maps/{n}/map.json',True);ol=oldbyid[old['layout']]
+  if n=='JohtoRoute37':
+   from validate_hgss_route37 import validate as validate_route37
+   validate_route37()
+   l=byid['LAYOUT_JOHTO_ROUTE37']
+  else:l=byid[m['layout']]
+  w,h=l['width'],l['height'];assert (w,h)==(ol['width'],ol['height'])
   before=words(data(ol['blockdata_filepath'],True));after=words(data(l['blockdata_filepath']))
   op,os=('bl_gym_ecruteak','bl_gym_ecruteak') if n=='EcruteakCity' else ('hgss_ecruteak_buffer','western_city')
   for i,(a,b) in enumerate(zip(before,after)):
    x,y=i%w,i//w;local=None
+   if n in original_maho and 7<=x<w-7:
+    continue # The exact new basin is checked independently. Both camera strips stay pinned here.
    if n=='EcruteakCity' and x<7 and 36<=y<43:local=(x,y-36)
    elif n=='EcruteakCity' and x>=60 and 45<=y<52:local=(x-60,y-45)
    elif n=='JohtoRoute42' and x<3 and 12<=y<19:local=(x+4,y-12)
@@ -63,7 +76,9 @@ def validate():
     gatecells+=1;continue
    if n=='EcruteakCity' and (x,y) in {(59,52),(9,40)}:assert b==0x403;continue # Existing signs, relocated outside door/wall footprints.
    if n=='EcruteakCity' and (x,y)==(8,37):assert b==0x3000|js('crossroads/hgss/art/native-manifest.json')['specs']['paving'];continue
-   assert a&0xfc00==b&0xfc00,(n,'Unrelated collision/elevation changed',x,y)
+   if n=='EcruteakCity' and 22<=x<=27 and y in (52,53):
+    assert a>>10==12 and b==(a|0x400),('Unexpected Gym roof migration',x,y)
+   else:assert a&0xfc00==b&0xfc00,(n,'Unrelated collision/elevation changed',x,y)
    if n=='EcruteakCity' and (x,y) in court:
     continue # Exact authenticated39-cell art-only finish checked above.
    np,ns=('bl_gym_ecruteak','bl_gym_ecruteak') if n=='EcruteakCity' else ('hgss_ecruteak_gate_buffer','western_city')
@@ -84,5 +99,5 @@ def validate():
  for i in range(49):
   assert signature('bl_gym_ecruteak','bl_gym_ecruteak',0x100+i,False)==signature('hgss_ecruteak_gate_buffer','western_city',0x100+i,False),('Gate decodes differently across city/route seam',i)
  print('All six adjacent-map scrolling strips preserve their original decoded pixels/attributes:',views,'unique-per-view tiles; all49 gate cells decode identically on both sides: PASS')
- print('Immutable QA08 A1 IDs/heals and exact per-layer pixels/attributes/collision outside98 gate cells: PASS',count,'preserved cells; no engine limits increased')
+ print('Immutable QA08 A1 IDs/heals and exact per-layer pixels/attributes/collision outside 98 gate cells and 12 corrected roof collisions: PASS',count,'preserved cells; no engine limits increased')
 if __name__=='__main__':validate()

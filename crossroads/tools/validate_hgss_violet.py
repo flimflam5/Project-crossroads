@@ -34,7 +34,12 @@ def validate():
  if hidden_new:
   from validate_hgss_ruins_hidden_installed import validate as validate_hidden
   validate_hidden()
- assert tail==NEW+olivine_new+aqua_new+['AzaleaTown_CharcoalKiln']+ruins_new+hidden_new,('Violet IDs shifted or uncontracted appended maps',tail)
+ from route32_preservation import ROOMS
+ from validate_hgss_route32 import validate as validate_route32
+ validate_route32()
+ from validate_route32_rooms import validate as validate_rooms
+ validate_rooms()
+ assert tail==NEW+olivine_new+aqua_new+['AzaleaTown_CharcoalKiln']+ruins_new+hidden_new+ROOMS,('Violet IDs shifted or uncontracted appended maps',tail)
  maps={n:load(f'data/maps/{n}/map.json') for n in OWNED};ids={m['id']:n for n,m in maps.items()};raw={};size={};attrs={};actors={}
  paths=dict(re.findall(r'const u16 (gMetatileAttributes_\w+)\[\] = INCBIN_U16\("([^"]+)"\)',(R/'src/data/tilesets/metatiles.h').read_text()))
  for key,body in re.findall(r'const struct Tileset (gTileset_\w+)\s*=\s*\{([^}]+)\}',(R/'src/data/tilesets/headers.h').read_text(),re.S):
@@ -51,17 +56,31 @@ def validate():
   assert len(actors[n])==len(m['object_events'])<=16
   for x,y in actors[n]:assert not raw[n][y*w+x]&0xc00,(n,'Actor in solid object',x,y)
   for e in m['warp_events']:assert 0<=e['x']<w and 0<=e['y']<h and not raw[n][e['y']*w+e['x']]&0xc00,(n,'Blocked/outside portal',e)
- c=maps['VioletCity'];expected=[(49,55),(21,41),(31,41),(36,61),(11,38),(47,41),(39,12),(32,41),(46,41),(6,30),(6,31),(63,53),(63,54)]
+ c=maps['VioletCity'];expected=[(49,55),(21,41),(31,41),(36,61),(11,38),(47,41),(39,12),(32,41),(46,41),(6,30),(6,31),(63,53),(63,54),(62,53)]
+ assert maps['VioletCity_EastGate']['warp_events'][0]['dest_warp_id']=='13'
  assert [(e['x'],e['y']) for e in c['warp_events']]==expected
  assert c['connections']==[dict(map='MAP_JOHTO_ROUTE32',direction='down',offset=9)]
+ route=load('data/maps/JohtoRoute32/map.json'); route_layout=ls[route['layout']]
+ north=(R/route_layout['blockdata_filepath']).read_bytes()[:2*route_layout['width']]
+ lanes=[x for x, cell in enumerate(struct.unpack('<32H',north)) if cell == 0x31ff]
+ assert lanes == [13,14,15] and route['connections']==[dict(map=c['id'],direction='up',offset=-9)]
+ assert [x for x in range(64) if not raw['VioletCity'][71*64+x]&0xc00] == [x+9 for x in lanes]
+ for y in range(65,72):
+  assert all(raw['VioletCity'][y*64+x+9] == 0x31ff for x in lanes),(y,'Violet approach does not match Route 32 road')
  world=load('crossroads/hgss/canonical_events/johto-outdoor-geometry.json')['areas']['MAP_VIOLET'];assert world['origin']==[448,224]
- for n in ['JohtoRoute31','JohtoRoute32','JohtoRoute36']:
-  m=load(f'data/maps/{n}/map.json');assert m==patch_neighbor(n,copy.deepcopy(contract['maps'][n])),(n,'Unrelated neighbor events changed')
-  l=ls[m['layout']];old=bytes.fromhex(contract['route'+n[10:]+'_raw_hex']);assert (R/l['blockdata_filepath']).read_bytes()==neighbor_tiles(n,old,l['width'],l['height']),(n,'Unrelated route terrain changed')
-  expected=copy.deepcopy(contract['layouts'][m['layout']])
-  if n=='JohtoRoute32':
-   expected['primary_tileset']='gTileset_HgssVioletRoutePrimary';assert all(v&1023!=0x1ff for v in struct.unpack('<'+str(len(old)//2)+'H',old))
-  assert l==expected,(n,'Unrelated route layout changed')
+ m=load('data/maps/JohtoRoute31/map.json')
+ assert m==patch_neighbor('JohtoRoute31',copy.deepcopy(contract['maps']['JohtoRoute31']))
+ from validate_hgss_route31 import validate as validate_route31
+ from validate_hgss_route36 import validate as validate_route36
+ validate_route31()
+ validate_route36()
+ # The earlier Route 32 layout and its seven buffered seam rows still serve old batteries.
+ old_layout = ls['LAYOUT_JOHTO_ROUTE32']
+ expected = dict(contract['layouts'][old_layout['id']], primary_tileset='gTileset_HgssVioletRoutePrimary')
+ assert old_layout == expected, 'Legacy Route 32 layout identity changed'
+ old = bytes.fromhex(contract['route32_raw_hex'])
+ assert all(v & 1023 != 0x1ff for v in struct.unpack('<1792H', old))
+ assert (R/old_layout['blockdata_filepath']).read_bytes() == neighbor_tiles('JohtoRoute32',old,28,64)
  gm=list(struct.unpack('<4096H',(R/'data/tilesets/primary/general/metatiles.bin').read_bytes()));actual=list(struct.unpack('<4096H',(R/'data/tilesets/primary/hgss_violet/metatiles.bin').read_bytes()));gm[0x1ff*8:0x200*8]=[0x30aa,0x30ab,0x30aa,0x30ab,0,0,0,0];assert actual==gm,'Only the unused shared-buffer paving metatile may differ'
  bridge=load('crossroads/hgss/art/violet/manifest.json')['specs']['bridge']
  for first in [18,29]:
@@ -71,6 +90,10 @@ def validate():
  facts=load('crossroads/hgss/canonical_events/violet-interior-geometry.json');mapping={1:{0:1,1:0,2:2,3:3,4:4,5:5,6:6},2:{0:0,1:2,2:3,3:1},3:{0:0}}
  for level in range(1,4):
   m=maps[f'SproutTower_{level}F'];f=facts[f'MAP_SPROUT_TOWER_{level}F']
+  x,y={1:(18,25),2:(14,29),3:(19,25)}[level]
+  notice,=m['bg_events']
+  assert (notice['x'],notice['y'],notice['script'])==(x,y,f'Johto_SproutTower_{level}F_Notes')
+  assert raw[m['name']][y*32+x]==0x077f,(level,'Sprout notice must be visible and solid')
   assert len(m['warp_events'])==len(f['warps'])
   for i,e in enumerate(f['warps']):
    a=m['warp_events'][mapping[level][i]];assert (a['x'],a['y'])==(e['x'],e['z'])
@@ -97,7 +120,7 @@ def validate():
    if e['dest_map'] in ids:
     dst=ids[e['dest_map']];back=maps[dst]['warp_events'][int(e['dest_warp_id'])];assert back['dest_map']==m['id'];dest.append((dst,back['x'],back['y']))
    else:outside.add(state)
-  if n=='VioletCity' and y==71 and x in [23,24]:outside.add(state)
+  if n=='VioletCity' and y==71 and x-9 in lanes:outside.add(state)
   edges[state]=dest
   for to in dest:reverse.setdefault(to,[]).append(state)
  def flood(graph):

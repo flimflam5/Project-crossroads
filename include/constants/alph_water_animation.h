@@ -1,0 +1,1 @@
+#define ALPH_WATER_FIRST_CHAR 252

@@ -107,7 +107,14 @@ def generate(check=False):
    choices.sort(key=lambda p:(abs(p[0]-target[0])+abs(p[1]-target[1]),p));point=next((p for p in choices if leaves_exits_open(p)),None);assert point is not None,(name,'No NPC placement preserves escape');x,y=point;o.update(x=x,y=y);occupied.add(point);actor_tiles.add(point)
   for e in m['bg_events']:
    if header=='MAP_BELL_TOWER_ROOF':continue
-   choices=safe-occupied;x,y=min(choices,key=lambda p:abs(p[0]-w//2)+abs(p[1]-h//2));e.update(x=x,y=y)
+   if e['script']=='Area_BurnedMemorial':
+    # Examine the visible ruined timber from the stone square immediately
+    # east. The former event was on the bare stone square itself.
+    x,y=13,12
+    assert tiles[y*w+x]&0xc00 and (x+1,y) in safe-occupied
+   else:
+    choices=safe-occupied;x,y=min(choices,key=lambda p:abs(p[0]-w//2)+abs(p[1]-h//2))
+   e.update(x=x,y=y)
   m['music']='MUS_MT_PYRE';m['allow_cycling']=False
   tiles=details_patch(header,tiles,w,h,ox,oy)
   lid=m['layout'];l=dict(id=lid,name=name+'_Layout',width=w,height=h,primary_tileset='gTileset_Building',secondary_tileset=details_tileset(header),border_filepath=f'data/layouts/{name}/border.bin',blockdata_filepath=f'data/layouts/{name}/map.bin',layout_version='emerald')

@@ -1,7 +1,7 @@
 {
   "id": "MAP_JOHTO_ROUTE32",
   "name": "JohtoRoute32",
-  "layout": "LAYOUT_JOHTO_ROUTE32",
+  "layout": "LAYOUT_HGSS_JOHTO_ROUTE32",
   "music": "MUS_ROUTE119",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_JOHTO_ROUTE_32",
@@ -15,11 +15,6 @@
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
-      "map": "MAP_RUINS_OF_ALPH",
-      "offset": 14,
-      "direction": "left"
-    },
-    {
       "map": "MAP_VIOLET_CITY",
       "direction": "up",
       "offset": -9
@@ -28,8 +23,8 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_3",
-      "x": 17,
-      "y": 35,
+      "x": 20,
+      "y": 118,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -38,34 +33,89 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Johto_JohtoRoute32_Resident",
       "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_CUTTABLE_TREE",
+      "x": 14,
+      "y": 39,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route32_CutTree",
+      "flag": "FLAG_TEMP_12"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_BREAKABLE_ROCK",
+      "x": 23,
+      "y": 158,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route32_SmashRock",
+      "flag": "FLAG_TEMP_11"
     }
   ],
   "warp_events": [
     {
-      "x": 18,
-      "y": 55,
+      "x": 14,
+      "y": 149,
       "elevation": 0,
       "dest_map": "MAP_UNION_CAVE_1_F",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 6,
+      "y": 12,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ROUTE32_ALPH_GATE",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 6,
+      "y": 13,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ROUTE32_ALPH_GATE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 20,
+      "y": 137,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ROUTE32_POKEMON_CENTER_1_F",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
   "bg_events": [
     {
       "type": "sign",
-      "x": 11,
-      "y": 35,
+      "x": 15,
+      "y": 10,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Johto_JohtoRoute32_Sign"
     },
     {
       "type": "sign",
-      "x": 17,
-      "y": 56,
+      "x": 19,
+      "y": 156,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Johto_UnionCave_Mouth0"
+    },
+    {
+      "type": "sign",
+      "x": 21,
+      "y": 19,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Johto_JohtoRoute32_Sign"
     }
   ]
 }

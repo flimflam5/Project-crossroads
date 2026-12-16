@@ -2105,3 +2105,211 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/RuinsOfAlph_SouthwestHiddenRoom/scripts.inc"
 
 	.include "data/maps/RuinsOfAlph_NorthwestHiddenRoom/scripts.inc"
+
+	.include "data/maps/JohtoRoute32_PokemonCenter_1F/scripts.inc"
+
+	.include "data/maps/JohtoRoute32_PokemonCenter_B1F/scripts.inc"
+
+	.include "data/maps/JohtoRoute32_AlphGate/scripts.inc"
+
+	.include "data/maps/JohtoRoute30_ApricornHouse/scripts.inc"
+
+	.include "data/maps/JohtoRoute30_MrPokemonHouse/scripts.inc"
+
+	.include "data/maps/RuinsOfAlph_ResearchCenter/scripts.inc"
+
+	.include "data/maps/JohtoRoute29_Route46Gate/scripts.inc"
+
+	.include "data/maps/CherrygroveCity_SouthwestHouse/scripts.inc"
+
+	.include "data/maps/CherrygroveCity_GuideGentHouse/scripts.inc"
+
+	.include "data/maps/CherrygroveCity_SoutheastHouse/scripts.inc"
+
+	.include "data/maps/CherrygroveCity_PokemonCenter_B1F/scripts.inc"
+
+	.include "data/maps/NewBarkLab_2F/scripts.inc"
+
+	.include "data/maps/NewBarkTown_Residence_2F/scripts.inc"
+
+	.include "data/maps/NewBarkTown_NeighborHouse/scripts.inc"
+
+	.include "data/maps/NewBarkTown_NeighborHouse_2F/scripts.inc"
+
+	.include "data/maps/JohtoRoute36_ParkGate/scripts.inc"
+
+	.include "data/maps/JohtoRoute36_AlphGate/scripts.inc"
+
+	.include "data/maps/GoldenrodCity_PokemonCenter_B1F/scripts.inc"
+
+	.include "data/maps/GoldenrodRailStation/scripts.inc"
+
+	.include "data/maps/GoldenrodBicycleShop/scripts.inc"
+
+	.include "data/maps/GoldenrodFlowerShop/scripts.inc"
+
+	.include "data/maps/GoldenrodNameRater/scripts.inc"
+
+	.include "data/maps/GoldenrodFriendshipHouse/scripts.inc"
+
+	.include "data/maps/GoldenrodBillsHouse/scripts.inc"
+
+	.include "data/maps/GoldenrodGameCorner/scripts.inc"
+
+	.include "data/maps/GoldenrodRecordsOffice/scripts.inc"
+
+	.include "data/maps/GoldenrodDepartmentStore_2F/scripts.inc"
+
+	.include "data/maps/GoldenrodDepartmentStore_3F/scripts.inc"
+
+	.include "data/maps/GoldenrodDepartmentStore_4F/scripts.inc"
+
+	.include "data/maps/GoldenrodDepartmentStore_5F/scripts.inc"
+
+	.include "data/maps/GoldenrodDepartmentStore_6F/scripts.inc"
+
+	.include "data/maps/GoldenrodDepartmentStore_B1F/scripts.inc"
+
+	.include "data/maps/GoldenrodRadioStudio/scripts.inc"
+
+	.include "data/maps/GoldenrodRadioArchives/scripts.inc"
+
+	.include "data/maps/GoldenrodRadioObservation/scripts.inc"
+
+	.include "data/maps/GoldenrodRailPlatform/scripts.inc"
+
+	.include "data/maps/GoldenrodPassageDepot/scripts.inc"
+
+	.include "data/maps/JohtoRoute34_DayCare/scripts.inc"
+
+	.include "data/maps/IlexForest_NorthGate/scripts.inc"
+
+	.include "data/maps/JohtoParkPavilion/scripts.inc"
+
+	.include "data/maps/LakeOfRage_RangerHut/scripts.inc"
+
+	.include "data/maps/MahoganyTown_SupplyOffice/scripts.inc"
+
+	.include "data/maps/SafariFieldStation/scripts.inc"
+
+	.include "data/maps/CliffObservatory_1F/scripts.inc"
+
+	.include "data/maps/CliffObservatory_2F/scripts.inc"
+
+	.include "data/maps/SafariGateClinic/scripts.inc"
+
+	.include "data/maps/SafariGateMart/scripts.inc"
+
+	.include "data/maps/LedgerSilverRidge/scripts.inc"
+
+	.include "data/maps/LedgerSilverCave_1F/scripts.inc"
+
+	.include "data/maps/LedgerSilverCave_2F/scripts.inc"
+
+	.include "data/maps/FrontierPromenade/scripts.inc"
+
+	.include "data/maps/FrontierVisitorGallery/scripts.inc"
+
+	.include "data/maps/GoldenrodGlobalTerminal/scripts.inc"
+
+	.include "data/maps/GoldenrodExchangeGallery/scripts.inc"
+
+	.include "data/maps/GoldenrodRelayRoom/scripts.inc"
+
+	.include "data/maps/GoldenrodRadioControl/scripts.inc"
+
+	.include "data/maps/GoldenrodAntennaDeck/scripts.inc"
+
+	.include "data/maps/GoldenrodSortingTunnel/scripts.inc"
+
+	.include "data/maps/GoldenrodFreightWarehouse/scripts.inc"
+
+	.include "data/maps/JohtoRoute35_CityGate/scripts.inc"
+
+	.include "data/maps/JohtoRoute35_ParkGate/scripts.inc"
+
+	.include "data/maps/JohtoAthleticGrounds/scripts.inc"
+
+	.include "data/maps/JohtoAthleticDome/scripts.inc"
+
+	.include "data/maps/JohtoAthleticGallery/scripts.inc"
+
+	.include "data/maps/JohtoAthleticTrack/scripts.inc"
+
+	.include "data/maps/MahoganyHideout_B1F/scripts.inc"
+
+	.include "data/maps/MahoganyHideout_B2F/scripts.inc"
+
+	.include "data/maps/MahoganyHideout_B3F/scripts.inc"
+
+	.include "data/maps/JohtoRoute43_MahoganyGate/scripts.inc"
+
+	.include "data/maps/JohtoRoute43_RidgeGate/scripts.inc"
+
+	.include "data/maps/LakeOfRage_FishingHouse/scripts.inc"
+
+	.include "data/maps/MahoganyGymBalanceRoom/scripts.inc"
+
+	.include "data/maps/MahoganyGymIceCourt/scripts.inc"
+
+	.include "data/maps/BlackthornMoveHouse/scripts.inc"
+
+	.include "data/maps/BlackthornGymLoft/scripts.inc"
+
+	.include "data/maps/DragonsDenShrine/scripts.inc"
+
+	.include "data/maps/LedgerSilverSummit/scripts.inc"
+
+	.include "data/maps/CianwoodCity_CameraHouse/scripts.inc"
+
+	.include "data/maps/CianwoodCity_HarborHouse/scripts.inc"
+
+	.include "data/maps/LedgerEmbeddedTower_1F/scripts.inc"
+
+	.include "data/maps/LedgerEmbeddedTower_2F/scripts.inc"
+
+	.include "data/maps/LedgerEmbeddedTower_3F/scripts.inc"
+
+	.include "data/maps/CliffCave_3F/scripts.inc"
+
+	.include "data/maps/FrontierPierGate/scripts.inc"
+
+	.include "data/maps/FrontierCourtGardens/scripts.inc"
+
+	.include "data/maps/FrontierBattleFactory/scripts.inc"
+
+	.include "data/maps/FrontierBattleHall/scripts.inc"
+
+	.include "data/maps/FrontierBattleArcade/scripts.inc"
+
+	.include "data/maps/FrontierBattleCastle/scripts.inc"
+
+	.include "data/maps/FrontierBattleTower/scripts.inc"
+
+	.include "data/maps/FrontierTowerCourt/scripts.inc"
+
+	.include "data/maps/SafariPlains/scripts.inc"
+
+	.include "data/maps/SafariMeadow/scripts.inc"
+
+	.include "data/maps/SafariSavannah/scripts.inc"
+
+	.include "data/maps/SafariPeak/scripts.inc"
+
+	.include "data/maps/SafariRockyBeach/scripts.inc"
+
+	.include "data/maps/SafariForest/scripts.inc"
+
+	.include "data/maps/SafariWetland/scripts.inc"
+
+	.include "data/maps/SafariMarshland/scripts.inc"
+
+	.include "data/maps/SafariDesert/scripts.inc"
+
+	.include "data/maps/SafariWasteland/scripts.inc"
+
+	.include "data/maps/SafariMountain/scripts.inc"
+
+	.include "data/maps/SafariSwamp/scripts.inc"
+
+	.include "data/maps/IlexForest_EastGate/scripts.inc"

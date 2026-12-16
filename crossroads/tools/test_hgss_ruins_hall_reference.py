@@ -38,4 +38,30 @@ assert [(e['x'],e['y'],e['dest_warp_id']) for e in entry['warp_events'][1:]]==[(
 for name,landing in (('Southwest',(5,42)),('Northwest',(5,24))):
     script=(R/f'data/maps/RuinsOfAlph_{name}Chamber/scripts.inc').read_text()
     assert f'warp MAP_RUINS_OF_ALPH_UNDERGROUND_HALL, {landing[0]}, {landing[1]}' in script
-print('Expanded hall: original layout bytes, exact source geometry, 2 paired exits, 2 fall coordinates and 776 migration cells PASS; no emulator test.')
+facts = load('crossroads/hgss/canonical_events/ruins-hidden-geometry.json')['hall']
+entrance_layout = layouts[entry['layout']]
+foyer = words(entrance_layout['blockdata_filepath'])
+assert (entrance_layout['width'], entrance_layout['height']) == (13, 15)
+from stage_hgss_ruins_network import flood
+reached = flood(foyer, 13, 15, (6,13))
+assert (6,7) in reached and (7,7) in reached
+assert facts['entrance_terrain']['model'] == 477
+assert all(not facts['entrance_terrain']['permissions'][y*32+x]&0x8000 for x,y in reached)
+assert reached == {(i % 13, i // 13) for i, v in enumerate(foyer) if not v & 0xc00}
+for room, expected, plane, width, accessible in (
+    (hall, facts['background_positions'], tiles, 32, component),
+    (entry, facts['entrance_replicas'], foyer, 13, reached),
+):
+    markers = room['bg_events']
+    assert [(m['x'], m['y']) for m in markers] == [tuple(p) for p in expected]
+    text = (R / f"data/maps/{room['name']}/scripts.inc").read_text()
+    for marker in markers:
+        x,y = marker['x'],marker['y']
+        assert plane[y*width+x]&0xc00
+        assert any(p in accessible for p in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)))
+        assert marker['player_facing_dir']=='BG_EVENT_PLAYER_FACING_ANY'
+        assert marker['script']+'::' in text
+    assert 'MSGBOX_SIGN' in text
+assert len(hall['bg_events']) == 30 and len(entry['bg_events']) == 8
+print(f'Expanded Hall and foyer: 2 paired exits, 30 + 8 accessible replica interactions, '
+      f'{len(reached)} reachable foyer cells and 776 hall Continue cells PASS.')

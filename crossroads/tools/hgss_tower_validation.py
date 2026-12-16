@@ -34,6 +34,11 @@ def validate_towers():
   for tile in raw[n]:assert 512<=tile&1023<512+len(attrs),(n,'Invalid temple tile',tile)
   assert all(not raw[n][y*w+x]&0xc00 for x,y in actors[n]),(n,'Actor inside wall')
  roof=maps[hs['MAP_BELL_TOWER_ROOF']['name']];assert sum(e['script']=='Area_RingBell' for e in roof['bg_events'])==1,'Preserve accepted bell interaction at finial'
+ burned=hs['MAP_BURNED_TOWER_B1F']['name']; width=sizes[burned][0]
+ memorial=next(e for e in maps[burned]['bg_events'] if e['script']=='Area_BurnedMemorial')
+ assert (memorial['x'],memorial['y'])==(13,12)
+ assert raw[burned][12*width+13]==0x070e, 'Memorial must be on the visible solid timber'
+ assert raw[burned][12*width+14]==0x3203, 'Memorial viewing position must remain clear stone'
  def behavior(n,x,y):
   w,h=sizes[n]
   if not(0<=x<w and 0<=y<h):return None

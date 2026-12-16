@@ -1,7 +1,7 @@
 {
   "id": "MAP_CIANWOOD_CITY_GYM",
   "name": "CianwoodCity_Gym",
-  "layout": "LAYOUT_CIANWOOD_CITY_GYM",
+  "layout": "LAYOUT_BLACK_LEDGER_COAST_CIANWOOD_CITY_GYM",
   "music": "MUS_GYM",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_CIANWOOD_CITY",
@@ -53,7 +53,7 @@
       "y": 2,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Johto_CianwoodCity_Gym_Notes"
+      "script": "Coast_CianwoodCity_Gym_Notice0"
     }
   ]
 }

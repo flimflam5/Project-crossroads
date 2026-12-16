@@ -1,7 +1,7 @@
 {
   "id": "MAP_GOLDENROD_CITY",
   "name": "GoldenrodCity",
-  "layout": "LAYOUT_GOLDENROD_CITY",
+  "layout": "LAYOUT_LEDGER_GOLDENROD_DISTRICT",
   "music": "MUS_LILYCOVE",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_GOLDENROD_CITY",
@@ -67,8 +67,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
-      "x": 23,
-      "y": 34,
+      "x": 24,
+      "y": 36,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -148,6 +148,111 @@
       "y": 10,
       "elevation": 0,
       "dest_map": "MAP_GOLDENROD_CITY_GYM",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 35,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_RAIL_STATION",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 36,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_RAIL_STATION",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 33,
+      "y": 18,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_BICYCLE_SHOP",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 46,
+      "y": 18,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_FLOWER_SHOP",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 21,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_NAME_RATER",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 9,
+      "y": 17,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_FRIENDSHIP_HOUSE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 21,
+      "y": 35,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_BILLS_HOUSE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 50,
+      "y": 36,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_GAME_CORNER",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 51,
+      "y": 36,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_GAME_CORNER",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 38,
+      "y": 36,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_RECORDS_OFFICE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 46,
+      "y": 25,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_DEPARTMENT_STORE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 20,
+      "y": 42,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_GLOBAL_TERMINAL",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 21,
+      "y": 42,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_GLOBAL_TERMINAL",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 22,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ROUTE35_CITY_GATE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 23,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ROUTE35_CITY_GATE",
       "dest_warp_id": "1"
     }
   ],
@@ -232,6 +337,22 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Johto_GoldenrodRadioLobby_Entrance"
+    },
+    {
+      "type": "sign",
+      "x": 18,
+      "y": 43,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Canal_TerminalSign"
+    },
+    {
+      "type": "sign",
+      "x": 20,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "BLPark_CitySign"
     }
   ]
 }

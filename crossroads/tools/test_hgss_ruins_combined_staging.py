@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Ensure in-memory staging composes private tileset registrations."""
-import json
 from pathlib import Path
-from stage_hgss_ruins_facade import stage as facade, readwords
+from stage_hgss_ruins_facade import stage as facade
 from stage_hgss_ruins_network import stage as network
+from test_hgss_ruins_facade import legacy_facade_input
 
 ROOT=Path(__file__).resolve().parents[2]
 HEADERS=('src/data/tilesets/graphics.h','src/data/tilesets/metatiles.h',
@@ -14,13 +14,7 @@ def run():
     files={}
     def write(path,data):files[path]=data.encode() if isinstance(data,str) else data
     def read(path):return files[path].decode() if path in files else (ROOT/path).read_text()
-    m=json.loads((ROOT/'data/maps/RuinsOfAlph/map.json').read_text())
-    if len(m['warp_events'])==3:
-        assert m['layout']=='LAYOUT_HGSS_RUINS_OF_ALPH'
-        assert (m['warp_events'][-1]['x'],m['warp_events'][-1]['y'])==(14,15)
-        m['warp_events'].pop();m['layout']='LAYOUT_RUINS_OF_ALPH'
-    tiles=readwords(ROOT/'data/layouts/RuinsOfAlph/map.bin')
-    border=readwords(ROOT/'data/layouts/RuinsOfAlph/border.bin')
+    m,tiles,border=legacy_facade_input()
     network(write,read)
     facade(write,m,tiles,border,read)
     for path in HEADERS:

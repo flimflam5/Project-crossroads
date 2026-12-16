@@ -25,7 +25,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Johto_DragonsDen_2F_Guide",
+      "script": "Ledger_DragonsDen_2F_Guide",
       "flag": "0"
     }
   ],
@@ -35,6 +35,13 @@
       "y": 16,
       "elevation": 0,
       "dest_map": "MAP_DRAGONS_DEN_1_F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 20,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_DRAGONS_DEN_SHRINE",
       "dest_warp_id": "0"
     }
   ],
@@ -46,7 +53,15 @@
       "y": 2,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Johto_DragonsDen_2F_Notes"
+      "script": "Ledger_DragonsDen_2F_Directions"
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Summit_ToShrine"
     }
   ]
 }

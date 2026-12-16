@@ -1,7 +1,7 @@
 {
   "id": "MAP_GOLDENROD_UNDERGROUND",
   "name": "GoldenrodUnderground",
-  "layout": "LAYOUT_GOLDENROD_UNDERGROUND",
+  "layout": "LAYOUT_LEDGER_GOLDENROD_UNDERGROUND",
   "music": "MUS_LITTLEROOT",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_GOLDENROD_CITY",
@@ -16,16 +16,16 @@
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
-      "x": 3,
-      "y": 4,
+      "graphics_id": "OBJ_EVENT_GFX_MAN_1",
+      "x": 5,
+      "y": 5,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Johto_GoldenrodUnderground_Guide",
+      "script": "Goldenrod_PassageGuide",
       "flag": "0"
     }
   ],
@@ -43,17 +43,29 @@
       "elevation": 0,
       "dest_map": "MAP_GOLDENROD_CITY",
       "dest_warp_id": "7"
+    },
+    {
+      "x": 23,
+      "y": 4,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_RAIL_PLATFORM",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 12,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_PASSAGE_DEPOT",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 25,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_SORTING_TUNNEL",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
-  "bg_events": [
-    {
-      "type": "sign",
-      "x": 25,
-      "y": 2,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Johto_GoldenrodUnderground_Notes"
-    }
-  ]
+  "bg_events": []
 }

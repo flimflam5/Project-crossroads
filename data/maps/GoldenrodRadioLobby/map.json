@@ -1,7 +1,7 @@
 {
   "id": "MAP_GOLDENROD_RADIO_LOBBY",
   "name": "GoldenrodRadioLobby",
-  "layout": "LAYOUT_GOLDENROD_RADIO_LOBBY",
+  "layout": "LAYOUT_LEDGER_GOLDENROD_RADIO_LOBBY",
   "music": "MUS_LITTLEROOT",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_GOLDENROD_CITY",
@@ -16,16 +16,16 @@
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
-      "x": 3,
-      "y": 4,
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_3",
+      "x": 8,
+      "y": 3,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Johto_GoldenrodRadioLobby_Guide",
+      "script": "Goldenrod_RadioReception",
       "flag": "0"
     }
   ],
@@ -36,17 +36,15 @@
       "elevation": 0,
       "dest_map": "MAP_GOLDENROD_CITY",
       "dest_warp_id": "8"
+    },
+    {
+      "x": 17,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_RADIO_STUDIO",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
-  "bg_events": [
-    {
-      "type": "sign",
-      "x": 17,
-      "y": 2,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Johto_GoldenrodRadioLobby_Notes"
-    }
-  ]
+  "bg_events": []
 }

@@ -3,19 +3,29 @@
 import json
 import io
 import struct
+import subprocess
 from PIL import Image
 from pathlib import Path
 from stage_hgss_ruins_facade import stage, derive_layout, readwords, FOOTPRINT, DOOR
 from stage_hgss_ruins_network import flood
 
 
+def legacy_facade_input():
+    """The stage consumes the kiln-era 40x36 layout and its two original warps."""
+    root=Path(__file__).resolve().parents[2]
+    rev='b4d14a260b7f1ea721e74a160fbfa127a06a15f5'
+    def old(path):
+        return subprocess.check_output(['git','show',rev+':'+path],cwd=root)
+    original=json.loads(old('data/maps/RuinsOfAlph/map.json'))
+    assert original['layout']=='LAYOUT_RUINS_OF_ALPH' and len(original['warp_events'])==2
+    tiles=list(struct.unpack('<1440H',old('data/layouts/RuinsOfAlph/map.bin')))
+    border=list(struct.unpack('<4H',old('data/layouts/RuinsOfAlph/border.bin')))
+    return original,tiles,border
+
+
 def check():
     root=Path(__file__).resolve().parents[2]
-    original=json.loads((root/'data/maps/RuinsOfAlph/map.json').read_text())
-    if len(original['warp_events'])==3:
-        assert original['layout']=='LAYOUT_HGSS_RUINS_OF_ALPH'
-        assert (original['warp_events'][-1]['x'],original['warp_events'][-1]['y'])==DOOR
-        original['warp_events'].pop();original['layout']='LAYOUT_RUINS_OF_ALPH'
+    original,tiles,border=legacy_facade_input()
     layout=next(e for e in json.loads((root/'data/layouts/layouts.json').read_text())['layouts']
                 if e['id']=='LAYOUT_RUINS_OF_ALPH')
     changed=derive_layout(layout)
@@ -23,8 +33,6 @@ def check():
     assert changed['secondary_tileset']=='gTileset_HgssRuinsPublic'
     assert changed['blockdata_filepath']!=layout['blockdata_filepath']
     assert changed['border_filepath']!=layout['border_filepath']
-    tiles=readwords(root/'data/layouts/RuinsOfAlph/map.bin')
-    border=readwords(root/'data/layouts/RuinsOfAlph/border.bin')
     writes={}
     def write(path, data):
         assert path not in writes
@@ -54,8 +62,14 @@ def check():
     assert new['warp_events'][:2]==original['warp_events']
     assert new['warp_events'][2]==dict(x=DOOR[0],y=DOOR[1],elevation=0,
         dest_map='MAP_RUINS_OF_ALPH_HALL_ENTRANCE',dest_warp_id='0')
-    for k in ('object_events','bg_events','coord_events','connections'):
+    for k in ('object_events','bg_events','coord_events'):
         assert new[k]==original[k],k
+    assert new['connections']==[dict(map='MAP_JOHTO_ROUTE36',offset=-8,direction='up')]
+    assert new['warp_events'][3:]==[
+        dict(x=39,y=y,elevation=0,dest_map='MAP_JOHTO_ROUTE32_ALPH_GATE',dest_warp_id=str(dest))
+        for y,dest in ((17,3),(18,1),(19,5))]
+    assert all(plane[y*40+39]==0x33f6 for y in (17,18,19))
+    assert {(i%40,i//40) for i,v in enumerate(plane) if v!=tiles[i]}==footprint|{(39,y) for y in (17,18,19)}
     assert len(footprint)==FOOTPRINT[2]*FOOTPRINT[3]
     reach=flood(plane,40,36,(DOOR[0],DOOR[1]+1))
     assert DOOR in reach
@@ -68,4 +82,4 @@ def check():
 
 if __name__=='__main__':
     assert check()==check()
-    print('Staged facade: unchanged events, reciprocal target, dry exit/boundary reachability, deterministic output pass. No movement or rendering test.')
+    print('Legacy facade, preserved actors, three Route 32 gate leaves and dry reachability passed static checks.')

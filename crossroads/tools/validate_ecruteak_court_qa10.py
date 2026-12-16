@@ -3,7 +3,7 @@
 
 The owner screenshot depicts Ecruteak's genuinely vacant court beside the
 Theater, not an omitted canonical building. All original signs, paths, physics,
-actors, entrances, saved IDs and every cell outside this exact mask must remain.
+actors, entrances and saved IDs stay put. Only twelve Gym roof cells gain collision.
 """
 import argparse
 import hashlib
@@ -28,6 +28,9 @@ def validate():
  changed=set()
  for i,(a,b)in enumerate(zip(was,now)):
   x,y=i%64,i//64
+  if 22<=x<=27 and y in (52,53):
+   assert a>>10==12 and b==(a|0x400),('Changed Gym pixels or failed to close the roof',x,y)
+   continue
   if (x,y)not in allowed:assert a==b,('City art changed outside exact court mask',x,y,hex(a),hex(b));continue
   assert a==0x32f5,('Immutable court source cell differs',x,y,hex(a))
   col=0 if x==31 else 2 if x==38 else 1;row=0 if y==42 else 2 if y==46 else 1
@@ -45,12 +48,12 @@ def validate():
  for n in range(0x3f0,0x3f9):
   assert secondary[1][n-512]==0x1000,('Soil/curb layer behavior differs from immutable earth',hex(n))
   assert any(secondary[0][(n-512)*8:(n-512)*8+4]),('Court ground artwork missing',hex(n))
- return {'baseline':BASE,'changed_art_cells':39,'unchanged_map_cells':4057,
-         'all_physics_events_and_ids_preserved':True,'source_directory_plot_not_a_missing_building':True,
+ return {'baseline':BASE,'changed_art_cells':39,'unchanged_map_cells':4045,'gym_roof_collision_only':12,
+         'court_physics_events_and_ids_preserved':True,'source_directory_plot_not_a_missing_building':True,
          'resources':report,'visual_acceptance':'Owner Delta review remains required'}
 
 
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--report');a=p.parse_args();result=validate()
  if a.report:Path(a.report).write_text(json.dumps(result,indent=2)+'\n')
- print('QA10 Ecruteak directory court: exact39-art-cell delta; all other cells/physics/events/IDs preserved; native layers PASS')
+ print('QA10 Ecruteak directory court: 39 court art cells and 12 Gym roof collision bits verified, native layers PASS')

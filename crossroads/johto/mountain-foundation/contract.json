@@ -1,0 +1,419 @@
+{
+  "revision": "189325b4ed2b00ce86f36b7bf2413ad5faf32459",
+  "maps": {
+    "JohtoRoute44": {
+      "map_group": 75,
+      "map_number": 113,
+      "name": "MAP_JOHTO_ROUTE44",
+      "width": 48,
+      "height": 28,
+      "warps": [
+        {
+          "x": 38,
+          "y": 6,
+          "elevation": 0,
+          "dest_map": "MAP_ICE_PATH_1_F",
+          "dest_warp_id": "1"
+        }
+      ],
+      "connections": [
+        {
+          "map": "MAP_MAHOGANY_TOWN",
+          "offset": -8,
+          "direction": "left"
+        }
+      ]
+    },
+    "JohtoRoute45": {
+      "map_group": 75,
+      "map_number": 110,
+      "name": "MAP_JOHTO_ROUTE45",
+      "width": 28,
+      "height": 64,
+      "warps": [
+        {
+          "x": 19,
+          "y": 12,
+          "elevation": 0,
+          "dest_map": "MAP_DARK_CAVE_3_F",
+          "dest_warp_id": "1"
+        }
+      ],
+      "connections": [
+        {
+          "map": "MAP_BLACKTHORN_CITY",
+          "offset": -10,
+          "direction": "up"
+        },
+        {
+          "map": "MAP_JOHTO_ROUTE46",
+          "offset": 0,
+          "direction": "down"
+        }
+      ]
+    },
+    "JohtoRoute46": {
+      "map_group": 75,
+      "map_number": 109,
+      "name": "MAP_JOHTO_ROUTE46",
+      "width": 28,
+      "height": 40,
+      "warps": [
+        {
+          "x": 7,
+          "y": 8,
+          "elevation": 0,
+          "dest_map": "MAP_DARK_CAVE_2_F",
+          "dest_warp_id": "2"
+        },
+        {
+          "x": 13,
+          "y": 34,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE29_ROUTE46_GATE",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 14,
+          "y": 34,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE29_ROUTE46_GATE",
+          "dest_warp_id": "1"
+        }
+      ],
+      "connections": [
+        {
+          "map": "MAP_JOHTO_ROUTE45",
+          "offset": 0,
+          "direction": "up"
+        }
+      ]
+    },
+    "DarkCave_1F": {
+      "map_group": 75,
+      "map_number": 115,
+      "name": "MAP_DARK_CAVE_1_F",
+      "width": 28,
+      "height": 22,
+      "warps": [
+        {
+          "x": 22,
+          "y": 4,
+          "elevation": 0,
+          "dest_map": "MAP_DARK_CAVE_2_F",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 10,
+          "y": 19,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE31",
+          "dest_warp_id": "0"
+        }
+      ],
+      "connections": null
+    },
+    "DarkCave_2F": {
+      "map_group": 75,
+      "map_number": 116,
+      "name": "MAP_DARK_CAVE_2_F",
+      "width": 28,
+      "height": 22,
+      "warps": [
+        {
+          "x": 5,
+          "y": 16,
+          "elevation": 0,
+          "dest_map": "MAP_DARK_CAVE_1_F",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 22,
+          "y": 4,
+          "elevation": 0,
+          "dest_map": "MAP_DARK_CAVE_3_F",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 14,
+          "y": 19,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE46",
+          "dest_warp_id": "0"
+        }
+      ],
+      "connections": null
+    },
+    "DarkCave_3F": {
+      "map_group": 75,
+      "map_number": 117,
+      "name": "MAP_DARK_CAVE_3_F",
+      "width": 28,
+      "height": 22,
+      "warps": [
+        {
+          "x": 5,
+          "y": 16,
+          "elevation": 0,
+          "dest_map": "MAP_DARK_CAVE_2_F",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 18,
+          "y": 19,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE45",
+          "dest_warp_id": "0"
+        }
+      ],
+      "connections": null
+    },
+    "IcePath_1F": {
+      "map_group": 75,
+      "map_number": 122,
+      "name": "MAP_ICE_PATH_1_F",
+      "width": 28,
+      "height": 22,
+      "warps": [
+        {
+          "x": 22,
+          "y": 4,
+          "elevation": 0,
+          "dest_map": "MAP_ICE_PATH_2_F",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 10,
+          "y": 19,
+          "elevation": 0,
+          "dest_map": "MAP_JOHTO_ROUTE44",
+          "dest_warp_id": "0"
+        }
+      ],
+      "connections": null
+    },
+    "IcePath_2F": {
+      "map_group": 75,
+      "map_number": 123,
+      "name": "MAP_ICE_PATH_2_F",
+      "width": 28,
+      "height": 22,
+      "warps": [
+        {
+          "x": 5,
+          "y": 16,
+          "elevation": 0,
+          "dest_map": "MAP_ICE_PATH_1_F",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 22,
+          "y": 4,
+          "elevation": 0,
+          "dest_map": "MAP_ICE_PATH_3_F",
+          "dest_warp_id": "0"
+        }
+      ],
+      "connections": null
+    },
+    "IcePath_3F": {
+      "map_group": 75,
+      "map_number": 124,
+      "name": "MAP_ICE_PATH_3_F",
+      "width": 28,
+      "height": 22,
+      "warps": [
+        {
+          "x": 5,
+          "y": 16,
+          "elevation": 0,
+          "dest_map": "MAP_ICE_PATH_2_F",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 22,
+          "y": 4,
+          "elevation": 0,
+          "dest_map": "MAP_ICE_PATH_4_F",
+          "dest_warp_id": "0"
+        }
+      ],
+      "connections": null
+    },
+    "IcePath_4F": {
+      "map_group": 75,
+      "map_number": 125,
+      "name": "MAP_ICE_PATH_4_F",
+      "width": 28,
+      "height": 22,
+      "warps": [
+        {
+          "x": 5,
+          "y": 16,
+          "elevation": 0,
+          "dest_map": "MAP_ICE_PATH_3_F",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 14,
+          "y": 19,
+          "elevation": 0,
+          "dest_map": "MAP_BLACKTHORN_CITY",
+          "dest_warp_id": "5"
+        }
+      ],
+      "connections": null
+    },
+    "DragonsDen_1F": {
+      "map_group": 75,
+      "map_number": 126,
+      "name": "MAP_DRAGONS_DEN_1_F",
+      "width": 28,
+      "height": 22,
+      "warps": [
+        {
+          "x": 22,
+          "y": 4,
+          "elevation": 0,
+          "dest_map": "MAP_DRAGONS_DEN_2_F",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 10,
+          "y": 19,
+          "elevation": 0,
+          "dest_map": "MAP_BLACKTHORN_CITY",
+          "dest_warp_id": "6"
+        }
+      ],
+      "connections": null
+    },
+    "DragonsDen_2F": {
+      "map_group": 76,
+      "map_number": 0,
+      "name": "MAP_DRAGONS_DEN_2_F",
+      "width": 28,
+      "height": 22,
+      "warps": [
+        {
+          "x": 5,
+          "y": 16,
+          "elevation": 0,
+          "dest_map": "MAP_DRAGONS_DEN_1_F",
+          "dest_warp_id": "0"
+        }
+      ],
+      "connections": null
+    },
+    "BlackthornCity": {
+      "map_group": 75,
+      "map_number": 103,
+      "name": "MAP_BLACKTHORN_CITY",
+      "width": 48,
+      "height": 44,
+      "warps": [
+        {
+          "x": 9,
+          "y": 32,
+          "elevation": 0,
+          "dest_map": "MAP_BLACKTHORN_CITY_POKEMON_CENTER_1_F",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 35,
+          "y": 32,
+          "elevation": 0,
+          "dest_map": "MAP_BLACKTHORN_CITY_MART",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 24,
+          "y": 17,
+          "elevation": 0,
+          "dest_map": "MAP_BLACKTHORN_CITY_GYM",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 35,
+          "y": 20,
+          "elevation": 0,
+          "dest_map": "MAP_BLACKTHORN_CITY_RESIDENCE",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 9,
+          "y": 21,
+          "elevation": 0,
+          "dest_map": "MAP_BLACKTHORN_CITY_WORKSHOP",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 8,
+          "y": 9,
+          "elevation": 0,
+          "dest_map": "MAP_ICE_PATH_4_F",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 32,
+          "y": 7,
+          "elevation": 0,
+          "dest_map": "MAP_DRAGONS_DEN_1_F",
+          "dest_warp_id": "1"
+        },
+        {
+          "x": 25,
+          "y": 17,
+          "elevation": 0,
+          "dest_map": "MAP_BLACKTHORN_CITY_GYM",
+          "dest_warp_id": "1"
+        }
+      ],
+      "connections": [
+        {
+          "map": "MAP_JOHTO_ROUTE45",
+          "offset": 10,
+          "direction": "down"
+        }
+      ]
+    },
+    "BlackthornCity_Residence": {
+      "map_group": 75,
+      "map_number": 107,
+      "name": "MAP_BLACKTHORN_CITY_RESIDENCE",
+      "width": 14,
+      "height": 12,
+      "warps": [
+        {
+          "x": 6,
+          "y": 11,
+          "elevation": 0,
+          "dest_map": "MAP_BLACKTHORN_CITY",
+          "dest_warp_id": "3"
+        }
+      ],
+      "connections": null
+    },
+    "BlackthornCity_Workshop": {
+      "map_group": 75,
+      "map_number": 108,
+      "name": "MAP_BLACKTHORN_CITY_WORKSHOP",
+      "width": 14,
+      "height": 12,
+      "warps": [
+        {
+          "x": 6,
+          "y": 11,
+          "elevation": 0,
+          "dest_map": "MAP_BLACKTHORN_CITY",
+          "dest_warp_id": "4"
+        }
+      ],
+      "connections": null
+    }
+  },
+  "art": {
+    "BlackthornCity.bin": "d7d73803a10eb3bc603947ddd10cc48c04e5bd2efd8b25f505f3da1feffd5270",
+    "JohtoRoute44.bin": "b0dc5b9d72622254dc36c759cc6042b096e3734c918e3981eba3aa3aa45aab94"
+  }
+}

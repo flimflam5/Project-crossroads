@@ -37,7 +37,7 @@ atlas=json.load(open('crossroads/johto/atlas.json'));heals=json.load(open('src/d
 for name,heal_id in destinations.items():
  target=next(i for i,n in enumerate(atlas['nodes']) if n['name']==name);h=next(h for h in heals if h['id']==heal_id)
  open_fly()
- for _ in range(11):
+ for _ in range(len(destinations)):
   if read('sAtlasSelection',1)==target:break
   key(16)
  assert read('sAtlasSelection',1)==target,(name,'selection failed')
@@ -66,7 +66,7 @@ for name,heal_id in destinations.items():
  assert read(read('gPlayerPartyCountPtr'),1)==count and read(sb()+0x1590,2)==choice and badges()==beforebadges
  lib.emu_image(str(out/(name+'.png')).encode());print('Actual Fly animation/landing:',name,d['pos'](),'PASS',flush=True);visits.append(name)
 (out/'coverage.json').write_text(json.dumps(dict(cities=visits,cancel=True,old_save_continue=True,badge_flags_unchanged=True,starter_retained=True),indent=2)+'\n')
-print('All ten Johto QA Fly destinations, native departure/arrival and cancellation: PASS',flush=True)
+print(f'All {len(visits)} Johto QA Fly destinations, native departure/arrival and cancellation: PASS',flush=True)
 # Save through the normal menu, then cold-boot a fresh core from battery SRAM.
 menu_action(5)
 for _ in range(8):key(1);frames(180)

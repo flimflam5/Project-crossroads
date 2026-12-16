@@ -6,6 +6,9 @@
 #include "task.h"
 #include "battle_transition.h"
 #include "fieldmap.h"
+#if !IS_FRLG
+#include "constants/alph_water_animation.h"
+#endif
 
 static EWRAM_DATA struct {
     const u16 *src;
@@ -614,6 +617,27 @@ static void _InitSecondaryTilesetAnimation(void)
     if (gMapHeader.mapLayout->secondaryTileset && gMapHeader.mapLayout->secondaryTileset->callback)
         gMapHeader.mapLayout->secondaryTileset->callback();
 }
+
+#if !IS_FRLG
+static const u16 sAlphWaterFrames[] = INCBIN_U16("data/tilesets/primary/alph_public_hgss/water_frames.bin");
+#define ALPH_WATER_FRAME_BYTES (4 * TILE_SIZE_4BPP)
+_Static_assert(sizeof(sAlphWaterFrames) == 8 * ALPH_WATER_FRAME_BYTES, "Alph animation uses eight 16x16 frames");
+
+static void TilesetAnim_AlphWorld(u16 timer)
+{
+    if (timer % 16 == 0)
+        AppendTilesetAnimToBuffer(&sAlphWaterFrames[(timer / 16) * (ALPH_WATER_FRAME_BYTES / 2)],
+                                  (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(ALPH_WATER_FIRST_CHAR)),
+                                  ALPH_WATER_FRAME_BYTES);
+}
+
+void InitTilesetAnim_AlphWorld(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 8 * 16;
+    sPrimaryTilesetAnimCallback = TilesetAnim_AlphWorld;
+}
+#endif
 
 void InitTilesetAnim_General(void)
 {

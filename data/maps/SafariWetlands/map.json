@@ -18,6 +18,11 @@
       "map": "MAP_SAFARI_ZONE_GATE",
       "offset": 4,
       "direction": "down"
+    },
+    {
+      "map": "MAP_SAFARI_PLAINS",
+      "offset": 4,
+      "direction": "up"
     }
   ],
   "object_events": [
@@ -31,11 +36,19 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Johto_SafariWetlands_Resident",
+      "script": "Johto_SafariWetlands_CoastGuide",
       "flag": "0"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 28,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_SAFARI_FIELD_STATION",
+      "dest_warp_id": "0"
+    }
+  ],
   "coord_events": [],
   "bg_events": [
     {
@@ -44,7 +57,23 @@
       "y": 23,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Johto_SafariWetlands_Sign"
+      "script": "Johto_SafariWetlands_CoastSign0"
+    },
+    {
+      "type": "sign",
+      "x": 26,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Johto_SafariWetlands_CoastSign1"
+    },
+    {
+      "type": "sign",
+      "x": 18,
+      "y": 10,
+      "elevation": 0,
+      "script": "SafariTrailhead",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY"
     }
   ]
 }

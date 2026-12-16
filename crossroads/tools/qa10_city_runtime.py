@@ -12,12 +12,22 @@ import ast,hashlib,json,runpy,subprocess,sys
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[2]
 
-def load(save,library,output,rom_sha256):
+def load(save,library,output,rom_sha256,source_revision=None,local_start=False):
     save=Path(save);output=Path(output);output.mkdir(parents=True,exist_ok=True)
     assert hashlib.sha256((ROOT/'pokeemerald.gba').read_bytes()).hexdigest()==rom_sha256
     battery_hash=hashlib.sha256(save.read_bytes()).hexdigest()
     sys.argv=['johto_network_smoke.py','--save',str(save),'--library',str(library),'--output',str(output),'--targets','']
-    d=runpy.run_path(str(ROOT/'crossroads/tools/johto_network_smoke.py'))
+    driver=ROOT/'crossroads/tools/johto_network_smoke.py'
+    if local_start:
+        # Keep an authentic local Continue position instead of making the
+        # generic regional driver travel to Olivine before the specific test.
+        source=driver.read_text()
+        marker='plans=json.loads('
+        assert source.count(marker)==1
+        d={'__file__':str(driver),'__name__':'__main__'}
+        exec(compile(source.split(marker)[0],str(driver),'exec'),d)
+    else:
+        d=runpy.run_path(str(driver))
     ns={name:d[name] for name in ['go','walk','read','write','frames','key','current','pos','close','lib','syms','sb']}
     ns.update(R=ROOT,out=output,a=SimpleNamespace(save=save),d=d,records=[],hashlib=hashlib,json=json)
     source=(ROOT/'crossroads/tools/olivine_save_smoke.py').read_text()
@@ -62,7 +72,7 @@ def load(save,library,output,rom_sha256):
     def finish(extra=None,error=None):
         assert hashlib.sha256(save.read_bytes()).hexdigest()==battery_hash
         assert hashlib.sha256((ROOT/'pokeemerald.gba').read_bytes()).hexdigest()==rom_sha256
-        report=dict(rom_sha256=rom_sha256,source_revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),source_battery_sha256=battery_hash,source_battery_unchanged=True,setup='Copied normal battery; cold Continue, normal controller paths and real desk OFF. Save/Continue uses actual UI and private output batteries; exact party/boxes/decoded inventory/flags/starter checked. No player/map/warp/flag coordinate fixtures; only shared encounter suppression in test RAM.',views=views,recordings=clips,normal_save_continue=ns['records'],final_map=ns['current'](),final_position=ns['pos'](),final_survey_access=ns['read']('sJohtoTestAccess',1),owner_delta_visual_acceptance='PENDING',error=error)
+        report=dict(rom_sha256=rom_sha256,source_revision=source_revision or subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),source_battery_sha256=battery_hash,source_battery_unchanged=True,setup='Copied normal battery; cold Continue, normal controller paths and real desk OFF. Save/Continue uses actual UI and private output batteries; exact party/boxes/decoded inventory/flags/starter checked. No player/map/warp/flag coordinate fixtures; only shared encounter suppression in test RAM.',views=views,recordings=clips,normal_save_continue=ns['records'],final_map=ns['current'](),final_position=ns['pos'](),final_survey_access=ns['read']('sJohtoTestAccess',1),owner_delta_visual_acceptance='PENDING',error=error)
         if extra:report.update(extra)
         (output/'results.json').write_text(json.dumps(report,indent=2)+'\n')
     ns.update(g=g,shot=shot,capture=capture,finish=finish,facing=facing)

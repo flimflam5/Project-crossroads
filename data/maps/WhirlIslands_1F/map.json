@@ -1,7 +1,7 @@
 {
   "id": "MAP_WHIRL_ISLANDS_1_F",
   "name": "WhirlIslands_1F",
-  "layout": "LAYOUT_WHIRL_ISLANDS_1_F",
+  "layout": "LAYOUT_BLACK_LEDGER_COAST_WHIRL_ISLANDS_1_F",
   "music": "MUS_PETALBURG_WOODS",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_WHIRL_ISLANDS",
@@ -25,7 +25,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Johto_WhirlIslands_1F_Guide",
+      "script": "Coast_WhirlIslands_1F_Guide",
       "flag": "0"
     }
   ],
@@ -53,7 +53,7 @@
       "y": 2,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Johto_WhirlIslands_1F_Notes"
+      "script": "Coast_WhirlIslands_1F_Notice0"
     }
   ]
 }

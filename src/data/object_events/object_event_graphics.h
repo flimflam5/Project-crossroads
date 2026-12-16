@@ -466,9 +466,17 @@ const u32 gObjectEventPic_ApricornTree[] = INCGFX_U32("graphics/object_events/pi
 const u32 gObjectEventPic_Route33ApricornPink[] = INCGFX_U32("graphics/object_events/pics/misc/route33_apricorn_pink.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u32 gObjectEventPic_Route33ApricornBlack[] = INCGFX_U32("graphics/object_events/pics/misc/route33_apricorn_black.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u16 gObjectEventPal_Route33Apricorn[] = INCGFX_U16("graphics/object_events/pics/misc/route33_apricorn_pink.png", ".gbapal");
+const u16 gObjectEventPal_Route37Apricorn[] = INCGFX_U16("graphics/object_events/palettes/route37_apricorns.pal", ".gbapal");
 
 const u32 gFieldEffectObjectPic_ShinySparkle[] = INCGFX_U32("graphics/field_effects/pics/shiny_sparkle.png", ".4bpp", "-mwidth 2 -mheight 4");
 
+// Shared with the Johto gates, Apricorn House and both Well floors.
+const u16 gObjectEventPal_NpcBlue[] = INCGFX_U16("graphics/object_events/palettes/npc_blue.pal", ".gbapal");
+const u16 gObjectEventPal_NpcPink[] = INCGFX_U16("graphics/object_events/palettes/npc_pink.pal", ".gbapal");
+const u16 gObjectEventPal_NpcWhite[] = INCGFX_U16("graphics/object_events/palettes/npc_white.pal", ".gbapal");
+const u16 gObjectEventPic_BaldingMan[] = INCGFX_U16("graphics/object_events/pics/people/balding_man.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_Policeman[] = INCGFX_U16("graphics/object_events/pics/people/policeman.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_SlowpokeOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/slowpoke.png", ".4bpp", "-mwidth 2 -mheight 2");
 #if IS_FRLG
 
 const u16 gObjectEventPic_RedNormal[] = INCGFX_U16("graphics/object_events/pics/people/red/red_normal.png", ".4bpp", "-mwidth 2 -mheight 4");
@@ -488,10 +496,7 @@ const u16 gObjectEventPic_GreenVSSeekerBike[] = INCGFX_U16("graphics/object_even
 
 const u16 gObjectEventPal_PlayerFrlg[] = INCGFX_U16("graphics/object_events/palettes/player_frlg.pal", ".gbapal");
 const u16 gObjectEventPal_PlayerReflectionFrlg[] = INCGFX_U16("graphics/object_events/palettes/player_reflection_frlg.pal", ".gbapal");
-const u16 gObjectEventPal_NpcBlue[] = INCGFX_U16("graphics/object_events/palettes/npc_blue.pal", ".gbapal");
-const u16 gObjectEventPal_NpcPink[] = INCGFX_U16("graphics/object_events/palettes/npc_pink.pal", ".gbapal");
 const u16 gObjectEventPal_NpcGreen[] = INCGFX_U16("graphics/object_events/palettes/npc_green.pal", ".gbapal");
-const u16 gObjectEventPal_NpcWhite[] = INCGFX_U16("graphics/object_events/palettes/npc_white.pal", ".gbapal");
 const u16 gObjectEventPal_NpcBlueReflection[] = INCGFX_U16("graphics/object_events/palettes/npc_blue_reflection.pal", ".gbapal");
 const u16 gObjectEventPal_NpcPinkReflection[] = INCGFX_U16("graphics/object_events/palettes/npc_pink_reflection.pal", ".gbapal");
 const u16 gObjectEventPal_NpcGreenReflection[] = INCGFX_U16("graphics/object_events/palettes/npc_green_reflection.pal", ".gbapal");
@@ -520,7 +525,6 @@ const u16 gObjectEventPic_Woman3Frlg[] = INCGFX_U16("graphics/object_events/pics
 const u16 gObjectEventPic_BugCatcherFrlg[] = INCGFX_U16("graphics/object_events/pics/people/bug_catcher_frlg.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_CrushGirl[] = INCGFX_U16("graphics/object_events/pics/people/crush_girl.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_FatManFrlg[] = INCGFX_U16("graphics/object_events/pics/people/fat_man_frlg.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_BaldingMan[] = INCGFX_U16("graphics/object_events/pics/people/balding_man.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Woman2Frlg[] = INCGFX_U16("graphics/object_events/pics/people/woman_2_frlg.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_OldMan1[] = INCGFX_U16("graphics/object_events/pics/people/old_man_1.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_OldManLyingDown[] = INCGFX_U16("graphics/object_events/pics/people/old_man_lying_down.png", ".4bpp");
@@ -573,7 +577,6 @@ const u16 gObjectEventPic_Misty[] = INCGFX_U16("graphics/object_events/pics/peop
 const u16 gObjectEventPic_Lance[] = INCGFX_U16("graphics/object_events/pics/people/lance.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_GBAKid[] = INCGFX_U16("graphics/object_events/pics/people/gba_kid.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_MomFrlg[] = INCGFX_U16("graphics/object_events/pics/people/mom_frlg.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_Policeman[] = INCGFX_U16("graphics/object_events/pics/people/policeman.png", ".4bpp", "-mwidth 2 -mheight 4");
 
 const u16 gObjectEventPic_CuttableTreeFrlg[] = INCGFX_U16("graphics/object_events/pics/misc/cuttable_tree_frlg.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u32 gObjectEventPic_BreakableRockFrlg[] = INCGFX_U32("graphics/object_events/pics/misc/breakable_rock_frlg.png", ".4bpp", "-mwidth 2 -mheight 2");
@@ -617,7 +620,6 @@ const u16 gObjectEventPic_NidorinoOld[] = INCGFX_U16("graphics/object_events/pic
 const u16 gObjectEventPic_MeowthOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/meowth.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u16 gObjectEventPic_SeelOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/seel.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u16 gObjectEventPic_VoltorbOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/voltorb.png", ".4bpp", "-mwidth 2 -mheight 2");
-const u16 gObjectEventPic_SlowpokeOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/slowpoke.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u16 gObjectEventPic_SlowbroOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/slowbro.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u16 gObjectEventPic_MachopOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/machop.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u16 gObjectEventPic_WigglytuffOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/wigglytuff.png", ".4bpp", "-mwidth 2 -mheight 2");

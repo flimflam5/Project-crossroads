@@ -42,10 +42,10 @@ def pack(values):
     return struct.pack('<%dH' % len(values), *values)
 
 
-def convert(group, target):
-    root = SOURCE / 'data'
-    primary = root / 'tilesets/primary' / group['primary']
-    secondary = root / 'tilesets/secondary' / group['secondary']
+def convert(group, target, *, source=None, primary_root=None, secondary_root=None):
+    root = (source or SOURCE) / 'data'
+    primary = (primary_root or root / 'tilesets/primary') / group['primary']
+    secondary = (secondary_root or root / 'tilesets/secondary') / group['secondary']
     metas = [words(primary / 'metatiles.bin'), words(secondary / 'metatiles.bin')]
     attrs = [words(primary / 'metatile_attributes.bin'), words(secondary / 'metatile_attributes.bin')]
     data = words(root / 'layouts' / group['source'] / 'map.bin')

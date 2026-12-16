@@ -40,7 +40,50 @@
       "flag": "0"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 19,
+      "y": 30,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ROUTE43_MAHOGANY_GATE",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 20,
+      "y": 30,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ROUTE43_MAHOGANY_GATE",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 20,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ROUTE43_RIDGE_GATE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 21,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ROUTE43_RIDGE_GATE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 20,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ROUTE43_RIDGE_GATE",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 21,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ROUTE43_RIDGE_GATE",
+      "dest_warp_id": "3"
+    }
+  ],
   "coord_events": [],
   "bg_events": [
     {
@@ -50,6 +93,30 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Johto_JohtoRoute43_Sign"
+    },
+    {
+      "type": "sign",
+      "x": 18,
+      "y": 31,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "BlUnder_SouthPost"
+    },
+    {
+      "type": "sign",
+      "x": 19,
+      "y": 25,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "BlUnder_RidgePost"
+    },
+    {
+      "type": "sign",
+      "x": 19,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "BlUnder_NorthPost"
     }
   ]
 }

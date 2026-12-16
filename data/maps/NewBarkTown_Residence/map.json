@@ -1,7 +1,7 @@
 {
   "id": "MAP_NEW_BARK_TOWN_RESIDENCE",
   "name": "NewBarkTown_Residence",
-  "layout": "LAYOUT_NEW_BARK_TOWN_RESIDENCE",
+  "layout": "LAYOUT_HGSS_NEW_BARK_TOWN_RESIDENCE",
   "music": "MUS_LITTLEROOT",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_NEW_BARK_TOWN",
@@ -16,21 +16,8 @@
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
-      "x": 3,
-      "y": 4,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "Johto_NewBarkTown_Residence_Guide",
-      "flag": "0"
-    },
-    {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
-      "x": 10,
+      "x": 6,
       "y": 7,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -44,22 +31,20 @@
   ],
   "warp_events": [
     {
-      "x": 6,
-      "y": 11,
+      "x": 3,
+      "y": 10,
       "elevation": 0,
       "dest_map": "MAP_NEW_BARK_TOWN",
       "dest_warp_id": "3"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_NEW_BARK_TOWN_RESIDENCE_2_F",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
-  "bg_events": [
-    {
-      "type": "sign",
-      "x": 11,
-      "y": 2,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Johto_NewBarkTown_Residence_Notes"
-    }
-  ]
+  "bg_events": []
 }

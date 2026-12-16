@@ -1,0 +1,32 @@
+[
+  {
+    "header": "MAP_CHERRYGROVE_POKEMART",
+    "matrix": "map_matrix_0104_T21FS0101",
+    "event": "065_T21FS0101"
+  },
+  {
+    "header": "MAP_CHERRYGROVE_POKECENTER_1F",
+    "matrix": "map_matrix_0073_T21PC0101",
+    "event": "066_T21PC0101"
+  },
+  {
+    "header": "MAP_CHERRYGROVE_SOUTHWEST_HOUSE",
+    "matrix": "map_matrix_0097_T21R0301",
+    "event": "067_T21R0301"
+  },
+  {
+    "header": "MAP_CHERRYGROVE_GUIDE_GENT_HOUSE",
+    "matrix": "map_matrix_0096_T21R0401",
+    "event": "068_T21R0401"
+  },
+  {
+    "header": "MAP_CHERRYGROVE_SOUTHEAST_HOUSE",
+    "matrix": "map_matrix_0097_T21R0301",
+    "event": "069_T21R0501"
+  },
+  {
+    "header": "MAP_CHERRYGROVE_POKECENTER_B1F",
+    "matrix": "map_matrix_0077_T27PC0105",
+    "event": "140_T21PC0102"
+  }
+]

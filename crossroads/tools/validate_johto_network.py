@@ -16,7 +16,9 @@ arrival_only.update({('RuinsOfAlph_SouthwestChamber',1):2,
 from validate_hgss_ruins_hidden_installed import validate as validate_hidden
 hidden_falls=validate_hidden()
 dynamic_hidden_gates={('RuinsOfAlph_SouthwestChamber',2),('RuinsOfAlph_NorthwestChamber',2)}
-groups=load('data/maps/map_groups.json');base=groups['gMapGroup_CrossroadsOlivine'];west=groups.get('gMapGroup_CrossroadsJohtoExpansion',[]);names=base+west;locations={n:(75,i) for i,n in enumerate(base)}|{n:(76,i) for i,n in enumerate(west)};manifest=load('crossroads/johto/manifest.json')
+groups=load('data/maps/map_groups.json');base=groups['gMapGroup_CrossroadsOlivine'];west=groups.get('gMapGroup_CrossroadsJohtoExpansion',[]);
+from johto_original_maps import registered
+locations=registered(groups);names=list(locations);manifest=load('crossroads/johto/manifest.json')
 for preserved,digest in manifest.get('preserved_sources',{}).items():
  assert hashlib.sha256((R/preserved).read_bytes()).hexdigest()==digest,('Accepted source changed',preserved)
 assert names[:37]==[p['name'] for p in manifest['existing']]
@@ -31,7 +33,12 @@ for name,body in re.findall(r'const struct Tileset (gTileset_\w+)\s*=\s*\{([^}]+
  match=re.search(r'\.metatileAttributes\s*=\s*(\w+)',body)
  if match and match[1] in paths:
   data=(R/paths[match[1]]).read_bytes();lookup[name]=struct.unpack('<'+str(len(data)//2)+'H',data)
-inc=(R/'data/event_scripts.s').read_text();scripts='\n'.join(p.read_text() for p in (R/'crossroads/scripts').glob('*.inc'))+'\n'+'\n'.join((R/f'data/maps/{n}/scripts.inc').read_text() for n in names)
+inc=(R/'data/event_scripts.s').read_text()
+# Map actors can reuse a linked native handler, such as field moves or the
+# Name Rater. Keep failing undefined handlers and unused data/map sources.
+included=re.findall(r'\.include "(crossroads/scripts/[^"]+\.inc|data/scripts/[^"]+\.inc|data/maps/[^"/]+/scripts\.inc)"',inc)
+scripts='\n'.join((R/path).read_text() for path in included)
+linked_labels=set(re.findall(r'^(\w+)::?',scripts,re.M))
 for n,m in maps.items():
  assert m['id'] in ids and m['region']=='REGION_HOENN'
  assert f'data/maps/{n}/scripts.inc' in inc
@@ -39,7 +46,7 @@ for n,m in maps.items():
  actors[n]={(o['x'],o['y']) for o in m['object_events']};assert len(actors[n])==len(m['object_events'])<=16
  for e in m['object_events']+m['bg_events']:
   assert 0<=e['x']<w and 0<=e['y']<h,(n,e)
-  assert re.search(r'^'+re.escape(e['script'])+r'::?',scripts,re.M),(n,e['script'])
+  assert e['script'] in linked_labels,(n,e['script'])
  for index,e in enumerate(m['warp_events']):
   assert 0<=e['x']<w and 0<=e['y']<h
   if dynamic_pair(n,index,e,maps,ids):continue # Narrowly pinned native lift; every other reciprocal check remains.
@@ -51,7 +58,15 @@ for n,m in maps.items():
   dw,dh=layouts[maps[dst]['layout']]['width'],layouts[maps[dst]['layout']]['height']
   assert abs(c['offset'])<max(w,h,dw,dh),'No edge overlap'
  # Primary General water IDs are elevation one; other collide-zero terrain is walkable.
- for x,y in actors[n]:assert raw[n][y*w+x]&0xc00==0,(n,'NPC on collision',x,y)
+ for obj in m['object_events']:
+  x,y=obj['x'],obj['y']
+  if not raw[n][y*w+x]&0xc00:continue
+  if n=='JohtoRoute30' and obj['graphics_id']=='OBJ_EVENT_GFX_APRICORN_TREE' and (x,y)==(9,67):
+   assert not raw[n][(y+1)*w+x]&0xc00, 'Apricorn tree has no southern approach'
+  elif n=='JohtoRoute29_Route46Gate' and obj['graphics_id']=='OBJ_EVENT_GFX_POLICEMAN' and (x,y)==(1,8):
+   assert lookup[l['primary_tileset']][raw[n][y*w+x+1]&1023]&255==0x80
+   assert not raw[n][y*w+x+2]&0xc00
+  else:raise AssertionError((n,'NPC on collision',x,y))
  for e in m['warp_events']:
   t=raw[n][e['y']*w+e['x']]&1023
   at=lookup[l['primary_tileset'] if t<512 else l['secondary_tileset']]
@@ -108,6 +123,12 @@ reviewed|=validate_olivine_graph()
 # to pinned HGSS permissions and checks every installed warp threshold.
 from validate_hgss_union_cave_installed import validate as validate_union_installed
 reviewed|=validate_union_installed()
+from validate_johto_original_contracts import validate as validate_original
+original=validate_original()
+if "GoldenrodCity" in original:
+ from build_johto_goldenrod import OWNED as GOLDENROD
+ original-=set(GOLDENROD)
+reviewed|=original-{'TohjoFalls_1F','TohjoFalls_2F'}
 def behavior(n,x,y):
  w,h=sizes[n]
  if not(0<=x<w and 0<=y<h):return None

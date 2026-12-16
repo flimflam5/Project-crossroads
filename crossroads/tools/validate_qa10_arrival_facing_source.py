@@ -149,13 +149,14 @@ def main():
     paths=['data','src','include','graphics','sound','Makefile']
     changed=set(subprocess.check_output(['git','diff','--name-only',BASE,'--']+paths,cwd=R,text=True).splitlines())
     untracked=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--']+paths,cwd=R,text=True).splitlines()
-    assert not untracked,('Untracked game inputs escape the preservation baseline',untracked)
     allowed={f'data/maps/{n}/scripts.inc'for n in EXPECTED}
     if a.qa10_scope:
+        assert not untracked,('Untracked game inputs escape the preservation baseline',untracked)
         assert changed==allowed,('Changes escaped the6 native scripts',sorted(changed-allowed),sorted(allowed-changed))
     else:
         # validate_callbacks() already proves each hooked script equals B4 outside
-        # its scoped block; here only require that those six scripts did change.
+        # its scoped block; later maps can be tested before their own commit.
+        assert not allowed.intersection(untracked), 'QA10 scripts must stay tracked'
         assert allowed<=changed,('QA10 facing hooks missing',sorted(allowed-changed))
     manifest=json.loads((R/'crossroads/hgss/doorways-qa10.json').read_text())
     intended=json.loads((R/'crossroads/hgss/qa10/doorway-intended-facing-b4.json').read_text())

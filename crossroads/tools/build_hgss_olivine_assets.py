@@ -21,8 +21,32 @@ def primary_ids():
  ids={0x1ff,0,1,3,4,0x15,0x19,0x24,0x71,0x75,0x76,0x79,0x7c,0x7d,0xa7,0xc6,0x170,0x1d4,0x1d5,0x1dc,0x1dd,0x1e4,0x1e5}
  ls={l['id']:l for l in json.loads((R/'data/layouts/layouts.json').read_text())['layouts']}
  for n in ['JohtoRoute39','JohtoRoute40']:
-  m=json.loads((R/f'data/maps/{n}/map.json').read_text());ids.update(v&1023 for v in words(R/ls[m['layout']]['blockdata_filepath']) if v&1023<512)
+  m=json.loads((R/f'data/maps/{n}/map.json').read_text())
+  layout=ls[m['layout']]
+  route=words(R/layout['blockdata_filepath'])
+  if n=='JohtoRoute40' and layout['id']=='LAYOUT_BLACK_LEDGER_COAST_JOHTO_ROUTE40':
+   # Keep the accepted Olivine allocation, and include only the part of the
+   # expanded route that can be decoded inside Olivine's scrolling buffer.
+   old=words(R/'crossroads/johto/authoring/coast/route40-olivine-seam.bin')
+   w=layout['width']
+   visible=[value for i,value in enumerate(route) if i%w>=w-7]
+   route=old+visible
+  ids.update(v&1023 for v in route if v&1023<512)
  return ids|{n for n in legacy_ids() if n<512}
+
+def open_port_landing(port):
+    """Reveal the pier through the two walkable approach and threshold cells."""
+    opened = port.copy()
+    opened.paste(0, (39, 0, 89, 15))
+    opened.paste(0, (50, 20, 78, 32))
+    opened.paste(port.crop((49, 10, 79, 16)), (49, 15))
+    # Keep the original stone jambs. Place the shadow above the visible
+    # timber footing so the opening reads as a recessed doorway.
+    opened.paste(13, (52, 19, 76, 22))
+    opened.paste(14, (55, 20, 73, 23))
+    opened.paste(9, (52, 23, 76, 24))
+    return opened
+
 def generate(check=False,measure=False):
  def write(p,b):
   if measure:return
@@ -109,12 +133,14 @@ def generate(check=False,measure=False):
     port_eave=name=='port' and (y==0 or (y<h-2 and x in [0,w-1])) and [x,y] not in canopy
     attrs[1][n%512]=(0x1000 if covered or name=='port' and ([x,y] in doors or [x,y] in canopy) else 0)|(0x15 if name=='sailboat' or port_eave else (0x61 if name=='port' else 0x60) if [x,y] in doors else 0)
   out[name]=dict(width=w,height=h,metatiles=ids,door_x=door,door_y=door_y,doors=doors,solid=([[0,h-1],[w-1,h-1]] if name=='pennant_arch' else [[x,y] for y in range(h-2,h) for x in range(w)] if name=='sailboat' else [[x,h-1] for x in range(w)] if name=='parasol' else [[x,y] for y in range(1,h) for x in range(w) if (y>=h-2 or x not in [0,w-1]) and [x,y] not in doors]),palette=bank)
-  if name=='port':out[name].update(canopy=canopy,entry_direction='south',approach=[0,-1],design='North-entry visible portal below high canopy; closed south windows, no second false doorway')
+  if name=='port':
+   port_art=q
+   out[name].update(canopy=canopy,entry_direction='south',approach=[0,-1],design='North entry with uninterrupted timber landing and recessed doorway; closed south windows')
   if check and name=='sailboat':
    # Detect any future preview ownership collision without changing game data.
    actual=Image.open(A/'sailboat-native.png')
    assert actual.mode=='P' and actual.size==q.size and actual.tobytes()==q.tobytes() and actual.getpalette()[:48]==q.getpalette()[:48], 'City sailboat-native preview overwritten by another projection'
-  if not check and not measure:q.save(A/(name+'-native.png'),bits=4)
+  if name!='port' and not check and not measure:q.save(A/(name+'-native.png'),bits=4)
  # The sail extends over both quay paving and sea. Use separate underlays
  # without consuming any new glyphs: water keeps native water behavior/elevation.
  a=out['sailboat'];ids=[]
@@ -163,6 +189,19 @@ def generate(check=False,measure=False):
  for j,v in enumerate(sign_words):top.append(alloc(sign.crop((j%2*8,j//2*8,j%2*8+8,j//2*8+8)))|(v&0xf000))
  n=0x3ef;assert n in fm;fm.remove(n);metas[1][n%512*8:n%512*8+8]=glyph['deck']+top;attrs[1][n%512]=0x1000
  out['port_sign']=dict(width=1,height=1,metatiles=[n],palette=12,overlay_palettes=[0,1],native_sign_backing_pixels_removed=len(background),source='Unchanged native General sign foreground over timber deck; north apron22,50')
+ # Allocate these last to retain all other facade glyphs, metatile numbers
+ # and the legacy town and Gym resources. Only the port overlay changes.
+ opened=open_port_landing(port_art)
+ for x,y in [(2,0),(3,0),(4,0),(5,0),(3,1),(4,1)]:
+  n=out['port']['metatiles'][y*8+x]%512
+  top=[]
+  for dx,dy in [(0,0),(8,0),(0,8),(8,8)]:
+   left,top_y=x*16+dx,y*16+dy
+   top.append(alloc(opened.crop((left,top_y,left+8,top_y+8)))|(11<<12))
+  metas[1][n*8+4:n*8+8]=top
+ port_preview=A/'port-native.png'
+ if check:assert Image.open(port_preview).tobytes()==opened.tobytes(), 'Regenerate the native port landing preview'
+ elif not measure:opened.save(port_preview,bits=4)
  for k,d in enumerate([P,S]):
   d.mkdir(parents=True,exist_ok=True)
   if check:assert Image.open(d/'tiles.png').tobytes()==sheets[k].tobytes()

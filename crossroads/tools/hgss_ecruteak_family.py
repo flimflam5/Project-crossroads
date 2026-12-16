@@ -5,12 +5,16 @@ from hgss_ecruteak_terrain import neutral_metadata,neutral_graphics
 R=Path(__file__).resolve().parents[2]
 NEIGHBORS={'JohtoRoute37','JohtoRoute38','JohtoRoute42'}
 GATE_PRIMARY=0x100
+# Local aliases are outside the city/route seam. Both slots already have
+# covered ground, MB_NORMAL, matching the previously placed Route 42 cells.
+FOOTHILL_TRAIL=0xA8
+FOOTHILL_FACE=0xA2
 RESERVED_SECONDARY=set()
 def protection():return json.loads((R/'crossroads/hgss/contracts/ecruteak-route-buffers-qa08.json').read_text())
 def route_primary_ids():return set(protection()['primary_ids'])|set(range(GATE_PRIMARY,GATE_PRIMARY+49))
 def route_primary_graphics():return set(protection()['primary_graphics'])
 def relocate_layout(n,l):
- if n in NEIGHBORS:l.update(primary_tileset='gTileset_HgssEcruteakGateBuffer',secondary_tileset='gTileset_WesternCity')
+ if n in NEIGHBORS and l['id'] != 'LAYOUT_HGSS_JOHTO_ROUTE37':l.update(primary_tileset='gTileset_HgssEcruteakGateBuffer',secondary_tileset='gTileset_WesternCity')
  return l
 def gate_cell(spec,x,y):return spec['start']+y*spec['width']+x+(0x3000 if 1<=y<=3 else 0x400)
 def stamp_gate(tiles,w,h,origin,spec,source_x=0):
@@ -38,12 +42,22 @@ def generate(check=False):
  def words(b):return struct.unpack('<'+str(len(b)//2)+'H',b)
  base=R/'data/tilesets/primary/general';source=R/'data/tilesets/primary/hgss_ecruteak';gm,ga=neutral_metadata(words((base/'metatiles.bin').read_bytes()),words((base/'metatile_attributes.bin').read_bytes()));ms=words((source/'metatiles.bin').read_bytes());at=words((source/'metatile_attributes.bin').read_bytes());start=GATE_PRIMARY;end=start+49
  assert not set(range(start,end))&set(protection()['primary_ids'])
+ # Save General's dry path before the gate takes over 0x129. The middle
+ # cliff uses the same face as Mt Mortar, with the old wall's layer.
+ aliases={FOOTHILL_TRAIL:0x129,FOOTHILL_FACE:0x7C}
+ assert not set(aliases)&route_primary_ids()
+ for dest,original in aliases.items():
+  assert ga[dest]==0x1000
+  gm[dest*8:dest*8+8]=gm[original*8:original*8+8]
  gm[start*8:end*8]=ms[start*8:end*8];ga[start:end]=at[start:end]
  refs={v&1023 for v in gm[start*8:end*8]};assert max(refs)<432,'Gate graphics must be primary and outside animation slots'
+ # A gate repack may also overwrite 8x8 graphics used by other metatiles.
+ terrain_refs={v&1023 for m in (*aliases,0x78,0x7D) for v in gm[m*8:m*8+8]}
+ protected=route_primary_graphics()|terrain_refs
  sheet=neutral_graphics();original=sheet.copy();src=Image.open(source/'tiles.png')
  for n in refs:
   box=(n%16*8,n//16*8,n%16*8+8,n//16*8+8)
-  if n in route_primary_graphics():assert original.crop(box).tobytes()==src.crop(box).tobytes(),('Gate overwrites neighboring native graphics',n)
+  if n in protected:assert original.crop(box).tobytes()==src.crop(box).tobytes(),('Gate overwrites neighboring native graphics',n)
   sheet.paste(src.crop(box),box[:2])
  root='data/tilesets/primary/hgss_ecruteak_gate_buffer'
  if check:assert Image.open(R/root/'tiles.png').tobytes()==sheet.tobytes()

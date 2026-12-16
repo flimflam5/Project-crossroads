@@ -21,7 +21,9 @@ def frames(n=60,k=0):lib.emu_frames(k,n)
 def key(k):frames(1,k);frames(20)
 def sb():return read('gSaveBlock1Ptr')
 def pos():return read(sb(),2),read(sb()+2,2)
-groups=json.loads((R/'data/maps/map_groups.json').read_text());base=groups['gMapGroup_CrossroadsOlivine'];west=groups.get('gMapGroup_CrossroadsJohtoExpansion',[]);names=base+west;locations={n:(75,i) for i,n in enumerate(base)}|{n:(76,i) for i,n in enumerate(west)};bylocation={v:k for k,v in locations.items()};maps={n:json.loads((R/f'data/maps/{n}/map.json').read_text()) for n in names};ids={m['id']:n for n,m in maps.items()};layouts={l['id']:l for l in json.loads((R/'data/layouts/layouts.json').read_text())['layouts']}
+groups=json.loads((R/'data/maps/map_groups.json').read_text());base=groups['gMapGroup_CrossroadsOlivine'];west=groups.get('gMapGroup_CrossroadsJohtoExpansion',[]);
+from johto_original_maps import registered
+locations=registered(groups);names=list(locations);bylocation={v:k for k,v in locations.items()};maps={n:json.loads((R/f'data/maps/{n}/map.json').read_text()) for n in names};ids={m['id']:n for n,m in maps.items()};layouts={l['id']:l for l in json.loads((R/'data/layouts/layouts.json').read_text())['layouts']}
 size={n:(layouts[m['layout']]['width'],layouts[m['layout']]['height']) for n,m in maps.items()};raw={n:struct.unpack('<'+str(size[n][0]*size[n][1])+'H',(R/layouts[m['layout']]['blockdata_filepath']).read_bytes()) for n,m in maps.items()}
 def current():
  loc=(read(sb()+4,1),read(sb()+5,1));assert loc in bylocation,('Left Johto',loc)
@@ -102,7 +104,9 @@ def walk(target):
   water=raw[n][to[1]*size[n][0]+to[0]]>>12==1
   surfing=read('gPlayerAvatar',1)&8
   if water and not surfing:
-   frames(1,k);frames(20);key(1);frames(180)
+   # Dry ground cannot advance into water. Hold long enough to finish the
+   # previous walk step and face the shoreline before pressing A.
+   frames(16,k);frames(30);key(1);frames(180)
    for _ in range(4):key(1);frames(180)
    frames(400);close()
    assert read('gPlayerAvatar',1)&8,('Survey Surf failed',n,old,to)
