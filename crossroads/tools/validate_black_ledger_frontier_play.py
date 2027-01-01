@@ -11,17 +11,20 @@ def read(path):
 
 
 def main():
-    network = read("crossroads/scripts/johto_network.inc")
     frontier = read("crossroads/scripts/black_ledger_frontier.inc")
     source = read("src/black_ledger_frontier.c")
     battle = read("src/battle_setup.c")
     vars_h = read("include/constants/vars.h")
 
-    assert "goto BlackLedgerFrontier_Factory" in network
-    assert "goto BlackLedgerFrontier_Hall" in network
-    assert "goto BlackLedgerFrontier_Arcade" in network
-    assert "goto BlackLedgerFrontier_Castle" in network
-    assert "goto BlackLedgerFrontier_Tower" in network
+    hosts = {
+        "FrontierBattleFactory": "BlackLedgerFrontier_Factory",
+        "FrontierBattleHall": "BlackLedgerFrontier_Hall",
+        "FrontierBattleArcade": "BlackLedgerFrontier_Arcade",
+        "FrontierBattleCastle": "BlackLedgerFrontier_Castle",
+        "FrontierBattleTower": "BlackLedgerFrontier_Tower",
+    }
+    for name, script in hosts.items():
+        assert script in read(f"data/maps/{name}/map.json"), name
 
     for token in (
         "trainerbattle_single TRAINER_CROSSROADS_STEEL_STUDENT",
