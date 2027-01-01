@@ -16,7 +16,7 @@ From Olivine, walk west on Route 40 to the Frontier Promenade. Enter the pier ga
 
 ## Rules and rewards
 
-A usable party is required. Tower, Hall, Arcade and Castle use Joe's current party. Factory stores the current party in memory, issues a rental team, and restores the original party when the run ends or is lost.
+A usable party is required. Tower, Hall, Arcade and Castle use Joe's current party. Factory keeps the original party in memory, issues a rental team, and restores the original party when the run ends or is lost. Saving during a Factory run writes the original party, so Continue returns that party and ends the unfinished rental run.
 
 Best streaks are stored in unused var `0x40FE`. Completing a run awards money and a prize: a Rare Candy for Tower or Factory, otherwise Ultra Balls. Losing ends the run with no prize.
 

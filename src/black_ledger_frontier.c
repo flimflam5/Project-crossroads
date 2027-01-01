@@ -43,6 +43,9 @@ static EWRAM_DATA u8 sArcadeWeather = 0;
 static EWRAM_DATA u8 sFactoryRental = FALSE;
 static EWRAM_DATA struct Pokemon sPartyBackup[PARTY_SIZE] = {0};
 static EWRAM_DATA u8 sPartyBackupCount = 0;
+static EWRAM_DATA struct Pokemon sRentalHold[PARTY_SIZE] = {0};
+static EWRAM_DATA u8 sRentalHoldCount = 0;
+static EWRAM_DATA u8 sRentalsStowedForSave = FALSE;
 
 static const u8 sLengths[FACILITY_COUNT] = {7, 7, 3, 3, 3};
 
@@ -191,7 +194,10 @@ static void RestoreParty(void)
         return;
     if (sPartyBackupCount == 0)
     {
+        // The original party lives in RAM. After a reset that backup is gone,
+        // so a save written by this ROM already holds the real party.
         sFactoryRental = FALSE;
+        sRentalsStowedForSave = FALSE;
         VarSet(VAR_UNUSED_0x40FF, 0);
         return;
     }
@@ -200,7 +206,52 @@ static void RestoreParty(void)
     gPartiesCount[B_TRAINER_PLAYER] = sPartyBackupCount;
     CalculatePlayerPartyCount();
     sFactoryRental = FALSE;
+    sRentalsStowedForSave = FALSE;
     VarSet(VAR_UNUSED_0x40FF, 0);
+}
+
+void BlackLedgerFrontier_StowRentalsForSave(void)
+{
+    u8 i;
+
+    if (!sFactoryRental || sPartyBackupCount == 0 || sRentalsStowedForSave)
+        return;
+
+    sRentalHoldCount = gPartiesCount[B_TRAINER_PLAYER];
+    for (i = 0; i < PARTY_SIZE; i++)
+        sRentalHold[i] = gParties[B_TRAINER_PLAYER][i];
+
+    for (i = 0; i < PARTY_SIZE; i++)
+        gParties[B_TRAINER_PLAYER][i] = sPartyBackup[i];
+    gPartiesCount[B_TRAINER_PLAYER] = sPartyBackupCount;
+    CalculatePlayerPartyCount();
+    sRentalsStowedForSave = TRUE;
+}
+
+void BlackLedgerFrontier_RestoreRentalsAfterSave(void)
+{
+    u8 i;
+
+    if (!sRentalsStowedForSave)
+        return;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+        gParties[B_TRAINER_PLAYER][i] = sRentalHold[i];
+    gPartiesCount[B_TRAINER_PLAYER] = sRentalHoldCount;
+    CalculatePlayerPartyCount();
+    sRentalsStowedForSave = FALSE;
+}
+
+void BlackLedgerFrontier_RecoverAfterLoad(void)
+{
+    // Continue cannot resume a Factory run: round state is not saved.
+    // Saves from this ROM already contain the original party.
+    sActive = FALSE;
+    sFactoryRental = FALSE;
+    sPartyBackupCount = 0;
+    sRentalsStowedForSave = FALSE;
+    if (VarGet(VAR_UNUSED_0x40FF) != 0)
+        VarSet(VAR_UNUSED_0x40FF, 0);
 }
 
 bool8 BlackLedgerFrontier_IsChallengeBattle(void)

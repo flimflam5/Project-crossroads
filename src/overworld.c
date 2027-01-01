@@ -37,6 +37,7 @@
 #include "link.h"
 #include "link_rfu.h"
 #include "load_save.h"
+#include "black_ledger_frontier.h"
 #include "main.h"
 #include "malloc.h"
 #include "m4a.h"
@@ -2138,6 +2139,7 @@ void CB2_ContinueSavedGame(void)
         ResetWinStreaks();
 
     LoadSaveblockMapHeader();
+    BlackLedgerFrontier_RecoverAfterLoad();
     Crossroads_MigrateRoute32Continue();
     Crossroads_MigrateNewBarkResidents();
     crossroadsMap = Crossroads_PrepareContinue();

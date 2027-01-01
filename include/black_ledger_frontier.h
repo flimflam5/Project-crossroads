@@ -3,6 +3,9 @@
 
 void BlackLedgerFrontier_FillOpponentParty(struct Pokemon *party);
 bool8 BlackLedgerFrontier_IsChallengeBattle(void);
+void BlackLedgerFrontier_StowRentalsForSave(void);
+void BlackLedgerFrontier_RestoreRentalsAfterSave(void);
+void BlackLedgerFrontier_RecoverAfterLoad(void);
 
 void BlackLedgerFrontier_BeginTower(void);
 void BlackLedgerFrontier_BeginFactory(void);

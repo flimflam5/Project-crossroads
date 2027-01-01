@@ -14,6 +14,8 @@ def main():
     frontier = read("crossroads/scripts/black_ledger_frontier.inc")
     source = read("src/black_ledger_frontier.c")
     battle = read("src/battle_setup.c")
+    save = read("src/load_save.c")
+    overworld = read("src/overworld.c")
     vars_h = read("include/constants/vars.h")
 
     hosts = {
@@ -44,6 +46,12 @@ def main():
     assert "BlackLedgerFrontier_FillOpponentParty" in battle
     assert "VAR_UNUSED_0x40FE" in source
     assert "VAR_UNUSED_0x40FF" in vars_h
+    assert "BlackLedgerFrontier_StowRentalsForSave" in source
+    assert "BlackLedgerFrontier_RestoreRentalsAfterSave" in source
+    assert "BlackLedgerFrontier_RecoverAfterLoad" in source
+    assert "BlackLedgerFrontier_StowRentalsForSave" in save
+    assert "BlackLedgerFrontier_RestoreRentalsAfterSave" in save
+    assert "BlackLedgerFrontier_RecoverAfterLoad" in overworld
     print("Frontier Tower, Factory, Hall, Arcade and Castle competitions PASS")
 
 
