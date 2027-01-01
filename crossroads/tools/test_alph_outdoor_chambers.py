@@ -58,6 +58,12 @@ for name, (puzzle, token, label) in chambers.items():
     assert "setvar VAR_0x8005, FALSE" in scripts
     assert token in scripts and label in scripts
     assert "giveitem" not in scripts and "setflag" not in scripts
+    if name == "RuinsOfAlph_SoutheastChamber":
+        assert "goto_if_unset FLAG_BADGE02_GET" in scripts
+        assert "HIVE BADGE" in scripts
+        flash = (ROOT / "src/crossroads_alph.c").read_text()
+        assert "FlagGet(FLAG_BADGE02_GET)" in flash
+        assert "FLAG_BADGE02_GET" in flash and "AlphFacingNorthWall(MAP_RUINS_OF_ALPH_SOUTHEAST_CHAMBER)" in flash
 
 for name, hall in (
     ("RuinsOfAlph_NortheastSecondRoom", (25, 6)),

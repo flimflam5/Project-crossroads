@@ -63,6 +63,7 @@ typedef int16_t s16; typedef int bool32;
 #define MON_DATA_IS_EGG 1
 #define MON_DATA_SPECIES 2
 #define SPECIES_HO_OH 250
+#define FLAG_BADGE02_GET 8
 #define PYRAMID_LOCATION_NONE 0
 #define ITEMMENULOCATION_FIELD 0
 #define tUsingRegisteredKeyItem data[3]
@@ -78,6 +79,8 @@ static u16 gSpecialVar_ItemId;
 static s16 xPos,yPos; static int facing;
 static void PlayerGetDestCoords(s16 *x,s16 *y) { *x=xPos; *y=yPos; }
 static int GetPlayerFacingDirection(void) { return facing; }
+static int badge2;
+static int FlagGet(int flag) { (void)flag; return badge2; }
 struct Task { int data[16]; } gTasks[4];
 static struct BagMenu { void (*newScreenCallback)(void); } bag;
 static struct BagMenu *gBagMenu=&bag;
@@ -105,7 +108,7 @@ static void reset(void) {
     xPos=5+MAP_OFFSET; yPos=2+MAP_OFFSET; facing=DIR_NORTH;
     gBagPosition.location=ITEMMENULOCATION_FIELD; pyramid=0;
     gFieldCallback=NULL; gItemUseCB=NULL; sItemUseOnFieldCB=NULL;
-    script=NULL; closed=fallback=destroyed=0; bagCount=4;
+    script=NULL; closed=fallback=destroyed=0; bagCount=4; badge2=1;
 }
 static void assertFallback(void) {
     ItemUseOutOfBattle_EvolutionStone(0);
@@ -140,7 +143,8 @@ int main(void) {
     save.location.mapNum=MAP_NUM(MAP_RUINS_OF_ALPH_SOUTHEAST_CHAMBER);
     assert(Crossroads_AlphShouldUseFlash());
     assert(!Crossroads_AlphShouldUseEscapeRope());
-    facing++; assert(!Crossroads_AlphShouldUseFlash());
+    badge2=0; assert(!Crossroads_AlphShouldUseFlash());
+    badge2=1; facing++; assert(!Crossroads_AlphShouldUseFlash());
     memset(gParties,0,sizeof(gParties)); partyCount=0; assert(!Crossroads_AlphHasNonEggHoOh());
     partyCount=2; gParties[0][0]=(struct Pokemon){250,1,0}; gParties[0][1]=(struct Pokemon){251,0,0};
     assert(!Crossroads_AlphHasNonEggHoOh());

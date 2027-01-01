@@ -23,10 +23,19 @@ RuinsOfAlph_SoutheastChamber_HiddenGate::
     msgbox RuinsOfAlph_SoutheastChamber_HiddenGate_Text, MSGBOX_SIGN
     end
 RuinsOfAlph_SoutheastChamber_HiddenGate_Text:
-    .string "FLASH$"
+    .string "FLASH\n"
+    .string "The HIVE BADGE is needed.$"
 RuinsOfAlph_SoutheastChamber_FlashUsed::
     lockall
+    goto_if_unset FLAG_BADGE02_GET, RuinsOfAlph_SoutheastChamber_FlashNeedsBadge
     setmetatile 5, 1, 40, FALSE
     special DrawWholeMapView
     releaseall
     end
+RuinsOfAlph_SoutheastChamber_FlashNeedsBadge::
+    msgbox RuinsOfAlph_SoutheastChamber_FlashNeedsBadge_Text, MSGBOX_DEFAULT
+    releaseall
+    end
+RuinsOfAlph_SoutheastChamber_FlashNeedsBadge_Text:
+    .string "FLASH can open this wall only\n"
+    .string "with the HIVE BADGE.$"
