@@ -95,9 +95,9 @@ def cabinet(scene, m, x, y):
         note(scene, m, (x+half, y), m["name"] + "_Drill", None, None, MONITOR+half)
 
 
-def staff(m, x, y, graphic, suffix, text, say, facing="DOWN"):
+def staff(m, x, y, graphic, suffix, text, say, facing="DOWN", script=None):
     label = "Courts_" + suffix
-    m["object_events"].append(actor(x, y, graphic, label, facing))
+    m["object_events"].append(actor(x, y, graphic, script or label, facing))
     say(label, text)
 
 
@@ -215,7 +215,8 @@ def rooms(maps, say):
         factory.box(x,11,4,1,SEAT)
     cabinet(factory, maps[FACTORY], 9, 8)
     staff(maps[FACTORY], 10, 4, "SCIENTIST_1", "Technician",
-          "The racks hold sample team sheets. Test your eye for a loaner on the screen behind you.", say)
+          "The racks hold sample team sheets. Test your eye for a loaner on the screen behind you.", say,
+          script="BlackLedgerFrontier_Factory")
     staff(maps[FACTORY], 6, 7, "MAN_1", "Mechanic",
           "I sort by job first. A fast attacker and a steady defender cover different risks.", say, "LEFT")
 
@@ -229,7 +230,8 @@ def rooms(maps, say):
             hall.cell(x, y, SEAT)
     cabinet(hall, maps[HALL], 11, 3)
     staff(maps[HALL], 5, 5, "BLACK_BELT", "Sprinter",
-          "One partner, one lane. When I lose a race, I review the order of moves at the central monitor.", say)
+          "One partner, one lane. When I lose a race, I review the order of moves at the central monitor.", say,
+          script="BlackLedgerFrontier_Hall")
     staff(maps[HALL], 16, 9, "EXPERT_F", "Official",
           "Start at the far end. Stop on the dark strip in the middle. Try it from both ends.", say, "UP")
 
@@ -246,7 +248,8 @@ def rooms(maps, say):
         arcade.box(x,12,3,1,SEAT)
         arcade.stamp(x,3,RACK)
     staff(maps[ARCADE], 13, 4, "GIRL_1", "Player",
-          "The dial landed on sun all morning. I got caught in a shower on the way here.", say)
+          "The dial landed on sun all morning. I got caught in a shower on the way here.", say,
+          script="BlackLedgerFrontier_Arcade")
 
     castle = room(20, 16, FLOOR)
     castle.box(8, 3, 4, 11, 0x339D)
@@ -258,7 +261,8 @@ def rooms(maps, say):
         castle.cell(x+1, 11, SEAT)
     cabinet(castle, maps[CASTLE], 10, 4)
     staff(maps[CASTLE], 5, 5, "GENTLEMAN", "Keeper",
-          "Every supply costs space in your bag. Which remedy would you pack for a sleeping partner?", say)
+          "Every supply costs space in your bag. Which remedy would you pack for a sleeping partner?", say,
+          script="BlackLedgerFrontier_Castle")
     staff(maps[CASTLE], 14, 5, "WOMAN_1", "Curator",
           "The practice screen asks you to pick a remedy. You can try it with an empty bag.", say)
 
@@ -270,7 +274,8 @@ def rooms(maps, say):
     tower.stamp(2, 9, RACK)
     tower.cell(11, 3, POT)
     staff(maps[TOWER], 4, 4, "WOMAN_3", "LiftGuide",
-          "The court is upstairs on the right. Take your time with the last drill.", say)
+          "The court is upstairs on the right. Take your time with the last drill.", say,
+          script="BlackLedgerFrontier_Tower")
     note(tower, maps[TOWER], (3,9), "Courts_Archive",
          "Training log. Feet apart, knees bent. Watch the other side of the floor.", say, 0x0782)
 

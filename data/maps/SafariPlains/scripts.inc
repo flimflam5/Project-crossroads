@@ -8,7 +8,8 @@ SafariPlains_Directions_Text:
     .string "PLAINS. North to Forest.\nEast to Meadow. South to the\pgate. West to Swamp.$"
 
 SafariPlains_Visitor::
-    msgbox SafariPlains_Visitor_Text, MSGBOX_NPC
+    setvar VAR_0x8004, 0
+    goto BlackLedgerSafari_HabitatWarden
     end
 SafariPlains_Visitor_Text:
     .string "Look at the tips of the\ngrass. You can see a gust of\pwind cross the plains before\nyou feel it.$"

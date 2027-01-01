@@ -1842,6 +1842,8 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/VioletAcademy/scripts.inc"
 
 	.include "crossroads/scripts/johto_network.inc"
+	.include "crossroads/scripts/black_ledger_safari.inc"
+	.include "crossroads/scripts/black_ledger_frontier.inc"
 
 	.include "crossroads/scripts/johto_runtime.inc"
 	.include "crossroads/scripts/qa_kit.inc"

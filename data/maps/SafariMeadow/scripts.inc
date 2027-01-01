@@ -8,7 +8,8 @@ SafariMeadow_Directions_Text:
     .string "MEADOW. North to Wetland.\nWest to Plains.$"
 
 SafariMeadow_Visitor::
-    msgbox SafariMeadow_Visitor_Text, MSGBOX_NPC
+    setvar VAR_0x8004, 1
+    goto BlackLedgerSafari_HabitatWarden
     end
 SafariMeadow_Visitor_Text:
     .string "A bee flew right past my\nlunch. It must have found\psomething sweeter on the\neast bank.$"
