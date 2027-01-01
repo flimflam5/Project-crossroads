@@ -1,5 +1,6 @@
 #include "global.h"
 #include "crossroads_alph.h"
+#include "event_data.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
 #include "item_menu.h"
@@ -7,6 +8,7 @@
 #include "pokemon.h"
 #include "constants/battle.h"
 #include "constants/event_objects.h"
+#include "constants/flags.h"
 #include "constants/items.h"
 #include "constants/maps.h"
 #include "constants/species.h"
@@ -45,7 +47,9 @@ bool32 Crossroads_AlphShouldUseEscapeRope(void)
 
 bool32 Crossroads_AlphShouldUseFlash(void)
 {
-    return AlphFacingNorthWall(MAP_RUINS_OF_ALPH_SOUTHEAST_CHAMBER);
+    // Flash itself still needs the Hive Badge. The wall stays shut until that
+    // badge is earned; this check never grants a badge or a field move.
+    return FlagGet(FLAG_BADGE02_GET) && AlphFacingNorthWall(MAP_RUINS_OF_ALPH_SOUTHEAST_CHAMBER);
 }
 
 static bool32 AlphIsReturnMap(u8 group, u8 num)

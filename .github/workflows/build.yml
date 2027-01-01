@@ -162,6 +162,8 @@ jobs:
           python3 crossroads/tools/test_frlg_tileset_general_guard.py
           python3 crossroads/tools/validate_alph_public.py
           python3 crossroads/tools/validate_hns_sliding_puzzle.py
+          python3 crossroads/tools/test_alph_sliding_puzzle_solvable.py
+          python3 crossroads/tools/test_hns_puzzle_solution.py
 
       - name: Identify test build
         env:
