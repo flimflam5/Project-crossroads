@@ -1,10 +1,10 @@
-# Playable build — 33a537e554
+# Playable build — bbe53b5db1
 
-Emerald ROM for Delta on iPhone, built from `33a537e554` on `cursor/alph-ci-green-roof-fb3b`.
+Emerald ROM for Delta on iPhone, built from `bbe53b5db1` on `cursor/alph-ci-green-roof-fb3b`.
 
-- ROM: `BlackLedger-Alph-CI-33a537e554.gba`
-- SHA-256: `bebd10ba2a5083b278907df82d3b2d9d1d911d16876d8f81b1770faedd0a8e93`
-- ZIP: `BlackLedger-Alph-CI-33a537e554.zip`
+- ROM: `BlackLedger-Alph-CI-bbe53b5db1.gba`
+- SHA-256: `2fbf34c1e802bc887dad1e9672126843fc3b5a5fa16a2118c171982efd7eb2e0`
+- ZIP: `BlackLedger-Alph-CI-bbe53b5db1.zip`
 
 Existing battery saves remain compatible. Import this ROM separately and Continue from a copy of the save.
 
