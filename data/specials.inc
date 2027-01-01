@@ -647,6 +647,7 @@ gSpecials::
 	def_special DoSlidingPuzzle, waitstate=1
 
 	def_special Crossroads_AlphHasNonEggHoOh
+	def_special Crossroads_AlphSetChamberReturn
 
 	def_special BlackLedgerSafari_StartClassic
 	def_special BlackLedgerSafari_StartTimed

@@ -12847,6 +12847,72 @@
       "border_filepath": "data/layouts/LedgerMahoganyHideout_Vault/border.bin",
       "blockdata_filepath": "data/layouts/LedgerMahoganyHideout_Vault/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RUINS_OF_ALPH_NORTHEAST_CHAMBER",
+      "name": "RuinsOfAlph_NortheastChamber_Layout",
+      "width": 10,
+      "height": 11,
+      "primary_tileset": "gTileset_HgssRuinsChamber",
+      "secondary_tileset": "gTileset_WesternInteriors",
+      "border_filepath": "data/layouts/RuinsOfAlph_NortheastChamber/border.bin",
+      "blockdata_filepath": "data/layouts/RuinsOfAlph_NortheastChamber/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RUINS_OF_ALPH_SOUTHEAST_CHAMBER",
+      "name": "RuinsOfAlph_SoutheastChamber_Layout",
+      "width": 10,
+      "height": 11,
+      "primary_tileset": "gTileset_HgssRuinsChamber",
+      "secondary_tileset": "gTileset_WesternInteriors",
+      "border_filepath": "data/layouts/RuinsOfAlph_SoutheastChamber/border.bin",
+      "blockdata_filepath": "data/layouts/RuinsOfAlph_SoutheastChamber/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RUINS_OF_ALPH_NORTHEAST_SECOND_ROOM",
+      "name": "RuinsOfAlph_NortheastSecondRoom_Layout",
+      "width": 14,
+      "height": 20,
+      "primary_tileset": "gTileset_HgssRuinsHiddenSecond",
+      "secondary_tileset": "gTileset_WesternInteriors",
+      "border_filepath": "data/layouts/RuinsOfAlph_NortheastSecondRoom/border.bin",
+      "blockdata_filepath": "data/layouts/RuinsOfAlph_NortheastSecondRoom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RUINS_OF_ALPH_SOUTHEAST_SECOND_ROOM",
+      "name": "RuinsOfAlph_SoutheastSecondRoom_Layout",
+      "width": 14,
+      "height": 20,
+      "primary_tileset": "gTileset_HgssRuinsHiddenSecond",
+      "secondary_tileset": "gTileset_WesternInteriors",
+      "border_filepath": "data/layouts/RuinsOfAlph_SoutheastSecondRoom/border.bin",
+      "blockdata_filepath": "data/layouts/RuinsOfAlph_SoutheastSecondRoom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RUINS_OF_ALPH_NORTHEAST_HIDDEN_ROOM",
+      "name": "RuinsOfAlph_NortheastHiddenRoom_Layout",
+      "width": 24,
+      "height": 19,
+      "primary_tileset": "gTileset_HgssRuinsHiddenSouthwest",
+      "secondary_tileset": "gTileset_WesternInteriors",
+      "border_filepath": "data/layouts/RuinsOfAlph_NortheastHiddenRoom/border.bin",
+      "blockdata_filepath": "data/layouts/RuinsOfAlph_NortheastHiddenRoom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RUINS_OF_ALPH_SOUTHEAST_HIDDEN_ROOM",
+      "name": "RuinsOfAlph_SoutheastHiddenRoom_Layout",
+      "width": 24,
+      "height": 19,
+      "primary_tileset": "gTileset_HgssRuinsHiddenSouthwest",
+      "secondary_tileset": "gTileset_WesternInteriors",
+      "border_filepath": "data/layouts/RuinsOfAlph_SoutheastHiddenRoom/border.bin",
+      "blockdata_filepath": "data/layouts/RuinsOfAlph_SoutheastHiddenRoom/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

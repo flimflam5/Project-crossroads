@@ -1101,8 +1101,25 @@ bool8 CanUseDigOrEscapeRopeOnCurMap(void)
         return FALSE;
 }
 
+#if !IS_FRLG
+static void ItemUseOnFieldCB_AlphEscapeRope(u8 taskId);
+#endif
+
 void ItemUseOutOfBattle_EscapeRope(u8 taskId)
 {
+#if !IS_FRLG
+    // Northeast chamber secret wall: Escape Rope opens the visit-only door
+    // and is not consumed, matching the Water Stone interaction.
+    if (!gTasks[taskId].tUsingRegisteredKeyItem
+     && Crossroads_AlphShouldUseEscapeRope())
+    {
+        sItemUseOnFieldCB = ItemUseOnFieldCB_AlphEscapeRope;
+        gFieldCallback = FieldCB_UseItemOnField;
+        gBagMenu->newScreenCallback = CB2_ReturnToField;
+        Task_FadeAndCloseBagMenu(taskId);
+        return;
+    }
+#endif
     if (CanUseDigOrEscapeRopeOnCurMap() == TRUE)
     {
         sItemUseOnFieldCB = ItemUseOnFieldCB_EscapeRope;
@@ -1118,9 +1135,15 @@ void ItemUseOutOfBattle_EscapeRope(u8 taskId)
 // The target script opens the wall only for this map visit. It allocates no
 // save flags and must not take the Water Stone.
 extern const u8 RuinsOfAlph_SouthwestChamber_WaterStoneUsed[];
+extern const u8 RuinsOfAlph_NortheastChamber_EscapeRopeUsed[];
 static void ItemUseOnFieldCB_AlphWaterStone(u8 taskId)
 {
     ScriptContext_SetupScript(RuinsOfAlph_SouthwestChamber_WaterStoneUsed);
+    DestroyTask(taskId);
+}
+static void ItemUseOnFieldCB_AlphEscapeRope(u8 taskId)
+{
+    ScriptContext_SetupScript(RuinsOfAlph_NortheastChamber_EscapeRopeUsed);
     DestroyTask(taskId);
 }
 #endif

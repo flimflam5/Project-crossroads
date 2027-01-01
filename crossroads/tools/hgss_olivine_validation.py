@@ -13,14 +13,32 @@ LH=[f'OlivineCity_Lighthouse_{i}F' for i in range(1,7)]
 BAL='OlivineCity_Lighthouse_Balcony';LIFT='OlivineCity_Lighthouse_Elevator';PORT='OlivineCity_PortTerminal';QUAY='OlivineCity_PortQuay'
 def active():return (R/'crossroads/hgss/authoring/OlivineCity.json').exists()
 def load(p):return json.loads((R/p).read_text())
+ALPH_DYNAMIC_RETURNS={
+ 'RuinsOfAlph_NortheastChamber':[('RuinsOfAlph',0)],
+ 'RuinsOfAlph_SoutheastChamber':[('RuinsOfAlph',1)],
+ 'RuinsOfAlph_SouthwestChamber':[('RuinsOfAlph',10),('RuinsOfAlph_SouthwestPocket',1)],
+ 'RuinsOfAlph_NorthwestChamber':[('RuinsOfAlph',11),('RuinsOfAlph_NorthwestPocket',1)],
+}
 def dynamic_destinations(n,e,maps):
  if e['dest_map']!='MAP_DYNAMIC':return None
+ if n in ALPH_DYNAMIC_RETURNS:
+  assert (e['x'],e['y'])==(4,9) and e['dest_warp_id']=='0',('Unexpected Alph dynamic exit',n,e)
+  return [(dst,maps[dst]['warp_events'][idx]) for dst,idx in ALPH_DYNAMIC_RETURNS[n]]
  assert active() and n==LIFT and (e['x'],e['y']) in [(3,6),(4,6)] and e['dest_warp_id']=='WARP_ID_DYNAMIC',('Unexpected dynamic warp',n,e)
  # Either panel really sets the native dynamicWarp. The script/panel access
  # itself is independently checked below and controller-tested by the harness.
  return [(LH[0],maps[LH[0]]['warp_events'][3]),(LH[5],maps[LH[5]]['warp_events'][1])]
 def dynamic_pair(n,index,e,maps,ids):
  if e['dest_map']=='MAP_DYNAMIC':dynamic_destinations(n,e,maps);return True
+ # Old saves may still stand in the generic Alph chambers. Those exits keep
+ # landing on the original outdoor anchors, which now open the HGSS chambers.
+ if n in ('AlphChambers_1F','AlphChambers_3F') and e['dest_map']==maps['RuinsOfAlph']['id'] and int(e['dest_warp_id']) in (0,1):
+  return True
+ if e['dest_map'] in {maps[name]['id'] for name in ALPH_DYNAMIC_RETURNS if name in maps}:
+  dest=next(name for name,m in maps.items() if m['id']==e['dest_map'])
+  if dest in ALPH_DYNAMIC_RETURNS and int(e['dest_warp_id'])==0:
+   assert maps[dest]['warp_events'][0]['dest_map']=='MAP_DYNAMIC'
+   return True
  if active() and n in [LH[0],LH[5]] and e['dest_map']==maps[LIFT]['id']:
   expected={LH[0]:{3:(8,4,0),4:(9,4,1)},LH[5]:{1:(8,4,0),2:(9,4,1)}}
   assert index in expected[n] and (e['x'],e['y'],int(e['dest_warp_id']))==expected[n][index]
