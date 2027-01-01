@@ -183,7 +183,10 @@ def validate():
    actual['connections']=old['connections']
    assert hashlib.sha256((json.dumps(actual,indent=2)+'\n').encode()).hexdigest()==digest,('Unrelated route event change',n)
    continue
-  if n not in ['EcruteakCity','JohtoRoute37','JohtoRoute38','JohtoRoute42','EcruteakCity_BellTower']:assert hashlib.sha256((json.dumps(load(f'data/maps/{n}/map.json'),indent=2)+'\n').encode()).hexdigest()==digest,('Unexpected events change',n)
+  if n not in ['EcruteakCity','JohtoRoute37','JohtoRoute38','JohtoRoute42','EcruteakCity_BellTower']:
+   actual=load(f'data/maps/{n}/map.json')
+   actual['object_events']=[e for e in actual['object_events'] if e.get('script') not in ('LedgerRail_Clerk','LedgerAqua_CianwoodSailor')]
+   assert hashlib.sha256((json.dumps(actual,indent=2)+'\n').encode()).hexdigest()==digest,('Unexpected events change',n)
 
  from validate_hgss_route37 import validate as validate_route37
  validate_route37()

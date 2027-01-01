@@ -56,6 +56,10 @@ def original_city_events(city, normal, canonical):
                     for x,y,label in signs]
         assert normal['bg_events'][-len(expected):] == expected,(city,'Wrong appended signs')
         del normal['bg_events'][-len(expected):]
+    if city == 'CianwoodCity':
+        sailor = [e for e in normal['object_events'] if e.get('script')=='LedgerAqua_CianwoodSailor']
+        assert len(sailor)==1 and (sailor[0]['x'],sailor[0]['y'])==(40,22)
+        normal['object_events']=[e for e in normal['object_events'] if e.get('script')!='LedgerAqua_CianwoodSailor']
     if city == 'GoldenrodCity':
         old = canonical['object_events'][3]
         assert (old['x'],old['y'])==(23,34)
