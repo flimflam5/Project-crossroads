@@ -43,6 +43,13 @@
       "elevation": 0,
       "dest_map": "MAP_MAHOGANY_HIDEOUT_B2_F",
       "dest_warp_id": "2"
+    },
+    {
+      "x": 11,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_MAHOGANY_HIDEOUT_VAULT",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
@@ -70,6 +77,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "BlUnder_Player"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "BlUnder_VaultDoor"
     }
   ]
 }

@@ -89,7 +89,8 @@ def generate(check=False):
  def write(p,b):
   if p.startswith('data/maps/') and p.endswith('/map.json'):
    from build_eight_gym_integration import patch_events
-   b=json.dumps(patch_events(p.split('/')[2],json.loads(b)),indent=2)+'\n'
+   from build_johto_transport import apply_header
+   b=json.dumps(apply_header(patch_events(p.split('/')[2],json.loads(b))),indent=2)+'\n'
   if isinstance(b,str):b=b.encode()
   p=R/p
   if check:assert p.read_bytes()==b,('Regenerate',p)

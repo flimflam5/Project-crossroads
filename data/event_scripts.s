@@ -2313,3 +2313,6 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/SafariSwamp/scripts.inc"
 
 	.include "data/maps/IlexForest_EastGate/scripts.inc"
+
+	.include "data/maps/MahoganyHideout_Vault/scripts.inc"
+	.include "crossroads/scripts/johto_transport.inc"
