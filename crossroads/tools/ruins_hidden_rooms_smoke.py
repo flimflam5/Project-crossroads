@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Controller test of the Ruins of Alph second/hidden-room prototype.
 
-Disclosed RAM fixtures only: one Water Stone placed in the Items pocket, and the
-first party Pokemon re-encoded as Ho-Oh (then as an egg Ho-Oh). Gates are opened
-through the real Bag UI and the real chamber interaction, never by writing
-metatiles, warps or flags. Uses a copied battery; never writes the input save.
+Disclosed RAM fixtures only: one Water Stone and one Escape Rope placed in the
+Items pocket, Flash taught to the first party Pokemon, and that Pokemon later
+re-encoded as Ho-Oh (then as an egg Ho-Oh). Gates are opened through the real
+Bag UI, party-menu Flash and chamber interaction, never by writing metatiles,
+warps or flags. Uses a copied battery; never writes the input save.
 """
 import argparse, hashlib, json, runpy, shutil, struct, sys
 from pathlib import Path
@@ -26,9 +27,10 @@ go, walk, read, write, frames, key, current, pos, close, lib, syms, sb = [d[n] f
     ('go', 'walk', 'read', 'write', 'frames', 'key', 'current', 'pos', 'close', 'lib', 'syms', 'sb')]
 write('sWildEncountersDisabled', 1, 1)
 UP, DOWN, LEFT, RIGHT, A, B, START = 64, 128, 32, 16, 1, 2, 8
-WATER_STONE, HO_OH, OPEN_TILE, POCKETS = 212, 250, 40, 5
+WATER_STONE, ESCAPE_ROPE, HO_OH, FLASH, OPEN_TILE, POCKETS = 212, 120, 250, 148, 40, 5
 report = {'rom_sha256': rom_sha, 'cases': [], 'fixtures': [
-    'Water Stone inserted into Items pocket slot in test RAM',
+    'Water Stone and Escape Rope inserted into Items pocket slots in test RAM',
+    'Flash taught to party slot 0 in test RAM; no badge flag is written',
     'Party slot 0 re-encoded as Ho-Oh, then as egg Ho-Oh, in test RAM',
     'Wild encounters disabled in test RAM; Survey access through its real desk interaction']}
 
@@ -59,13 +61,19 @@ def items_slots():
 def water_stones():
     slots, _ = items_slots(); return sum(q for i, q in slots if i == WATER_STONE)
 
-def give_water_stone():
+def give_top_item(item):
     slots, base = items_slots()
-    if any(i == WATER_STONE for i, _ in slots): return
-    empty = next(n for n, (i, _) in enumerate(slots) if i == 0)
-    if slots[0][0]:  # keep the stone at the top so the Bag cursor starts on it
+    if slots[0][0] == item: return
+    empty = next(n for n, (i, _) in enumerate(slots) if i == 0 or i == item)
+    if slots[0][0] and empty != 0:
         write(base + empty * 4, slots[0][0], 2); write(base + empty * 4 + 2, slots[0][1] ^ enc_key(), 2)
-    write(base, WATER_STONE, 2); write(base + 2, 1 ^ enc_key(), 2)
+    write(base, item, 2); write(base + 2, 1 ^ enc_key(), 2)
+
+def give_water_stone():
+    give_top_item(WATER_STONE)
+
+def item_count(item):
+    slots, _ = items_slots(); return sum(q for i, q in slots if i == item)
 
 def use_top_item():
     pos_ = syms['gBagPosition']; write(pos_ + 5, 0, 1)
@@ -96,6 +104,31 @@ def set_party0(species=None, egg=None):
         hdr = read(mon + 19, 1); write(mon + 19, (hdr | 4) if egg else (hdr & ~4), 1)
     write(mon + 28, sum(struct.unpack('<24H', sec)) & 0xffff, 2)
     for i in range(12): write(mon + 32 + i * 4, struct.unpack_from('<I', sec, i * 4)[0] ^ cipher)
+
+ORDER1 = [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 2, 3, 1, 1, 3, 2, 2, 3, 1, 1, 3, 2]
+def teach_flash():
+    mon = read('gPlayerPartyPtr', 4); pers = read(mon); cipher = pers ^ read(mon + 4)
+    sec = bytearray().join(struct.pack('<I', read(mon + 32 + i * 4) ^ cipher) for i in range(12))
+    a = ORDER1[pers % 24] * 12
+    w = struct.unpack_from('<H', sec, a)[0]
+    struct.pack_into('<H', sec, a, (w & ~0x7ff) | FLASH)
+    sec[a + 8] = (sec[a + 8] & 0x80) | 15
+    write(mon + 28, sum(struct.unpack('<24H', sec)) & 0xffff, 2)
+    for i in range(12): write(mon + 32 + i * 4, struct.unpack_from('<I', sec, i * 4)[0] ^ cipher)
+
+def use_flash():
+    key(START); frames(60)
+    for _ in range(12):
+        c = read('sStartMenuCursorPos', 1)
+        if read(syms['sCurrentStartMenuActions'] + c, 1) == 1: break
+        key(DOWN)
+    else: raise AssertionError('Pokemon not in start menu')
+    key(A); frames(120)
+    image('party-open')
+    key(A); frames(80)
+    image('party-actions')
+    key(DOWN); frames(20)
+    key(A); frames(300)
 
 def party_state():
     mon = read('gPlayerPartyPtr', 4); return bytes(read(mon + i, 1) for i in range(100))
@@ -130,6 +163,20 @@ def fall_through(second, hidden, hidden_arrival, hidden_fall, hall_arrival, labe
     image(label + '-hall-arrival')
 
 SW, NW = 'RuinsOfAlph_SouthwestChamber', 'RuinsOfAlph_NorthwestChamber'
+NE, SE = 'RuinsOfAlph_NortheastChamber', 'RuinsOfAlph_SoutheastChamber'
+
+def outdoor_roundtrip(warp_index, chamber, back):
+    go('RuinsOfAlph')
+    d['warp'](warp_index); frames(60)
+    assert current() == chamber, ('outdoor door missed chamber', warp_index, current(), pos())
+    image(chamber + '-from-outdoor')
+    d['warp'](0); frames(60)
+    assert current() == 'RuinsOfAlph' and pos() == back, ('chamber exit', chamber, current(), pos(), back)
+    record(kind='outdoor_roundtrip', door=warp_index, chamber=chamber, returned=list(back))
+
+# East outdoor doors sit on the public ruins plaza.
+outdoor_roundtrip(0, NE, (20, 11))
+outdoor_roundtrip(1, SE, (20, 54))
 
 # Southwest: Water Stone gate.
 at_gate(SW); assert_closed(SW, 'SW without stone'); read_sign('sw-sign-closed'); assert_closed(SW, 'SW after sign')
@@ -166,6 +213,44 @@ leave_second(NW, 'nw'); record(kind='second_room_return_recloses', map=NW, arriv
 walk((5, 2)); face(UP); key(A); frames(120); enter_open_gate(NW, 'RuinsOfAlph_NorthwestSecondRoom', 'nw2')
 fall_through('RuinsOfAlph_NorthwestSecondRoom', 'RuinsOfAlph_NorthwestHiddenRoom', (11, 14), (20, 21), (5, 24), 'nw')
 record(kind='falls', second='RuinsOfAlph_NorthwestSecondRoom', hidden_arrival=[11, 14], hall_arrival=[5, 24])
+
+# Northeast: Escape Rope gate.
+at_gate(NE); assert_closed(NE, 'NE without rope'); read_sign('ne-sign-closed'); assert_closed(NE, 'NE after sign')
+record(kind='gate_closed', map=NE, condition='no Escape Rope used')
+give_top_item(ESCAPE_ROPE); assert item_count(ESCAPE_ROPE) == 1
+walk((5, 3)); face(UP); use_top_item(); frames(60)
+for _ in range(8):
+    if overworld() and not read('sLockFieldControls', 1): break
+    key(B); frames(90)
+assert overworld() and current() == NE and metatile(5, 1) != OPEN_TILE and item_count(ESCAPE_ROPE) == 1
+record(kind='gate_wrong_tile', map=NE, position=[5, 3], wall_open=False)
+walk((5, 2)); face(UP); use_top_item(); frames(60)
+assert overworld() and item_count(ESCAPE_ROPE) == 1, ('Escape Rope consumed or field not restored', item_count(ESCAPE_ROPE))
+enter_open_gate(NE, 'RuinsOfAlph_NortheastSecondRoom', 'ne')
+record(kind='gate_open_enter', map=NE, condition='Escape Rope used facing north at (5,2)', rope_kept=True)
+leave_second(NE, 'ne'); record(kind='second_room_return_recloses', map=NE, arrival=[5, 2])
+walk((5, 2)); face(UP); use_top_item(); frames(60); enter_open_gate(NE, 'RuinsOfAlph_NortheastSecondRoom', 'ne2')
+fall_through('RuinsOfAlph_NortheastSecondRoom', 'RuinsOfAlph_NortheastHiddenRoom', (11, 7), (20, 13), (25, 6), 'ne')
+record(kind='falls', second='RuinsOfAlph_NortheastSecondRoom', hidden_arrival=[11, 7], hall_arrival=[25, 6])
+
+# Southeast: Flash gate. No badge is granted.
+teach_flash()
+at_gate(SE); assert_closed(SE, 'SE without Flash'); read_sign('se-sign-closed'); assert_closed(SE, 'SE after sign')
+record(kind='gate_closed', map=SE, condition='Flash not used')
+walk((5, 3)); face(UP); use_flash(); image('se-wrong-tile')
+for _ in range(12):
+    if overworld() and not read('sLockFieldControls', 1): break
+    key(B); frames(90)
+image('se-wrong-tile-closed')
+assert overworld() and not read('sLockFieldControls', 1) and current() == SE and metatile(5, 1) != OPEN_TILE
+record(kind='gate_wrong_tile', map=SE, position=[5, 3], wall_open=False)
+walk((5, 2)); face(UP); use_flash(); frames(60)
+enter_open_gate(SE, 'RuinsOfAlph_SoutheastSecondRoom', 'se')
+record(kind='gate_open_enter', map=SE, condition='Flash used facing north at (5,2)', badge_granted=False)
+leave_second(SE, 'se'); record(kind='second_room_return_recloses', map=SE, arrival=[5, 2])
+walk((5, 2)); face(UP); use_flash(); frames(60); enter_open_gate(SE, 'RuinsOfAlph_SoutheastSecondRoom', 'se2')
+fall_through('RuinsOfAlph_SoutheastSecondRoom', 'RuinsOfAlph_SoutheastHiddenRoom', (11, 7), (20, 13), (25, 42), 'se')
+record(kind='falls', second='RuinsOfAlph_SoutheastSecondRoom', hidden_arrival=[11, 7], hall_arrival=[25, 42])
 
 assert sha(a.save.read_bytes()) == save_sha and sha((R / 'pokeemerald.gba').read_bytes()) == rom_sha
 report['result'] = 'PASS'; (out / 'coverage.json').write_text(json.dumps(report, indent=2) + '\n')

@@ -70,5 +70,9 @@ for name, hall in (
 # registered for existing saves but are no longer the outdoor destinations.
 assert "Crossroads_AlphShouldUseEscapeRope" in (ROOT / "src/item_use.c").read_text()
 assert "Crossroads_AlphShouldUseFlash" in (ROOT / "src/fldeff_flash.c").read_text()
+# Flash stays badge-locked elsewhere; the southeast wall is the one exception.
+field_move = (ROOT / "src/field_move.c").read_text()
+assert "FIELD_MOVE_FLASH && Crossroads_AlphShouldUseFlash()" in field_move
+assert "FLAG_BADGE02_GET" not in field_move.split("Crossroads_AlphShouldUseFlash()")[1][:200]
 assert "AlphChambers_1F" in load("data/maps/map_groups.json")["gMapGroup_CrossroadsOlivine"]
 print("Ruins of Alph outdoor chambers, real gate mechanics and append-only IDs: PASS")
