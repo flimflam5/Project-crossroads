@@ -78,6 +78,9 @@ def main():
     aqua = (R / "crossroads/scripts/ss_aqua.inc").read_text()
     assert "MAP_CIANWOOD_CITY, 40, 23" in aqua
     assert "Sail to CIANWOOD" in aqua
+    assert walkable("CianwoodCity", 40, 23)
+    port = (R / "crossroads/scripts/hgss_olivine_landmarks.inc").read_text()
+    assert "captain can sail to CIANWOOD" in port
     quay = load("data/maps/OlivineCity_PortQuay/map.json")
     assert any(e["dest_map"] == "MAP_SS_AQUA_1F" for e in quay["warp_events"])
 

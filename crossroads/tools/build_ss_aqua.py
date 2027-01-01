@@ -503,7 +503,7 @@ def generate(check=False, output_root=None):
         if not re.search(r'\.include\s+"'+re.escape(p)+r'"',inc):inc+='\t.include "'+p+'"\n'
     write('data/event_scripts.s',inc)
     write('crossroads/scripts/ss_aqua.inc',SCRIPTS)
-    print('S.S. Aqua seven source-shaped docked maps generated; voyages remain unimplemented and owner visual/runtime review required')
+    print('S.S. Aqua seven source-shaped docked maps generated; captain sailings to Cianwood are installed and owner visual/runtime review required')
     return dict(maps=maps,rooms=rooms,review=review,art=art)
 
 
