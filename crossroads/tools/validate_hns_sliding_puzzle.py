@@ -17,7 +17,11 @@ prior=subprocess.check_output(['git','show','9b97772586:data/specials.inc'],cwd=
 current=(R/'data/specials.inc').read_text()
 def entries(text):return re.findall(r'^\s*def_special\s+([A-Za-z_][A-Za-z0-9_]*)',text,re.M)
 old,new=entries(prior),entries(current)
-assert len(old)==624 and new==old+['DoSlidingPuzzle','Crossroads_AlphHasNonEggHoOh','Crossroads_AlphSetChamberReturn'],'An existing special ordinal changed or expected puzzle/party specials missing'
+alph_tail=['DoSlidingPuzzle','Crossroads_AlphHasNonEggHoOh','Crossroads_AlphSetChamberReturn']
+# Safari and Frontier specials may be appended after the Alph return special.
+# Existing ordinals, including the puzzle and Alph specials, must stay put.
+assert len(old)==624 and new[:len(old)+len(alph_tail)]==old+alph_tail,'An existing special ordinal changed or expected puzzle/party specials missing'
+assert all(name.startswith(('BlackLedgerSafari_','BlackLedgerFrontier_')) for name in new[len(old)+len(alph_tail):]),'Unexpected special appended after the Alph return special'
 code=(R/'src/sliding_puzzle.c').read_text()
 assert 'void DoSlidingPuzzle(void)' in code and 'gSpecialVar_Result' in code
 assert not re.search(r'\b(?:FlagSet|FlagClear|GiveItem|AddBagItem|RemoveBagItem)\s*\(',code),'Puzzle must not grant items or set flags'
@@ -35,4 +39,4 @@ for path in uses:
     assert script.count('special DoSlidingPuzzle')==1
     assert 'warp MAP_RUINS_OF_ALPH_UNDERGROUND_HALL' in script
     assert not re.search(r'^\s*(?:setflag|clearflag|giveitem|removeitem)\b',script,re.M),path
-print('PASS: pinned puzzle assets, preserved 624 special ordinals, appended puzzle/party/return specials, four chamber calls and no flags/rewards. Emulator and full link remain unverified.')
+print('PASS: pinned puzzle assets, preserved 624 special ordinals, appended puzzle/party/return specials, four chamber calls and no flags/rewards. Later Safari and Frontier specials stay after that tail. Emulator and full link remain unverified.')
