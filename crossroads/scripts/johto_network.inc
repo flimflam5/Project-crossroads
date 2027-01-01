@@ -2789,7 +2789,7 @@ Courts_GateChart_Text:
     .string "Factory and Arcade west. Hall\nand Castle east. Tower at the\pnorth end.$"
 
 Courts_Technician::
-    msgbox Courts_Technician_Text, MSGBOX_NPC
+    goto BlackLedgerFrontier_Factory
     end
 Courts_Technician_Text:
     .string "The racks hold sample team\nsheets. Test your eye for a\ploaner on the screen behind\nyou.$"
@@ -2801,7 +2801,7 @@ Courts_Mechanic_Text:
     .string "I sort by job first. A fast\nattacker and a steady defender\pcover different risks.$"
 
 Courts_Sprinter::
-    msgbox Courts_Sprinter_Text, MSGBOX_NPC
+    goto BlackLedgerFrontier_Hall
     end
 Courts_Sprinter_Text:
     .string "One partner, one lane. When I\nlose a race, I review the order\pof moves at the central\nmonitor.$"
@@ -2813,13 +2813,13 @@ Courts_Official_Text:
     .string "Start at the far end. Stop on\nthe dark strip in the middle.\pTry it from both ends.$"
 
 Courts_Player::
-    msgbox Courts_Player_Text, MSGBOX_NPC
+    goto BlackLedgerFrontier_Arcade
     end
 Courts_Player_Text:
     .string "The dial landed on sun all\nmorning. I got caught in a\pshower on the way here.$"
 
 Courts_Keeper::
-    msgbox Courts_Keeper_Text, MSGBOX_NPC
+    goto BlackLedgerFrontier_Castle
     end
 Courts_Keeper_Text:
     .string "Every supply costs space in\nyour bag. Which remedy would\pyou pack for a sleeping\npartner?$"
@@ -2831,7 +2831,7 @@ Courts_Curator_Text:
     .string "The practice screen asks you to\npick a remedy. You can try it\pwith an empty bag.$"
 
 Courts_LiftGuide::
-    msgbox Courts_LiftGuide_Text, MSGBOX_NPC
+    goto BlackLedgerFrontier_Tower
     end
 Courts_LiftGuide_Text:
     .string "The court is upstairs on the\nright. Take your time with the\plast drill.$"

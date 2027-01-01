@@ -8,7 +8,8 @@ SafariMountain_Directions_Text:
     .string "MOUNTAIN. South to Rocky\nBeach. West to Peak.$"
 
 SafariMountain_Visitor::
-    msgbox SafariMountain_Visitor_Text, MSGBOX_NPC
+    setvar VAR_0x8004, 10
+    goto BlackLedgerSafari_HabitatWarden
     end
 SafariMountain_Visitor_Text:
     .string "I promised myself a rest at\neach bend in the path. I was\ptired before the second one.$"

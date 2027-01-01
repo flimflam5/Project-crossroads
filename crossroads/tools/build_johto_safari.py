@@ -557,7 +557,10 @@ Johto_LedgerSafariNurse::
         dialogue, signs = messages[name]
         label = f'Johto_{name}_CoastGuide'
         record['object_events'][0]['script'] = label
-        texts.append(describe(label, dialogue))
+        if name == 'SafariReception':
+            texts.append(label + '::\n    goto BlackLedgerSafari_Clerk\n    end\n')
+        else:
+            texts.append(describe(label, dialogue))
         for i, message in enumerate(signs):
             label = f'Johto_{name}_CoastSign{i}'
             record['bg_events'][i]['script'] = label
