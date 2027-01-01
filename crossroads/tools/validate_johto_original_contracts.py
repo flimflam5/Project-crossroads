@@ -64,6 +64,14 @@ DISTRICT_ROOMS = (
     "SafariWasteland", "SafariMountain", "SafariSwamp", "IlexForest_EastGate",
 )
 
+# Outdoor Alph chambers are HGSS rooms appended after the original district
+# catalogue. They keep independent save ordinals and are not original-map modules.
+ALPH_OUTDOOR_ROOMS = (
+    "RuinsOfAlph_NortheastChamber", "RuinsOfAlph_SoutheastChamber",
+    "RuinsOfAlph_NortheastSecondRoom", "RuinsOfAlph_SoutheastSecondRoom",
+    "RuinsOfAlph_NortheastHiddenRoom", "RuinsOfAlph_SoutheastHiddenRoom",
+)
+
 SAFARI_HEAL = dict(id="HEAL_LOCATION_LEDGER_SAFARI", map="MAP_SAFARI_ZONE_GATE",
                    x=6, y=12, respawn_map="MAP_SAFARI_GATE_CLINIC",
                    respawn_npc="LOCALID_LEDGER_SAFARI_NURSE")
@@ -100,7 +108,7 @@ def validate():
     previous_groups = json.loads(baseline_file("data/maps/map_groups.json"))
     district = "gMapGroup_CrossroadsJohtoDistricts"
     assert groups["group_order"] == previous_groups["group_order"] + [district]
-    assert groups[district] == list(DISTRICT_ROOMS)
+    assert groups[district] == list(DISTRICT_ROOMS) + list(ALPH_OUTDOOR_ROOMS)
     for group in previous_groups["group_order"]:
         previous = previous_groups[group]
         assert groups[group][:len(previous)]==previous,("Original map IDs shifted",group)
@@ -177,7 +185,7 @@ def validate():
     if "FrontierPromenade" in owners:
         from validate_black_ledger_frontier import validate as validate_frontier
         assert validate_frontier()<=owners
-    print(f"Original map edit contracts verified {len(owners)} maps and {len(installed_original_rooms()) + len(DISTRICT_ROOMS)} appended map IDs.")
+    print(f"Original map edit contracts verified {len(owners)} maps and {len(installed_original_rooms()) + len(DISTRICT_ROOMS) + len(ALPH_OUTDOOR_ROOMS)} appended map IDs.")
     return owners
 
 

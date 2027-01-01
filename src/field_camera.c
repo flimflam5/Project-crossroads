@@ -245,6 +245,9 @@ static void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x,
         // These two solid hedges are also used in the private Johto
         // copies of General. Check the actual tile references since other
         // banks (e.g. Route 32) reuse these IDs for different terrain.
+        // FireRed/LeafGreen have no gTileset_General, so this Emerald-only
+        // draw path must stay out of those builds.
+#if !IS_FRLG
         if ((metatileId == 0xC6 || metatileId == 0xC7)
          && layer == METATILE_LAYER_TYPE_NORMAL
          && gSaveBlock1Ptr != NULL && Johto_IsExplorationGroup(gSaveBlock1Ptr->location.mapGroup)
@@ -254,6 +257,7 @@ static void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x,
                     gTileset_General.metatiles + metatileId * NUM_TILES_PER_METATILE,
                     NUM_TILES_PER_METATILE * sizeof(*metatiles)) == 0))
             layer = METATILE_LAYER_TYPE_COVERED;
+#endif
     }
     else
     {

@@ -23,6 +23,8 @@ COORDS = [
     (14, 5),
     (15, 5),
     (15, 28),
+    (9, 53),
+    (9, 33),
 ]
 
 
@@ -51,6 +53,10 @@ def validate(header):
             )
         )
     expected.append(dict(expected[2], x=15))
+    expected[0].update(dest_map="MAP_RUINS_OF_ALPH_NORTHEAST_CHAMBER", dest_warp_id="0")
+    expected[1].update(dest_map="MAP_RUINS_OF_ALPH_SOUTHEAST_CHAMBER", dest_warp_id="0")
+    expected.append(dict(x=9, y=53, elevation=0, dest_map="MAP_RUINS_OF_ALPH_SOUTHWEST_CHAMBER", dest_warp_id="0"))
+    expected.append(dict(x=9, y=33, elevation=0, dest_map="MAP_RUINS_OF_ALPH_NORTHWEST_CHAMBER", dest_warp_id="0"))
     assert header["layout"] == WORLD and header["warp_events"] == expected
     assert not header["connections"]
     assert len(old["object_events"]) == 1
@@ -86,7 +92,7 @@ def validate(header):
         assert not raw & 0xC00 and raw >> 12 == 3
         assert (
             attrs[raw & 1023] & 255
-            == [0x60, 0x60, 0x60, 0x62, 0x62, 0x62, 0x60, 0x64, 0x64, 0x60][index]
+            == [0x60, 0x60, 0x60, 0x62, 0x62, 0x62, 0x60, 0x64, 0x64, 0x60, 0x60, 0x60][index]
         )
         dx, dy = (-1, 0) if 3 <= index <= 5 else (0, 1)
         assert not rows[40 * (y + dy) + x + dx] & 0xC00 and not mask[40 * y + x]

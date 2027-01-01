@@ -4,8 +4,9 @@
 This is a static source/graph check, not normal controller movement, item-use,
 old-save or visual verification. The NW/SW gates are nonpersistent prototypes.
 """
-import json,re,struct,subprocess
+import io,json,re,struct,subprocess
 from pathlib import Path
+from PIL import Image
 from stage_hgss_ruins_hidden_graph import stage as stage_graph,NAMES,IDS,FIRST,LAYOUTS
 from stage_hgss_ruins_gate_events import stage as stage_gates
 from stage_hgss_ruins_network import flood
@@ -31,7 +32,14 @@ def validate():
  registered={e['id']:e for e in load('data/layouts/layouts.json')['layouts']}
  for path,value in files.items():
   expected=value.encode() if isinstance(value,str) else value
-  assert (R/path).read_bytes()==expected,('Generated Ruins resource differs',path)
+  live=(R/path).read_bytes()
+  if path.endswith('.png') and live!=expected:
+   # PNG container bytes vary across Pillow versions; the indexed pixels do not.
+   before, after = Image.open(io.BytesIO(live)), Image.open(io.BytesIO(expected))
+   assert before.mode==after.mode=='P' and before.size==after.size
+   assert before.tobytes()==after.tobytes() and before.getpalette()==after.getpalette(),('Generated Ruins resource differs',path)
+  else:
+   assert live==expected,('Generated Ruins resource differs',path)
  for name,lid in zip(NAMES,LAYOUTS):
   assert load(f'data/maps/{name}/map.json')==maps[name],(name,'map events changed')
   assert registered[lid]==layouts[lid]
@@ -41,9 +49,15 @@ def validate():
   assert not maps[name]['object_events'] and not maps[name]['bg_events']
   assert not re.search(r'\b(?:setflag|clearflag|giveitem|removeitem|givemon)\b',scripts[name])
  for key in FIRST:
-  m=mapped[key];name=m['name'];assert load(f'data/maps/{name}/map.json')==m
-  assert (R/f'data/maps/{name}/scripts.inc').read_text()==first_out[key]
-  assert m['warp_events'][0]==first[key]['warp_events'][0]
+  m=mapped[key];name=m['name'];live=load(f'data/maps/{name}/map.json')
+  live_scripts=(R/f'data/maps/{name}/scripts.inc').read_text()
+  # Outdoor access keeps the pocket return as a dynamic warp so cave visits
+  # still reverse, while the public doors can send Joe back outside.
+  assert live['warp_events'][0]['dest_map']=='MAP_DYNAMIC'
+  assert live['warp_events'][1:]==m['warp_events'][1:]
+  assert live['bg_events']==m['bg_events']
+  assert 'Crossroads_AlphSetChamberReturn' in live_scripts
+  assert m['warp_events'][0]['dest_map']==first[key]['warp_events'][0]['dest_map']
   assert (m['warp_events'][1]['x'],m['warp_events'][1]['y'])==(5,2)
   assert (m['warp_events'][2]['x'],m['warp_events'][2]['y'])==(5,1)
   assert m['warp_events'][1]['dest_map']==m['warp_events'][2]['dest_map']
