@@ -12,8 +12,10 @@ FOLDER = "data/layouts/HgssRuinsAlphWorld"
 
 def install(m, prior, write, read):
     old = m["warp_events"]
-    assert len(old) == 9
-    assert [(e["x"], e["y"], e["dest_map"], e["dest_warp_id"]) for e in old[7:]] == [
+    # Live maps already carry the two west chamber doors. Regeneration starts
+    # from either the nine-warp checkpoint or the current eleven-warp header.
+    assert len(old) in (9, 11)
+    assert [(e["x"], e["y"], e["dest_map"], e["dest_warp_id"]) for e in old[7:9]] == [
         (14, 5, "MAP_JOHTO_ROUTE36_ALPH_GATE", "1"),
         (15, 5, "MAP_JOHTO_ROUTE36_ALPH_GATE", "1"),
     ]
@@ -40,9 +42,16 @@ def install(m, prior, write, read):
             ]
         ),
     )
-    write(FOLDER + "/continue.bin", v["mask"])
+    # West chamber leaves reuse metatile 73. Mark it as a non-animated door
+    # and keep those two recovery cells safe, matching the north/south doors.
+    attrs = list(v["attrs"])
+    attrs[73] = (attrs[73] & ~0xFF) | 0x60
+    mask = bytearray(v["mask"])
+    mask[53 * v["width"] + 9] = 0
+    mask[33 * v["width"] + 9] = 0
+    write(FOLDER + "/continue.bin", bytes(mask))
     write(ART + "/metatiles.bin", pack(v["meta"]))
-    write(ART + "/metatile_attributes.bin", pack(v["attrs"]))
+    write(ART + "/metatile_attributes.bin", pack(attrs))
     write(ART + "/tiles.png", v["art"])
     for k, pal in enumerate(v["palettes"]):
         write(ART + f"/palettes/{k:02}.pal", pal)
@@ -80,7 +89,17 @@ def install(m, prior, write, read):
         old[:7], [(20, 10), (20, 53), (14, 28), (31, 36), (31, 37), (31, 38), (25, 29)]
     ):
         event.update(x=x, y=y)
-    old.append(dict(old[2], x=15))
+    old[0].update(dest_map="MAP_RUINS_OF_ALPH_NORTHEAST_CHAMBER", dest_warp_id="0")
+    old[1].update(dest_map="MAP_RUINS_OF_ALPH_SOUTHEAST_CHAMBER", dest_warp_id="0")
+    if len(old) == 9:
+        old.append(dict(old[2], x=15))
+    elif old[9]["x"] != 15:
+        old.insert(9, dict(old[2], x=15))
+    west = {(e["x"], e["y"]): e for e in old}
+    if (9, 53) not in west:
+        old.append(dict(x=9, y=53, elevation=0, dest_map="MAP_RUINS_OF_ALPH_SOUTHWEST_CHAMBER", dest_warp_id="0"))
+    if (9, 33) not in west:
+        old.append(dict(x=9, y=33, elevation=0, dest_map="MAP_RUINS_OF_ALPH_NORTHWEST_CHAMBER", dest_warp_id="0"))
     assert [e["dest_map"] for e in old[3:6]] == ["MAP_JOHTO_ROUTE32_ALPH_GATE"] * 3
     assert m["object_events"][0]["script"] == "Johto_RuinsOfAlph_Resident"
     m["object_events"][0].update(x=19, y=28)

@@ -1460,6 +1460,12 @@
     "SafariWasteland",
     "SafariMountain",
     "SafariSwamp",
-    "IlexForest_EastGate"
+    "IlexForest_EastGate",
+    "RuinsOfAlph_NortheastChamber",
+    "RuinsOfAlph_SoutheastChamber",
+    "RuinsOfAlph_NortheastSecondRoom",
+    "RuinsOfAlph_SoutheastSecondRoom",
+    "RuinsOfAlph_NortheastHiddenRoom",
+    "RuinsOfAlph_SoutheastHiddenRoom"
   ]
 }

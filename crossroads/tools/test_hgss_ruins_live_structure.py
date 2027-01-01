@@ -23,7 +23,13 @@ by_id={m['id']:m for m in maps.values()}
 for name in NAMES:
     m=maps[name]
     for i,w in enumerate(m['warp_events']):
+        if w['dest_map']=='MAP_DYNAMIC':
+            assert name in NAMES[2:4] and i==0 and (w['x'],w['y'])==(4,9)
+            continue
         target=by_id[w['dest_map']]['warp_events'][int(w['dest_warp_id'])]
+        if name in NAMES[:2] and i==1:
+            assert target['dest_map']=='MAP_DYNAMIC' and int(w['dest_warp_id'])==0
+            continue
         if name in NAMES[2:4] and i==2:
             # The conditionally opened doorway returns to a neutral floor
             # alias, never into a closed wall when an item/party has changed.
@@ -31,6 +37,8 @@ for name in NAMES:
             assert (w['x'],w['y'])==(5,1) and (alias['x'],alias['y'])==(5,2)
             assert (w['dest_map'],w['dest_warp_id'])==(alias['dest_map'],alias['dest_warp_id'])
             assert target['dest_map']==m['id'] and int(target['dest_warp_id'])==1
+        elif w['dest_map']=='MAP_DYNAMIC':
+            assert name in NAMES[2:4] and i==0 and (w['x'],w['y'])==(4,9)
         else:assert target['dest_map']==m['id'] and int(target['dest_warp_id'])==i,(name,i,target)
 
 def tileinfo(name,x,y,attribute_path):

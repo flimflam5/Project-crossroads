@@ -1,5 +1,9 @@
 RuinsOfAlph_NorthwestChamber_MapScripts::
+    map_script MAP_SCRIPT_ON_TRANSITION, RuinsOfAlph_NorthwestChamber_OnTransition
     .byte 0
+RuinsOfAlph_NorthwestChamber_OnTransition::
+    special Crossroads_AlphSetChamberReturn
+    end
 RuinsOfAlph_NorthwestChamber_Puzzle::
     lockall
     fadescreen FADE_TO_BLACK

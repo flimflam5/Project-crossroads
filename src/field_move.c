@@ -1,5 +1,6 @@
 #include "global.h"
 #include "johto_exploration.h"
+#include "crossroads_alph.h"
 #include "event_data.h"
 #include "field_move.h"
 #include "fldeff.h"
@@ -25,6 +26,10 @@ static bool32 HasBadgeForFieldMove(enum FieldMove fieldMove)
 #if !IS_FRLG
     if (fieldMove == FIELD_MOVE_FLY && Johto_IsExplorationGroup(gSaveBlock1Ptr->location.mapGroup) && FlagGet(FLAG_BLACK_LEDGER_QA_FLYER))
         return TRUE; // Explicit QA kit only; no badges or normal progression grants.
+    // Southeast Alph wall opens with Flash. Badges stay deferred, so this one
+    // visit-only interaction must not require or grant the Flash badge.
+    if (fieldMove == FIELD_MOVE_FLASH && Crossroads_AlphShouldUseFlash())
+        return TRUE;
 #endif
     return FlagGet(gFieldMoveInfo[fieldMove].arg + FLAG_BADGE01_GET);
 }

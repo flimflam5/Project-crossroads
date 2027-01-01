@@ -96,11 +96,13 @@ def pack_pharmacy(metas, attrs, sheets, protected, used_banks, used_metas):
     bank = next(i for i in range(12, 5, -1) if i not in used_banks)
     free = iter(i for i in range(512, 1024) if i not in protected)
     slots = {}
+    # Cianwood roofs are dark blue. The dispensary keeps its own bank, so the
+    # muted metal roof stays slate blue instead of borrowing grass greens.
     palette = (
-        (0,0,0), (32,47,45), (75,86,76), (153,149,119),
-        (213,204,167), (37,81,76), (54,104,96), (88,140,126),
-        (131,170,144), (173,195,155), (80,118,129), (128,162,159),
-        (57,65,52), (222,216,175), (123,102,80), (187,163,128),
+        (0,0,0), (28,36,52), (72,64,58), (153,149,119),
+        (213,204,167), (40,58,86), (58,86,124), (86,118,156),
+        (128,156,184), (173,195,155), (80,118,129), (128,162,159),
+        (48,52,64), (222,216,175), (123,102,80), (187,163,128),
     )
     ground = metas[0][8:12]
     for i, meta in enumerate(PHARMACY_METAS):

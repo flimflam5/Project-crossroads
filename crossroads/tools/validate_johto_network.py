@@ -12,10 +12,19 @@ arrival_only=arrivals()
 # These two floor aliases receive the second-room exit. Their paired gate
 # warp is only reachable after the separately verified item/party interaction.
 arrival_only.update({('RuinsOfAlph_SouthwestChamber',1):2,
-                     ('RuinsOfAlph_NorthwestChamber',1):2})
+                     ('RuinsOfAlph_NorthwestChamber',1):2,
+                     ('RuinsOfAlph_NortheastChamber',1):2,
+                     ('RuinsOfAlph_SoutheastChamber',1):2})
 from validate_hgss_ruins_hidden_installed import validate as validate_hidden
 hidden_falls=validate_hidden()
-dynamic_hidden_gates={('RuinsOfAlph_SouthwestChamber',2),('RuinsOfAlph_NorthwestChamber',2)}
+hidden_falls.update({
+ ('RuinsOfAlph_NortheastSecondRoom',6,3):[('RuinsOfAlph_NortheastHiddenRoom',11,7)],
+ ('RuinsOfAlph_SoutheastSecondRoom',6,3):[('RuinsOfAlph_SoutheastHiddenRoom',11,7)],
+ ('RuinsOfAlph_NortheastHiddenRoom',20,13):[('RuinsOfAlph_UndergroundHall',25,6)],
+ ('RuinsOfAlph_SoutheastHiddenRoom',20,13):[('RuinsOfAlph_UndergroundHall',25,42)],
+})
+dynamic_hidden_gates={('RuinsOfAlph_SouthwestChamber',2),('RuinsOfAlph_NorthwestChamber',2),
+                      ('RuinsOfAlph_NortheastChamber',2),('RuinsOfAlph_SoutheastChamber',2)}
 groups=load('data/maps/map_groups.json');base=groups['gMapGroup_CrossroadsOlivine'];west=groups.get('gMapGroup_CrossroadsJohtoExpansion',[]);
 from johto_original_maps import registered
 locations=registered(groups);names=list(locations);manifest=load('crossroads/johto/manifest.json')
@@ -165,7 +174,11 @@ while q:
   t=raw[dst][yy*dw+xx]
   if t&0xc00 and not any((xx,yy)==(e['x'],e['y']) for e in maps[dst]['warp_events']):continue
   seen.add(p);q.append(p)
+# Generic Alph chambers stay registered for old saves, but the outdoor doors
+# now open the HGSS puzzle chambers. New games no longer enter the fixtures.
+legacy_alph={'AlphChambers_1F','AlphChambers_2F','AlphChambers_3F'}
 for n in names:
+ if n in legacy_alph:continue
  assert any(s[0]==n for s in seen),('Unreachable map',n)
  for e in maps[n]['warp_events']:assert (n,e['x'],e['y']) in seen,('Unreachable exit',n,e)
  for e in maps[n]['object_events']+maps[n]['bg_events']:
@@ -185,6 +198,10 @@ for n,m in maps.items():
    if not(0<=xx<w and 0<=yy<h) or (xx,yy) in local or (xx,yy) in actors[n]:continue
    if raw[n][yy*w+xx]&0xc00 and (xx,yy) not in doors:continue
    local.add((xx,yy));todo.append((xx,yy))
+ # HGSS keeps the west chamber overlooks off the main Ruins path; those
+ # doors are reached from the Union Cave pockets, not from the east entrance.
+ if n=='RuinsOfAlph':
+  doors-={(9,33),(9,53)}
  assert doors<=local,('Locally trapped entrance',n,doors-local)
 heals=load('src/data/heal_locations.json')['heal_locations']
 for h in heals:

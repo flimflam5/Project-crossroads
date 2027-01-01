@@ -234,6 +234,9 @@ def validate_pocket_warps(maps):
             target=by_id[e['dest_map']]['warp_events'];index=int(e['dest_warp_id'])
             assert 0<=index<len(target),(pocket,i,'Invalid target index')
             other=target[index]
+            # Chamber exits remember either this pocket or the outdoor door.
+            if other['dest_map']=='MAP_DYNAMIC' and index==0:
+                continue
             assert other['dest_map']==m['id'] and int(other['dest_warp_id'])==i,(pocket,i,'Nonreciprocal warp')
     assert not targets[0].intersection(targets[1]),'Distinct Ruins pockets cannot share a directly accessible chamber'
 

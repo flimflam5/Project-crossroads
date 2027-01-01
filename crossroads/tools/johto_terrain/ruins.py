@@ -98,9 +98,9 @@ def _crown(block):
     )
 
 
-_CHAMBERS = ('RuinsOfAlph_NorthwestChamber', 'RuinsOfAlph_SouthwestChamber')
-_SECOND = ('RuinsOfAlph_NorthwestSecondRoom', 'RuinsOfAlph_SouthwestSecondRoom')
-_HIDDEN = ('RuinsOfAlph_NorthwestHiddenRoom', 'RuinsOfAlph_SouthwestHiddenRoom')
+_CHAMBERS = ('RuinsOfAlph_NorthwestChamber', 'RuinsOfAlph_SouthwestChamber', 'RuinsOfAlph_NortheastChamber', 'RuinsOfAlph_SoutheastChamber')
+_SECOND = ('RuinsOfAlph_NorthwestSecondRoom', 'RuinsOfAlph_SouthwestSecondRoom', 'RuinsOfAlph_NortheastSecondRoom', 'RuinsOfAlph_SoutheastSecondRoom')
+_HIDDEN = ('RuinsOfAlph_NorthwestHiddenRoom', 'RuinsOfAlph_SouthwestHiddenRoom', 'RuinsOfAlph_NortheastHiddenRoom', 'RuinsOfAlph_SoutheastHiddenRoom')
 _HALLS = ('RuinsOfAlph_HallEntrance', 'RuinsOfAlph_UndergroundHall')
 _OLD = ('AlphChambers_1F', 'AlphChambers_2F', 'AlphChambers_3F')
 
@@ -112,6 +112,8 @@ _VOID = {
     **{name: 0x041B for name in _SECOND},
     'RuinsOfAlph_NorthwestHiddenRoom': 0x0425,
     'RuinsOfAlph_SouthwestHiddenRoom': 0x0424,
+    'RuinsOfAlph_NortheastHiddenRoom': 0x0424,
+    'RuinsOfAlph_SoutheastHiddenRoom': 0x0424,
 }
 
 

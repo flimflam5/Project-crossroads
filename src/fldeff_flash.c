@@ -1,5 +1,6 @@
 #include "global.h"
 #include "braille_puzzles.h"
+#include "crossroads_alph.h"
 #include "decompress.h"
 #include "event_data.h"
 #include "event_scripts.h"
@@ -28,6 +29,9 @@ struct FlashStruct
 
 static void FieldCallback_Flash(void);
 static void FldEff_UseFlash(void);
+#if !IS_FRLG
+static void FieldCallback_AlphFlash(void);
+#endif
 static bool8 TryDoMapTransition(void);
 static void DoExitCaveTransition(void);
 static void Task_ExitCaveTransition1(u8 taskId);
@@ -80,6 +84,14 @@ bool32 SetUpFieldMove_Flash(void)
         gPostMenuFieldCallback = SetUpPuzzleEffectRegisteel;
         return TRUE;
     }
+#if !IS_FRLG
+    else if (Crossroads_AlphShouldUseFlash())
+    {
+        gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
+        gPostMenuFieldCallback = FieldCallback_AlphFlash;
+        return TRUE;
+    }
+#endif
     else if (gMapHeader.cave == TRUE && !FlagGet(FLAG_SYS_USE_FLASH))
     {
         gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
@@ -97,6 +109,25 @@ static void FieldCallback_Flash(void)
     gTasks[taskId].data[8] = (uintptr_t)FldEff_UseFlash >> 16;
     gTasks[taskId].data[9] = (uintptr_t)FldEff_UseFlash;
 }
+
+#if !IS_FRLG
+static void FldEff_AlphFlash(void);
+
+static void FieldCallback_AlphFlash(void)
+{
+    u8 taskId = CreateFieldMoveTask();
+    gFieldEffectArguments[0] = GetCursorSelectionMonId();
+    gTasks[taskId].data[8] = (uintptr_t)FldEff_AlphFlash >> 16;
+    gTasks[taskId].data[9] = (uintptr_t)FldEff_AlphFlash;
+}
+
+static void FldEff_AlphFlash(void)
+{
+    extern const u8 RuinsOfAlph_SoutheastChamber_FlashUsed[];
+    PlaySE(SE_M_REFLECT);
+    ScriptContext_SetupScript(RuinsOfAlph_SoutheastChamber_FlashUsed);
+}
+#endif
 
 static void FldEff_UseFlash(void)
 {

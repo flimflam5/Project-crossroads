@@ -152,6 +152,10 @@ jobs:
           python3 crossroads/tools/validate_ecruteak_court_qa10.py
           python3 crossroads/tools/build_qa10_arrival_facing.py --check
           python3 crossroads/tools/validate_qa10_arrival_facing_source.py --built
+          python3 crossroads/tools/test_alph_outdoor_chambers.py
+          python3 crossroads/tools/test_alph_trigger_runtime.py
+          python3 crossroads/tools/test_frlg_tileset_general_guard.py
+          python3 crossroads/tools/test_cianwood_pharmacy_roof.py
 
       - name: Identify test build
         env:
