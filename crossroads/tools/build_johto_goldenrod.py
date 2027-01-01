@@ -128,7 +128,7 @@ SERVICES = {
     'GoldenrodRadioObservation':(9,8,'WOMAN_1','Observation','The high windows overlook the west canal and the old brick workshops.'),
     UNDER:(5,5,'MAN_1','PassageGuide','The south stair goes to the canal. The north stair comes up behind the radio building. The rail platform is east.'),
     'GoldenrodPassageDepot':(8,5,'MAN_3','DepotKeeper','We keep replacement lights and rail tools here. The public passage is through the lower mat.'),
-    'GoldenrodRailStation':(10,4,'MAN_1','StationClerk','Use the stairs to reach the platform and public underpass. Intercity train service is pending.'),
+    'GoldenrodRailStation':(10,4,'MAN_1','StationClerk','', 'LedgerRail_Clerk'),
     'GoldenrodRailPlatform':(12,6,'SAILOR','PlatformGuide','The far stairs connect to the city passage. Stay behind the platform edge.'),
     'GoldenrodBicycleShop':(8,5,'MAN_3','BikeMechanic','', 'GoldenrodBikeMechanic'),
     'GoldenrodFlowerShop':(10,5,'WOMAN_1','Florist','Those front beds come from the park plantings. The plants on the bench need shade.'),

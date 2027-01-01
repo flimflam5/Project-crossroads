@@ -170,6 +170,9 @@ def validate():
     from build_eight_gym_integration import protect_gym_body
     protect_gym_body(TOWN,expected_tiles[TOWN],sizes[TOWN][0])
     district(checks,sizes,expected_tiles)
+    from build_johto_transport import apply_header
+    for n in checks:
+        apply_header(checks[n])
     for n,h in maps.items():
         assert h==checks[n],(n,"map output drift")
         if n==GYM: # Floor is independently checked by validate_eight_gyms.
@@ -184,7 +187,11 @@ def validate():
             old=fields(n)
             assert h["id"]==old["id"] and h["connections"]==old["connections"]
             assert h["warp_events"][:len(old["warp_events"])]==old["warp_events"]
-            assert [(e["x"],e["y"]) for e in h["object_events"]]==[(e["x"],e["y"]) for e in old["object_events"]]
+            current_actors=[e for e in h["object_events"] if e.get("script")!="LedgerRail_Clerk"]
+            assert [(e["x"],e["y"]) for e in current_actors]==[(e["x"],e["y"]) for e in old["object_events"]]
+            if n==CENTER:
+                rail=[e for e in h["object_events"] if e.get("script")=="LedgerRail_Clerk"]
+                assert len(rail)==1 and (rail[0]["x"],rail[0]["y"])==(12,4)
     for path,b in outputs.items():
         assert (ROOT/path).read_bytes()==b,(path,"registration/migration output drift")
     for n,parent,index,point,approach in ((RANGER,LAKE,0,(39,35),(39,36)),(YARD,TOWN,6,(40,28),(40,29))):
@@ -248,8 +255,14 @@ def validate():
         m=maps[n]
         assert m["layout"]!=fields(n)["layout"]
         for key in m:
-            if key!="layout":
-                assert m[key]==fields(n)[key],(n,key)
+            if key=="layout":
+                continue
+            if n==CENTER and key=="object_events":
+                rail=[e for e in m[key] if e.get("script")=="LedgerRail_Clerk"]
+                assert len(rail)==1 and (rail[0]["x"],rail[0]["y"])==(12,4)
+                assert [e for e in m[key] if e.get("script")!="LedgerRail_Clerk"]==fields(n)[key]
+                continue
+            assert m[key]==fields(n)[key],(n,key)
     return set(OWNED+EXT)
 
 

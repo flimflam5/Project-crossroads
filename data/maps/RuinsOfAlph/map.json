@@ -34,15 +34,15 @@
       "x": 20,
       "y": 10,
       "elevation": 0,
-      "dest_map": "MAP_ALPH_CHAMBERS_1_F",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_RUINS_OF_ALPH_NORTHEAST_CHAMBER",
+      "dest_warp_id": "0"
     },
     {
       "x": 20,
       "y": 53,
       "elevation": 0,
-      "dest_map": "MAP_ALPH_CHAMBERS_3_F",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_RUINS_OF_ALPH_SOUTHEAST_CHAMBER",
+      "dest_warp_id": "0"
     },
     {
       "x": 14,
@@ -98,6 +98,20 @@
       "y": 28,
       "elevation": 0,
       "dest_map": "MAP_RUINS_OF_ALPH_HALL_ENTRANCE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 9,
+      "y": 53,
+      "elevation": 0,
+      "dest_map": "MAP_RUINS_OF_ALPH_SOUTHWEST_CHAMBER",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 9,
+      "y": 33,
+      "elevation": 0,
+      "dest_map": "MAP_RUINS_OF_ALPH_NORTHWEST_CHAMBER",
       "dest_warp_id": "0"
     }
   ],

@@ -18,6 +18,7 @@
 #include "decoration_inventory.h"
 #include "agb_flash.h"
 #include "event_data.h"
+#include "black_ledger_frontier.h"
 #include "constants/event_objects.h"
 
 static void ApplyNewEncryptionKeyToAllEncryptedData(u32 encryptionKey);
@@ -243,8 +244,10 @@ void LoadObjectEvents(void)
 
 void CopyPartyAndObjectsToSave(void)
 {
+    BlackLedgerFrontier_StowRentalsForSave();
     SavePlayerParty();
     SaveObjectEvents();
+    BlackLedgerFrontier_RestoreRentalsAfterSave();
 }
 
 void CopyPartyAndObjectsFromSave(void)

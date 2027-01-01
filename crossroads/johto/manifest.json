@@ -2660,15 +2660,15 @@
           "x": 20,
           "y": 10,
           "elevation": 0,
-          "dest_map": "MAP_ALPH_CHAMBERS_1_F",
-          "dest_warp_id": "1"
+          "dest_map": "MAP_RUINS_OF_ALPH_NORTHEAST_CHAMBER",
+          "dest_warp_id": "0"
         },
         {
           "x": 20,
           "y": 53,
           "elevation": 0,
-          "dest_map": "MAP_ALPH_CHAMBERS_3_F",
-          "dest_warp_id": "1"
+          "dest_map": "MAP_RUINS_OF_ALPH_SOUTHEAST_CHAMBER",
+          "dest_warp_id": "0"
         },
         {
           "x": 14,
@@ -2724,6 +2724,20 @@
           "y": 28,
           "elevation": 0,
           "dest_map": "MAP_RUINS_OF_ALPH_HALL_ENTRANCE",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 9,
+          "y": 53,
+          "elevation": 0,
+          "dest_map": "MAP_RUINS_OF_ALPH_SOUTHWEST_CHAMBER",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 9,
+          "y": 33,
+          "elevation": 0,
+          "dest_map": "MAP_RUINS_OF_ALPH_NORTHWEST_CHAMBER",
           "dest_warp_id": "0"
         }
       ],
@@ -8275,8 +8289,8 @@
           "x": 4,
           "y": 9,
           "elevation": 0,
-          "dest_map": "MAP_RUINS_OF_ALPH_SOUTHWEST_POCKET",
-          "dest_warp_id": "1"
+          "dest_map": "MAP_DYNAMIC",
+          "dest_warp_id": "0"
         },
         {
           "x": 5,
@@ -8313,8 +8327,8 @@
           "x": 4,
           "y": 9,
           "elevation": 0,
-          "dest_map": "MAP_RUINS_OF_ALPH_NORTHWEST_POCKET",
-          "dest_warp_id": "1"
+          "dest_map": "MAP_DYNAMIC",
+          "dest_warp_id": "0"
         },
         {
           "x": 5,
@@ -10527,6 +10541,13 @@
           "elevation": 0,
           "dest_map": "MAP_MAHOGANY_HIDEOUT_B2_F",
           "dest_warp_id": "2"
+        },
+        {
+          "x": 11,
+          "y": 16,
+          "elevation": 0,
+          "dest_map": "MAP_MAHOGANY_HIDEOUT_VAULT",
+          "dest_warp_id": "0"
         }
       ],
       "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
@@ -11688,6 +11709,186 @@
         }
       ],
       "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "MahoganyHideout_Vault",
+      "parent": "MahoganyTown_SupplyOffice",
+      "kind": "original",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 52,
+      "display_name": "MahoganyHideout_Vault",
+      "role": "original",
+      "id": "MAP_MAHOGANY_HIDEOUT_VAULT",
+      "layout": "LAYOUT_LEDGER_MAHOGANY_HIDEOUT_VAULT",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 6,
+          "y": 9,
+          "elevation": 0,
+          "dest_map": "MAP_MAHOGANY_HIDEOUT_B3_F",
+          "dest_warp_id": "2"
+        }
+      ],
+      "coverage": "structural/build/runtime checks recorded separately; no owner QA yet"
+    },
+    {
+      "name": "RuinsOfAlph_NortheastChamber",
+      "parent": "RuinsOfAlph",
+      "kind": "hgss",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 53,
+      "display_name": "RuinsOfAlph_NortheastChamber",
+      "role": "hgss",
+      "id": "MAP_RUINS_OF_ALPH_NORTHEAST_CHAMBER",
+      "layout": "LAYOUT_RUINS_OF_ALPH_NORTHEAST_CHAMBER",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 4,
+          "y": 9,
+          "elevation": 0,
+          "dest_map": "MAP_DYNAMIC",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "elevation": 0,
+          "dest_map": "MAP_RUINS_OF_ALPH_NORTHEAST_SECOND_ROOM",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "elevation": 0,
+          "dest_map": "MAP_RUINS_OF_ALPH_NORTHEAST_SECOND_ROOM",
+          "dest_warp_id": "0"
+        }
+      ],
+      "coverage": "Outdoor Alph chamber wired with real gate mechanics; owner QA pending."
+    },
+    {
+      "name": "RuinsOfAlph_SoutheastChamber",
+      "parent": "RuinsOfAlph",
+      "kind": "hgss",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 54,
+      "display_name": "RuinsOfAlph_SoutheastChamber",
+      "role": "hgss",
+      "id": "MAP_RUINS_OF_ALPH_SOUTHEAST_CHAMBER",
+      "layout": "LAYOUT_RUINS_OF_ALPH_SOUTHEAST_CHAMBER",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 4,
+          "y": 9,
+          "elevation": 0,
+          "dest_map": "MAP_DYNAMIC",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "elevation": 0,
+          "dest_map": "MAP_RUINS_OF_ALPH_SOUTHEAST_SECOND_ROOM",
+          "dest_warp_id": "0"
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "elevation": 0,
+          "dest_map": "MAP_RUINS_OF_ALPH_SOUTHEAST_SECOND_ROOM",
+          "dest_warp_id": "0"
+        }
+      ],
+      "coverage": "Outdoor Alph chamber wired with real gate mechanics; owner QA pending."
+    },
+    {
+      "name": "RuinsOfAlph_NortheastSecondRoom",
+      "parent": "RuinsOfAlph",
+      "kind": "hgss",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 55,
+      "display_name": "RuinsOfAlph_NortheastSecondRoom",
+      "role": "hgss",
+      "id": "MAP_RUINS_OF_ALPH_NORTHEAST_SECOND_ROOM",
+      "layout": "LAYOUT_RUINS_OF_ALPH_NORTHEAST_SECOND_ROOM",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 6,
+          "y": 17,
+          "elevation": 0,
+          "dest_map": "MAP_RUINS_OF_ALPH_NORTHEAST_CHAMBER",
+          "dest_warp_id": "1"
+        }
+      ],
+      "coverage": "Outdoor Alph chamber wired with real gate mechanics; owner QA pending."
+    },
+    {
+      "name": "RuinsOfAlph_SoutheastSecondRoom",
+      "parent": "RuinsOfAlph",
+      "kind": "hgss",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 56,
+      "display_name": "RuinsOfAlph_SoutheastSecondRoom",
+      "role": "hgss",
+      "id": "MAP_RUINS_OF_ALPH_SOUTHEAST_SECOND_ROOM",
+      "layout": "LAYOUT_RUINS_OF_ALPH_SOUTHEAST_SECOND_ROOM",
+      "connections": null,
+      "entrances": [
+        {
+          "x": 6,
+          "y": 17,
+          "elevation": 0,
+          "dest_map": "MAP_RUINS_OF_ALPH_SOUTHEAST_CHAMBER",
+          "dest_warp_id": "1"
+        }
+      ],
+      "coverage": "Outdoor Alph chamber wired with real gate mechanics; owner QA pending."
+    },
+    {
+      "name": "RuinsOfAlph_NortheastHiddenRoom",
+      "parent": "RuinsOfAlph",
+      "kind": "hgss",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 57,
+      "display_name": "RuinsOfAlph_NortheastHiddenRoom",
+      "role": "hgss",
+      "id": "MAP_RUINS_OF_ALPH_NORTHEAST_HIDDEN_ROOM",
+      "layout": "LAYOUT_RUINS_OF_ALPH_NORTHEAST_HIDDEN_ROOM",
+      "connections": null,
+      "entrances": [],
+      "coverage": "Outdoor Alph chamber wired with real gate mechanics; owner QA pending."
+    },
+    {
+      "name": "RuinsOfAlph_SoutheastHiddenRoom",
+      "parent": "RuinsOfAlph",
+      "kind": "hgss",
+      "cluster": "west",
+      "status": "implemented",
+      "map_group": 77,
+      "map_num": 58,
+      "display_name": "RuinsOfAlph_SoutheastHiddenRoom",
+      "role": "hgss",
+      "id": "MAP_RUINS_OF_ALPH_SOUTHEAST_HIDDEN_ROOM",
+      "layout": "LAYOUT_RUINS_OF_ALPH_SOUTHEAST_HIDDEN_ROOM",
+      "connections": null,
+      "entrances": [],
+      "coverage": "Outdoor Alph chamber wired with real gate mechanics; owner QA pending."
     }
   ],
   "border_topology": [

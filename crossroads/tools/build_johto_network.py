@@ -176,10 +176,14 @@ def main():
    m=route36_rooms()[n];maps[n]=m;l=bylayout[m['layout']];sizes[n]=(l['width'],l['height'])
    tiles[n]=list(struct.unpack('<'+str(l['width']*l['height'])+'H',(R/l['blockdata_filepath']).read_bytes()))
    meta[n]=dict(kind='hgss',outdoor=False);sections[n]=m['region_map_section']
+   from build_johto_transport import apply_header
+   apply_header(m)
    js(f'data/maps/{n}/map.json',m);write(f'data/maps/{n}/scripts.inc',route36_scripts(n))
    continue
   if kind=='route32_room':
    m,script_data=room_headers()[n];maps[n]=m;l=bylayout[m['layout']];sizes[n]=(l['width'],l['height']);tiles[n]=list(struct.unpack('<'+str(l['width']*l['height'])+'H',(R/l['blockdata_filepath']).read_bytes()))
+   from build_johto_transport import apply_header
+   apply_header(m)
    js(f'data/maps/{n}/map.json',m);write(f'data/maps/{n}/scripts.inc',script_data)
    meta[n]=dict(kind='hgss',outdoor=False,parent=parent,theme='hgss',floor=0x3001);sections[n]=m['region_map_section'];continue
   if n in ruins_selected or n in hidden_selected:
@@ -188,6 +192,8 @@ def main():
    else:assert bylayout[l['id']]==l,(n,'Ruins layout identity changed')
    write(l['border_filepath'],struct.pack('<4H',*ruins_borders[n]))
    write(l['blockdata_filepath'],struct.pack('<'+str(len(tiles[n]))+'H',*tiles[n]))
+   from build_johto_transport import apply_header
+   apply_header(m)
    js(f'data/maps/{n}/map.json',m);write(f'data/maps/{n}/scripts.inc',ruins_scripts[n])
    meta[n]=dict(kind='hgss',outdoor=n.endswith('Pocket'),parent=parent,theme='hgss',floor=0x3001);sections[n]=m['region_map_section'];continue
   if kind=='hgss':
@@ -503,6 +509,8 @@ def main():
    if n in ('GoldenrodCity','AzaleaTown','CianwoodCity','MahoganyTown','BlackthornCity'):
     from build_eight_gym_integration import protect_gym_body
     protect_gym_body(n,tiles[n],w)
+   from build_johto_transport import apply_header
+   apply_header(m)
    js(f'data/maps/{n}/map.json',m)
    if n in original_scripts:
     write(f'data/maps/{n}/scripts.inc',original_scripts[n])
@@ -518,16 +526,22 @@ def main():
   patch_events(n,m)
   relocate_layout(n,bylayout[m['layout']])
   if n in ('JohtoRoute30','JohtoRoute29','JohtoRoute46','JohtoRoute37','CherrygroveCity'):
+   from build_johto_transport import apply_header
+   apply_header(m)
    js(f'data/maps/{n}/map.json',m)
    write(f'data/maps/{n}/scripts.inc', f'{n}_MapScripts::\n    .byte 0\n')
    continue
   if (ruins_selected and n=='RuinsOfAlph') or n in ['EcruteakCity','OlivineCity'] or (n in meta and meta[n]['kind']=='hgss'):continue # Dedicated HGSS authoring
   if n in ('JohtoRoute32','JohtoRoute36'):
+   from build_johto_transport import apply_header
+   apply_header(m)
    js(f'data/maps/{n}/map.json',m);continue
   if n=='CianwoodCity':rect(n,sizes[n][0]-3,sizes[n][1]//2-1,3,3,0x1170)
   if n!='JohtoRoute31' and n not in existing and meta[n]['outdoor']:
    for e in m['bg_events']:rect(n,e['x'],e['y'],1,1,0x403)
   if n in existing and m==existing[n] and tiles[n]==list(struct.unpack('<'+str(len(oldbytes[n])//2)+'H',oldbytes[n])):continue
+  from build_johto_transport import apply_header
+  apply_header(m)
   js(f'data/maps/{n}/map.json',m)
   if n not in existing:
    extra=center_callbacks(n) if n.endswith('_PokemonCenter_1F') else ''
@@ -629,5 +643,7 @@ def main():
  if args.through=='west':
   from build_johto_terrain import generate as generate_terrain
   generate_terrain(args.check)
+ from build_johto_transport import generate as generate_transport
+ generate_transport(args.check)
  print('Johto cluster',args.through,':',len(names),'maps registered;',len(services),'new Centers; IDs preserved')
 if __name__=='__main__':main()

@@ -130,6 +130,8 @@ def validate():
             assert expected['bg_events']==[dict(type='sign',x=14,y=12,elevation=0,
                 player_facing_dir='BG_EVENT_PLAYER_FACING_ANY',script='Area_BurnedMemorial')]
             expected['bg_events'][0]['x']=13
+        elif n=='EcruteakCity_PokemonCenter_1F':
+            expected['object_events'].append(dict(graphics_id='OBJ_EVENT_GFX_MAN_1',x=12,y=5,elevation=3,movement_type='MOVEMENT_TYPE_FACE_DOWN',movement_range_x=0,movement_range_y=0,trainer_type='TRAINER_TYPE_NONE',trainer_sight_or_berry_tree_id='0',script='LedgerRail_Clerk',flag='0'))
         elif n=='EcruteakCity_PokemonCenter_B1F':
             expected['bg_events']=basement_contract['new_bg_events']
         elif n in ('EcruteakCity_WestGate','EcruteakCity_EastGate'):

@@ -66,9 +66,17 @@ def stage(write, read=None):
     maps[4]['layout']=NEW_LAYOUT
     maps[0]['warp_events']=[warp(14,2,'MAP_UNION_CAVE_1_F',6),warp(7,6,IDS[2],0)]
     maps[1]['warp_events']=[warp(13,6,'MAP_UNION_CAVE_1_F',7),warp(5,4,IDS[3],0)]
-    maps[2]['warp_events']=[warp(4,9,IDS[0],1)]
-    maps[3]['warp_events']=[warp(4,9,IDS[1],1)]
+    # Chamber exits are dynamic so an outdoor visit returns to the public
+    # door, while a Union Cave pocket visit still reverses to that pocket.
+    maps[2]['warp_events']=[warp(4,9,'MAP_DYNAMIC',0)]
+    maps[3]['warp_events']=[warp(4,9,'MAP_DYNAMIC',0)]
     scripts={n: n+'_MapScripts::\n    .byte 0\n' for n in NAMES}
+    for index in (2,3):
+        name=NAMES[index]
+        scripts[name]=(f'{name}_MapScripts::\n'
+                       f'    map_script MAP_SCRIPT_ON_TRANSITION, {name}_OnTransition\n'
+                       f'    .byte 0\n{name}_OnTransition::\n'
+                       f'    special Crossroads_AlphSetChamberReturn\n    end\n')
     for index, puzzle, landing in ((2,1,(5,42)),(3,3,(5,24))):
         name=NAMES[index]; label=name+'_Puzzle'; success=label+'_Success'
         maps[index]['bg_events'].append(dict(type='sign',x=5,y=4,elevation=0,

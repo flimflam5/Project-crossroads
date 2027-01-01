@@ -33,7 +33,11 @@ def compile_scene():
     # Metatiles can select an independent 4-bit palette for each 8×8 cell.
     # Merge compatible palettes without approximating any source RGB color.
     water_frames = [water_frame(i) for i in range(8)]
-    water_colors = frozenset(c for f in water_frames for c in f.get_flattened_data())
+    water_colors = frozenset(
+        c
+        for f in water_frames
+        for c in (f.get_flattened_data() if hasattr(f, "get_flattened_data") else f.getdata())
+    )
     color_sets.add(water_colors)
     banks = sorted(
         (s for s in color_sets if not any(s < t for t in color_sets)),

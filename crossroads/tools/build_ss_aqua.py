@@ -503,7 +503,7 @@ def generate(check=False, output_root=None):
         if not re.search(r'\.include\s+"'+re.escape(p)+r'"',inc):inc+='\t.include "'+p+'"\n'
     write('data/event_scripts.s',inc)
     write('crossroads/scripts/ss_aqua.inc',SCRIPTS)
-    print('S.S. Aqua seven source-shaped docked maps generated; voyages remain unimplemented and owner visual/runtime review required')
+    print('S.S. Aqua seven source-shaped docked maps generated; captain sailings to Cianwood are installed and owner visual/runtime review required')
     return dict(maps=maps,rooms=rooms,review=review,art=art)
 
 
@@ -524,10 +524,21 @@ SSAqua_OfficerCrew::
 SSAqua_OfficerCrewText:
     .string "The lower deck links both sides\\nof the ship. Keep the stairs clear.$"
 SSAqua_Captain::
-    msgbox SSAqua_CaptainText, MSGBOX_NPC
+    lock
+    faceplayer
+    msgbox SSAqua_CaptainText, MSGBOX_YESNO
+    goto_if_eq VAR_RESULT, NO, SSAqua_CaptainStay
+    msgbox SSAqua_CaptainSailText, MSGBOX_DEFAULT
+    closemessage
+    warp MAP_CIANWOOD_CITY, 40, 23
+    waitstate
+SSAqua_CaptainStay:
+    release
     end
 SSAqua_CaptainText:
-    .string "We're alongside the OLIVINE quay.\\nThe gangway is your way ashore.$"
+    .string "We're alongside the OLIVINE quay.\\nSail to CIANWOOD CITY?$"
+SSAqua_CaptainSailText:
+    .string "Casting off for CIANWOOD.\\nThe gangway will be ready on arrival.$"
 SSAqua_CabinVisitor::
     msgbox SSAqua_CabinVisitorText, MSGBOX_NPC
     end

@@ -13,7 +13,12 @@ def validate():
     assert {r['map']['name'] for r in c['rooms']}=={'VioletCity_PokemonCenter_1F','VioletCity_PokemonCenter_B1F','VioletCity_Mart'}
     for row in c['rooms']:
         m,l=row['map'],row['layout'];p=f"data/maps/{m['name']}/map.json"
-        assert m==json.loads(old(p))==json.loads((R/p).read_text())
+        current=json.loads((R/p).read_text())
+        if m['name']=='VioletCity_PokemonCenter_1F':
+            rail=[e for e in current['object_events'] if e.get('script')=='LedgerRail_Clerk']
+            assert len(rail)==1 and (rail[0]['x'],rail[0]['y'])==(12,5)
+            current=dict(current,object_events=[e for e in current['object_events'] if e.get('script')!='LedgerRail_Clerk'])
+        assert m==json.loads(old(p))==current
         assert l==before[m['layout']]==after[m['layout']]
         for path,key in [(l['blockdata_filepath'],'raw_hex'),(l['border_filepath'],'border_hex')]:
             assert bytes.fromhex(row[key])==old(path)==(R/path).read_bytes(),(m['name'],path)

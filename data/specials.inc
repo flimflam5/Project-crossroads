@@ -647,3 +647,37 @@ gSpecials::
 	def_special DoSlidingPuzzle, waitstate=1
 
 	def_special Crossroads_AlphHasNonEggHoOh
+	def_special Crossroads_AlphSetChamberReturn
+
+	def_special BlackLedgerSafari_StartClassic
+	def_special BlackLedgerSafari_StartTimed
+	def_special BlackLedgerSafari_StartField
+	def_special BlackLedgerSafari_StartQuiet
+	def_special BlackLedgerSafari_Retire
+	def_special BlackLedgerSafari_GetMode
+	def_special BlackLedgerSafari_GetHabitatSetup
+	def_special BlackLedgerSafari_CycleHabitatSetup
+	def_special BlackLedgerSafari_CanAffordFee
+
+	def_special BlackLedgerFrontier_BeginTower
+	def_special BlackLedgerFrontier_BeginFactory
+	def_special BlackLedgerFrontier_BeginHall
+	def_special BlackLedgerFrontier_BeginArcade
+	def_special BlackLedgerFrontier_BeginCastle
+	def_special BlackLedgerFrontier_PrepareBattle
+	def_special BlackLedgerFrontier_DidWin
+	def_special BlackLedgerFrontier_Advance
+	def_special BlackLedgerFrontier_Finish
+	def_special BlackLedgerFrontier_Abort
+	def_special BlackLedgerFrontier_GetRound
+	def_special BlackLedgerFrontier_GetLength
+	def_special BlackLedgerFrontier_GetBest
+	def_special BlackLedgerFrontier_SetHallType
+	def_special BlackLedgerFrontier_SetArcadeWeather
+	def_special BlackLedgerFrontier_ApplyArcadeWeather
+	def_special BlackLedgerFrontier_CastlePoints
+	def_special BlackLedgerFrontier_CastleBuyPotion
+	def_special BlackLedgerFrontier_CastleBuyHeal
+	def_special BlackLedgerFrontier_FactorySwap
+	def_special BlackLedgerFrontier_HasParty
+	def_special BlackLedgerFrontier_GiveReward

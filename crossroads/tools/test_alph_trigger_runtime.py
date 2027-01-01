@@ -29,9 +29,13 @@ def function(source, name):
 
 
 alph = (R / 'src/crossroads_alph.c').read_text()
+# Host the Emerald bodies. The FireRed stubs above them are one-line returns.
+alph = alph.split('#else', 1)[1]
 item = (R / 'src/item_use.c').read_text()
 source = '\n'.join(function(alph, n) for n in (
-    'Crossroads_AlphShouldUseWaterStone', 'Crossroads_AlphHasNonEggHoOh'))
+    'AlphFacingNorthWall', 'Crossroads_AlphShouldUseWaterStone',
+    'Crossroads_AlphShouldUseEscapeRope', 'Crossroads_AlphShouldUseFlash',
+    'Crossroads_AlphHasNonEggHoOh'))
 source += '\n' + '\n'.join(function(item, n) for n in (
     'ItemUseOnFieldCB_AlphWaterStone', 'ItemUseOutOfBattle_EvolutionStone'))
 assert 'RemoveBagItem' not in source and 'FlagSet' not in source
@@ -50,6 +54,8 @@ typedef int16_t s16; typedef int bool32;
 #define MAP_OFFSET 7
 #define ITEM_WATER_STONE 42
 #define MAP_RUINS_OF_ALPH_SOUTHWEST_CHAMBER 0x4c03
+#define MAP_RUINS_OF_ALPH_NORTHEAST_CHAMBER 0x4d01
+#define MAP_RUINS_OF_ALPH_SOUTHEAST_CHAMBER 0x4d02
 #define MAP_GROUP(v) ((v)>>8)
 #define MAP_NUM(v) ((v)&255)
 #define DIR_NORTH 2
@@ -125,6 +131,16 @@ int main(void) {
     reset(); gBagPosition.location=1; assertFallback();
     reset(); pyramid=1; assertFallback();
     reset(); gTasks[0].tUsingRegisteredKeyItem=1; assertFallback();
+    reset();
+    save.location.mapGroup=MAP_GROUP(MAP_RUINS_OF_ALPH_NORTHEAST_CHAMBER);
+    save.location.mapNum=MAP_NUM(MAP_RUINS_OF_ALPH_NORTHEAST_CHAMBER);
+    assert(Crossroads_AlphShouldUseEscapeRope());
+    assert(!Crossroads_AlphShouldUseFlash());
+    save.location.mapGroup=MAP_GROUP(MAP_RUINS_OF_ALPH_SOUTHEAST_CHAMBER);
+    save.location.mapNum=MAP_NUM(MAP_RUINS_OF_ALPH_SOUTHEAST_CHAMBER);
+    assert(Crossroads_AlphShouldUseFlash());
+    assert(!Crossroads_AlphShouldUseEscapeRope());
+    facing++; assert(!Crossroads_AlphShouldUseFlash());
     memset(gParties,0,sizeof(gParties)); partyCount=0; assert(!Crossroads_AlphHasNonEggHoOh());
     partyCount=2; gParties[0][0]=(struct Pokemon){250,1,0}; gParties[0][1]=(struct Pokemon){251,0,0};
     assert(!Crossroads_AlphHasNonEggHoOh());

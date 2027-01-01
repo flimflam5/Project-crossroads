@@ -26,6 +26,7 @@ def fixture(temporary):
     callback = checked_function(overworld, "CB2_ContinueSavedGame")
     assert (
         "LoadSaveblockMapHeader();\n"
+        "    BlackLedgerFrontier_RecoverAfterLoad();\n"
         "    Crossroads_MigrateRoute32Continue();\n"
         "    Crossroads_MigrateNewBarkResidents();\n"
         "    crossroadsMap = Crossroads_PrepareContinue();"

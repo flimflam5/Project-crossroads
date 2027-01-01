@@ -59,7 +59,7 @@ def validate(reception_screenshot=None):
    assert new_b1f_attr(d['after']&1023)==expected_attr,('Booth/panel changed source layer/behavior outside three real counter fronts',d['x'],d['y'])
  assert c['counter_behavior_cells']==[dict(x=x,y=5,before_attribute=0x1000,after_attribute=0x1080)for x in(4,8,12)]
  c1=load('crossroads/hgss/contracts/center-reception-qa09.json');assert c1['source_commit']==BASE
- name='EcruteakCity_PokemonCenter_1F';m1=load('data/maps/'+name+'/map.json');assert m1==json.loads(old('data/maps/'+name+'/map.json'))
+ name='EcruteakCity_PokemonCenter_1F';m1=load('data/maps/'+name+'/map.json');expected_center=json.loads(old('data/maps/'+name+'/map.json'));rail=[e for e in m1['object_events'] if e.get('script')=='LedgerRail_Clerk'];assert len(rail)==1 and rail[0]['x']==12 and rail[0]['y']==5;trimmed=dict(m1,object_events=[e for e in m1['object_events'] if e.get('script')!='LedgerRail_Clerk']);assert trimmed==expected_center
  l1=next(x for x in load('data/layouts/layouts.json')['layouts']if x['id']==m1['layout']);oldl=next(x for x in json.loads(old('data/layouts/layouts.json'))['layouts']if x['id']==m1['layout']);assert l1==dict(oldl,secondary_tileset='gTileset_HgssCenterReception')
  before1=words(old(l1['blockdata_filepath']));expected=before1.copy();changed=set()
  for d in c1['changes']:

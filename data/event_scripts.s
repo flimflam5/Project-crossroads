@@ -1842,6 +1842,8 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/VioletAcademy/scripts.inc"
 
 	.include "crossroads/scripts/johto_network.inc"
+	.include "crossroads/scripts/black_ledger_safari.inc"
+	.include "crossroads/scripts/black_ledger_frontier.inc"
 
 	.include "crossroads/scripts/johto_runtime.inc"
 	.include "crossroads/scripts/qa_kit.inc"
@@ -2106,6 +2108,18 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 
 	.include "data/maps/RuinsOfAlph_NorthwestHiddenRoom/scripts.inc"
 
+	.include "data/maps/RuinsOfAlph_NortheastChamber/scripts.inc"
+
+	.include "data/maps/RuinsOfAlph_SoutheastChamber/scripts.inc"
+
+	.include "data/maps/RuinsOfAlph_NortheastSecondRoom/scripts.inc"
+
+	.include "data/maps/RuinsOfAlph_SoutheastSecondRoom/scripts.inc"
+
+	.include "data/maps/RuinsOfAlph_NortheastHiddenRoom/scripts.inc"
+
+	.include "data/maps/RuinsOfAlph_SoutheastHiddenRoom/scripts.inc"
+
 	.include "data/maps/JohtoRoute32_PokemonCenter_1F/scripts.inc"
 
 	.include "data/maps/JohtoRoute32_PokemonCenter_B1F/scripts.inc"
@@ -2313,3 +2327,6 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/SafariSwamp/scripts.inc"
 
 	.include "data/maps/IlexForest_EastGate/scripts.inc"
+
+	.include "data/maps/MahoganyHideout_Vault/scripts.inc"
+	.include "crossroads/scripts/johto_transport.inc"

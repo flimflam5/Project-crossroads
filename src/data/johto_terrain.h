@@ -137,6 +137,12 @@ static const struct TerrainRange sTerrainRanges[] =
     { 740, 75, sTerrainTiles + 50920 },
     { 512, 76, sTerrainTiles + 51520 },
     { 740, 76, sTerrainTiles + 52128 },
+    { 512, 17, sTerrainTiles + 52736 },
+    { 512, 17, sTerrainTiles + 52872 },
+    { 512, 13, sTerrainTiles + 53008 },
+    { 512, 13, sTerrainTiles + 53112 },
+    { 512, 6, sTerrainTiles + 53216 },
+    { 512, 6, sTerrainTiles + 53264 },
 };
 
 static const struct TerrainPalette sTerrainPalettes[] =
@@ -331,6 +337,12 @@ static const struct TerrainPalette sTerrainPalettes[] =
     { 8, sTerrainColors + 2992 },
     { 9, sTerrainColors + 3008 },
     { 10, sTerrainColors + 3024 },
+    { 6, sTerrainColors + 3040 },
+    { 6, sTerrainColors + 3056 },
+    { 6, sTerrainColors + 3072 },
+    { 6, sTerrainColors + 3088 },
+    { 6, sTerrainColors + 3104 },
+    { 6, sTerrainColors + 3120 },
 };
 
 static const struct TerrainLayout sJohtoTerrain[] =
@@ -434,4 +446,10 @@ static const struct TerrainLayout sJohtoTerrain[] =
     [LAYOUT_LEDGER_SAFARI_WASTELAND] = { sTerrainGrid + 241232, sTerrainRanges + 128, sTerrainPalettes + 181, 47, 40, 1, 3 },
     [LAYOUT_LEDGER_SAFARI_MOUNTAIN] = { sTerrainGrid + 243112, sTerrainRanges + 129, sTerrainPalettes + 184, 47, 40, 1, 3 },
     [LAYOUT_LEDGER_SAFARI_SWAMP] = { sTerrainGrid + 244992, sTerrainRanges + 130, sTerrainPalettes + 187, 47, 40, 1, 3 },
+    [LAYOUT_RUINS_OF_ALPH_NORTHEAST_CHAMBER] = { sTerrainGrid + 246872, sTerrainRanges + 131, sTerrainPalettes + 190, 25, 25, 1, 1 },
+    [LAYOUT_RUINS_OF_ALPH_SOUTHEAST_CHAMBER] = { sTerrainGrid + 247497, sTerrainRanges + 132, sTerrainPalettes + 191, 25, 25, 1, 1 },
+    [LAYOUT_RUINS_OF_ALPH_NORTHEAST_SECOND_ROOM] = { sTerrainGrid + 248122, sTerrainRanges + 133, sTerrainPalettes + 192, 29, 34, 1, 1 },
+    [LAYOUT_RUINS_OF_ALPH_SOUTHEAST_SECOND_ROOM] = { sTerrainGrid + 249108, sTerrainRanges + 134, sTerrainPalettes + 193, 29, 34, 1, 1 },
+    [LAYOUT_RUINS_OF_ALPH_NORTHEAST_HIDDEN_ROOM] = { sTerrainGrid + 250094, sTerrainRanges + 135, sTerrainPalettes + 194, 39, 33, 1, 1 },
+    [LAYOUT_RUINS_OF_ALPH_SOUTHEAST_HIDDEN_ROOM] = { sTerrainGrid + 251381, sTerrainRanges + 136, sTerrainPalettes + 195, 39, 33, 1, 1 },
 };
