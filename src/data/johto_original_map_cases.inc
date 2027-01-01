@@ -228,6 +228,8 @@
         return gMapHeader.mapLayoutId == LAYOUT_LEDGER_MAHOGANY_HIDEOUT_B2_F;
     case MAP_MAHOGANY_HIDEOUT_B3_F:
         return gMapHeader.mapLayoutId == LAYOUT_LEDGER_MAHOGANY_HIDEOUT_B3_F;
+    case MAP_MAHOGANY_HIDEOUT_VAULT:
+        return gMapHeader.mapLayoutId == LAYOUT_LEDGER_MAHOGANY_HIDEOUT_VAULT;
     case MAP_MAHOGANY_TOWN:
         return gMapHeader.mapLayoutId == LAYOUT_BL_MAHOGANY_TOWN;
     case MAP_MAHOGANY_TOWN_GYM:

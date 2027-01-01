@@ -399,6 +399,9 @@ def install_services(maps, sizes, tiles, write, say):
         m["layout"] = layout["id"]
         sizes[name] = (layout["width"], layout["height"])
         tiles[name] = data
+        m["object_events"] = [
+            e for e in m["object_events"] if e.get("script") != "LedgerRail_Clerk"
+        ]
         actors = m["object_events"]
         warps = copy.deepcopy(source["warp_events"])
         for i, w in enumerate(warps):
@@ -413,7 +416,15 @@ def install_services(maps, sizes, tiles, write, say):
         if suffix == "PokemonCenter_1F":
             actors[0].update(x=8, y=11)
             actors[1].update(x=4, y=18)
-            actors.extend(copy.deepcopy(source["object_events"][2:]))
+            actors.extend(
+                copy.deepcopy(
+                    [
+                        e
+                        for e in source["object_events"][2:]
+                        if e.get("script") != "LedgerRail_Clerk"
+                    ]
+                )
+            )
             for x, y, gfx, script, text in (
                 (
                     6,
@@ -465,6 +476,9 @@ def install_services(maps, sizes, tiles, write, say):
         prefix, start = (
             ("center", (8, 18)) if suffix == "PokemonCenter_1F" else ("mart", (4, 10))
         )
+        if suffix == "PokemonCenter_1F":
+            from build_johto_transport import apply_header
+            apply_header(m)
         write(
             DIRECTORY + "/" + prefix + "_continue.bin",
             service_mask(m, layout, data, start),

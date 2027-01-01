@@ -9,7 +9,7 @@ from build_johto_mountains import barrier, floor
 from johto_original_maps import actor, register_layout, stair_pair
 from ledger_goldenrod_art import Tiles, interior_set
 
-HIDEOUT = tuple(f"MahoganyHideout_B{i}F" for i in (1, 2, 3))
+HIDEOUT = tuple(f"MahoganyHideout_B{i}F" for i in (1, 2, 3)) + ("MahoganyHideout_Vault",)
 GATE = "JohtoRoute43_MahoganyGate"
 BRIDGE = "JohtoRoute43_RidgeGate"
 FISH = "LakeOfRage_FishingHouse"
@@ -113,7 +113,24 @@ def basement(index, art):
         group("machine",(14,2,3,1),(15,7,1,1),(20,10,1,2),(16,15,1,1))
         group("bench",(15,5,2,1),(18,11,1,1))
         group("bin",(2,16,3,1),(22,15,2,2))
-        group("stairs",(3,14,1,1),(22,3,1,1))
+        group("stairs",(3,14,1,1),(22,3,1,1),(11,16,1,1))
+    return p
+
+
+def vault(art):
+    def cell(kind):
+        return art[2, kind]
+
+    p = Plan(13, 11, [cell("void")] * (13 * 11))
+    p.fill(1, 1, 11, 9, cell("floor"))
+    p.fill(1, 1, 11, 1, cell("wall"))
+    p.fill(1, 9, 11, 1, cell("wall"))
+    p.fill(1, 1, 1, 9, cell("side"))
+    p.fill(11, 1, 1, 9, cell("side"))
+    p.fill(3, 3, 3, 1, cell("rack"))
+    p.fill(8, 3, 2, 1, cell("machine"))
+    p.fill(4, 6, 2, 1, cell("table"))
+    p.put(6, 9, cell("stairs"))
     return p
 
 
@@ -161,9 +178,13 @@ def install(maps,sizes,tiles,layouts,by_layout,write,say):
     art = interior_set(Tiles())
     for name in OWNED:
         if name in HIDEOUT:
-            i = HIDEOUT.index(name)
-            p = basement(i,art)
-            primary,secondary,border = "LedgerGoldenrodInterior","GenericBuilding",art[i,"void"]
+            if name == "MahoganyHideout_Vault":
+                p = vault(art)
+                primary,secondary,border = "LedgerGoldenrodInterior","GenericBuilding",art[2,"void"]
+            else:
+                i = HIDEOUT.index(name)
+                p = basement(i,art)
+                primary,secondary,border = "LedgerGoldenrodInterior","GenericBuilding",art[i,"void"]
             maps[name]["music"] = "MUS_AQUA_MAGMA_HIDEOUT"
         elif name in (BALANCE,ICE):
             p = court(name)
@@ -205,12 +226,13 @@ def install(maps,sizes,tiles,layouts,by_layout,write,say):
     note(FISH,10,2,"FishLog","Catch log. The biggest entry is a pencil line that runs off the page.")
     write("data/layouts/BlackLedgerLakeOfRage/continue.bin",lake_continue_mask(lake,maps[LAKE]))
 
-    a,b,c = HIDEOUT
+    a,b,c,vault_room = HIDEOUT
     shop.put(2,8,0x33FD)
     link(YARD,(2,8),a,(3,3))
     link(a,(22,14),b,(22,14))
     link(b,(3,14),c,(3,14))
     link(b,(22,3),c,(22,3))
+    link(c,(11,16),vault_room,(6,9))
     note(a,5,3,"Stock","B1. Receiving. The stairs in the southeast lead to the relay floor.")
     note(a,22,8,"Crates","Dispatch log. Oilcloth and lanterns went to the trail shelters.")
     person(a,6,4,"MAN_3","Porter","I count the crates twice. There are two rows behind the partition.")
@@ -221,6 +243,9 @@ def install(maps,sizes,tiles,layouts,by_layout,write,say):
     note(c,16,15,"Bench","A few chalk arrows show how the coils fit together.")
     maps[c]["bg_events"].append(sign(15,7,"BlUnder_Player"))
     person(c,17,3,"EXPERT_M","Archivist","The little player on the partition can read the old field recordings.")
+    note(c,12,17,"VaultDoor","A narrow stair drops into the sealed vault.")
+    note(vault_room,4,1,"VaultLog","VAULT. Lake tallies and cable diagrams share one locked cabinet.")
+    person(vault_room,8,5,"GENTLEMAN","VaultClerk","The archive ends here. Take the stair back to B3 when you are ready.")
     patch_events(GYM,maps[GYM])
     link(GYM,(9,3),BALANCE,(3,3))
     link(BALANCE,(16,12),ICE,(3,3))

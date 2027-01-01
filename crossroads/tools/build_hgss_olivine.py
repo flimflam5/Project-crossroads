@@ -136,6 +136,10 @@ def city_data(with_gym=True):
  return raw
 def generate(check=False):
  def write(p,b):
+  if p=='data/maps/OlivineCity_PokemonCenter_1F/map.json':
+   from build_johto_transport import apply_header
+   raw=b.decode() if isinstance(b,bytes) else b
+   b=json.dumps(apply_header(json.loads(raw)),indent=2)+'\n'
   if isinstance(b,str):b=b.encode()
   p=R/p
   if check:assert p.exists() and p.read_bytes()==b,('Regenerate HGSS Olivine',str(p))
