@@ -6,11 +6,14 @@
 #include "main.h"
 #include "pokeblock.h"
 #include "safari_zone.h"
+#include "black_ledger_safari.h"
 #include "script.h"
 #include "string_util.h"
 #include "tv.h"
 #include "constants/game_stat.h"
 #include "field_screen_effect.h"
+
+extern const u8 BlackLedgerSafari_EventScript_OutOfBallsMidBattle[];
 
 struct PokeblockFeeder
 {
@@ -77,6 +80,8 @@ void ExitSafariMode(void)
 
 bool8 SafariZoneTakeStep(void)
 {
+    if (BlackLedgerSafari_IsActiveSession())
+        return BlackLedgerSafari_HandleStep();
     if (GetSafariZoneFlag() == FALSE)
     {
         return FALSE;
@@ -94,6 +99,8 @@ bool8 SafariZoneTakeStep(void)
 
 void SafariZoneRetirePrompt(void)
 {
+    if (BlackLedgerSafari_HandleRetirePrompt())
+        return;
     ScriptContext_SetupScript(SafariZone_EventScript_RetirePrompt);
 }
 
@@ -108,14 +115,18 @@ void CB2_EndSafariBattle(void)
     }
     else if (gBattleOutcome == B_OUTCOME_NO_SAFARI_BALLS)
     {
-        RunScriptImmediately(SafariZone_EventScript_OutOfBallsMidBattle);
+        if (BlackLedgerSafari_IsActiveSession())
+            RunScriptImmediately(BlackLedgerSafari_EventScript_OutOfBallsMidBattle);
+        else
+            RunScriptImmediately(SafariZone_EventScript_OutOfBallsMidBattle);
         WarpIntoMap();
         gFieldCallback = FieldCB_ReturnToFieldNoScriptCheckMusic;
         SetMainCallback2(CB2_LoadMap);
     }
     else if (gBattleOutcome == B_OUTCOME_CAUGHT)
     {
-        ScriptContext_SetupScript(SafariZone_EventScript_OutOfBalls);
+        if (!BlackLedgerSafari_HandleOutOfBalls(FALSE))
+            ScriptContext_SetupScript(SafariZone_EventScript_OutOfBalls);
         ScriptContext_Stop();
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
     }

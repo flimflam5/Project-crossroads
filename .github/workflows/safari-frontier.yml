@@ -1,0 +1,17 @@
+name: Safari and Frontier
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Safari and Frontier source checks
+        run: |
+          python3 crossroads/tools/validate_black_ledger_safari_play.py
+          python3 crossroads/tools/validate_black_ledger_frontier_play.py

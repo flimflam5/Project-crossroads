@@ -305,9 +305,18 @@ def install(maps, sizes, tiles, layouts, by_layout, write, say):
             register_layout(record, layouts, by_layout, *SIZE, 'gTileset_General',
                             'gTileset_WesternCity', write, TREES)
             maps[name], sizes[name], tiles[name] = record, SIZE, scene.tiles
+            flavor = describe(guide, dialogue)
+            visitor = (
+                f'{guide}::\n'
+                f'    setvar VAR_0x8004, {OWNED.index(name)}\n'
+                f'    goto BlackLedgerSafari_HabitatWarden\n'
+                f'    end\n'
+                f'{guide}_Text:\n'
+                + flavor.split(f'{guide}_Text:\n', 1)[1]
+            )
             scripts[name] = '\n'.join((name + '_MapScripts::\n    .byte 0\n',
                                         describe(post, '. '.join(board)+'.', sign=True),
-                                        describe(guide, dialogue)))
+                                        visitor))
     scripts['SafariPlains'] += '\n' + describe(
         'SafariTrailhead', 'NORTH TRAIL. Twelve habitats beyond the flowers. Follow the signposts back to the plains to return here.', sign=True)
     return scripts

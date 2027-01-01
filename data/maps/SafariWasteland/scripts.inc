@@ -8,7 +8,8 @@ SafariWasteland_Directions_Text:
     .string "WASTELAND. North to Desert.\nEast to Savannah. South to\pMarshland.$"
 
 SafariWasteland_Visitor::
-    msgbox SafariWasteland_Visitor_Text, MSGBOX_NPC
+    setvar VAR_0x8004, 9
+    goto BlackLedgerSafari_HabitatWarden
     end
 SafariWasteland_Visitor_Text:
     .string "Just last year this was bare\nstone. Now look at those\pflowers pushing through the\ncracks.$"
