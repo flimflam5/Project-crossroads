@@ -99,6 +99,15 @@ def service_header(expected, center):
                     script=label,
                 )
             )
+        events.append(
+            dict(
+                events[1],
+                x=12,
+                y=5,
+                graphics_id="OBJ_EVENT_GFX_MAN_1",
+                script="LedgerRail_Clerk",
+            )
+        )
         w[0].update(x=8, y=19)
         w[1].update(x=9, y=19)
         w.append(

@@ -12836,6 +12836,17 @@
       "border_filepath": "data/layouts/IlexForest_EastGate/black-ledger-border.bin",
       "blockdata_filepath": "data/layouts/IlexForest_EastGate/black-ledger.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LEDGER_MAHOGANY_HIDEOUT_VAULT",
+      "name": "LedgerMahoganyHideout_Vault_Layout",
+      "width": 13,
+      "height": 11,
+      "primary_tileset": "gTileset_LedgerGoldenrodInterior",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/LedgerMahoganyHideout_Vault/border.bin",
+      "blockdata_filepath": "data/layouts/LedgerMahoganyHideout_Vault/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

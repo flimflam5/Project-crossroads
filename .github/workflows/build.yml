@@ -152,6 +152,8 @@ jobs:
           python3 crossroads/tools/validate_ecruteak_court_qa10.py
           python3 crossroads/tools/build_qa10_arrival_facing.py --check
           python3 crossroads/tools/validate_qa10_arrival_facing_source.py --built
+          python3 crossroads/tools/build_johto_transport.py --check
+          python3 crossroads/tools/validate_johto_transport.py
 
       - name: Identify test build
         env:

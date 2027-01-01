@@ -19,7 +19,8 @@ def generate(check=False):
  def js(p,v):
   if p.startswith('data/maps/') and p.endswith('/map.json'):
    from build_eight_gym_integration import patch_events
-   v=patch_events(p.split('/')[2],v)
+   from build_johto_transport import apply_header
+   v=apply_header(patch_events(p.split('/')[2],v))
   write(p,json.dumps(v,indent=2)+'\n')
  layouts=load('data/layouts/layouts.json');ls={l['id']:l for l in layouts['layouts']};groups=load('data/maps/map_groups.json');manifest=load('crossroads/johto/manifest.json');new=[];reviews=[];maps={}
  base=load('crossroads/hgss/contracts/ecruteak-rooms-qa04.json')

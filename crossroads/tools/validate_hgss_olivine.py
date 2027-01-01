@@ -29,7 +29,7 @@ def validate(built=False):
   assert city[field]==previous_city[field],('Unapproved city engine/story configuration change',field)
  assert city['connections']==[dict(map='MAP_JOHTO_ROUTE39',offset=12,direction='up'),dict(map='MAP_JOHTO_ROUTE40',offset=10,direction='left')]
  assert city['coord_events']==previous_city['coord_events'],'No new story triggers in the city reconstruction'
- assert len(city['object_events'])==len(previous_city['object_events'])
+ assert len(city['object_events'])==len(previous_city['object_events']),'OlivineCity actor count changed'
  for before_actor,after_actor in zip(previous_city['object_events'],city['object_events']):
   assert {k:v for k,v in after_actor.items() if k not in ['x','y']}=={k:v for k,v in before_actor.items() if k not in ['x','y']},'Accepted ambient actors/scripts must retain identity'
  for before_sign,after_sign in zip(previous_city['bg_events'],city['bg_events']):

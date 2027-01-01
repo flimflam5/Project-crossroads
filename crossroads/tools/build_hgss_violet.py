@@ -50,6 +50,9 @@ def generate(check=False):
   if path=='data/maps/VioletCity/map.json':
    from build_eight_gym_integration import patch_events
    b=(json.dumps(patch_events('VioletCity',json.loads(b)),indent=2)+'\n').encode()
+  if path=='data/maps/VioletCity_PokemonCenter_1F/map.json':
+   from build_johto_transport import apply_header
+   b=(json.dumps(apply_header(json.loads(b)),indent=2)+'\n').encode()
   if path=='data/layouts/VioletCity/map.bin':
    from build_eight_gym_integration import overlay
    b=overlay('VioletCity',b,64,72)

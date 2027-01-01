@@ -26,7 +26,11 @@ def generate(check=False):
   if p.suffix=='.pal':b=b.replace(b'\r\n',b'\n').replace(b'\n',b'\r\n')
   if check:assert p.exists() and p.read_bytes()==b,('Regenerate Olivine rooms',str(p))
   elif not p.exists() or p.read_bytes()!=b:p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
- def js(p,v):write(p,json.dumps(v,indent=2)+'\n')
+ def js(p,v):
+  if p=='data/maps/OlivineCity_PokemonCenter_1F/map.json':
+   from build_johto_transport import apply_header
+   v=apply_header(v)
+  write(p,json.dumps(v,indent=2)+'\n')
  # Isolate and repack only house furniture; no temple/tower art in the new rooms.
  td=R/'data/tilesets/secondary/hgss_temple';tm=unpack(td/'metatiles.bin');ta=unpack(td/'metatile_attributes.bin');ts=Image.open(td/'tiles.png');home_sheet=Image.new('P',(128,256));home_sheet.putpalette(ts.getpalette());home_words=[];home_attrs=[];home_art={};unique={};cursor=0
  def tile_alloc(im):

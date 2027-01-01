@@ -9,11 +9,12 @@ The Black Ledger layout keeps the outdoor path from Mahogany to the lake, includ
 | Anglers' cottage | Follow the western bank of the Lake of Rage around to its north shore. | Talk to the angler and check the catch log. The southern ranger hut remains open. |
 | Receiving | In the east supply office, take the west stairs by the entrance. | Follow the red aisle around the shelves to the lift stairs in the southeast. |
 | Relay room | Take the southeast stairs from receiving. | Inspect the meters and find the stairs on opposite sides of the floor. |
-| Archive and cable workshop | Both stairways from the relay room reach this floor. | Cross from the records to the workshop. Check the player on the partition and choose whether to play the recording. |
+| Archive and cable workshop | Both stairways from the relay room reach this floor. | Cross from the records to the workshop. Check the player on the partition and choose whether to play the recording. Take the south stair into the vault. |
+| Vault | From the archive, take the south stair at 11,16. | Talk to the clerk, read the vault log, then return to B3 and walk back to the supply office. |
 | Gym practice room | Take the stairs near the back of the existing Gym. | Glide sideways on the short strips or use the gravel perimeter. |
 | Ice court | Take the far ladder in the practice room. | Aim for the gravel marks or let a rock stop a slide. Follow the dry rim back to the ladder. |
 
-The basement is an original explorable hideout beneath the supply office. Its local conversations and console do not introduce a takeover, an unlock flag, a required battle or a reward. The ice courses use native sliding and existing mountain graphics. They leave the Gym guide, owner artwork and progression in place. No outside tiles, characters or story scripts were imported.
+The basement is an original explorable hideout beneath the supply office. Receiving, the relay room, the archive and the vault are all reachable on foot, with reciprocal stairs and a return path to Mahogany. Local conversations and the archive console do not introduce a takeover, an unlock flag, a required battle or a reward. The ice courses use native sliding and existing mountain graphics. They leave the Gym guide, owner artwork and progression in place. No outside tiles, characters or story scripts were imported.
 
 ## Verification
 

@@ -1852,12 +1852,6 @@ Goldenrod_DepotKeeper::
 Goldenrod_DepotKeeper_Text:
     .string "We keep replacement lights and\nrail tools here. The public\ppassage is through the lower\nmat.$"
 
-Goldenrod_StationClerk::
-    msgbox Goldenrod_StationClerk_Text, MSGBOX_NPC
-    end
-Goldenrod_StationClerk_Text:
-    .string "Use the stairs to reach the\nplatform and public underpass.\pIntercity train service is\npending.$"
-
 Goldenrod_PlatformGuide::
     msgbox Goldenrod_PlatformGuide_Text, MSGBOX_NPC
     end
@@ -2619,6 +2613,24 @@ BlUnder_Archivist::
     end
 BlUnder_Archivist_Text:
     .string "The little player on the\npartition can read the old\pfield recordings.$"
+
+BlUnder_VaultDoor::
+    msgbox BlUnder_VaultDoor_Text, MSGBOX_SIGN
+    end
+BlUnder_VaultDoor_Text:
+    .string "A narrow stair drops into the\nsealed vault.$"
+
+BlUnder_VaultLog::
+    msgbox BlUnder_VaultLog_Text, MSGBOX_SIGN
+    end
+BlUnder_VaultLog_Text:
+    .string "VAULT. Lake tallies and cable\ndiagrams share one locked\pcabinet.$"
+
+BlUnder_VaultClerk::
+    msgbox BlUnder_VaultClerk_Text, MSGBOX_NPC
+    end
+BlUnder_VaultClerk_Text:
+    .string "The archive ends here. Take the\nstair back to B3 when you are\pready.$"
 
 BlUnder_Balance::
     msgbox BlUnder_Balance_Text, MSGBOX_SIGN
